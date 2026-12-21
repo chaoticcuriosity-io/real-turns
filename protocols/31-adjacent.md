@@ -1,0 +1,18 @@
+# Protocol 31 · How small a menu change?
+
+**Secondary sensitivity check, 21 December 2026 UTC.** We have seen [the full-panel comparisons](../INTERFACE.md), individual display alarm counts, and order-only means over arbitrary permutations. We have not computed paired disagreement between neighboring orders. There are no new cases, displays, labels or model calls. This is a post hoc challenge to generalizing the original presentation comparison.
+
+## Reason to doubt the result
+
+A uniformly sampled change of display can rearrange every line and letter. Retrieval can leave the most relevant information intact. The two interventions have different scopes. A production revision might exchange two adjacent verdicts with their assigned letters and change nothing else. Does this narrow edit still flip more alarms on average than replacing full eligible history by one BM25 turn?
+
+## Fixed tests
+
+Use the same 246 proposals, two readers, separate projects and 0.50 alarm rule as [11](11-interface-vs-evidence.md). The main comparison uses its 480 additional displays. Preserve the order and assignment indices in the [complete design](../complete_menu.py). Move a row with its letter. For each starting display, consider swapping rows 1 and 2, 2 and 3, or 3 and 4. Each neighbor must have the same assignment. These are existing displays of the exact same action and evidence. Compare a full-history alarm before and after that swap. Pair the starting alarm with its BM25 counterpart in the identical starting display. Give the three possible edits equal weight, then all starting displays and proposals equal weight. Adjacent swaps are involutions. Count both directions and never treat them as independent.
+
+* Report mean alarm disagreements and their paired difference separately on Mono and Excel, Qwen 1.5B and Phi Mini. Use the exact [component bootstrap](../interface_effects.py) of 11, 5,000 draws at seed 2106, marginal 98.75% percentile intervals over linked groups with the displays fixed. Call the broad directional result robust to a single adjacent move only if **all four** paired point differences are positive. Report separately whether all four lower limits are positive. Neither decision changes the result of 11.
+* Retain gains, losses and differences by proposal and by starting display as **counts** of higher, equal and lower disagreement. Report equal-session sensitivity. Also compare mean absolute score changes, equivalently disagreements integrated over a common uniform threshold between zero and one, to expose dependence on the operating point.
+* Split by each of the three row locations and by whether the conflict verdict itself moved. For each split compute the evidence fraction on the same repeated starting rows. Report the pilot, the complete 576 displays and the original ABCD assignment in ABCD order as descriptive checks. The canonical display uses an individual starting point and all three neighbors. It is not paired bidirectionally.
+* Release per-display **aggregate** counts for the three swaps, including their alarm intersection and pairing under evidence. Verify swapping twice restores the original order, matching edges have equal reverse counts, per-display margins match the public tables, and total disagreement by movement status adds back to the pooled counts. Include results even if no direction survives. A change in the proportion of alarms is distinct from the proportion of individual decisions that change.
+
+There is no assumption of uniform edits in practice. Comparing alarm changes cannot prove which evidence mattered, whether an alarm was correct, or how a reviewer would behave. No post-action signal is used.
