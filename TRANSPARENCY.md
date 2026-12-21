@@ -66,3 +66,7 @@ The [denial-marker protocol and rules](https://github.com/chaoticcuriosity-io/re
 ## Additional publisher and decoding failure
 
 The [Wisp source commitment](https://github.com/chaoticcuriosity-io/real-turns/commit/520346e) and [initial code](https://github.com/chaoticcuriosity-io/real-turns/commit/fef2aee) preceded the first attempt. One of eight source files failed JSON decoding. After checking error counts we [changed the frame](https://github.com/chaoticcuriosity-io/real-turns/commit/bfda4a9), before inspecting candidate outcomes. We documented a main analysis of the seven intact files and an exploratory analysis of the eighth file's intact prefix, with [no retained proposals](OPERATOR.md) in either. The original eight-file analysis did not run.
+
+## A finite comparison that still needs human judgments
+
+[Protocol 17](https://github.com/chaoticcuriosity-io/real-turns/commit/980984a) was recorded after full results on the 96 displays and after local scoring on the remaining 480 displays for one reader. Phi was still being scored. No joint comparison on the 480 displays had been calculated. The decision to concentrate human review on proposals selected by just one of two evidence policies is a secondary analysis. Looping over the recorded chat measurements tests the interval arithmetic. It assigns no chat outcome to a tool proposal. No one has certified the subjects' intent or the sufficiency of the preserved history.

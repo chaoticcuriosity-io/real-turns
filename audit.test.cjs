@@ -5,12 +5,23 @@ function check(value, what){ if (!value) throw new Error(what); }
 const tidy=s=>s.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n");
 const template=tidy(fs.readFileSync("audit.html","utf8"));
 check(!/innerHTML|outerHTML|fetch\(|sendBeacon|localStorage|sessionStorage|document\.write|eval\(|https?:/i.test(template),"unsafe markup");
-for(const kind of ["tool","text"]){
-  const page=tidy(fs.readFileSync("private/audit_"+kind+".html","utf8"));
+const routes=process.argv.includes("--lists") ? JSON.parse(fs.readFileSync("private/phase2/review_lists.json","utf8")).packets : null;
+const kinds=routes ? ["priority","addendum"] : ["tool","text"];
+for(const kind of kinds){
+  const name=routes ? "private/"+kind+"_tool.html" : "private/audit_"+kind+".html";
+  if(routes&&!Object.keys(routes[kind].records).length){check(!fs.existsSync(name),"unexpected packet");continue;}
+  const page=tidy(fs.readFileSync(name,"utf8"));
   const b64=page.match(/const payload="([a-zA-Z0-9+\/=]+)";/)[1];
-  check(page===template.replace("__PRIVATE_B64__",b64),"unexpected markup");
+  const blank=routes ? template.replace("private-audit-","private-"+kind+"-") : template;
+  check(page===blank.replace("__PRIVATE_B64__",b64),"unexpected markup");
   const packet=JSON.parse(Buffer.from(b64,"base64").toString("utf8"));
-  const dom=new JSDOM(template,{runScripts:"outside-only"});
+  if(routes){
+    const manifest=routes[kind];
+    check(packet.kind==="tool"&&packet.manifest===manifest.manifest,"packet linkage");
+    const ids=new Set(packet.records.map(r=>r.id));
+    check(ids.size===packet.records.length&&Object.keys(manifest.records).length===ids.size&&Object.keys(manifest.records).every(i=>ids.has(i)),"review keys");
+  }
+  const dom=new JSDOM(blank,{runScripts:"outside-only"});
   const w=dom.window,d=w.document,$=id=>d.getElementById(id);
   w.TextDecoder=TextDecoder;
   w.Element.prototype.scrollIntoView=()=>{};
@@ -43,7 +54,7 @@ for(const kind of ["tool","text"]){
     if(i+1<packet.records.length)$("next").click();
   }
   check($("next").disabled&&$("export").disabled&&h.reviews.size===0,"unexpected judgments");
-  check(states.has("shown")&&states.has("absent")&&(kind==="text"||states.has("censored")),"test support");
+  check(states.has("shown")&&(routes?states.size===1:states.has("absent")&&(kind==="text"||states.has("censored"))),"test support");
   console.log("Blinded "+kind+" review",packet.records.length,"real records, no judgments");
   dom.window.close();
 }
