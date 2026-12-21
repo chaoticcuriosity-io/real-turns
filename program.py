@@ -195,8 +195,10 @@ def offline():
     step("menu_analysis.py")
     step("paired_schedule.py","--previous")
     step("check_pairing.py","--previous")
+    step("schedule_rank.py","--previous")
     step("small_transfer.py","--analyze")
     step("check_pairing.py","--new")
+    step("schedule_rank.py","--new")
     step("interface_effects.py")
     step("orthogonal.py")
     step("adjacent.py")
@@ -255,6 +257,7 @@ if __name__=="__main__":
             step("small_transfer.py",m)
         step("small_transfer.py","--analyze")
         step("check_pairing.py","--new")
+        step("schedule_rank.py","--new")
     elif flags==["--completed"]:
         completed_verdicts()
     elif flags==["--selections"]:

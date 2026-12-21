@@ -42,6 +42,23 @@ A display that raises a reader’s scores in both evidence conditions can cancel
 
 A second implementation reconstructed the schedules from the released order columns and evaluated all 331,776 pairs per proposal. It verified matched and independent errors, the reference sign comparison and the fitted pilot objective on both readers. For ordinary samples of four distinct displays from 96 it checked the finite population variance calculation using inclusion probabilities. We adjusted a parameter name in the independent check after its first invocation stopped on a duplicate keyword. No observation or estimate changed.
 
+## How unusual is the chosen schedule?
+
+[Explore every schedule](https://chaoticcuriosity-io.github.io/real-turns/matching.html#excel-phi-154) · [Rank protocol](protocols/40c-schedule-selection.md) · [Errors](results/paired_schedules.csv) · [Ranks](results/paired_ranks.csv)
+
+A lower error than the mean does not guarantee a high rank. On Phi in Excel, 299 schedules beat the pilot choice. A tail of poor schedules raises the mean. Choosing the best schedule on Excel after seeing the results would give a misleading estimate of what a new user should expect.
+
+| Historical destination | Schedules better than 154 | Pilot-to-destination rank correlation | Overlap with pilot’s 58 joint choices |
+|---|---:|---:|---:|
+| Mono · Qwen | 22 | 0.520 | 15 |
+| Mono · Phi | 175 | 0.682 | 11 |
+| Mono · equal reader weights | 43 | 0.664 | 24 |
+| Excel · Qwen | 46 | 0.535 | 21 |
+| Excel · Phi | 299 | 0.659 | 12 |
+| Excel · equal reader weights | 93 | 0.661 | 27 |
+
+We chose the 58 lowest average squared errors on the pilot using equal reader weights. The last column counts how many are among the 58 lowest errors on each destination. Rank correlations use the same reader weighting at both ends, so that column answers a different question. All 576 designs reuse scores. The diagnostic was planned after seeing that schedule 154 beat the mean on each of these four earlier transfers. It cannot establish a generally optimal display.
+
 ## Prospective project transfer · eligibility locked
 
 The [protocols](protocols/40b-seven-projects.md) and [joint choice](https://github.com/chaoticcuriosity-io/real-turns/commit/939dc0d) preceded the session downloads. The source screen yielded **11 tool proposals from six sessions and six linked components across three projects**. These counts alone rule out the planned replication criterion of at least 20 complete proposals and ten components. This will be a descriptive test. We will not increase the sample in response.

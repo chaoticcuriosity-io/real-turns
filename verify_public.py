@@ -2135,6 +2135,8 @@ def main():
     check_completed_mass()
     check_labels()
     check_paired_design()
+    import matching_data
+    matching_data.build(check=True)
     check_fidelity()
     from display_data import build
     build(check=True)

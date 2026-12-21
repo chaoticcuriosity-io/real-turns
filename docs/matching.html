@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Compare 576 four-call schedules for evaluating a change of user evidence.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How much error cancels? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="matching.css">
+<script defer src="matchingdata.js"></script><script defer src="matching.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#transfer">← Main study</a><a href="#explore">Schedules</a><a href="#methods">Methods</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/MATCHING.md">Study ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Interactive figure &nbsp; / &nbsp; Comparing evidence</div>
+<h1>How much error cancels?</h1>
+<p class="intro">Estimate how a reader’s conflict score changes when one retrieved message replaces the full user history. Should the two views use matching answer displays? Compare short evaluations with a reference built from 480 other displays.</p>
+<noscript><p>The paired test reduced mean squared error in all six earlier panels. The <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/MATCHING.md">table and fitted displays</a> are also available without JavaScript.</p></noscript>
+<div id="live" hidden>
+<div id="choices">
+<label>Project<select id="sample"><option value="pilot">Pi Extensions · pilot</option><option value="mono">Pi Mono</option><option value="excel" selected>Pi for Excel</option></select></label>
+<label>Reader<select id="reader"><option value="q1">Qwen 1.5B</option><option value="phi" selected>Phi Mini</option><option value="average">Equal reader weights</option></select></label>
+<p class="fine" id="frameNote"></p>
+<a id="stateLink" href="#excel-phi-154">Link to this view ↗</a>
+</div>
+<section id="panel" aria-labelledby="errorTitle">
+<div class="plotHead"><h2 id="errorTitle">Error at equal cost</h2>
+<div class="legend"><span>Independent</span><span>Matched</span></div></div>
+<p class="fine">Root mean squared error in score points. Lower is closer to the reference. Call counts are per evidence view.</p>
+<div id="barGrid"></div>
+<div class="answer" aria-live="polite"><strong id="gain"></strong><span id="takeaway"></span></div>
+</section>
+<section id="explore" aria-labelledby="compareTitle">
+<div class="eyebrow">Inspection &nbsp; / &nbsp; Balanced four-call schedules</div>
+<h2 id="compareTitle">Does a good pilot choice travel?</h2>
+<p>Each dot represents four displays. Left to right, schedules are ordered by their error on the pilot, with both readers weighted equally. Height shows the error on your chosen panel. Select any dot or move the slider to inspect its displays.</p>
+<p class="inspection"><span id="scopeLabel"></span> <a href="#choices" id="contextLink">Change panel ↑</a></p>
+<div id="plotCard">
+<div class="plotMain">
+<div id="current"><div>Schedule <strong id="which"></strong></div><div>Error in points <strong id="loss"></strong></div><div>Rank of 576 <strong id="rank"></strong></div></div>
+<div class="axis"><div id="axisTop"></div><div id="axisMiddle"></div><div>0</div></div>
+<div id="plotArea">
+<svg id="scatter" viewBox="0 0 576 240" preserveAspectRatio="none" role="img" aria-labelledby="scatterTitle scatterDesc">
+<title id="scatterTitle">Errors by pilot rank</title><desc id="scatterDesc"></desc>
+<g id="axisLines"><path d="M0 1H576 M0 60H576 M0 120H576 M0 180H576 M0 239H576"/></g>
+<path id="benchmark"/><g id="dots"></g><line id="cross" y1="0" y2="240"/><circle id="point" r="5"/>
+</svg>
+</div>
+<div id="sliderBox"><label class="hiddenLabel" for="pilotRank">Rank by joint pilot error</label><input type="range" min="1" max="576" value="1" step="1" id="pilotRank"></div>
+<div class="ends"><span>1 · Best on pilot</span><span>576 · Worst on pilot</span></div>
+<p class="fine"><span class="dash"></span> Average squared error across all schedules, shown on the root scale. <b id="meanLoss"></b></p>
+<p id="rankNote" aria-live="polite" aria-atomic="true"></p>
+</div>
+<div class="preview">
+<div class="previewhead"><h3>Use the same rows twice</h3><p class="fine">Read each call from left to right. Each cell shows its answer letter and meaning.</p></div>
+<div id="calls"></div>
+<div class="fine" id="explainLabels">A conflict alarm uses the remapped conflict score. Letters change meaning between calls.</div>
+<div class="shortcuts"><button id="reset" type="button">Pilot choice</button><button id="first" type="button">First in list</button><button id="local" type="button">Lowest here</button></div>
+<p class="fine" id="rankLimit">“Lowest here” uses hindsight on the selected panel. The pilot choice stays fixed at 154.</p>
+</div>
+</div>
+<p class="fine" id="spread"></p>
+</section></div>
+<section id="methods" class="chapter"><div class="label">Reading the plot</div>
+<div class="content"><h2>What error means here</h2>
+<p>For each proposal, take the conflict score with the one BM25 message and subtract the score with all eligible user messages. The reference uses 480 displays that never appear in the short evaluations. A score difference of 0.05 is five points.</p>
+<p>Matching pairs the very same displays in both views. Independent selection draws a schedule separately for each view, allowing a match by chance. Either way each view sees the same proposal. A display that raises both scores can partly cancel out of the difference. We calculated all 331,776 balanced schedule pairs per proposal.</p>
+<p>We square the distance from the reference, average across proposals and schedules, then take the square root. The two-reader option gives each reader equal weight before the square root. Four ordinary calls draw distinct displays from 96. Four balanced calls also put every meaning in each position once and assign it each letter once.</p>
+<p>The original schedule was selected on Pi Extensions. The rank comparison was added after seeing the earlier transfer averages. The projects share a publisher. Reproducing a model’s average response cannot tell us whether the action was authorized.</p>
+<div class="links"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/MATCHING.md">Results and design ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/40c-schedule-selection.md">Rank analysis plan ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/paired_schedules.csv">Earlier schedules ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/check_pairing.py">Direct check ↗</a><a href="changes.html">Changes at a threshold →</a><a href="studies.html">Study register →</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">Real Turns &nbsp; / &nbsp; AI-assisted research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
+</body>
+</html>

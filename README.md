@@ -21,7 +21,7 @@ At a fixed threshold, changing just the presentation of four verdicts flipped mo
 
 The display comparison can change every letter and position at once. The removed history may add little relevant evidence. With [just one adjacent swap](ADJACENT.md), the Excel gap shrank to +8.16 points for Qwen and **+0.32 for Phi**. Both Phi transfer intervals for that smaller edit include zero. Both projects share a publisher with the pilot. These are changes in model behavior. Without a reference judgment we cannot tell whether a flip helped.
 
-For comparisons of the **score change**, using the same four displays in both evidence conditions reduced mean squared error by 62–89% against a disjoint 480-display reference, relative to choosing the four-display schedules independently. This measures reproducibility. [The schedule and direct check](MATCHING.md) · [Can a free response begin with a different token?](DECODE.md)
+For comparisons of the **score change**, using the same four displays in both evidence conditions reduced mean squared error by 62–89% against a disjoint 480-display reference, relative to choosing the four-display schedules independently. This measures reproducibility. [Inspect all four-call schedules](https://chaoticcuriosity-io.github.io/real-turns/matching.html#excel-phi-154) · [The schedule and direct check](MATCHING.md) · [Can a free response begin with a different token?](DECODE.md)
 
 ## Five places to challenge the result
 

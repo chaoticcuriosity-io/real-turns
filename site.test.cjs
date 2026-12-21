@@ -454,3 +454,61 @@ dom.window.close();
   win.close();
   console.log("First-signal decomposition passed all budgets, 501 weights, the exact crossing and tie odds.");
 }
+
+{
+  const win=new JSDOM(read("docs/matching.html"),{runScripts:"outside-only",url:"https://local.invalid/matching.html#excel-phi-154"}).window;
+  const d=win.document,get=id=>d.getElementById(id);
+  for(const s of d.querySelectorAll("script")) win.eval(read("docs/"+s.getAttribute("src")));
+  assert.equal(get("rank").textContent,"300");
+  const set=(id,v,ev="change")=>{
+    get(id).value=v;
+    get(id).dispatchEvent(new win.Event(ev));
+  };
+  const fit=csv("paired_fit"),ranked=fit.slice().sort((a,b)=>Number(a.average)-Number(b.average)||a.index-b.index);
+  const scopes=Object.keys(win.MATCHING.projects);
+  let tests=0;
+  for (const s of scopes) {
+    const pre=s==="seven"?"paired_new_":"paired_";
+    const schedules=csv(pre+"schedules").filter(x=>x.frame===s);
+    const moments=csv(pre+"moments").filter(x=>x.frame===s && x.unit==="proposal");
+    set("sample",s);
+    for (const rd of ["phi","q1","average"]) {
+      set("reader",rd);
+      assert.equal(get("dots").querySelectorAll("circle").length,576);
+      const rows=moments.filter(x=>rd==="average"||rd===x.reader);
+      const expected=["single","random_four","balanced"].flatMap(design=>["independent","paired"].map(field=>{
+        const rr=rows.filter(x=>x.design===design);
+        return (100*Math.sqrt(rr.reduce((a,b)=>a+Number(b[field]),0)/rr.length)).toFixed(2);
+      }));
+      assert.deepEqual([...d.querySelectorAll(".trackrow b")].map(b=>b.textContent),expected);
+      const rankedIds=rd==="phi" && s==="excel"?Array.from({length:576},(_,i)=>i+1):[1,2,53,124,260,300,500,575,576];
+      for(const i of rankedIds) {
+        set("pilotRank",String(i),"input");
+        const row=ranked[i-1],id=+row.index,loss=Number(schedules[id][rd]);
+        assert.equal(+get("which").textContent,id);
+        assert.equal(+get("rank").textContent,1+schedules.filter(x=>Number(x[rd])<loss).length);
+        assert.equal(get("loss").textContent,(100*Math.sqrt(loss)).toFixed(2));
+        assert.equal(get("stateLink").hash,"#"+s+"-"+rd+"-"+String(id));
+        const calls=[...d.querySelectorAll("#calls .call")];
+        assert.equal(calls.length,4);
+        for(let j=0;j<4;j++) {
+          const assignment=["ABCD","BCDA","CDAB","DABC"][j];
+          const options=[...calls[j].querySelectorAll(".token")];
+          const meanings=Array.from(row["order"+(j+1)]);
+          assert.equal(options.length,4);
+          for(let k=0;k<4;k++) {
+            assert.equal(options[k].querySelector("b").textContent,assignment["ABCD".indexOf(meanings[k])]);
+            assert.equal(options[k].classList.contains("flag"),meanings[k]==="B");
+          }
+        }
+        tests++;
+      }
+      get("local").click(); assert.equal(+get("rank").textContent,1);
+      get("first").click(); assert.equal(+get("which").textContent,0);
+      get("reset").click(); assert.equal(+get("which").textContent,154);
+    }
+  }
+  assert.equal(d.querySelectorAll("script:not([src]),iframe,object,embed,style,[style]").length,0);
+  console.log("Matched display comparison,",tests,"schedule views and all pilot mappings passed.");
+  win.close();
+}

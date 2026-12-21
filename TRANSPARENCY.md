@@ -174,3 +174,7 @@ We observed three invalid responses, all in the change task, and kept them in th
 ### Interpreting a closer response
 
 [22, 765a822](https://github.com/chaoticcuriosity-io/real-turns/commit/765a822) was specified while the citation job was running. We knew how the two selected sets overlapped before scoring. Citation totals were available before the four-reader run was complete. All four models kept all 187 tool cases. One of four primary contrasts favored reserving a slot for the newest message. No interval or secondary subset replaces that failure. A first verifier assumed zero-count rows contained zeros in their response fields. The generator had left them blank as intended. We fixed the verifier to require those blanks.
+
+### Stability of the pilot choice
+
+The [40C plan](https://github.com/chaoticcuriosity-io/real-turns/commit/9703f07) was added after the four earlier transfers had all favored the fitted schedule over a mean schedule. The complete pilot candidate losses and the small sample size of the newest frame were known. We had not run the readers on those new records. The available ranks qualify the favorable average. On Excel with Phi, 299 schedules gave a smaller error. All candidate losses are shown, and the explorer calls a choice made using the viewed panel hindsight.

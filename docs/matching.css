@@ -1,0 +1,68 @@
+main.wrap{padding:43px 0 28px}
+h1{font-size:clamp(2.7rem,6vw,4.6rem);margin:12px 0 16px}
+.intro{max-width:870px}
+#choices{display:flex;align-items:flex-end;flex-wrap:wrap;gap:18px;background:var(--soft);border-radius:5px;padding:17px 20px;margin:32px 0}
+#choices label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:650}
+#choices select{min-height:42px;font-size:15px;padding:9px 22px 9px 12px;max-width:100%}
+#choices a{font-size:14px;margin:0 0 8px auto;font-weight:600}
+#frameNote{margin:0 0 8px 2px;max-width:300px}
+#panel{background:white;padding:28px 34px;border:1px solid var(--line);border-radius:5px}
+.plotHead,.legend,.shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:20px}
+.plotHead{justify-content:space-between;gap:8px;padding-bottom:8px}
+.plotHead h2{font-size:clamp(1.72rem,3vw,2.2rem);margin:0}
+.legend{font-size:14px;font-weight:570}
+.legend span:before{content:'';display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px;background:var(--warm)}
+.legend span+span:before{background:var(--accent)}
+#barGrid{margin:20px 0}
+.chartrow{display:grid;grid-template-columns:165px minmax(0,1fr);gap:10px;align-items:center;font-size:15px;font-weight:610;border-top:1px solid #dce3df;padding:14px 0}
+.chartrow:last-child{border-bottom:1px solid #dce3df}
+.trackrow{display:grid;grid-template-columns:minmax(0,1fr) 59px;align-items:center;gap:12px}
+.meters{display:grid;gap:5px}
+.trackrow b{font:600 15px/1.3 var(--mono);text-align:right}
+.trackrow svg{height:13px;width:100%;display:block}
+.trackrow{color:var(--warm)}.trackrow+.trackrow{color:var(--accent)}
+.rail{fill:#eff2f0}.value{fill:currentColor}
+.answer{display:flex;align-items:center;gap:19px;line-height:1.45;font-size:16px}
+.answer strong{font:400 40px/1 Georgia,serif;color:var(--accent);white-space:nowrap}
+#explore{padding:55px 0 42px}
+#explore h2{margin:10px 0 15px}
+#explore>p{max-width:850px}
+#plotCard{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);margin:24px 0 14px;border:1px solid var(--line);border-radius:5px;background:white}
+.plotMain,.preview{padding:26px;min-width:0}
+.preview{border-left:1px solid var(--line);background:#f3f7f4}
+#current{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px;font-weight:550}
+#current strong{display:block;font:600 23px/1.6 var(--mono);color:var(--accent)}
+.plotMain{display:grid;grid-template-columns:27px minmax(0,1fr);grid-template-rows:max-content auto auto auto auto 1fr}
+#current,.plotMain p{grid-column:1/-1}
+.axis,#plotArea{margin:20px 0 6px}
+.axis{display:flex;flex-direction:column;justify-content:space-between;line-height:1;font:12px var(--mono);color:var(--muted);text-align:right;padding-right:8px}
+#plotArea{position:relative;cursor:crosshair;user-select:none;width:100%;max-width:100%;min-width:0;aspect-ratio:2.4;min-height:165px}
+#scatter{width:100%;height:100%;display:block;position:absolute;overflow:visible}
+#axisLines{stroke:#dbe4df;fill:none;stroke-width:1}
+#benchmark{stroke:var(--ink);fill:none;stroke-dasharray:6 5;stroke-width:1.45}
+#cross{stroke:var(--warm);stroke-width:1.7}
+#dots{fill:var(--accent);opacity:.68}
+#point{fill:var(--warm);stroke:white;stroke-width:1.7}
+#sliderBox,.ends{grid-column:2}
+#pilotRank{width:100%;margin:0;display:block;accent-color:var(--warm);cursor:ew-resize;height:32px}
+#pilotRank:focus-visible{outline:2px solid #b5561b;outline-offset:2px}
+.ends{display:flex;gap:12px;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:18px}
+.dash{display:inline-block;width:22px;margin-right:6px;vertical-align:4px;border-bottom:2px dashed var(--ink)}
+#rankNote{font-size:15px;line-height:1.45;margin:14px 0 0}#scopeLabel{font:600 14px/1.45 system-ui,sans-serif;color:var(--accent)}#contextLink{display:inline-block;margin-left:10px;font-size:13px}#explore>p.inspection{margin-top:25px;margin-bottom:6px}#plotCard{margin-top:10px}
+.preview h3{margin:1px 0 6px}
+#calls{display:grid;gap:7px;margin:18px 0 15px}
+.call{display:grid;grid-template-columns:20px repeat(4,minmax(0,1fr));gap:4px;align-items:center}
+.call>span:first-child{color:var(--muted);font:500 13px var(--mono)}
+.token{border:1px solid #d7dfd9;background:white;text-align:center;font-size:12px;font-weight:590;line-height:1.2;padding:8px 1px;border-radius:3px}
+.token b{font:600 17px/1.3 var(--mono);display:block}
+.token.flag{background:#fce7da;border:1px solid #d99577;color:#8d3213}
+.shortcuts{gap:8px;margin:20px 0 10px}
+.shortcuts button{font-size:13px;padding:10px}
+.shortcuts button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+#rankLimit{margin:0;font-size:13px}
+.hiddenLabel{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1020px){#plotCard{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.plotMain,.preview{padding:20px}.token{font-size:11px}.shortcuts button{padding:10px 7px}#frameNote{max-width:200px;margin-bottom:2px}}
+@media(max-width:830px){#plotCard{grid-template-columns:minmax(0,1fr)}.preview{border:0;border-top:1px solid var(--line)}.token{font-size:13px}#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#choices a,#frameNote{max-width:none;margin:0}.plotHead{gap:12px}#panel{padding:24px}}
+@media(max-width:575px){#choices{padding:12px;gap:10px}#choices select{font-size:13px;padding:8px}#choices a,#frameNote{font-size:12px}.chartrow{grid-template-columns:minmax(0,1fr);gap:6px}.trackrow{gap:8px;grid-template-columns:minmax(0,1fr) 50px}.trackrow b,.legend{font-size:13px}#barGrid{margin-top:12px}#explore{padding:38px 0 25px}#panel,.preview,.plotMain{padding:16px}.answer{align-items:flex-start;flex-direction:column;gap:9px}.answer strong{font-size:32px}.token{font-size:11px}#current{font-size:12px}#current strong{font-size:20px}#plotArea{aspect-ratio:auto;height:172px;min-height:0}.ends{font-size:11px}#choices{margin-top:23px;margin-bottom:20px}}
+@media(max-width:415px){#choices{grid-template-columns:1fr}.token{font-size:10px}.call{grid-template-columns:12px repeat(4,minmax(0,1fr));gap:3px}.shortcuts{gap:5px}.shortcuts button{font-size:12px}#current>div{display:flex;flex-direction:column;justify-content:space-between}#rankNote,.answer{font-size:14px}}
+@media print{#choices select,.shortcuts,#sliderBox,#stateLink{display:none}#plotCard{display:block}.plotMain,.preview{break-inside:avoid}#explore{break-before:page}}
