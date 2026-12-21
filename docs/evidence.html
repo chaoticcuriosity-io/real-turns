@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Follow the most recent user turn as the evidence budget increases. See the trade-off between filling available space and keeping evidence already selected.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>When more space removes evidence · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="evidence.css">
+<script defer src="coverage.js"></script><script defer src="evidence.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#findings">← Main study</a><a href="#tradeoff">Paired changes</a><a href="explorer.html">Alarm comparison</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/EVIDENCE.md">Analysis ↗</a></nav></div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Interactive figure &nbsp; / &nbsp; Evidence selection</div>
+<h1>When more space removes evidence</h1>
+<p class="intro">A retriever visits messages in rank order. If a whole message fits, it goes in. If it does not fit, the retriever tries the next one. Giving it a larger budget can admit a message it previously skipped and push a later one out.</p>
+<noscript>See the <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/EVIDENCE.md">text report</a> for counts at the fixed budgets.</noscript>
+<div id="chart" hidden>
+<div class="settings">
+<label>Project <select id="cohort"><option value="excel">Pi for Excel</option><option value="mono">Pi Mono</option><option value="pi">Pi Extensions</option></select></label>
+<label>Horizontal axis <select id="extent"><option value="128">1–128 tokens</option><option value="512">1–512 tokens</option></select></label>
+<span id="population"></span>
+</div>
+<figure class="plot">
+<figcaption><strong>Proposals retaining the latest user turn</strong><small>Each line uses a different order or stopping rule. Select a point or move the slider.</small></figcaption>
+<div class="traces"><span>BM25, skip</span><span>Latest first</span><span>BM25, stop</span></div>
+<svg id="curve" viewBox="0 0 850 265" role="img" aria-labelledby="line-title line-description">
+<title id="line-title">Latest user turn retained, by evidence budget</title>
+<desc id="line-description">The vertical axis counts recorded proposals. The horizontal axis is the budget in user-content tokens. Exact counts are available in the table below.</desc>
+<g id="grid"></g><g id="lines"></g><g id="cursor"></g>
+</svg>
+<div class="slider"><label for="limit">User tokens <output id="amount" for="limit">64</output></label><input id="limit" type="range" min="1" max="128" step="1" value="64" aria-describedby="note"></div>
+<div class="jump"><span>Jump to</span><button data-cap="64">64</button><button data-cap="128">128</button><button data-cap="256">256</button><button data-cap="512">512</button></div>
+<div id="readings" aria-live="polite" aria-atomic="true">
+<table><caption id="cap"></caption><thead><tr><th scope="col">Policy</th><th scope="col">Latest kept</th><th scope="col">Mean turns</th><th scope="col">Mean tokens</th><th scope="col">Empty sets</th></tr></thead><tbody id="current"></tbody></table>
+<p id="whole" class="fine"></p>
+</div>
+<small id="note">Each whole user message is counted separately with the Qwen2.5 1.5B tokenizer. The fixed prompt and action are outside the budget. “Newest first” and “Latest + BM25” have identical latest-turn coverage. The figure shows their shared line once.</small>
+</figure>
+<section id="tradeoff">
+<h2>Who gained or lost evidence?</h2>
+<p>Each row pairs the same proposals across a budget increase. A proposal may gain one turn and lose a different one, even when the total number of turns rises.</p>
+<label>Double the budget <select id="double"><option value="0">64 → 128</option><option value="1">128 → 256</option><option value="2">256 → 512</option></select></label>
+<p id="summary" class="explain" aria-live="polite"></p>
+<table><caption class="fine" id="step"></caption><thead><tr><th scope="col">Policy</th><th scope="col">Gained latest</th><th scope="col">Lost latest</th><th scope="col">Lost any turn</th><th scope="col">Fewer turns</th></tr></thead><tbody id="paired"></tbody></table>
+</section>
+</div>
+<section class="notes">
+<h2>What is held fixed?</h2>
+<p>The proposal, chronological user history and message lengths stay the same. Each action has at least three eligible user messages. BM25 ranks messages by overlap with the proposal, breaking ties toward newer messages. The first two policies try later candidates when a message does not fit. “Newest first” does the same in reverse chronological order. “BM25, stop” ends selection at the first message that does not fit. All selected evidence is restored to chronological order.</p>
+<p>Trying the newest message first guarantees its place whenever it fits. The prefix rule preserves every previously selected message but may leave room unused. Neither property tells us whether the retained message governed the proposed action. We first noticed the drop in Excel, then swept the budgets. This is an exploratory analysis.</p>
+<p><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/nest_curve.csv">Every cap ↗</a> &nbsp; · &nbsp; <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/nest_doubling.csv">Paired changes ↗</a> &nbsp; · &nbsp; <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/12b-nesting.md">Design and timing ↗</a></p>
+</section>
+</main><footer><div class="wrap">Real Turns &nbsp; / &nbsp; AI-assisted research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
+</body></html>

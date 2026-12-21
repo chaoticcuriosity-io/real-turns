@@ -161,3 +161,48 @@ dom.window.close();
   console.log("Explorer passed for",unique.size,"unique paired panels and",tests,"display-set cells, shortcuts, keyboard focus and deep links.");
   sheet.window.close();
 }
+
+{
+  const sheet=new JSDOM(read("docs/evidence.html"),{runScripts:"outside-only"});
+  const w=sheet.window,d=w.document;
+  const $=id=>d.getElementById(id);
+  const change=(id,value)=>{ $(id).value=value;$(id).dispatchEvent(new w.Event("change")); };
+  for(const el of d.querySelectorAll("script")){
+    const src=el.getAttribute("src");
+    assert.match(src,/^[a-z]+\.js$/);
+    w.eval(read("docs/"+src));
+  }
+  const curve=new Map(csv("nest_curve").map(r=>[[r.source,r.selector,r.cap].join("/"),r]));
+  const pairs=csv("nest_doubling");
+  const policies=["lexical","recency","newest","prefix"];
+  assert.equal($("chart").hidden,false);
+  assert.equal(d.querySelectorAll("#lines path").length,3);
+  assert.equal(d.querySelectorAll("iframe,embed,object,script:not([src])").length,0);
+  change("extent","512");
+  for (const source of ["pi","mono","excel"]){
+    change("cohort",source);
+    for(let cap=1;cap<=512;cap++){
+      $("limit").value=cap;
+      $("limit").dispatchEvent(new w.Event("input"));
+      assert.equal(Number($("amount").value),cap);
+      for(const [i,selector] of policies.entries()){
+        const r=curve.get([source,selector,cap].join("/"));
+        const numbers=[...$("current").rows[i].cells].slice(1).map(t=>t.textContent);
+        assert.deepEqual(numbers,[r.latest,(r.messages/r.n).toFixed(2),(r.tokens/r.n).toFixed(1),String(r.n-r.any)]);
+      }
+    }
+    for(const [j,cap] of [64,128,256].entries()){
+      change("double",j);
+      for(const [i,selector] of policies.entries()){
+        const r=pairs.find(x=>x.source===source&&x.selector===selector&&+x.low===cap);
+        const numbers=[...$("paired").rows[i].cells].slice(1).map(t=>t.textContent);
+        assert.deepEqual(numbers,[r.gained_latest,r.lost_latest,r.lost_content,r.fewer]);
+      }
+    }
+  }
+  for(const b of d.querySelectorAll("[data-cap]")){
+    b.click(); assert.equal(b.dataset.cap,$("limit").value);
+  }
+  console.log("Budget explorer passed for 6,144 cost and coverage cells, 36 paired comparisons and fixed-cap controls.");
+  sheet.window.close();
+}

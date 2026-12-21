@@ -1,5 +1,7 @@
 # How much of the user history fits?
 
+[Interactive figure for all 512 token budgets](https://chaoticcuriosity-io.github.io/real-turns/evidence.html) · [Source code](nesting.py)
+
 [Protocol 12](protocols/12-evidence-budgets.md) compares two different limits on a selector. The accounting below was released before the governing-turn responses. It measures which original messages are present, independent of any label.
 
 ## The budget matters
