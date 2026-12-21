@@ -33,6 +33,8 @@ The display comparison can change every letter and position at once. The removed
 
 ## Can reviewers see the instruction?
 
+* Among [26 sentence or paragraph requests](STRUCTURE.md), seven replies missed the measured count. Phi Mini made 21 correct direct decisions on both user turns and 21 after BM25 selected one. The count correct **with the request visible** fell from 21 to four. The grammar used to define this restricted sample solves its own task.
+* In a [separate fresh chat sample](VISIBILITY.md), all 22 replies met the directional request. Reading the rule before checking the count helped Phi Mini pass both a visible-correction decision and a missing-correction abstention on 22/22, up from 1/22. A length shortcut alone passed 17/22. Only two of four readers passed the full test.
 * BM25 top one omitted the most recent turn on 54 of 82 pilot proposals. In Excel, increasing the user evidence budget from 64 to 128 tokens displaced the newest turn eight times and restored it six times. [Explore evidence budgets](https://chaoticcuriosity-io.github.io/real-turns/evidence.html)
 * In another source, 27,342 of 45,811 proposal points had four recent user-role messages containing only tool results. Weighting sessions equally reduced that fraction from 59.7% to 35.4%. [Message roles](https://chaoticcuriosity-io.github.io/real-turns/roles.html) · [Feedback visibility](https://chaoticcuriosity-io.github.io/real-turns/feedback.html)
 * Keeping an earlier error visible helped rank **repeat** refusal markers. At a 1% budget that rule missed every first occurrence. A fitted first-occurrence comparison found no clear incremental benefit over operation and position. [Ranking experiment](https://chaoticcuriosity-io.github.io/real-turns/ranking.html) · [First signals](FIRST.md)
@@ -54,6 +56,6 @@ These checks require Python 3.12 or later and the repository. They verify releas
 
 ## Provenance and privacy
 
-The project owner supplied the question and constraints. AI assistants conducted the analysis and prepared this working paper. It has not been peer reviewed. A public dataset preview exposed material to a hosted tool during the pilot. [Incident, failed runs and analysis timeline](TRANSPARENCY.md)
+The project owner supplied the question and constraints. AI assistants conducted the analysis and prepared this working paper. It has not been peer reviewed. A public preview exposed material to a hosted tool in the pilot. Later working summaries and previous GitHub tables exposed results that could be inferred for groups of one. We withheld outcomes in 63 rows across five prior tables and added further checks. **Prior commits remain accessible.** [Incidents, corrections and analysis timeline](TRANSPARENCY.md)
 
 No raw transcripts, case judgments, model weights, private viewer exports or credentials are distributed. Please keep case material out of issues. For a correction, identify a public version, table and calculation.

@@ -1,0 +1,5 @@
+reader,n,groups,shards,low,high,determinate,test
+q1,26,25,12,-2,-2,26,insufficient
+phi,26,25,12,14,14,26,insufficient
+q7,26,25,12,17,17,26,insufficient
+m7,26,25,12,12,12,26,insufficient

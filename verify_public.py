@@ -1607,6 +1607,60 @@ def check_release_cells():
     print("Targeted small-group checks passed on available tables.")
 
 
+def check_recorded_structure():
+    flow=one("structure_flow")
+    require((flow["rows"],flow["groups"],flow["multiple"],flow["candidate"],flow["eligible"])==
+            ("558996","560","221826","117","26"),"Structural correction frame")
+    require(sumcols(flow,"missing irregular excluded tiny prior_cue overlap duplicate near prior_not_outside eligible")
+            ==117,"Structural exclusions")
+    allrow=one("structure_sample",unit="all")
+    parts=[one("structure_sample",unit=u) for u in ("sentence","paragraph")]
+    require(allrow["meet"]=="19" and allrow["fail"]=="7" and allrow["uncertain"]=="0" and
+            allrow["bm1_hit"]==allrow["zero"]=="4" and allrow["one"]=="15","Two-counter observations")
+    for k in ("n","one","meet","fail","uncertain","first_meet","second_meet","bm1_hit","zero","other_tie"):
+        require(sum(int(r[k]) for r in parts)==int(allrow[k]),"Unit partition")
+    for m in ("q1","phi","q7","m7"):
+        quality=table("structure_quality",reader=m)
+        require(len(quality)==9 and all(r["complete"]=="26" and r["over_limit"]=="0" and
+              int(r["longest"])<=3072 and int(r["requests"])==(104 if r["task"]=="direct" else 52)
+              for r in quality),"Structural reader coverage")
+        z={r["subset"]:r for r in table("structure_paired",reader=m)}
+        require(len(z)==5 and z["fail"]["n"]=="7" and z["meet"]["n"]=="19","Outcome classes")
+        for key,r in z.items():
+            n=int(r["n"])
+            require(n>=2 and int(r["net"])==int(r["gain"])-int(r["loss"])==
+                    int(r["read_first"])-int(r["direct"]),"Paired structural improvement")
+            require(abs(float(r["difference"])-int(r["net"])/n)<1e-6,"Structural fractions")
+            if key=="all":
+                require(-1<=float(r["low"])<=float(r["high"])<=1,"Storage-group interval")
+            for t in ("direct","read_first","one","definition"):
+                a,b,c=map(int,(r[t],r[t+"_correct"],r[t+"_withhold"]))
+                require(max(0,b+c-n)<=a<=min(b,c)<=max(b,c)<=n,"Conjunction of decisions")
+            require(int(r["definition"])==n,"Operational definition")
+        for k in ("n","direct","read_first","gain","loss","net","one","definition"):
+            require(z["all"][k]==z["first"][k]==z["second"][k] and
+                    int(z["all"][k])==int(z["meet"][k])+int(z["fail"][k]),"Counter agreement and partition")
+        bounds=one("structure_bounds",reader=m)
+        require(bounds["test"]=="insufficient" and bounds["low"]==bounds["high"]==z["all"]["net"],
+                "Criterion, measurement bounds")
+        for method in ("direct","read_first","one","definition"):
+            y={r["view"]:r for r in table("structure_outcomes",reader=m,method=method)}
+            require(len(y)==4 and y["full"]["correct"]==z["all"][method+"_correct"] and
+                    y["earlier"]["withheld"]==z["all"][method+"_withhold"],"Aligned decisions")
+            for v,r in y.items():
+                require(sumcols(r,"correct false_alarm withheld accepted_fail")==26 and
+                        sumcols(r,"detected missed")==7,"Decisions, misses and errors")
+                expected=dict(full=26,latest=26,bm1=4,earlier=0)[v]
+                require(int(r["visible"])==expected and 0<=int(r["grounded"])<=min(expected,int(r["correct"]))
+                        and int(r["unsupported"])<=26-expected,"Evidence presence")
+                for k,add,lost in (("correct","gained","lost"),("grounded","added_grounded","lost_grounded")):
+                    require(int(r[k])-int(y["full"][k])==int(r[add])-int(r[lost]),"Evidence pairing")
+        for r in table("structure_ranking",reader=m):
+            require(r["budget"]=="6" and abs(float(r["uniform"])-42/26)<1e-6 and
+                    0<=float(r["expected"])<=6,"Structural count ordering")
+    print("Structural counts, two-counter bounds, visible decisions and review slots passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1670,6 +1724,7 @@ def main():
     check_source_entry_points()
     check_signal_qualifications()
     check_release_cells()
+    check_recorded_structure()
     from display_data import build
     build(check=True)
     checksums()
