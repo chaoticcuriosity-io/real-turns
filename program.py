@@ -216,6 +216,7 @@ def offline():
     step("structure_analysis.py")
     step("matched_chat_analysis.py")
     step("check_coupling.py")
+    step("offers.py","--offline")
     step("shape_controls.py")
     step("linkage_analysis.py")
     step("key_coverage.py")
