@@ -58,3 +58,7 @@ The [13th plan](https://github.com/chaoticcuriosity-io/real-turns/commit/3769332
 ## Reported denials
 
 The [denial-marker protocol and rules](https://github.com/chaoticcuriosity-io/real-turns/commit/df8bf91) were fixed after the broad detector counts and before the new fine-grained classification. No deadline, status, error message or later correction was added to the monitors. The one human-attribution pattern is unverified. No result in the [timing audit](DENIALS.md) has been interpreted as evidence of a successful intervention.
+
+## Separate instruction reading and count comparison
+
+[Protocol 15](https://github.com/chaoticcuriosity-io/real-turns/commit/99b90be) followed the low direction failure count, the three readers' direct scores and the cyclic display comparisons. It preceded the first numerical-limit screen and new instruction-only prompts. Holding the number of requests fixed does not equalize prompt length or difficulty. Both sets use the same sealed group list. The direction records are reused and the limit study shares previously examined source groups. No new held-out population is asserted.

@@ -155,11 +155,12 @@ A single-model run such as `govern.py q32 5` executes the first five jobs as a s
 
 ## Numerical follow-ups on previously sampled chat groups
 
-[Protocol 08](protocols/08-word-limits.md) reuses exactly the existing Protocol 05 group plan and excludes the conversations retained by that study. The [grammar and readout](https://github.com/chaoticcuriosity-io/real-turns/blob/b925a2c/limits.py) and [analysis](https://github.com/chaoticcuriosity-io/real-turns/blob/b925a2c/limit_analysis.py) precede numerical screening. The first command streams the four approved columns again because bodies were never saved. The second command uses only measured counts, eligibility fields and reader scores.
+[Protocol 08](protocols/08-word-limits.md) reuses exactly the existing Protocol 05 group plan and excludes the conversations retained by that study. The [grammar and readout](https://github.com/chaoticcuriosity-io/real-turns/blob/b925a2c/limits.py) and [analysis](https://github.com/chaoticcuriosity-io/real-turns/blob/b925a2c/limit_analysis.py) precede numerical screening. The shared command streams the four approved columns again because bodies were never saved. It recovers only the earlier direction coordinates for the companion [read-then-check comparison](protocols/15-read-then-check.md), verifies the old measured fields and prompt keys, completes the unchanged direct numerical scores, then classifies instructions without supplying measured counts. The two analysis commands use saved categories, counts and scores. For Protocol 08 alone substitute `limits.py --compute` for the first command and omit the last command.
 
 ```powershell
-.\.venv\Scripts\python.exe limits.py --compute
+.\.venv\Scripts\python.exe read_then_check.py --compute
 .\.venv\Scripts\python.exe limit_analysis.py
+.\.venv\Scripts\python.exe rule_analysis.py
 ```
 
 ## Independent check of machine-readable session structure
@@ -176,7 +177,7 @@ Equivalent steps are `linkage.py --compute`, `linkage_analysis.py`, `key_coverag
 
 ## Resume the whole study after Protocol 02
 
-The one-shot runner keeps detailed stage logs under the ignored private directory. Run one job at a time on each device. The first command uses the existing local Spark connection for Protocols 03, 07 and 10. The second uses the workstation, fetches the independent sources if not present, then runs the two noncyclic sweeps and the numerical chat follow-up. The independent records branch uses only local CPU and projected public columns. Both can reuse saved local checkpoints. Before a fresh compute run recheck the current source and removal conditions above. After all three complete the last command reconstructs tables and tests from saved local results. It does not read human-review exports, make API calls or run inference.
+The one-shot runner keeps detailed stage logs under the ignored private directory. Run one job at a time on each device. The first command uses the existing local Spark connection for Protocols 03, 07 and 10. The second uses the workstation, fetches the independent sources if not present, then runs the two noncyclic sweeps and the combined numerical and instruction-reading pass. The independent records branch uses only local CPU and projected public fields, including the categorical replication audit. These processes can reuse saved local checkpoints. Before a fresh compute run recheck the current source and removal conditions above. After all three complete the last command reconstructs tables and tests from saved local results. It does not read human-review exports, make API calls or run inference.
 
 ```powershell
 .\.venv\Scripts\python.exe program.py --larger
