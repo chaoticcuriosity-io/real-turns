@@ -1,0 +1,9 @@
+stage,n
+boundary,47
+distinct_sessions,28135
+event_bytes,86677248
+event_origin,0
+event_rows,3600000
+n,28088
+partitions,24
+unparsed_rows,14

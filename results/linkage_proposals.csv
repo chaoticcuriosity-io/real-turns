@@ -1,0 +1,7 @@
+frame,partitions,candidate,boundary,repeated,bad_start,gap,n,unparsed,absent,multiple,missing_id,unclear_role,identified,user_before_or_at,id_link,tool_link,repeated_link,fraction,lower95,upper95
+all_pairs,24,4824,7,0,0,0,4817,0,1,190,2,150,4474,161,1,1,0,0.9287939,0.9004301,0.9562914
+both,24,4824,7,0,0,0,4817,0,1,190,2,150,4474,161,1,1,0,0.9287939,0.9004301,0.9562914
+ordered_both,24,4806,7,0,0,0,4799,0,1,190,2,150,4456,161,1,1,0,0.9285268,0.9001594,0.9561243
+user_ordered_both,24,4805,7,0,0,0,4798,0,1,190,2,150,4455,161,1,1,0,0.9285119,0.9001017,0.9561048
+other_ordered_both,1,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1.0,,
+excluded_time,11,18,0,0,0,0,18,0,0,0,0,0,18,0,0,0,0,1.0,1.0,1.0
