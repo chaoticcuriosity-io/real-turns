@@ -367,3 +367,7 @@ In the compute ledger, the completed-judgment rows count each initial prompt len
 ## Dependence on the provisional reference
 
 After the [governing choices](GOVERNING.md), run `python label_effects.py` to rebuild the three [single-judge tables](LABELS.md) from the same caches. No additional inference is needed. The script compares assignments within proposal and checks every code against the applicable prompt. It withholds repeat comparisons when a difference identifies the effect of a single changed answer. This step is included in `program.py --offline`.
+
+## Position controls on the citation question
+
+[Protocol 39](protocols/39-message-codes.md) follows the original citation and word studies. With the private pilot and transfer frames and the original Protocol 10 caches in place, use `python binding.py --plan` to reconstruct and compare the requests without inference. The owner-operated Spark run uses `python program.py --binding` after earlier service work has finished. This runs both readers serially and calls `python binding_analysis.py`. Request hashes must match for resumption. The optional `python binding.py --smoke` uses six real planned Qwen requests, one for each question and service mode. It changes their order on a fresh execution. The full run uses the randomized order directly. This is an additional command alongside `--larger`. Cost and offline summaries require the finished caches. No service call occurs in the analysis or verifier.

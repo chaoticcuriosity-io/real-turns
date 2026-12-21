@@ -1,7 +1,7 @@
 """One-shot continuation after the locked pilot and Protocol 02. No scheduler.
 
 Each stage is also independently runnable. No task is started on a remote
-host unless the explicit --larger command is selected.
+host unless the explicit --larger or --binding command is selected.
 """
 import os
 from pathlib import Path
@@ -152,6 +152,7 @@ def offline():
     step("fidelity_analysis.py")
     step("govern_analysis.py")
     step("label_effects.py")
+    step("binding_analysis.py")
     step("evidence_budgets.py")
     step("file_mentions.py")
     step("nesting.py")
@@ -238,6 +239,10 @@ if __name__=="__main__":
         step("evidence_budgets.py")
         step("string_modes.py","--compute")
         step("string_analysis.py")
+    elif flags==["--binding"]:
+        step("binding.py","--plan")
+        step("binding.py","--compute")
+        step("binding_analysis.py")
     elif flags==["--late"]:
         late_workstation()
     elif flags==["--completed"]:
@@ -252,4 +257,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --completed, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --completed, --selections, --records or --offline.")
