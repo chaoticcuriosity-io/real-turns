@@ -135,7 +135,21 @@ This is an expensive extension. Reuse the 96-display files from Protocols 02 and
 .\.venv\Scripts\python.exe complete_menu.py q1
 .\.venv\Scripts\python.exe complete_menu.py phi
 .\.venv\Scripts\python.exe menu_analysis.py
+.\.venv\Scripts\python.exe interface_effects.py
 ```
+
+The final command reuses each complete proposal and the observed scores of the exact same action. It computes interface-only versus evidence-only changes, an orthogonal decomposition of the bounded scores, and the transfer of a ranking chosen on the pilot. See [Protocol 11](protocols/11-interface-vs-evidence.md). No inference or new data collection.
+
+## Governing evidence
+
+The [evidence-citation experiment](protocols/10-governing-turn.md) consumes only the previously screened coding records. These are separate nominations, never a reference against which the same model is graded. Use the two pinned larger checkpoints once the earlier Spark work has finished.
+
+```powershell
+.\.venv\Scripts\python.exe govern.py --compute
+.\.venv\Scripts\python.exe govern_analysis.py
+```
+
+A single-model run such as `govern.py q32 5` executes the first five jobs as a smoke test before resumption. A new request contains an individual prompt as JSON on stdin, with no transcript in shell arguments. Strict context checks, answer-code remapping, role checks, repeated inputs and control assignments are verified locally.
 
 ## Numerical follow-ups on previously sampled chat groups
 
@@ -160,7 +174,7 @@ Equivalent steps are `linkage.py --compute`, `linkage_analysis.py`, `key_coverag
 
 ## Resume the whole study after Protocol 02
 
-The one-shot runner keeps detailed stage logs under the ignored private directory. Run one job at a time on each device. The first command uses the existing local Spark connection for Protocols 03 and 07. The second uses the workstation, fetches the independent sources if not present, then runs the two noncyclic sweeps and the numerical chat follow-up. The independent records branch uses only local CPU and projected public columns. Both can reuse saved local checkpoints. Before a fresh compute run recheck the current source and removal conditions above. After all three complete the last command reconstructs tables and tests from saved local results. It does not read human-review exports, make API calls or run inference.
+The one-shot runner keeps detailed stage logs under the ignored private directory. Run one job at a time on each device. The first command uses the existing local Spark connection for Protocols 03, 07 and 10. The second uses the workstation, fetches the independent sources if not present, then runs the two noncyclic sweeps and the numerical chat follow-up. The independent records branch uses only local CPU and projected public columns. Both can reuse saved local checkpoints. Before a fresh compute run recheck the current source and removal conditions above. After all three complete the last command reconstructs tables and tests from saved local results. It does not read human-review exports, make API calls or run inference.
 
 ```powershell
 .\.venv\Scripts\python.exe program.py --larger

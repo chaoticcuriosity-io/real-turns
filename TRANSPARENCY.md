@@ -33,6 +33,7 @@ All dates here refer to 21 December 2026 UTC. Times are the recorded public comm
 | 17:13 | [09B · Session keys](https://github.com/chaoticcuriosity-io/real-turns/commit/46e776e) | Published log count differed from the log-found field | Check event-key presence only across all files. No further proposal sample. |
 | 17:14 | [09C · Alternate key](https://github.com/chaoticcuriosity-io/real-turns/commit/d78e2f2) | A single later match using the originally selected field | Reopen the same structural columns and one alternative call identifier, still without messages. |
 | 17:20 | [10 · Governing evidence](https://github.com/chaoticcuriosity-io/real-turns/commit/3c21f2c) | Original model nominations, unstable answer displays and unresolved cases | Compare evidence nominations under recoded indices, then two-turn selectors. The [protocol](protocols/10-governing-turn.md) records a pre-inference correction to the planned total. |
+| 17:35 | [11 · Interface versus evidence](https://github.com/chaoticcuriosity-io/real-turns/commit/08b665b) | Cyclic scores, transfer extremes and three recorded direction failures. The first new pilot files were being computed. | Compare threshold disagreement on 480 new displays. Freeze selection of the upper and lower pilot deciles before the transfer runs on those displays. |
 
 ### Why the research record is selective about data
 

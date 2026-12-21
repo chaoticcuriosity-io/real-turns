@@ -43,7 +43,7 @@ def additional(frame,model,base):
         yield a,o,one_condition(model,frame,a,o,base)
 
 
-def materialize(frame,model):
+def materialize(frame,model,with_ids=False):
     from itertools import chain
     base=checked_templates(frame)
     ids=sorted(base)
@@ -68,7 +68,10 @@ def materialize(frame,model):
     assert len(rows)==1152
     common=np.isfinite(arrays["full"]).all(axis=0) & np.isfinite(arrays["bm1"]).all(axis=0)
     assert common.any()
-    return rows, {v:a[:,common] for v,a in arrays.items()}
+    arrays={v:a[:,common] for v,a in arrays.items()}
+    if with_ids:
+        return rows,arrays,[i for i,kept in zip(ids,common) if kept]
+    return rows,arrays
 
 
 def components(a):

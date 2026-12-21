@@ -84,6 +84,7 @@ def offline():
     step("direction_menu_analysis.py")
     step("direction_cutoffs.py")
     step("menu_analysis.py")
+    step("interface_effects.py")
     step("limit_analysis.py")
     step("linkage_analysis.py")
     step("key_coverage.py")
