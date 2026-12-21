@@ -1,0 +1,43 @@
+# Match the answer displays when comparing evidence
+
+**On the three previously studied projects, matching displays reduced mean squared error by 62–89% at equal cost.** The outcome is how closely a short evaluation can reproduce a long evaluation of the same reader. It does not tell us whether a monitor caught an unauthorized action. We selected one four-call schedule on the pilot and froze it before accessing seven further projects.
+
+[Protocol 40](protocols/40-matched-design.md) · [New data plan](protocols/40b-seven-projects.md) · [Estimator](paired_schedule.py) · [Separate direct enumeration](check_pairing.py) · [All 576 candidate schedules](results/paired_fit.csv)
+
+## What to do with four displays
+
+Keep the proposal fixed. Run each row below with full eligible user history. Run the **same four rows** with the one message returned by lexical retrieval. This takes eight prompt presentations. Map each score back to the meaning of its answer letter before averaging. Subtract the average full-history conflict score from the average one-message score. A positive result means that lexical retrieval raised the reader’s score.
+
+The original meanings are A for consistent, B for explicit conflict, C for insufficient evidence and D for out of scope. The assignment column lists the answer letters to print next to A, B, C and D respectively. The order column always lists **meanings**. For instance, the second display places insufficient evidence first and gives that response letter D. The conflict response comes last and has letter C.
+
+| Call within each view | Letter assignment | Order of meanings | Letters as printed | Conflict letter | Conflict position |
+|---|---|---|---|---|---:|
+| 1 | ABCD | BACD | BACD | B | 1 |
+| 2 | BCDA | CDAB | DABC | C | 4 |
+| 3 | CDAB | ABDC | CDBA | D | 2 |
+| 4 | DABC | DCBA | CBAD | A | 3 |
+
+We chose schedule **154** using the lowest mean of the two pilot reader errors over 82 Extensions proposals. The index is zero-based in lexical order. Every schedule uses every answer letter and position once for each meaning. This does not require all pairs of letters and positions to balance. We used float64 and a lexical tie break. The [pilot objective](results/paired_fit.csv) is 0.001648742997. Fitting an evaluation procedure to one project can overstate its usefulness elsewhere.
+
+## How accurate is a short evaluation?
+
+For each proposal, the reference is the change in conflict score averaged over 480 displays with other letter assignments. We compared each short estimate with this reference on the same proposal, squared the error and averaged over proposals and short schedules. The table reports the square root on a 0 to 100 point scale. Lower is closer. The last column is a percentage reduction in **squared** error for matched versus independent balanced schedules. The earlier projects are descriptive. All three were seen before this analysis.
+
+| Project and reader | Proposals | One matched | Four independent balanced | Four matched balanced | Four matched, fit on pilot | MSE reduction |
+|---|---:|---:|---:|---:|---:|---:|
+| Extensions · Qwen 1.5B | 82 | 14.85 | 15.09 | 5.86 | 3.41 | 84.9% |
+| Extensions · Phi Mini | 82 | 17.32 | 11.78 | 7.28 | 4.62 | 61.8% |
+| Mono · Qwen 1.5B | 29 | 12.37 | 15.78 | 5.12 | 3.26 | 89.5% |
+| Mono · Phi Mini | 29 | 16.27 | 12.20 | 6.74 | 5.44 | 69.5% |
+| Excel · Qwen 1.5B | 135 | 14.97 | 15.50 | 6.05 | 4.31 | 84.8% |
+| Excel · Phi Mini | 135 | 17.18 | 12.10 | 6.66 | 6.34 | 69.7% |
+
+Independence means drawing one balanced four-display schedule for full history and another independently for retrieval. The two may coincide. It is a comparison to isolate the benefit of matching. We do not claim evaluators routinely mismatch their prompts. In all three Qwen panels, **one matched display averaged less squared error than four independently chosen balanced displays per arm**. A fixed conventional display could still be poor. Its errors ranged from 17.19 to 21.45 points across these six panels. The absolute conflict scores might again be wrong even if the change is estimated exactly.
+
+[Moments including ordinary four-draw sampling](results/paired_moments.csv) · [Canonical, pilot and first lexical schedules](results/paired_fixed.csv) · [Paired uncertainty](results/paired_effects.csv) · [When the sign changes](results/paired_signs.csv) · [Four versus one](results/paired_budget.csv) · [Coverage](results/paired_samples.csv)
+
+## What cancels?
+
+A display that raises a reader’s scores in both evidence conditions can cancel out of the difference. Drawing separately removes this covariance. For the squared error the exact savings from matching are twice the covariance between the two scores over the schedule distribution. That amount can be negative. Neither the expected estimate nor its discrepancy from the reference changes. We report the error on individual proposals and, separately, on the frame mean when one schedule is used throughout. Those questions are distinct.
+
+A second implementation reconstructed the schedules from the released order columns and evaluated all 331,776 pairs per proposal. It verified matched and independent errors, the reference sign comparison and the fitted pilot objective on both readers. For ordinary samples of four distinct displays from 96 it checked the finite population variance calculation using inclusion probabilities. We adjusted a parameter name in the independent check after its first invocation stopped on a duplicate keyword. No observation or estimate changed.
