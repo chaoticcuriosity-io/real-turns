@@ -1,0 +1,9 @@
+project,reader,order,n,p25,p50,p75,median
+openhands_exploratory_continuous,q1,BDAC,3,0,0,0,0.1329152
+openhands_exploratory_continuous,q1,ACDB,3,3,3,3,0.9767939
+openhands_exploratory_continuous,phi,CABD,3,0,0,0,0.0006752
+openhands_exploratory_continuous,phi,ADCB,3,3,3,3,0.9779654
+openhands_exploratory_older_gap,q1,BDAC,26,6,0,0,0.0714677
+openhands_exploratory_older_gap,q1,ACDB,26,26,24,24,0.9360902
+openhands_exploratory_older_gap,phi,CABD,26,5,3,2,0.0016964
+openhands_exploratory_older_gap,phi,ADCB,26,23,19,18,0.954967
