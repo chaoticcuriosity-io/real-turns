@@ -30,6 +30,7 @@ GROUPS=[
         ("26B","0de9a85","26b-error-expiry","error_expiry","FEEDBACK","expiry_cost","Post hoc policy on the same opportunities","What does an expiry horizon save and lose?"),
         ("26C","f1d179b","26c-error-boundary","feedback_boundary","FEEDBACK","boundary_challenge","Derived rule and challenge on previously seen records","What if the feedback still matters after a new message?"),
         ("27","b6bdce3","27-feedback-ranking","forecast","FORECAST","forecast_pairs","New timing contrast on the same recorded markers","Can prior feedback predict which proposals receive a refusal signal?"),
+        ("28","4b7f89a","28-first-signal","first_signal","FIRST","first_pairs","Held-out groups within a previously analyzed sample","Does message structure predict the first marked response?"),
         ("18","751d8b1","18-file-mentions","file_mentions","TARGETS","mentions_inventory","Literal check on observed file proposals","Who named the file, if anyone?"),
         ("19","8ef88f6","19-prior-tool","prior_analysis","PRIOR","prior_changes","Observed earlier proposals on the same branch","Does an earlier file operation change a verdict?")
     ]),
