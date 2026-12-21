@@ -140,7 +140,26 @@ def fidelity(t):
                     omit(r,"different")
 
 
-POLICIES={"govern":govern,"evidence":evidence,"mentions":mentions,"fidelity":fidelity}
+def strings(t):
+    # Retain counts of invalid requests. A lone switched trajectory
+    # must not disclose the reader's choice under the intermediate format.
+    for r in t["returns"]:
+        if r["n"]-r["invalid"]==1:
+            hide(r,"A B C D")
+    for r in t["paired"]:
+        if 1 in (r["paired"],r["invalid"]):
+            omit(r,"changes")
+    for r in t["paths"]:
+        if 1 in (r["complete"],r["invalid"]):
+            omit(r,"stable_endpoints")
+        elif 1 in (r["switch"],r["stable_endpoints"]):
+            hide(r,"middle_changes_only matches_enum matches_free third")
+    for r in t["interaction"]:
+        if 1 in (r["complete"],r["invalid"]):
+            omit(r,"orig_free")
+
+
+POLICIES={"strings":strings,"govern":govern,"evidence":evidence,"mentions":mentions,"fidelity":fidelity}
 
 
 def release(name,tables):
@@ -183,6 +202,13 @@ def check_visible(name, rows):
             blank(r,"both_hits")
         if name=="govern_agreement" and r["specific"]=="1" and (r["latest"] or r["earlier"]):
             raise ValueError("Conditional nomination")
+        if name.startswith("strings_") and name!="strings_returns":
+            key={"strings_paired":"paired","strings_paths":"complete","strings_interaction":"complete"}[name]
+            if "1" in (r[key],r["invalid"]):
+                blank(r,{"strings_paired":"changes","strings_paths":"stable_endpoints","strings_interaction":"orig_free"}[name])
+            if name=="strings_paths" and "1" in (r["switch"],r["stable_endpoints"]):
+                if r["withheld"]!="1" or any(r[k] for k in ("middle_changes_only","matches_enum","matches_free","third")):
+                    raise ValueError("Intermediate choice disclosure")
         if name=="mentions_nominations" and r["project"]=="pi" and r["mentions"]=="neither":
             blank(r,"specific")
     if name in ("fidelity_primary","fidelity_selection","evidence_paired"):

@@ -119,6 +119,8 @@ def main():
             assert len(cells)==len(cases)*16
             panel(out,dict(project=k,reader=model),cases,cells,earlier)
     assert {k:len(v) for k,v in out.items()}==dict(returns=64,paired=88,paths=8,interaction=4)
+    from release_cells import release
+    out=release("strings",out)
     for name,rows in out.items():
         with Path("results",f"strings_{name}.csv").open("w",encoding="utf8",newline="") as f:
             writer=csv.DictWriter(f,fieldnames=rows[0],lineterminator="\n")

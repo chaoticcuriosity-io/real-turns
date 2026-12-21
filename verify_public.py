@@ -1598,6 +1598,7 @@ def check_release_cells():
     require(sum(r["withheld"] for r in sample)==3,"File subgroup protections")
     for prefix,suffixes in (("govern","stability screen agreement sets retention paired"),
                             ("evidence","paired bounds"),("mentions","nominations"),
+                            ("strings","returns paired paths interaction"),
                             ("fidelity","primary quality views coverage selection")):
         files=[prefix+"_"+s for s in suffixes.split()]
         if not any((TABLES/(stem+".csv")).is_file() for stem in files):
