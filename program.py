@@ -113,6 +113,7 @@ def records():
     step("feedback_boundary.py","--compute")
     step("forecast.py","--compute")
     step("first_signal.py","--compute")
+    step("flag_composition.py","--compute")
     step("recording.py","--compute")
     step("recording_sensitivity.py","--compute")
 
@@ -148,6 +149,7 @@ def offline():
     step("forecast_distribution.py")
     step("first_signal.py")
     step("first_check.py")
+    step("flag_composition.py")
     step("recording.py")
     step("recording_sensitivity.py")
     step("recovered.py")
