@@ -136,13 +136,35 @@ This is an expensive extension. Reuse the 96-display files from Protocols 02 and
 .\.venv\Scripts\python.exe menu_analysis.py
 ```
 
+## Numerical follow-ups on previously sampled chat groups
+
+[Protocol 08](protocols/08-word-limits.md) reuses exactly the existing Protocol 05 group plan and excludes the conversations retained by that study. The [grammar and readout](https://github.com/chaoticcuriosity-io/real-turns/blob/b925a2c/limits.py) and [analysis](https://github.com/chaoticcuriosity-io/real-turns/blob/b925a2c/limit_analysis.py) precede numerical screening. The first command streams the four approved columns again because bodies were never saved. The second command uses only measured counts, eligibility fields and reader scores.
+
+```powershell
+.\.venv\Scripts\python.exe limits.py --compute
+.\.venv\Scripts\python.exe limit_analysis.py
+```
+
+## Independent check of machine-readable session structure
+
+Read [Protocol 09](protocols/09-record-linkage.md), [the key-only integrity check](protocols/09b-log-availability.md), and [the second call key](protocols/09c-alternate-key.md) first. This branch can be run alone in a fresh checkout with Python 3.12 and PyArrow 26.0.1. It needs network access to pinned public Parquet byte ranges. No credentials, GPU, interaction texts, user identifiers, worker installation or model calls are required. See the source restrictions, notice check, projections and license in the protocol. Avoid printing Parquet footers, column statistics and any private files. Do not disable Python assertions.
+
+```powershell
+python -m venv .records
+.\.records\Scripts\python.exe -m pip install pyarrow==26.0.1
+.\.records\Scripts\python.exe program.py --records
+```
+
+Equivalent steps are `linkage.py --compute`, `linkage_analysis.py`, `key_coverage.py --compute` and `alternate_link.py --compute`, each with the same Python interpreter. The latter two scripts without flags are offline summaries. The first two session/event tables are projected without prefetch, checked against exact allowed leaves after decoding and joined locally with opaque hashes. HTTP positions, upstream inventory, revision and sizes are checked. No per-range proof of whole-object SHA-256 is available. Never import or execute publisher code. Whole-table access or personal account metadata are unnecessary.
+
 ## Resume the whole study after Protocol 02
 
-The one-shot runner keeps detailed stage logs under the ignored private directory. Run one job at a time on each device. The first command uses the existing local Spark connection for Protocols 03 and 07. The second uses the workstation, fetches the independent sources if not present, then runs the two noncyclic sweeps. Both can reuse saved local checkpoints. Before a fresh compute run recheck the current source and removal conditions above. After both complete the last command reconstructs tables and tests from saved local results. It does not read human-review exports, make API calls or run inference.
+The one-shot runner keeps detailed stage logs under the ignored private directory. Run one job at a time on each device. The first command uses the existing local Spark connection for Protocols 03 and 07. The second uses the workstation, fetches the independent sources if not present, then runs the two noncyclic sweeps and the numerical chat follow-up. The independent records branch uses only local CPU and projected public columns. Both can reuse saved local checkpoints. Before a fresh compute run recheck the current source and removal conditions above. After all three complete the last command reconstructs tables and tests from saved local results. It does not read human-review exports, make API calls or run inference.
 
 ```powershell
 .\.venv\Scripts\python.exe program.py --larger
 .\.venv\Scripts\python.exe program.py --workstation
+.\.venv\Scripts\python.exe program.py --records
 .\.venv\Scripts\python.exe program.py --offline
 ```
 

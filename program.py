@@ -8,12 +8,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-from direction_plan import ROOT, FILE, digest
-from direction_score import PLAN, READERS
 from freeze import verify
-from limits import OUTPUT as LIMIT
 from sources import load, P
-from transfer import WORK
 
 LOG = P / "program"
 LOG.mkdir(exist_ok=True)
@@ -32,6 +28,10 @@ def step(*args):
 
 def workstation():
     """Run without concurrent GPU jobs. Reuse completed outputs, validate at analysis."""
+    from direction_plan import ROOT, FILE, digest
+    from direction_score import PLAN, READERS
+    from limits import OUTPUT as LIMIT
+    from transfer import WORK
     for model in ("q1","phi"):
         if not all((WORK/f"balance_{key}_{model}.json").exists() for key in ("mono","excel")):
             step("balance_score.py",model)
@@ -58,6 +58,14 @@ def workstation():
     print("Workstation scoring finished. Run the offline summaries after the separate local larger-reader run.")
 
 
+def records():
+    """Only the public, non-personal linkage fields. Never request an event body."""
+    step("linkage.py","--compute")
+    step("linkage_analysis.py")
+    step("key_coverage.py","--compute")
+    step("alternate_link.py","--compute")
+
+
 def offline():
     """Rebuild from the local-only observations and scores. Never fetch, infer or open reviews."""
     step("study.py","--offline")
@@ -75,6 +83,9 @@ def offline():
     step("direction_menu_analysis.py")
     step("menu_analysis.py")
     step("limit_analysis.py")
+    step("linkage_analysis.py")
+    step("key_coverage.py")
+    step("alternate_link.py")
     step("test_extensions.py")
     step("test_study.py")
     print("Rebuilt and tested saved results without network access or human judgments.",flush=True)
@@ -83,8 +94,9 @@ def offline():
 if __name__=="__main__":
     if Path.cwd()!=Path(__file__).resolve().parent:
         raise SystemExit("Run from the checkout root.")
-    verify()
     flags=sys.argv[1:]
+    if flags!=["--records"]:
+        verify()
     if flags==["--workstation"]:
         workstation()
     elif flags==["--larger"]:
@@ -92,7 +104,9 @@ if __name__=="__main__":
         step("analysis03.py")
         step("constraint.py")
         step("constraint_analysis.py")
+    elif flags==["--records"]:
+        records()
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --larger or --offline.")
+        raise SystemExit("Choose --workstation, --larger, --records or --offline.")
