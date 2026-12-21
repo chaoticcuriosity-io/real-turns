@@ -32,6 +32,7 @@ All dates here refer to 21 December 2026 UTC. Times are the recorded public comm
 | 17:09 | [09 · Structural audit](https://github.com/chaoticcuriosity-io/real-turns/commit/3999fbf) | Metadata and the inability of earlier sources to verify conflicts | Session frame and 24 event partitions. No free text or user identifiers. |
 | 17:13 | [09B · Session keys](https://github.com/chaoticcuriosity-io/real-turns/commit/46e776e) | Published log count differed from the log-found field | Check event-key presence only across all files. No further proposal sample. |
 | 17:14 | [09C · Alternate key](https://github.com/chaoticcuriosity-io/real-turns/commit/d78e2f2) | A single later match using the originally selected field | Reopen the same structural columns and one alternative call identifier, still without messages. |
+| 17:20 | [10 · Governing evidence](https://github.com/chaoticcuriosity-io/real-turns/commit/3c21f2c) | Original model nominations, unstable answer displays and unresolved cases | Compare evidence nominations under recoded indices, then two-turn selectors. The [protocol](protocols/10-governing-turn.md) records a pre-inference correction to the planned total. |
 
 ### Why the research record is selective about data
 
