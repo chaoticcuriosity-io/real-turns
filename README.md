@@ -56,6 +56,6 @@ These checks require Python 3.12 or later and the repository. They verify releas
 
 ## Provenance and privacy
 
-The project owner supplied the question and constraints. AI assistants conducted the analysis and prepared this working paper. It has not been peer reviewed. A public preview exposed material to a hosted tool in the pilot. Later working summaries and previous GitHub tables exposed results that could be inferred for groups of one. We withheld outcomes in 63 rows across five prior tables and added further checks. **Prior commits remain accessible.** [Incidents, corrections and analysis timeline](TRANSPARENCY.md)
+The project owner supplied the question and constraints. AI assistants conducted the analysis and prepared this working paper. It has not been peer reviewed. A public preview exposed material to a hosted tool in the pilot. Later working summaries and previous GitHub tables exposed results that could be inferred for groups of one. We withheld outcomes in 63 rows across five prior tables, removed judgments repeated in the pilot report and added further checks. **Prior commits remain accessible.** [Incidents, corrections and analysis timeline](TRANSPARENCY.md)
 
 No raw transcripts, case judgments, model weights, private viewer exports or credentials are distributed. Please keep case material out of issues. For a correction, identify a public version, table and calculation.
