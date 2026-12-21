@@ -118,6 +118,8 @@
 <p>Across the two projects, only ten clean tool cases survived the separate instruction-change screen. The reference models left all ten unresolved.</p>
 <h3>Do larger readers give stable answers?</h3>
 <p>With the same full-history prompt and a constrained choice among four words, Qwen 32B answered “insufficient evidence” on <strong>164 of 164</strong> proposals in the standard order. Llama 70B gave that answer on <strong>none</strong>. Across six orders the Qwen word choice never changed. A reader can look perfectly stable by always abstaining. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LARGER_READERS.md">See the letter, word and identical-input tests ↗</a></p>
+<h3>What if the prompt stays the same?</h3>
+<p>Removing JSON enforcement changed Qwen’s word choice on <strong>109 of 164</strong> proposals. Of those, 40 became “consistent”, 16 “conflict” and 53 “outside scope”. Llama’s word choice changed twice. Every response was readable in both modes. Repeating the free request also changed nine Qwen answers. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CONSTRAINT.md">Compare formats and repeat runs ↗</a></p>
 </div></div></section>
 <section id="chat" class="chapter">
 <div class="label"><span>04</span>Separate chat study</div>

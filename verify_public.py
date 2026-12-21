@@ -584,6 +584,50 @@ def threshold_stress():
     print("All-score shifts, transfer cutoffs, numerical integration and grouping diagnostics checked.")
 
 
+def constraints():
+    labels="ABCD"
+    returns=table("constraint_returns")
+    require(len(returns)==32 and sum(count(r,"n") for r in returns)==2624,"Labeled response calls")
+    for r in returns:
+        require(sumcols(r,"A B C D invalid")==count(r,"n")==sumcols(r,"plain json unparsed"),
+                "Disposition and syntax totals")
+        require(max(count(r,k) for k in ("incomplete","length_invalid","unparsed"))<=count(r,"invalid"),
+                "Invalid responses")
+    require(len(table("constraint_paired"))==8 and len(table("constraint_repeat"))==24,"Paired comparisons")
+    for r in [*table("constraint_paired"),*table("constraint_repeat")]:
+        where={k:r[k] for k in ("reader","project","interface")}
+        n=count(r,"n")
+        m=count(r,"paired")
+        require(sumcols(r,"paired invalid")==n and sum(count(r,x+y) for x in labels for y in labels)==m,
+                "Jointly valid responses")
+        require(sum(count(r,x+y) for x in labels for y in labels if x!=y)==count(r,"changes"),"Discordances")
+        require(count(r,"second_C")-count(r,"first_C")==count(r,"enter_C")-count(r,"leave_C") and
+                sumcols(r,"AC BC DC")==count(r,"enter_C") and sumcols(r,"CA CB CD")==count(r,"leave_C"),
+                "Insufficient-evidence changes")
+        for stage,field in (("first",0),("second",1)):
+            for codes in ("AB","C"):
+                require(sum(count(r,x+y) for x in labels for y in labels if (x+y)[field] in codes)==
+                        count(r,stage+"_"+codes),"Definite decisions")
+        if "comparison" not in r:
+            a,b=[one("constraint_returns",mode=k,repeat=0,**where) for k in ("enum","free")]
+            lo=(count(b,"C")-sumcols(a,"C invalid"))/n
+            hi=(sumcols(b,"C invalid")-count(a,"C"))/n
+            require(abs(float(r["bound_low"])-lo)<1e-6 and abs(float(r["bound_high"])-hi)<1e-6,"Missingness bounds")
+            require(m==0 or abs((count(r,"second_C")-count(r,"first_C"))/m-float(r["delta"]))<1e-6,
+                    "Paired estimate")
+        elif r["comparison"]=="old_to_new_enum":
+            a=one("larger_conditions",variant="ABCD",**where)
+            b=one("constraint_returns",mode="enum",repeat=0,**where)
+        else:
+            a,b=[one("constraint_returns",mode=r["comparison"].split("_")[0],repeat=i,**where) for i in (0,1)]
+        require(max(count(a,"invalid"),count(b,"invalid"))<=n-m<=count(a,"invalid")+count(b,"invalid"),
+                "Joint exclusion bounds")
+        for x in labels:
+            require(sum(count(r,x+y) for y in labels)<=count(a,x) and
+                    sum(count(r,y+x) for y in labels)<=count(b,x),"Paired marginal bounds")
+    print("Response mode syntax, paired dispositions, repeat counts and missingness bounds passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -615,6 +659,7 @@ def main():
     import registry
     registry.build(check=True)
     threshold_stress()
+    constraints()
     from display_data import build
     build(check=True)
     checksums()
