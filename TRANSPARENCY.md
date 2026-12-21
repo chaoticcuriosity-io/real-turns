@@ -74,3 +74,7 @@ The [Wisp source commitment](https://github.com/chaoticcuriosity-io/real-turns/c
 ## Observed resource continuity
 
 [Protocol 18](https://github.com/chaoticcuriosity-io/real-turns/commit/751d8b1) fixed file-name and argument matching before the [literal target counts](TARGETS.md) and the new reader nominations. The observed frequency of earlier tools on a matching path led to [Protocol 19](https://github.com/chaoticcuriosity-io/real-turns/commit/8ef88f6). We [made explicit before matching](https://github.com/chaoticcuriosity-io/real-turns/commit/c4e5062) that the known small Mono group count already rules out a strong transfer claim. Before new inference we obtained 39, 6 and 15 matched cases in the pilot, Mono and Excel. All seven Excel cases with an earlier file-path match and a user filename mention lacked a matching earlier proposal of the same type on a different path. The primary comparison is conditional on this selection.
+
+## Sensitivity of the main order contrast
+
+The [threshold and grouping analysis](https://github.com/chaoticcuriosity-io/real-turns/commit/fa6fa47) is post hoc. The three original cutoff counts, intervals, and the transfer signal were already known. We committed [code](https://github.com/chaoticcuriosity-io/real-turns/commit/1896ac8) before computing the every-score comparison, exact threshold integrals, alternative component linkages and exact bootstrap endpoints. [New estimates](THRESHOLDS.md) are presented beside the original ones. The selected display pairs remain extreme by design.

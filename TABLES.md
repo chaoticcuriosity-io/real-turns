@@ -86,3 +86,8 @@ The unit is one **previously extracted episode** from an external study. The [ke
 ## Prior proposals
 
 [prior_sample](results/prior_sample.csv) counts file proposals with an eligible prior call on the same path. The matched row also requires an earlier call on another path with the same operation type as the prior same-path call. The number of files and size of the prior-path frame repeat across subsets. Other counts use the indicated subset. `same_operation` compares the prior same-path operation to the candidate. `same_interval` compares the two prior calls' positions relative to user messages.
+
+## Order contrast sensitivity
+
+* [threshold_integral](results/threshold_integral.csv) counts score increases, ties and decreases per observation. Delta extrema count net alarms, interval lengths run from zero to one and integrated change is the difference of the two mean conflict scores. [threshold_grid](results/threshold_grid.csv) provides 101 thresholds in percent, including 0 and 100. The grid is for display.
+* [threshold_grouping](results/threshold_grouping.csv) uses the original components and three coarsenings. Delta counts alarms. Other effects are fractions. Delete limits omit one component. One limits retain one observed action in each component. Exact limits use the exact empirical resampling distribution. Reported limits retain the earlier sampled computation. [Interpretation](THRESHOLDS.md)

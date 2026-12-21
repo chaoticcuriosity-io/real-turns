@@ -539,6 +539,51 @@ def file_mentions():
     print("File arguments, role-specific visibility, literal recall and equal-size comparisons checked.")
 
 
+def threshold_stress():
+    whole=table("threshold_integral")
+    require(len(whole)==4 and len(table("threshold_grid"))==404 and len(table("threshold_grouping"))==16,
+            "Transfer sensitivity dimensions")
+    for r in whole:
+        n=count(r,"n")
+        kw={k:r[k] for k in ("project","reader")}
+        p=one("transfer_primary",**kw)
+        require(count(p,"n")==n==sumcols(r,"increased decreased unchanged"),"Threshold participants")
+        require(abs(sum(float(r[k+"_length"]) for k in ("positive","equal","negative"))-1)<=2e-8 and
+                abs(float(r["high_mean"])-float(r["low_mean"])-float(r["integrated"]))<=2e-8,
+                "Integrated score identity")
+        require(count(r,"increased")==n and count(r,"min_delta")==0 and float(r["negative_length"])==0,
+                "Every individual score increased under the pilot-high order")
+        rows=table("threshold_grid",**kw)
+        require([count(x,"cutoff_pct") for x in rows]==list(range(101)),"Cutoff grid")
+        for i,x in enumerate(rows):
+            lo,hi=count(x,"low"),count(x,"high")
+            require(0<=lo<=hi<=count(x,"n")==n and count(x,"lost")==0 and
+                    hi-lo==count(x,"added")==count(x,"delta")<=count(r,"max_delta"),"Order dominance")
+            if i:
+                require(all(count(x,k)<=count(rows[i-1],k) for k in ("low","high")),"Nested alarms")
+        for k in ("low","high"):
+            ref=one("transfer_thresholds",order=p[k+"_order"],**kw)
+            require(all(count(ref,"p"+str(j))==count(rows[j],k) for j in (25,50,75)),"Original cutoffs")
+            lower=sum(count(x,k) for x in rows[1:])/(100*n)
+            require(lower-1e-8<=float(r[k+"_mean"])<=lower+.01000001,"Riemann bounds")
+        z={s["grouping"]:s for s in table("threshold_grouping",**kw)}
+        require(len(z)==4 and count(z["original"],"components")==count(p,"components"),"Dependence frame")
+        for m,g in z.items():
+            nc=count(g,"components")
+            require(count(z["either"],"components")<=nc<=count(p,"components") and
+                    nc*count(g,"largest")>=n and count(g,"delta")==count(rows[50],"delta"),
+                    "Coarsened task groups")
+            require(0<=float(g["one_low"])<=float(g["equal_weight"])<=float(g["one_high"])<=1 and
+                    0<=float(g["delete_low"])<=float(g["mean"])<=float(g["delete_high"])<=1,"Influence bounds")
+            require(nc>=10 and 0<=float(g["exact_low"])<=float(g["exact_high"])<=1,
+                    "Exact empirical quantiles")
+            for key,col in (("low","lower_9875"),("high","upper_9875")):
+                prev=g["reported_"+key]
+                require((m=="original" and float(prev)==float(p[col])) or (m!="original" and not prev),
+                        "Keep original Monte Carlo intervals distinct")
+    print("All-score shifts, transfer cutoffs, numerical integration and grouping diagnostics checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -569,6 +614,7 @@ def main():
     file_mentions()
     import registry
     registry.build(check=True)
+    threshold_stress()
     from display_data import build
     build(check=True)
     checksums()

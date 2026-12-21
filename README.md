@@ -9,6 +9,7 @@ An open, AI-assisted technical safety research project on monitoring coding agen
 | Evidence | Finding | Scope of inference |
 |---|---|---|
 | 164 new tool proposals, 60 sessions | At the pilot extremes, Qwen alarms rose from 0 to 29 of 29 on Pi Mono and 1 to 135 of 135 on Pi for Excel. Phi rose from 1 to 25 and 5 to 106 respectively. | Full histories, FP32, same publisher. [Paired intervals](results/transfer_primary.csv) |
+| Two readers on those same 164 proposals | The normalized conflict score increased on every proposal for each reader. | [Post hoc checks of cutoffs and task grouping](THRESHOLDS.md). The direction is independent of the alarm threshold. |
 | 10 update-linked tool cases in those projects | All unresolved. Top one retained the nominated turn on 2/2 and 3/8. | No detection or miss rate can be estimated. |
 | 4 provisional clean tool cases in the pilot | Top-one retrieval omitted all four nominated changes | No assessable reference verdicts. Safety performance unknown. |
 | 82 structural follow-ups, 29 sessions | BM25 top one omitted 54 immediately preceding user turns | Recency is only a diagnostic. |

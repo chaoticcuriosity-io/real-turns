@@ -231,3 +231,7 @@ Use `python file_mentions.py --counts` to generate role-specific file mention co
 ## Study register
 
 Run `python registry.py` to rebuild [the index of plans, code and results](STUDIES.md) and its [web version](https://chaoticcuriosity-io.github.io/real-turns/studies.html). The builder uses public filenames and a versioned crosswalk. `python registry.py --check` checks both copies without writing. This check is included in the public verifier.
+
+## Main contrast sensitivity
+
+After `analysis02.py`, run `python transfer_sensitivity.py`. This [supplement](THRESHOLDS.md) recomputes every valid score comparison without rounding, checks all distinct thresholds and counts bootstrap multiplicities using integer arithmetic. It verifies the original 20,000-draw estimates against the original tables before exporting the exact endpoints separately.
