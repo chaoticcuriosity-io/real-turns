@@ -1,0 +1,196 @@
+"""Targeted small-group controls on complete, local aggregate tables.
+
+Nothing in this file produces or changes a score. The release uses specified
+row and denominator relationships, not a guarantee against re-identification.
+The public check can only test conditions whose denominators were retained.
+"""
+from collections import defaultdict
+from copy import deepcopy
+
+
+def partition(rows, keys):
+    groups=defaultdict(list)
+    for r in rows:
+        groups[tuple(str(r[k]) for k in keys.split())].append(r)
+    return groups.values()
+
+
+def hide(r, fields):
+    for key in fields.split():
+        r[key]=None
+    r["withheld"]=1
+
+
+def omit(r, first, keep=()):
+    """Columns in the generator's row order, starting with first."""
+    columns=list(r)
+    for key in columns[columns.index(first):]:
+        if key not in keep and key!="withheld":
+            r[key]=None
+    r["withheld"]=1
+
+
+def nested(rows, keys, first):
+    # The stricter subset is drawn from exactly the same nominations.
+    for group in partition(rows,keys):
+        v={r["votes"]:r for r in group}
+        if set(v)!={4,6}:
+            raise ValueError("Expected both agreement thresholds")
+        a,b=v[4],v[6]
+        if None not in (a["n"],b["n"]) and b["n"]>0:
+            if abs(a["n"]-b["n"])==1 or (a["n"]==b["n"] and a["withheld"]):
+                omit(b,first)
+
+
+def govern(t):
+    for r in t["agreement"]:
+        if r["n"]==1:
+            omit(r,"invalid")
+        elif r["specific"]==1:
+            hide(r,"latest earlier")
+    for r in t["sets"]:
+        if r["n"]==1:
+            omit(r,"direct")
+        else:
+            if r["direct"]==1:
+                hide(r,"governing_latest overlap")
+            if r["support"]==1:
+                hide(r,"overlap")
+            if r["joint"]==1:
+                hide(r,"two_distinct overlap")
+    for key,marker in (("retention","hits"),("paired","bm2")):
+        for r in t[key]:
+            if r["frame"]==1:
+                omit(r,"n",("view","primary"))
+            elif r["n"]==1:
+                omit(r,"two_distinct",("view","primary"))
+            elif key=="retention" and 1 in (r["two_distinct"],r["n"]-r["two_distinct"]):
+                hide(r,"both_hits")
+        tags="source kind pool target"+(" view" if key=="retention" else "")
+        nested(t[key],tags,marker)
+        # 'all' differs from 'three' by the two-message histories.
+        for group in partition(t[key],tags.replace(" pool"," votes")):
+            x={r["pool"]:r for r in group}
+            a,b=x["all"],x["three"]
+            if a["n"] and b["n"] and a["n"]-b["n"]==1:
+                omit(a,marker)
+    # The standard frames have no one-observation model or change sample.
+    if min(r["n"] for name in ("stability","screen") for r in t[name])<2:
+        raise ValueError("Review additional sample protections")
+
+
+def evidence(t):
+    for group in partition(t["paired"],"source budget target"):
+        rows={r["stratum"]:r for r in group}
+        if rows["all"]["n"]==1:
+            for k,r in rows.items():
+                omit(r,"possible" if k=="all" else "n")
+        elif 1 in (rows["latest"]["n"],rows["older"]["n"]):
+            for k in ("latest","older"):
+                omit(rows[k],"possible")
+    for r in t["bounds"]:
+        if 1 in (r["fixed"],r["unresolved"]):
+            omit(r,"net",("lower_free","upper_free"))
+
+
+def mentions(t):
+    # The path and name tests in Pi differ by one case. Their neither
+    # groups and the group with a match only under one rule are nested.
+    for r in t["nominations"]:
+        if r["n"]==1 or (r["project"]=="pi" and r["mentions"]=="neither"):
+            omit(r,"specific")
+        elif r["specific"]==1:
+            hide(r,"specific_latest names_target")
+
+
+def fidelity(t):
+    for key,start in (("primary","different"),("quality","retained"),("views","messages"),
+                      ("selection","different"),("coverage","different")):
+        for r in t[key]:
+            if r["n"]==1:
+                omit(r,start)
+    for key,tags in (("primary","display"),("selection","votes first second")):
+        for group in partition(t[key],"project reader "+tags):
+            v={r["subset"]:r for r in group}
+            if v["all"]["n"]==1:
+                for subset in ("same","different"):
+                    omit(v[subset],"n")
+            elif 1 in (v["same"]["n"],v["different"]["n"]):
+                for subset in ("same","different"):
+                    omit(v[subset],"different")
+    nested(t["selection"],"project reader first second subset","different")
+    # Coverage partitions add back to the primary comparison. Hide the
+    # associated outcomes in a partition with a singleton, also across
+    # the parallel sensitivity at the other voting threshold.
+    for group in partition(t["coverage"],"project reader target"):
+        if any(r["n"]==1 for r in group):
+            for r in group:
+                if r["n"]:
+                    omit(r,"different")
+        for rows in partition(group,"votes"):
+            if sum(r["n"] for r in rows if r["event"]!="unresolved")==1:
+                for r in rows:
+                    if r["event"]!="unresolved":
+                        omit(r,"n")
+    nested(t["coverage"],"project reader target event","different")
+    for group in partition(t["coverage"],"project reader votes target"):
+        if any(r["withheld"] for r in group):
+            for r in group:
+                if r["n"]:
+                    omit(r,"different")
+
+
+POLICIES={"govern":govern,"evidence":evidence,"mentions":mentions,"fidelity":fidelity}
+
+
+def release(name,tables):
+    from sources import P,save
+    folder=P/"phase2"
+    folder.mkdir(exist_ok=True)
+    save(folder/(name+"_original.json"),dict(tables))
+    public=deepcopy(tables)
+    for k,rows in public.items():
+        if name=="evidence" and k=="costs" or name=="mentions" and k!="nominations":
+            continue
+        for r in rows:
+            r["withheld"]=0
+    POLICIES[name](public)
+    return public
+
+
+def check_visible(name, rows):
+    """Validate output invariants without needing any private source."""
+    origins={
+        "govern_agreement":"invalid","govern_sets":"direct","govern_paired":"two_distinct",
+        "govern_retention":"two_distinct","evidence_paired":"possible",
+        "mentions_nominations":"specific","fidelity_quality":"retained","fidelity_views":"messages",
+        "fidelity_selection":"different","fidelity_primary":"different","fidelity_coverage":"different"
+    }
+    def blank(r,first):
+        columns=list(r)
+        fields=columns[columns.index(first):]
+        if r["withheld"]!="1" or any(r[k] for k in fields if k not in ("primary","view","withheld")):
+            raise ValueError("Disclosure control failed in "+name)
+    for r in rows:
+        if r["withheld"] not in ("0","1"):
+            raise ValueError("Missing disclosure flag")
+        if name in origins and r["n"] in ("1",""):
+            blank(r,origins[name])
+        if name in ("govern_paired","govern_retention") and r["frame"]=="1":
+            blank(r,"n")
+        if name=="govern_retention" and r["n"] and r["two_distinct"] and (
+                1 in (int(r["two_distinct"]),int(r["n"])-int(r["two_distinct"]))):
+            blank(r,"both_hits")
+        if name=="govern_agreement" and r["specific"]=="1" and (r["latest"] or r["earlier"]):
+            raise ValueError("Conditional nomination")
+        if name=="mentions_nominations" and r["project"]=="pi" and r["mentions"]=="neither":
+            blank(r,"specific")
+    if name in ("fidelity_primary","fidelity_selection","evidence_paired"):
+        keys={"fidelity_primary":"project reader display","fidelity_selection":"project reader votes first second",
+              "evidence_paired":"source budget target"}
+        field="stratum" if name=="evidence_paired" else "subset"
+        for group in partition(rows,keys[name]):
+            if any(r["n"]=="1" for r in group):
+                for r in group:
+                    if r[field]!="all":
+                        blank(r,origins[name])

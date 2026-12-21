@@ -205,6 +205,9 @@ def analyze(costs_only=False):
             for target,group in itertools.product(("governing","joint"),("all","latest","older")):
                 tables["paired"].append(dict(**tags,**paired(rows,cap,target,group)))
             tables["bounds"].append(dict(**tags,**bounds(rows,cap)))
+    from release_cells import release
+    if not costs_only:
+        tables=release("evidence",tables)
     for name,rows in tables.items():
         with (Path("results")/f"evidence_{name}.csv").open("w",encoding="utf8",newline="") as f:
             w=csv.DictWriter(f,fieldnames=rows[0])

@@ -229,6 +229,8 @@ def main(partial=False):
                         tables["retention"]+=scores
                         tables["paired"].append(delta)
     assert sum(r["requests"] for r in tables["stability"])==7566
+    from release_cells import release
+    tables=release("govern",tables)
     for name,rows in tables.items():
         save(name,rows)
     print("Governing-turn study",len(records),"distinct records",sum(

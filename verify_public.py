@@ -1588,6 +1588,25 @@ def check_signal_qualifications():
     mix_figure.check()
 
 
+def check_release_cells():
+    from release_cells import check_visible,mentions
+    # Structural test on already public group sizes. No model outputs are generated.
+    sample=[dict(project=r["project"],match=r["match"],mentions=k,n=int(r[k]),
+                 specific=None,withheld=0)
+            for r in table("mentions_inventory") for k in ("latest_only","older_only","both","neither")]
+    mentions({"nominations":sample})
+    require(sum(r["withheld"] for r in sample)==3,"File subgroup protections")
+    for prefix,suffixes in (("govern","stability screen agreement sets retention paired"),
+                            ("evidence","paired bounds"),("mentions","nominations"),
+                            ("fidelity","primary quality views coverage selection")):
+        files=[prefix+"_"+s for s in suffixes.split()]
+        if not any((TABLES/(stem+".csv")).is_file() for stem in files):
+            continue
+        for stem in files:
+            check_visible(stem,table(stem))
+    print("Targeted small-group checks passed on available tables.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1650,6 +1669,7 @@ def main():
     check_supplementary_sources()
     check_source_entry_points()
     check_signal_qualifications()
+    check_release_cells()
     from display_data import build
     build(check=True)
     checksums()

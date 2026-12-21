@@ -160,6 +160,8 @@ def main():
     for m in f.CHECKPOINTS:
         analyze(records,m,data)
     assert {k:len(v) for k,v in data.items()}==dict(quality=108,views=324,primary=108,coverage=240,selection=360)
+    from release_cells import release
+    data=release("fidelity",data)
     for name,rows in data.items():
         with Path("results",f"fidelity_{name}.csv").open("w",encoding="utf8",newline="") as target:
             writer=csv.DictWriter(target,fieldnames=rows[0],lineterminator="\n")

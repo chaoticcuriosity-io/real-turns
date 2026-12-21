@@ -166,6 +166,9 @@ def main(summary_only):
             output["pairs"].append(paired(project,matches,mode))
             if results is not None:
                 output["nominations"].extend(compare(project,matches,mode,results))
+    from release_cells import release
+    if not summary_only:
+        output=release("mentions",output)
     for name,rows in output.items():
         save_csv("mentions_"+name,rows)
     print("Target visibility tables verified. Total tool observations",sum(
