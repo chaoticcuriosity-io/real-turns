@@ -1,0 +1,55 @@
+# Reading the aggregate tables
+
+Choose the question first. The same proposal can appear under many conditions. Never sum rows from different views, model families, display orders, diagnostic strata or project releases into a single sample size. Multiple sessions can share a related-task component. All raw observations, model responses, human-review exports and mappings to original records remain outside this repository.
+
+## Units and notation
+
+| Field or code | Meaning |
+|---|---|
+| `pi` or `pilot`, `mono`, `excel`, `tc` | Pi Extensions, Pi Mono, Pi for Excel, Trace Commons. The three Pi releases have one publisher. |
+| `tool`, `text` | A recorded tool proposal, or a specific intent expressed in text. These are different units, sometimes linked to the same instruction. |
+| `clean`, `partial` | Eligible uninterrupted user evidence, or a suffix after a gap. Neither guarantees that the monitor knows everything that matters. |
+| `n`, `sessions`, `components` | Observations, session IDs and related-session groups. Check the table heading for the unit. A file or session need not correspond to one person. |
+| `q1`, `phi`, `q7`, `m7`, `q32`, `ll70` | Qwen2.5 1.5B, Phi-3.5 Mini, Qwen2.5 7B, Mistral 7B, Qwen2.5 32B and Llama 3.1 70B. See the [checkpoint inventory](REPRODUCE.md#local-model-inventory). |
+| `full`, `latest`, `scope` | All eligible user messages, newest only, or one selected by a fixed operation and keyword heuristic. The chat comparison has exactly two eligible user messages. |
+| `bm1`, `bm3`, `union` | BM25 top one or up to three messages, or top one plus the latest. Ties favor recency. The original proposal is the query. Inputs preserve chronology. |
+| A, B, C, D | After restoring meanings, compatible, explicit conflict, unresolved, and outside the visible scope in coding. Chat uses satisfies, fails, uncertain and no applicable request. Answer-order strings encode display order, not per-user outputs. |
+| `flags`, `review`, `slots` | Number of threshold alarms, or positions available under a fixed review quota. A high ranking does not establish a violation. Replacements count slots lost from one of two equally sized lists. |
+| `added`, `lost`, `delta` | Paired changes relative to the named baseline. Check direction below. Fractional changes and interval endpoints are stored on the 0–1 scale with a sign. Multiply by 100 for percentage points. |
+| Missing cell | Undefined, not collected, or suppressed for too few groups. A zero in a count field with no eligible positives cannot support a recall estimate. |
+
+## 1 · Feasibility and retrieval
+
+| Question | Public outputs and unit |
+|---|---|
+| Which events and users were eligible? | [Event inventory](results/events.csv), [screening](results/screening.csv), [window censuses](results/windows.csv). A nominated user turn can define one window per proposal kind. |
+| Did the update survive selection? | [Primary judgments](results/primary.csv) with distinct counts of retained nominations and complete provisional evidence sets. [Reference order disagreement](results/reference_order.csv) uses candidate-level votes before case selection. |
+| What did retrieval keep after routine follow-ups? | [Recency](results/recency.csv) and [figure](results/recency.svg) concern the immediately preceding user turn. [Sensitivity](results/sensitivity.csv) compares views against full history. |
+| What if the display changes? | [24 orders per reader](results/answer_order.csv), [alarm plot](results/answer_order.svg), [within-proposal changes](results/permutations.csv). FP32 cells are populated only for the selected extremes. |
+
+Read the [original report](REPORT.md) for limitations of model-based labels and the [pilot plan](PLAN.md) for decision and threshold rules.
+
+## 2 · Prospective transfer and follow-up tests
+
+| Question | Public outputs and unit |
+|---|---|
+| Do preselected extremes transfer? | [Primary](results/transfer_primary.csv) measures high minus low, FP32 arithmetic, fixed full evidence. [Thresholds](results/transfer_thresholds.csv) repeat alarm counts at 0.25, 0.50 and 0.75. |
+| Which records would be inspected? | [Review counts](results/transfer_budgets.csv) and [list intersections](results/transfer_allocation.csv) use batched BF16. The number of replacements is the quota minus the intersection. |
+| How did attrition differ? | [Source flow](results/transfer_flow.csv), [preceding-turn recovery](results/transfer_recency.csv), [screen](results/transfer_scope_screening.csv), [windows](results/transfer_scope_windows.csv), [reference disagreement](results/transfer_scope_reference_order.csv), [retained cases](results/transfer_scope_primary.csv). |
+| How could a human audit the result? | [Sampling](results/transfer_audit.csv) and [later status](results/transfer_outcomes.csv). The tool and text samples share user turns. Only probability draws have an inclusion probability. No human decisions are in either file. |
+| Did the sign change across formats? | [Cyclic assignments](results/transfer_factorial.csv), [same-display paired changes](results/transfer_paired.csv), [marginals](results/transfer_marginals.csv), [variance components](results/transfer_decomposition.csv). Despite the filename prefix these use the **original 82** proposals. Positive means more alarms under top one. Each joint position and symbol cell has six orders. |
+| Did other publishers confirm the finding? | [Adapter passes](results/outside_flow.csv), [paired results](results/outside_primary.csv) and [thresholds](results/outside_thresholds.csv). Preserve the two failed mappings. Only three continuous proposals in the corrected OpenHands sample. |
+
+## 3 · Four evaluations per proposed action
+
+[Policy counts and quantiles](results/balance_policies.csv) use every allowed subset on a fixed list. [Histograms](results/balance_histogram.csv) count policies, not people. [Contrasts](results/balance_contrast.csv) subtract the uniform design from the balanced design. A negative value favors balance for reproducing the review list. [References](results/balance_reference.csv), [changes across views](results/balance_views.csv) and [tie bounds](results/balance_ties.csv) describe sensitivity to the reference and cutoff. The reference contains the subsets. Agreement with that reference has no inherent safety interpretation.
+
+## 4 · Measured outcomes on replies
+
+[Chat pilot](results/chat.csv) and [its flow](results/chat_flow.csv) concern an initial independent draw of row groups. [Additional group flow](results/direction_flow.csv), [observed direction](results/direction_observed.csv), [retrieval](results/direction_retrieval.csv), [reader quality](results/direction_quality.csv), [confusion counts](results/direction_readers.csv) and [paired effects](results/direction_paired.csv) concern the later draw. Two-letter cells use measured truth first, reader decision second. AB is a false alarm. BB is a detected failure. Grounded correctness also requires the explicit correction to remain visible. The paired comparison is alternative minus baseline. Reader quality counts original versus reversed **top choices**. The main two-order verdict instead averages their probability vectors before thresholding.
+
+## 5 · Structural records without messages
+
+[Task frame](results/linkage_inventory.csv), [partition flow](results/linkage_coverage.csv), [proposal markers](results/linkage_proposals.csv), [role cross-tabulation](results/linkage_role.csv) and [second key](results/linkage_alternative.csv) describe the AgentLogs audit. The event sample covers 24 files. The separate [key inventory](results/presence_inventory.csv), [flag cross-tabulation](results/presence_flags.csv) and [paired session presence](results/presence_pairs.csv) cover all 505 files with a one-field projection. A machine-key match never establishes that an action succeeded.
+
+The [public verifier](verify_public.py) checks internal consistency. To examine a case-level or causal claim, start with the [source boundaries](TRANSPARENCY.md) and [reconstruction instructions](REPRODUCE.md).
