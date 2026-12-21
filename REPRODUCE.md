@@ -311,3 +311,26 @@ Run `python -S changes_data.py` to generate the [presentation comparison](https:
 ### Public-copy disclosure step
 
 The original pilot lock is unchanged. Run all private calculations first. Make a separate publication copy of the aggregate tables, then run `python public_counts.py --apply --directory PATH_TO_RELEASE_TABLES` on that copy and rerun without `--apply` to check the result. This handles pre-correction tables. The current public download already includes these suppressions. A blank in a withheld group cannot be imputed as a zero. Never publish the unmasked reconstruction, logs, annotated examples or the local repository. [Details and remaining limits](TRANSPARENCY.md).
+
+### Redacted releases in 32, 32B and 32C
+
+The [checks and source revisions](protocols/32-redacted-exports.md) apply first. Use Python with assertions and a local output directory as above. Two structural passes can run independently of the private pilot. The following commands rebuild them and then compare to the public tables from the same pinned files. To avoid writing into the published copy, start with the two verify-only commands in a clean checkout.
+
+```text
+python -S export_shapes.py --verify-source
+python -S export_links.py --verify-source
+```
+
+For a full reconstruction, `program.py --records` includes `python export_shapes.py --compute` and `python export_links.py --compute`. These generate the strictly local aggregate caches. [The content pass](protocols/32c-export-frame.md) additionally requires every prior coding screen through 25 for duplicate checks, so run it after 25. `program.py --late` includes these commands except the final summary. `program.py --offline` includes the final summary and rechecks the saved screens without network requests.
+
+```text
+python export_frame.py --compute
+python export_panel.py --design
+python export_panel.py q7
+python export_panel.py m7
+python export_panel.py q1
+python export_panel.py phi
+python export_panel.py --analyze
+```
+
+`private/exports_tool.html` is the separate blind review of the two detailed suffixes. No reviewer choices, personal paths or actual interactions are in the public tree. Do not combine suffixes with the uninterrupted-history experiment. The workstation runs in 19, 21, 23, 25 and 32C have separate model caches. Run [the disclosure step](#public-copy-disclosure-step) only on the aggregate release copy after completing every offline reconstruction.

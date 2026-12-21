@@ -97,6 +97,12 @@ def late_workstation():
     step("recovered_panel.py","--design")
     for model in ("q7","m7","q1","phi"):
         step("recovered_panel.py",model)
+    from export_frame import TARGET as EXPORTED
+    if not EXPORTED.exists():
+        step("export_frame.py","--compute")
+    step("export_panel.py","--design")
+    for model in ("q7","m7","q1","phi"):
+        step("export_panel.py",model)
     print("Workstation scoring finished. Run the offline summaries after the separate local larger-reader run.")
 
 
@@ -116,6 +122,8 @@ def records():
     step("flag_composition.py","--compute")
     step("recording.py","--compute")
     step("recording_sensitivity.py","--compute")
+    step("export_shapes.py","--compute")
+    step("export_links.py","--compute")
 
 
 def offline():
@@ -155,6 +163,10 @@ def offline():
     step("recording_sensitivity.py")
     step("recovered.py")
     step("recovered_panel.py","--analyze")
+    step("export_shapes.py")
+    step("export_links.py")
+    step("export_frame.py")
+    step("export_panel.py","--analyze")
     step("outside_panel.py","--build")
     step("outside_panel.py","--analyze")
     step("direction_analysis.py")

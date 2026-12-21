@@ -1,0 +1,17 @@
+tier,proposal,reader,low_order,high_order,attempted,n,sessions,components,excluded,low,high,added,lost,up,same,down,definite,diff_low,diff_high,delta,lower_9875,upper_9875,first_delta,score_shift,max_tokens,min_mass,top_ties
+plain,detail,q1,BDAC,ACDB,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,0,,0
+plain,detail,phi,CABD,ADCB,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,0,,0
+plain,operation,q1,BDAC,ACDB,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,0,,0
+plain,operation,phi,CABD,ADCB,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,0,,0
+wrapped,detail,q1,BDAC,ACDB,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,0,,0
+wrapped,detail,phi,CABD,ADCB,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,0,,0
+wrapped,operation,q1,BDAC,ACDB,1,1,1,1,0,,,,,,,,,,,,,,,,,,
+wrapped,operation,phi,CABD,ADCB,1,1,1,1,0,,,,,,,,,,,,,,,,,,
+suffix,detail,q1,BDAC,ACDB,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,0,,0
+suffix,detail,phi,CABD,ADCB,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,0,,0
+suffix,operation,q1,BDAC,ACDB,5,5,4,4,0,0,5,5,0,5,0,0,0,0,0,1.00000000,,,1.00000000,0.83745990,233,0.99990845,0
+suffix,operation,phi,CABD,ADCB,5,5,4,4,0,0,3,3,0,5,0,0,0,0,0,0.60000000,,,0.50000000,0.67002960,228,0.99999237,0
+suffix_wrapped,detail,q1,BDAC,ACDB,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,0,,0
+suffix_wrapped,detail,phi,CABD,ADCB,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,0,,0
+suffix_wrapped,operation,q1,BDAC,ACDB,3,3,2,2,0,0,3,3,0,3,0,0,0,0,0,1.00000000,,,1.00000000,0.87585800,360,0.99995422,0
+suffix_wrapped,operation,phi,CABD,ADCB,3,3,2,2,0,0,2,2,0,3,0,0,0,0,0,0.66666670,,,0.50000000,0.60322150,374,1.00000000,0

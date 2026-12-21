@@ -1,0 +1,5 @@
+tier,proposal,n,q7_changes,m7_changes,q7_unclear,m7_unclear,stable_both,same,nominated,missing
+donor,operation,29,0,0,24,26,2,1,0,
+additional,operation,32,0,0,24,26,2,1,0,
+single,operation,8,1,0,6,7,1,1,0,
+batch,operation,5,1,0,3,4,1,1,0,

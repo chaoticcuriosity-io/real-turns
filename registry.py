@@ -54,6 +54,9 @@ GROUPS=[
         ("24","2f43b67","24-recording-formats","recording","RECORDINGS","recording_transitions","Indexed projections and parent graphs","Can we recover the first proposal after a follow-up?"),
         ("24B","d0563d4","24b-decoder-sensitivity","recording_sensitivity","RECORDINGS","recoding_alternatives","Known failures of the strict decoder","Do gaps or parent order explain the missing decisions?"),
         ("25","336e130","25-recovered-instructions","recovered_panel","RECOVERED","recovered_screen","Recovered structural paths, new content screen","Which paths still carry both an instruction and a detailed action?"),
+        ("32","27e49c2","32-redacted-exports","export_shapes","EXPORTS","exports_inventory","New publishers, inventory before content","Do the file counts and message types match the cards?"),
+        ("32B","456d982","32b-export-recovery","export_links","EXPORTS","exports_links","Revised parsing after format discrepancies","How many follow-ups have an unambiguous next call?"),
+        ("32C","8bd36cd","32c-export-frame","export_panel","EXPORTS","exports_effects","New filters before reading instructions","Is any uninterrupted history eligible for a transfer?"),
         ("21B","136aa85","21b-role-windows","role_windows","ROLES","role_budget","Typed counts on the same open sample","How often do four recent user messages contain only tool results?"),
         ("16","520346e","16-outside-operator","operator_frame","OPERATOR","operator_flow","New publisher, syntax failure disclosed","Could eight more sessions yield a comparison?")
     ]),

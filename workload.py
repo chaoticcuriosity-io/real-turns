@@ -132,6 +132,14 @@ def collect():
     for m in SMALL:
         files=[PHASE/f"recovered_{t}_{d}_{v}_{m}_single.json" for (t,d),n in cells.items() if n>1 for v in ("full","bm1")]
         add("recovered_orders",m,files,"fp32",layout="single",expected=sum(v*4 for v in cells.values() if v>1))
+    exports=load(PHASE/"export_frame.json")["records"]
+    cells=Counter((r["source"],r["tier"],r["detail"]) for r in exports)
+    for m in ("q7","m7"):
+        add("exports_changes",m,[PHASE/f"exports_{m}_change.json"] if max(cells.values(),default=0)>1 else [])
+    for m in SMALL:
+        files=[PHASE/f"exports_{s}_{t}_{d}_{v}_{m}_single.json" for (s,t,d),n in cells.items()
+               if n>1 for v in ("full","bm1")]
+        add("exports_orders",m,files,"fp32",layout="single",expected=sum(v*4 for v in cells.values() if v>1))
     assert len(set((r["study"],r["model"]) for r in rows))==len(rows)
     return rows
 

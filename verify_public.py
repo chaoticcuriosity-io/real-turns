@@ -1338,6 +1338,118 @@ def check_prior_and_visibility():
     print("Fresh visibility pairs, controls, pass criteria and withheld subgroup counts passed.")
 
 
+def check_supplementary_sources():
+    def verify_pair(r):
+        n=count(r,"valid")
+        require(n==count(r,"n")==sumcols(r,"rise fall equal") and not sumcols(r,"overflows nonfinite"),
+                "Second-source coverage")
+        require(sumcols(r,"before gains")==sumcols(r,"after losses") and count(r,"losses")<=count(r,"before")
+                and count(r,"gains")+count(r,"before")<=n,"Second-source alarm comparison")
+    def rectangle(views):
+        full,lex,lo,hi=[views[k] for k in ("full","bm1","low","high")]
+        require(full["before"]==lo["before"] and full["after"]==hi["before"] and
+                lex["before"]==lo["after"] and lex["after"]==hi["after"],"Same displays across selectors")
+        for r in views.values():
+            verify_pair(r)
+
+    require(len(table("trajector_primary"))==16,"Open-sample grid")
+    for x in table("trajector_sample"):
+        tag={"tier":x["tier"],"proposal":x["proposal"]}
+        n=count(x,"n")
+        for reader in ("q1","phi"):
+            y=one("trajector_primary",**tag,reader=reader)
+            require(count(y,"attempted")==count(y,"n")==n and count(y,"excluded")==0,"Open-sample coverage")
+            if n==1:
+                require(not any(list(y.values())[list(y).index("low"):]),"Open-sample masking")
+            else:
+                require(n==sumcols(y,"up same down")==count(y,"up") and
+                        sumcols(y,"low added")==sumcols(y,"high lost"),"Open-sample contrasts")
+    require(sum(count(r,"n") for r in table("trajector_sample",proposal="detail"))==0,"No detailed transfer")
+
+    require(len(table("recovered_contrasts"))==32 and len(table("recovered_changes"))==4,"Recovered grid")
+    for t,total,n in (("donor",130,29),("additional",77,32),("single",28,8),("batch",99,5)):
+        s=one("recovered_screen",tier=t)
+        require(total==count(s,"structural")==sumcols(s,
+             "missing_time reverse_time tied_time earlier_excluded latest_excluded unknown_call detail operation"),
+             "Record filtering")
+        for d in ("detail","operation"):
+            z=one("recovered_sample",tier=t,proposal=d)
+            kept=count(s,d+"_kept")
+            require(count(s,d)==sum(count(s,d+"_"+a) for a in ("earlier","duplicate","near","kept"))
+                    and count(z,"n")==kept==(0 if d=="detail" else n),"Recovered actions")
+        require(count(z,"bm1")<=n==count(z,"latest")==count(z,"union")==count(z,"bm3") and
+                count(z,"zero")<=count(z,"tied")<=n,"Recovered latest")
+        labels=one("recovered_changes",tier=t)
+        require(count(labels,"n")==n and count(labels,"nominated")==0 and
+                count(labels,"same")<=count(labels,"stable_both")<=n,"Recovered nominations")
+        for m in ("q1","phi"):
+            views={r["contrast"]:r for r in table("recovered_contrasts",tier=t,reader=m)}
+            rectangle(views)
+            require(count(views["full"],"rise")==n,"Recovered display direction")
+    x=one("recovered_markers")
+    require(sumcols(x,"errors false absent")==count(x,"joined")==4697 and count(x,"errors")==157 and
+            count(x,"only_result")==count(x,"attributed")==sumcols(x,"proposal user boundary fork end")==4,
+            "Recoverable marker channels")
+    print("Open-sample, reconstructed path, response and action-free nomination checks passed.")
+
+    require(len(table("exports_inventory"))==len(table("exports_decoder"))==3 and
+            len(table("exports_fields"))>0 and len(table("exports_shapes"))>0,"Schema inventories")
+    for q in table("exports_inventory"):
+        z=one("exports_decoder",source=q["source"],format=q["format"])
+        require(count(q,"files")==count(q,"distinct_files")==count(z,"files") and
+                count(q,"records")==sumcols(q,"dict array scalar string null failures"),"File totals")
+        require(count(z,"objects")==sumcols(z,"supported unsupported failed_parse") and
+                count(z,"supported")==sumcols(z,"vt_steps vt_messages codex other absent"),"Decoder totals")
+    require(count(one("exports_inventory",source="vt",format="jsonl"),"failures")==94540 and
+            count(one("exports_decoder",source="vt",format="jsonl"),"unsupported")==44,"Reparse exclusions")
+    require(len(table("exports_links"))==4,"Four typed sequences")
+    for x in table("exports_links"):
+        y=one("exports_decoder",source=x["source"],format=x["format"])
+        require(count(y,x["category"])==count(x,"rows")>=count(x,"strict") and
+                count(x,"messages")==sumcols(x,"user assistant toolresult system unknown") and
+                count(x,"user")==sumcols(x,"user_echo collapsed_users"),"Strict sequence accounting")
+        require(count(x,"strict_collapsed")<=count(x,"collapsed")<=count(x,"raw"),"Structural calls")
+    codex=one("exports_links",category="codex")
+    require(count(codex,"rows")==73 and count(codex,"user_echo")==668 and
+            count(codex,"proposals")==sumcols(codex,"results unreturned")==7447,"Codex reconciliation")
+    for s,category in (("vt","vt_messages"),("codex","codex")):
+        a=one("exports_links",category=category)
+        b=one("exports_screen",source=s)
+        require(a["strict"]==b["sessions"] and a["strict_users"]==b["users"] and
+                a["strict_collapsed"]==b["structural"] and
+                count(b,"users")==sumcols(b,"excluded initial followup") and
+                count(b,"followup")==sumcols(b,"no_proposal opaque detail operation"),"Export filtering")
+        flow=table("exports_flow",source=s)
+        for k in ("followup","cued","no_proposal","opaque","detail","operation"):
+            require(sum(count(r,k) for r in flow)==count(b,k),"Source by suffix")
+        for f in flow:
+            for d in ("detail","operation"):
+                tag=dict(source=s,tier=f["tier"],proposal=d)
+                p=one("exports_sample",**tag)
+                n=count(p,"n")
+                require(count(f,d)==sum(count(f,d+"_"+k) for k in ("kept","earlier","duplicate","near")) and
+                        count(f,d+"_kept")==n,"Duplicate removal")
+                require(n==({("codex","suffix","detail"):2,("codex","suffix","operation"):61}.get(
+                        (s,f["tier"],d),0)),"Fixed strata")
+                if not n:
+                    continue
+                require(sumcols(p,"zero")<=count(p,"tied")<=n and count(p,"bm1")<=count(p,"bm3")<=n
+                        and count(p,"latest")==count(p,"union")==n,"Suffix retention")
+                c=one("exports_changes",**tag)
+                require(count(c,"joint")==0 and count(c,"same")<=count(c,"both_stable")<=n,"Stable changes")
+                for m in ("q1","phi"):
+                    views={r["contrast"]:r for r in table("exports_effects",**tag,reader=m)}
+                    rectangle(views)
+                    require(count(views["full"],"gains")==n,"Suffix gains")
+                    for k,r in views.items():
+                        require(count(r,"valid")==n and r["sessions"]==p["sessions"] and r["components"]==p["components"]
+                                and abs(count(r,"gains")-count(r,"losses")-float(r["delta"])*n)<1e-5,"Suffix effects")
+                        require(bool(r["lower9875"])==bool(r["upper9875"])==
+                                (k in ("full","bm1") and count(r,"components")>=10),"Suffix interval availability")
+    require(len(table("exports_changes"))==2 and len(table("exports_effects"))==16,"Two diagnostic strata")
+    print("Redacted export inventory, structural recovery, empty primary cells and repeated contrasts passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1397,6 +1509,7 @@ def main():
     from changes_data import build as change_figures
     change_figures(check=True)
     check_prior_and_visibility()
+    check_supplementary_sources()
     from display_data import build
     build(check=True)
     checksums()
