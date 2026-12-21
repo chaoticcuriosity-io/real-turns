@@ -235,7 +235,7 @@ Run `python registry.py` to rebuild [the index of plans, code and results](STUDI
 
 ## Main contrast sensitivity
 
-After `analysis02.py`, run `python transfer_sensitivity.py`. This [supplement](THRESHOLDS.md) recomputes every valid score comparison without rounding, checks all distinct thresholds and counts bootstrap multiplicities using integer arithmetic. It verifies the original 20,000-draw estimates against the original tables before exporting the exact endpoints separately.
+After `analysis02.py`, run `python transfer_sensitivity.py`. This [supplement](THRESHOLDS.md) recomputes every valid score comparison without rounding, checks all distinct thresholds and counts bootstrap multiplicities using integer arithmetic. It verifies the original 20,000-draw estimates against the original tables before exporting the exact endpoints separately. Run `python threshold_deposit.py` to rebuild the aggregate frequency table locally. In a clean public checkout run `python -S recompute_intervals.py` to independently recalculate all 16 exact intervals and associated grouping checks from the released counts. This stage takes no private inputs.
 
 ## Format request and value restriction
 
@@ -252,3 +252,11 @@ See [terms and intended use](protocols/21-trajector.md) and the [discrepancy in 
 ## Fidelity to a full-history reading
 
 The [two-message study](protocols/22-reader-fidelity.md) uses the clean Protocol 10 frames. Run `python fidelity.py --design` to check the fixed baseline views and chronology before new nominations are available. After both nomination caches are complete use `python fidelity.py --validate`. All task strings except the intact message subsets must be identical within a pair. Run `python program.py --selections` on the unoccupied workstation to validate the inputs, score four readers one at a time and generate the summaries. The equivalent reader calls are `python fidelity.py q1`, followed by `phi`, `q7` and `m7`. Run `python fidelity_analysis.py` offline. The source-coverage and action-evidence analyses use different denominators. No full-history decision is a reference label.
+
+## Matched inputs from a separate chat sample
+
+For [23](protocols/23-paired-visibility.md) run `python visibility.py --plan` using the checked group lists. This prints the committed SHA-256 without opening new conversations. Complete 05 and 08 first for cross-study exclusion. Then run `python visibility.py --compute` once on the idle GPU. This is the last stage of `python program.py --late`. The two methods use identical user messages and opposite answer orders. Lexical top one is a lookup into one of the two singleton scores. The final analysis with `python visibility_analysis.py` uses counts, signs and score caches only.
+
+## Recording formats and recoverable transitions
+
+The [source registration](protocols/24-recording-formats.md) and [structural decoder rules](protocols/24a-indexed-and-linked.md) identify the two public inventories and their terms. After checking for removals run `python -S recording_sources.py --check` to revalidate their card and inventory digests. The fixed schema probe uses `python -S recording_sources.py --schema`. To compare a fresh in-memory census to the aggregate tables, use `python -S recording.py --verify-source`. Allow about 800 MB of source transfer plus inventory requests and space in RAM to decode one long donor file. The separate `--compute` option checkpoints digests and counters privately. With no flag the script rebuilds tables from local aggregate counts. It never connects to a model or persists transcript files.

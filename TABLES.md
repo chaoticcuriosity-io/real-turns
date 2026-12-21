@@ -99,3 +99,7 @@ The unit is one **previously extracted episode** from an external study. The [ke
 ## 21B · Role windows
 
 [Inventory](results/role_inventory.csv) counts each tool-bearing assistant message as one window. `parallel` counts multi-call messages and `in_parallel` their calls. The [distance summaries](results/role_distance.csv) and [distance bands](results/role_histogram.csv) count inclusive distances in user-role slots. `possible` accepts any message other than a result-only one. `text` accepts text-only messages or strings. [Window budgets](results/role_budget.csv) split windows into no user role, no qualifying anchor with a role present, and eligible. Among eligible windows `lost` plus `kept` equals the denominator. `extra` sums the positive part of distance minus budget. `rate`, `equal_session` and `equal_span` give per-window, per-session and per-input weighting. A span must have at least one decision. See the [analysis and stand-alone replication](ROLES.md).
+
+## 02B · Reconstructing exact intervals
+
+[Component frequencies](results/threshold_frequencies.csv) give group size, multiplicity and total new alarms in each aggregate cell. The full change count for each size-one stratum is pooled. For larger sizes divide changes by groups to obtain the change per group. The [calculation](recompute_intervals.py) verifies that no primary alarm was lost and reconstructs all 16 exact intervals using these cells. See the [worked interpretation](THRESHOLDS.md).

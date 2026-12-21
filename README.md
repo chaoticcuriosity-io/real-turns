@@ -30,6 +30,8 @@ The role study uses information from [Trajector-SWE-20K (open sample), PublicAI 
 
 ## Quick verification
 
+To recalculate the primary grouping sensitivity from [aggregate counts](results/threshold_frequencies.csv), run `python -S recompute_intervals.py`. It requires no packages, credentials, private data or GPU. [Why the interval changes](THRESHOLDS.md)
+
 Run `python verify_public.py` with Python 3.12 or later for the offline checks on the public release. These verify file integrity and consistency of the reported counts. Reproduction of local inference requires separate data access and model weights. See [the full instructions](REPRODUCE.md).
 
 ## Audit the work

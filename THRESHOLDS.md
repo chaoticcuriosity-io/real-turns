@@ -48,3 +48,15 @@ For each grouping we computed the exact empirical distribution of the paired com
 The exact endpoints and the originally reported endpoints differ by at most 0.56 percentage points under the original grouping. On Excel Phi the lower endpoint moves much more when the grouping assumption changes. The two sources of uncertainty should not be conflated. Exact computation of the empirical resampling law cannot validate its coverage for new projects. Mono Qwen's zero-width interval simply repeats an all-changed sample.
 
 [All dependence checks and confidence limits](results/threshold_grouping.csv) · [Implementation](transfer_sensitivity.py) · [Primary results](results/transfer_primary.csv)
+
+## Recalculate these intervals without the private observations
+
+Run this in the public project root with Python 3.12 or later.
+
+```sh
+python -S recompute_intervals.py
+```
+
+[This independent implementation](recompute_intervals.py) starts from the [published frequency table](results/threshold_frequencies.csv). It calculates the 16 exact intervals, deletion ranges, means, equal-group effects and one-observation bounds before loading any reported endpoint. It uses integer polynomial coefficients to count all ordered draws, then selects quantiles by integer rank. For example, it returns 3/5 to 119/135 for Excel Phi under the original grouping, and 7/16 to 19/21 after merging on both links. This is an implementation check by the same AI assistant, with no third-party validation.
+
+Each row describes at least two proposals. For groups of a given size above one, a row counts how many such groups had a given number of new alarms. The last column is the change total across the row. For size one we pool every group into a single row. Knowing that the low order never adds an alarm missing from the high order lets a reader recover the frequencies from these totals. No action text, per-proposal scores, group labels, contributor identifiers or membership keys are released. The histogram cannot validate the source assignments, membership decisions or model evaluations. The [private-input extraction code](threshold_deposit.py) tests monotonicity before it will prepare these counts.

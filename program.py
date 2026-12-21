@@ -102,6 +102,7 @@ def records():
     step("alternate_link.py","--compute")
     step("observability.py","--compute")
     step("role_windows.py","--compute")
+    step("recording.py","--compute")
 
 
 def offline():
@@ -109,6 +110,7 @@ def offline():
     step("study.py","--offline")
     step("analysis02.py")
     step("transfer_sensitivity.py")
+    step("threshold_deposit.py")
     step("analysis03.py")
     step("constraint_analysis.py")
     step("string_analysis.py")
@@ -126,6 +128,7 @@ def offline():
     step("trajector.py","--check")
     step("trajector_panel.py","--analyze")
     step("role_windows.py")
+    step("recording.py")
     step("outside_panel.py","--build")
     step("outside_panel.py","--analyze")
     step("direction_analysis.py")

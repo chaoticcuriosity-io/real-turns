@@ -721,6 +721,8 @@ def main():
     role_windows()
     from role_data import build as role_chart, DEST as role_asset
     require(role_asset.read_text(encoding="utf-8-sig")==role_chart(),"Regenerate role display from counts")
+    from recompute_intervals import check as check_intervals
+    check_intervals()
     from display_data import build
     build(check=True)
     checksums()
