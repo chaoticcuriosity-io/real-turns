@@ -504,6 +504,41 @@ def operator_frame():
     print("Eight operator sessions, syntax exclusions and empty reader panels checked.")
 
 
+def file_mentions():
+    require(len(table("mentions_inventory"))==6 and len(table("mentions_pairs"))==6
+            and len(table("mentions_coverage"))==108,"File argument audit grid")
+    for project,total in (("pi",82),("mono",29),("excel",135)):
+        for m in ("name","path"):
+            key=dict(project=project,match=m)
+            r=one("mentions_inventory",**key)
+            require(count(r,"total")==sumcols(r,"file invalid other shell")==total,"File eligibility")
+            n=count(r,"file")
+            require(n==sumcols(r,"latest_only older_only both neither")==
+                    sumcols(r,"tool_alone tool_and_user user_alone neither_source"),"Resource sources")
+            require(sumcols(r,"latest_only older_only both")==count(r,"named")==
+                    sumcols(r,"tool_and_user user_alone"),"User mentions")
+            require(count(r,"unique_turn")<=count(r,"named") and
+                    count(r,"collisions")<=count(r,"names")<=count(r,"paths")<=n,"Distinct names")
+            if m=="path":
+                name=one("mentions_inventory",project=project,match="name")
+                require(count(name,"named")>=count(r,"named") and
+                       sumcols(name,"tool_and_user tool_alone")==sumcols(r,"tool_and_user tool_alone"),"Path subset")
+            p=one("mentions_pairs",**key)
+            require(sumcols(p,"both gained lost neither")==count(p,"n")<=count(r,"older_only") and
+                    count(p,"gained")==0,"Two-turn structural identity")
+            for subset,denom in (("all",count(r,"named")),("earlier_only_three",count(p,"n"))):
+                views={z["policy"]:z for z in table("mentions_coverage",subset=subset,**key)}
+                require(len(views)==9 and count(views["full"],"both")==denom,"Selector inventory")
+                for v,z in views.items():
+                    require(count(z,"n")==denom and count(z,"last_hit")<=count(z,"any_hit")<=denom
+                            and count(z,"both")<=min(count(z,"any_hit"),count(z,"has_latest")) and
+                            sumcols(z,"any_hit has_latest")-count(z,"both")<=denom,"Mentions retained")
+                if subset!="all":
+                    require(count(views["bm2"],"any_hit")==sumcols(p,"both lost") and
+                            count(views["latest_older"],"any_hit")==count(p,"both"),"Matched retrieval totals")
+    print("File arguments, role-specific visibility, literal recall and equal-size comparisons checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -531,6 +566,7 @@ def main():
     visibility()
     denials()
     operator_frame()
+    file_mentions()
     from display_data import build
     build(check=True)
     checksums()

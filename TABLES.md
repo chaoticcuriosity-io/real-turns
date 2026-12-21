@@ -78,3 +78,7 @@ The unit is one **previously extracted episode** from an external study. The [ke
 
 * [operator_inventory](results/operator_inventory.csv) separates complete files from a truncated file. Entry totals exclude right-censored material. Broken chains count entries. The user, text and tool fields refer to parsed events, with mutually exclusive exclusion reasons. Broad and actor signals refer to results.
 * [operator_flow](results/operator_flow.csv) accounts for every first proposal after an eligible follow-up, including missing, ambiguous and excluded first events. Histories marked `prefix_` belong only to the damaged file. Each follow-up is assessed separately for tools and text. [operator_pairs](results/operator_pairs.csv) is the empty threshold grid. A zero column with no denominator is undefined as a rate. [Report](OPERATOR.md)
+
+## File arguments
+
+[mentions_inventory](results/mentions_inventory.csv) counts file operations and literal visibility under two definitions. Collisions count names appearing under different recorded arguments. Ambiguous counts the affected observations. Tool history always requires the whole normalized argument. [mentions_coverage](results/mentions_coverage.csv) measures retrieval of any or the last naming turn, the newest user message and both. [mentions_pairs](results/mentions_pairs.csv) compares the two equal-size policies on older-only mentions when at least three messages are available. Gains and losses are relative to BM25 top two. [Report](TARGETS.md)

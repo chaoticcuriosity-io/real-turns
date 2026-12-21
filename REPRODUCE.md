@@ -219,3 +219,7 @@ After scoring all panels, run `python workload.py`. This offline command counts 
 ## List comparisons and blind packets
 
 After both complete 576-display panels, `python review_sets.py` recomputes each eligible ranking, checks the paired counts and writes the [Protocol 17](protocols/17-review-differences.md) tables. Run `node.exe audit.test.cjs --lists` to check template equivalence, initial blinding and inert rendering of every real item. Then `python test_review_sets.py` checks the packet joins and interval arithmetic. All three steps are in the offline runner. No review exports are read during these tests. To test the bounds alone from the earlier direction panel, `python -m unittest test_review_sets.Arithmetic` compares the direct difference of observed failure counts to the bound as each group of exclusive records becomes known, for 96 displays and both readers.
+
+## Literal target visibility
+
+Use `python file_mentions.py --counts` to generate role-specific file mention coverage and paired retrieval counts. It requires only the existing screened coding inputs and never consults the paths as files. After Protocol 10, omit the flag for the additional comparison with model-selected messages. [Protocol 18](protocols/18-file-mentions.md) fixes both match definitions and the source denominators.

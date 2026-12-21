@@ -1,0 +1,7 @@
+project,match,total,other,shell,invalid,file,names,paths,collisions,ambiguous,sessions,groups,named,unique_turn,latest_only,older_only,both,neither,tool_and_user,tool_alone,user_alone,neither_source
+pi,name,82,0,26,0,56,17,27,5,25,18,17,4,4,3,1,0,52,1,43,3,9
+pi,path,82,0,26,0,56,17,27,5,25,18,17,3,3,3,0,0,53,0,44,3,9
+mono,name,29,0,19,0,10,6,6,0,0,5,5,0,0,0,0,0,10,0,6,0,4
+mono,path,29,0,19,0,10,6,6,0,0,5,5,0,0,0,0,0,10,0,6,0,4
+excel,name,135,0,87,0,48,38,39,1,2,29,29,7,7,0,7,0,41,7,15,0,26
+excel,path,135,0,87,0,48,38,39,1,2,29,29,7,7,0,7,0,41,7,15,0,26
