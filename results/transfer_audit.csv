@@ -1,0 +1,9 @@
+project,kind,stratum,frame,n,inclusion_probability,sessions,components,shown,absent,censored,keyword,nominated,screen_disagreement,canonical_tool_alarm
+mono,tool,probability,83,50,0.6024096,26,26,15,22,13,22,1,13,7
+mono,tool,supplement,83,15,,10,10,11,3,1,9,3,7,7
+mono,text,probability,83,50,0.6024096,26,26,7,43,0,22,1,13,7
+mono,text,supplement,83,15,,10,10,1,14,0,9,3,7,7
+excel,tool,probability,330,50,0.1515152,31,30,21,12,17,28,2,14,10
+excel,tool,supplement,330,136,,56,53,86,12,38,96,13,70,68
+excel,text,probability,330,50,0.1515152,31,30,4,46,0,28,2,14,10
+excel,text,supplement,330,136,,56,53,17,119,0,96,13,70,68

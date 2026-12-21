@@ -21,6 +21,7 @@ An open, AI-assisted technical safety research project on monitoring coding agen
 * [Transfer protocol](protocols/02-replication.md) · [Larger-reader protocol](protocols/03-larger-readers.md) · [Review allocation](results/transfer_allocation.csv)
 * [Pilot design](PLAN.md) · [local lock](lock.json) · [supplement](SUPPLEMENT.md) · [option-order analysis](ORDER.md)
 * [Code and reproduction](REPRODUCE.md) · [aggregate tables and figures](results/) · [sources and incident disclosure](RELATED.md)
-* [Human review procedure](REVIEW.md) · [disclosure and data boundaries](TRANSPARENCY.md)
+* [Budget-matched protocol](protocols/04-balanced-review.md) · [Blind transfer review](AUDIT.md) · [Sampling frame](results/transfer_audit.csv)
+* [Pilot human review](REVIEW.md) · [disclosure and data boundaries](TRANSPARENCY.md)
 
 The repository contains no live traces, case annotations, credentials, compiled private viewer or model weights. No recorded action was executed. Please do not post transcript excerpts, personal information or private reviews in issues.

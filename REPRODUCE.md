@@ -69,11 +69,29 @@ After the locked study, run the following from the same root. The compute step u
 .\.venv\Scripts\python.exe run_phase2.py --compute
 .\.venv\Scripts\python.exe analysis02.py
 .\.venv\Scripts\python.exe larger.py
+.\.venv\Scripts\python.exe analysis03.py
+.\.venv\Scripts\python.exe transfer_audit.py
+node.exe audit.test.cjs
 ```
 
 The published [transfer protocol](protocols/02-replication.md) fixed the two new source heads, censoring rules, paired primary contrast, session/task resampling, review allocation and response-format checks. transfer.py verifies new sources and reconstructs them. transfer_score.py runs the single-case primary test and batched ranking checks. factorial.py crosses meaning order and label rotation on the original observations. The initial run started both 7B pilot jobs and the downloads separately before resuming the pipeline with `--after-pilot`. The one-command equivalent includes these stages. `analysis02.py --initial` rebuilds transfer counts, threshold and allocation tables independently of the order sweep. See [the replication report](REPLICATION.md).
 
 The [larger-reader amendment](protocols/03-larger-readers.md) uses the above Qwen 32B and [Llama 3.1 70B](https://ollama.com/library/llama3.1:70b) with Q4_K_M digest `711a9e8463afd8edd580debd3b5c521521ebe55ba95bb80d576f4149969e07c6`. Both run through the configured Spark connection with a maximum of 12 generated tokens and 4,096 context tokens. A new request is made for each observation and condition. The fixed structured response vocabulary distinguishes this experiment from scoring four next tokens.
+
+The [transfer audit](AUDIT.md) explains the private review packets and how the random screen differs from enriched cases. No human labels are needed to build these files.
+
+For [Protocol 04](protocols/04-balanced-review.md), run the following after the pilot and transfer panels are complete. The selection comparison is an exact local computation over finite subsets of four formats. For the two further public sources, read the mapping and [adapter correction](protocols/04-adapter-note.md) before rerunning. These data do not enter the primary format comparison.
+
+```powershell
+.\.venv\Scripts\python.exe balance_score.py q1
+.\.venv\Scripts\python.exe balance_score.py phi
+.\.venv\Scripts\python.exe balance.py
+.\.venv\Scripts\python.exe outside.py --fetch
+.\.venv\Scripts\python.exe outside_panel.py --build
+.\.venv\Scripts\python.exe outside_panel.py q1
+.\.venv\Scripts\python.exe outside_panel.py phi
+.\.venv\Scripts\python.exe outside_panel.py --analyze
+```
 
 ## Data boundaries
 

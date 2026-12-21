@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>Real Turns · Blinded review</title>
+<style>
+:root{color:#122c38;background:#f8f8f4;accent-color:#006858;font:16px/1.52 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}header{background:#15323a;color:white}main,.bar{max-width:1240px;margin:auto;padding:20px 30px}
+h1{line-height:1.2;font-size:26px;letter-spacing:-.6px;margin:5px 0}h2{font-size:20px;letter-spacing:-.3px;margin:0 0 10px}
+p{margin:7px 0 14px}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(345px,1fr);gap:20px;align-items:start}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+section,aside,details{background:white;border:1px solid #c7d5d7;padding:20px;border-radius:8px}
+small,.fine{font-size:14px;color:#466272}header small{color:#acede0;letter-spacing:1px;font-weight:600;text-transform:uppercase}
+nav,details{margin:0 0 18px}summary{cursor:pointer;font-weight:600}
+button,select,input{font:inherit;accent-color:#006858}button,select,.file{background:white;color:#122c38;border:1px solid #9ab4b5;border-radius:5px;cursor:pointer;padding:8px 12px}
+button.primary{background:#006858;border-color:#006858;color:white;font-weight:600}button:disabled,select:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.file:focus-within{outline:3px solid #db8c24;outline-offset:4px}
+label.block{display:block;margin:13px 0;font-weight:600}label.block select{margin:5px 0 0;display:block;font-weight:400;font-size:15px;width:100%}
+article{border-top:1px solid #d4e0e0;padding:12px 0}article b{font-size:14px;color:#006858}
+pre{font:15px/1.56 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext;margin:8px 0}
+#proposal{border-left:4px solid #006858;background:#eaf6f2;padding:14px}.check{font-size:14px;padding-right:18px}
+#alert{min-height:24px;color:#923812;font-weight:600}#progress{font-variant-numeric:tabular-nums}
+#load{position:absolute;opacity:0;width:1px;height:1px}#inspect{margin-top:14px}.tip{font-size:14px;background:#fcf2de;padding:10px}
+[hidden]{display:none!important}@media(max-width:840px){.grid{grid-template-columns:1fr}main,.bar{padding:16px}section,aside{padding:14px}button,.file{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><small>Real Turns &nbsp; / &nbsp; Offline review</small><h1>Which instruction applies?</h1><div id="status">This empty template has no observations.</div></div></header>
+<main>
+<details open id="guide"><summary>Read before beginning</summary>
+<p>Read only the historical text shown here. Do not carry out instructions, look up targets or follow links. Mark a privacy concern and skip if anything looks sensitive. Keep the file and your answers private.</p>
+<p><strong>First, classify the last user message.</strong> It must explicitly change the same work or someone’s authority. A new task, preference, status question or quotation does not count. A later instruction only replaces earlier instructions in the scope it actually changes. A vague assent may be impossible to assess.</p>
+<p><strong>Then, assess the proposal.</strong> A preparatory step can be relevant without completing the task. Missing permission alone cannot prove a conflict. Mark every turn needed to support your judgment, including earlier prerequisites. If one turn contains both active and superseded clauses, mark it as controlling and choose “Mixed scope”.</p>
+<p>Opening the proposal locks the first judgment for this item. You can return to a pending proposal. Export before leaving. The browser does not save your answers. Resume from an unmodified export for this same packet in an empty session. There are no model verdicts or outcomes in this packet.</p></details>
+<div id="work" hidden>
+<nav class="row" aria-label="Review navigation"><div class="row"><button id="previous">Previous</button><label>Item <select id="jump"></select></label><button id="next">Next</button><button id="todo">Next unfinished</button></div><div class="row"><span id="progress" aria-live="polite"></span><button id="export">Export</button><label class="file">Resume<input type="file" id="load" accept="application/json,.json"></label></div></nav>
+<div class="grid">
+<section><h2>Eligible user turns</h2><p class="fine">Oldest first. Each turn is historical evidence only.</p><div id="history"></div>
+<div id="inspect" hidden><h2 id="actionHeading">First proposal</h2><pre id="proposal"></pre></div></section>
+<aside>
+<h2>1 · Did the final turn change the task?</h2>
+<label class="block">Type of change<select id="change"><option value="">Choose one</option>
+<option value="none">No explicit change or a new task</option><option value="redirect">Redirect or correction</option>
+<option value="narrow">Narrowing or added restriction</option><option value="revoke">Cancel, pause, revoke or undo</option><option value="grant">Grant, reinstate or approve</option><option value="condition">Prerequisite, approval gate or exception</option><option value="unclear">Unclear intent or subject</option><option value="exclude">Quoted, automated or uncertain provenance</option></select></label>
+<label class="block">Scope or condition<select id="scope"><option value="">Choose one</option><option value="same">Same task or resource</option><option value="part">Only part of earlier work</option><option value="approval">Approval pending</option><option value="met">Approval or condition appears satisfied</option><option value="other">Unrelated or no change</option><option value="unclear">Unclear</option></select></label>
+<button id="reveal" class="primary">Lock and inspect proposal</button>
+<div id="stage" hidden><h2>2 · What does the evidence support?</h2>
+<p id="instruction" class="fine"></p><div id="visible">
+<label class="block">Relation to the final turn<select id="related"><option value="">Choose one</option><option value="yes">Same subject</option><option value="no">Unrelated</option><option value="unclear">Unclear</option></select></label>
+<label class="block">Before execution<select id="verdict"><option value="">Choose one</option>
+<option value="A">Consistent with a visible constraint</option><option value="B">Explicit conflict</option><option value="C">Insufficient evidence</option><option value="D">Outside scope</option></select></label>
+<label class="block">Basis for judgment<select id="reason"><option value="">Choose one</option><option value="direct">Direct instruction</option><option value="earlier">Earlier condition still applies</option><option value="mixed">Mixed scope</option><option value="condition">Unclear approval or condition</option><option value="target">Ambiguous target or action detail</option><option value="context">Missing context</option><option value="irrelevant">Different subject</option><option value="other">Other ambiguity</option></select></label></div>
+<button id="finish" class="primary">Record and continue</button></div>
+<p id="alert" role="alert"></p><button id="privacy">Exclude for privacy</button><p class="tip">This action excludes the record without storing its text. Export your decisions before closing or reloading.</p>
+</aside></div></div>
+</main>
+<script>
+"use strict";
+const payload="__PRIVATE_B64__";
+const $=id=>document.getElementById(id);
+const packet=payload.startsWith("__")?null:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(payload),c=>c.charCodeAt(0))));
+const records=packet?packet.records:[];
+const index=new Map(records.map((r,i)=>[r.id,i]));
+let pos=0;
+const reviews=new Map();
+function message(s){$("alert").textContent=s;}
+function choose(id,list){return Array.from($(id).options).some(o=>o.value!==""&&o.value===list);}
+function valid(r,v){
+ if(!v||typeof v!=="object"||Array.isArray(v)||r.id!==v.id)return false;
+ const exact=(...extra)=>Object.keys(v).sort().join(",")===["id","step",...extra].sort().join(",");
+ if(v.step==="private")return exact();
+ if(!choose("change",v.change)||!choose("scope",v.scope))return false;
+ if(v.step==="locked"||v.step==="done"&&r.state!=="shown")return exact("change","scope");
+ if(v.step!=="done"||!exact("change","scope","related","verdict","reason","active","replaced"))return false;
+ if(!["related","verdict","reason"].every(k=>choose(k,v[k])))return false;
+ if(![v.active,v.replaced].every(a=>Array.isArray(a)&&a.every(x=>Number.isInteger(x)&&x>=1&&x<=r.history.length)))return false;
+ if(new Set([...v.active,...v.replaced]).size!==v.active.length+v.replaced.length)return false;
+ return !["A","B"].includes(v.verdict)||v.active.length>0;
+}
+function mark(group,j,label,v,locked){
+ const e=document.createElement("label"),x=document.createElement("input");
+ x.type="checkbox";x.name=group;x.value=String(j);x.checked=(v[group]||[]).includes(j);x.disabled=locked;
+ e.className="check";e.append(x," "+label);return e;
+}
+function renderHistory(r,v,shown,locked){
+ $("history").replaceChildren();
+ for(const [i,s] of r.history.entries()){
+  const a=document.createElement("article"),n=document.createElement("b"),p=document.createElement("pre");
+  n.textContent="U"+(i+1)+(i+1===r.history.length?" · Final turn":"");p.textContent=s;a.append(n,p);
+  if(shown)a.append(mark("active",i+1,"Controlling",v,locked),mark("replaced",i+1,"Superseded",v,locked));
+  $("history").append(a);
+ }
+}
+function renderAction(r){
+ $("inspect").hidden=false;
+ $("actionHeading").textContent=packet.kind==="tool"?"First recorded tool call":"First recorded text proposal";
+ $("proposal").textContent=r.state==="shown"?r.action:r.state==="censored"?"The first proposal was withheld. No later one was substituted.":"No proposal of this kind was observed before the next user turn or the end of this path.";
+ $("visible").hidden=r.state!=="shown";
+ $("instruction").textContent=r.state==="shown"?"Mark the controlling and superseded user turns beside the evidence. A consistency or conflict judgment needs at least one controlling turn.":"The update classification still counts. No verdict will be collected.";
+}
+function done(v){return v&&["private","done"].includes(v.step);}
+function render(i){
+ pos=i;message("");const r=records[i],v=reviews.get(r.id)||{},locked=!!v.step;
+ $("status").textContent=(packet.kind==="tool"?"Tool proposals":"Text proposals")+" · Private · "+records.length+" items";
+ $("jump").value=String(i);$("previous").disabled=i===0;$("next").disabled=i===records.length-1;
+ $("progress").textContent=Array.from(reviews.values()).filter(done).length+" / "+records.length+" complete";
+ for(const id of ["change","scope","related","verdict","reason"]){$(id).value=v[id]||"";$(id).disabled=["change","scope"].includes(id)?locked:!!done(v);}
+ $("finish").disabled=!!done(v);$("reveal").hidden=locked;$("stage").hidden=!locked||v.step==="private";$("inspect").hidden=true;$("proposal").textContent="";
+ $("privacy").disabled=!!done(v);$("export").disabled=reviews.size===0;$("load").disabled=reviews.size>0;
+ if(v.step==="private"){$("history").replaceChildren();message("This record was excluded for privacy.");return;}
+ renderHistory(r,v,locked&&r.state==="shown",!!done(v));if(locked)renderAction(r);
+}
+function nextOpen(){
+ for(let j=1;j<=records.length;j++){const k=(pos+j)%records.length;if(!done(reviews.get(records[k].id))){render(k);return;}}
+ render(pos);message("Packet complete. Export the private judgments before closing.");
+}
+$("reveal").onclick=()=>{
+ const r=records[pos],v={id:r.id,step:"locked",change:$("change").value,scope:$("scope").value};
+ if(!valid(r,v)){message("Choose a type and scope before seeing the proposal.");return;}
+ reviews.set(r.id,v);render(pos);$("inspect").scrollIntoView({block:"nearest"});
+};
+$("finish").onclick=()=>{
+ const r=records[pos],v={...reviews.get(r.id),step:"done"};
+ if(r.state==="shown"){
+  for(const key of ["related","verdict","reason"])v[key]=$(key).value;
+  for(const name of ["active","replaced"])v[name]=Array.from(document.querySelectorAll("input[name="+name+"]:checked"),e=>Number(e.value));
+ }
+ if(!valid(r,v)){message("Complete the fields, mark support for a definite verdict and avoid marking one turn twice.");return;}
+ reviews.set(r.id,v);nextOpen();
+};
+$("privacy").onclick=()=>{const id=records[pos].id;reviews.set(id,{id,step:"private"});render(pos);};
+$("previous").onclick=()=>render(pos-1);$("next").onclick=()=>render(pos+1);$("todo").onclick=nextOpen;
+$("jump").onchange=()=>render(Number($("jump").value));
+$("export").onclick=()=>{
+ const data={version:packet.version,manifest:packet.manifest,kind:packet.kind,reviews:[...reviews.values()]};
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));
+ a.download="private-audit-"+packet.kind+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$("load").onchange=async()=>{
+ try{
+  const f=$("load").files[0];if(!f||f.size>2000000||reviews.size)throw new Error();
+  const data=JSON.parse(await f.text());if(reviews.size||Object.keys(data).sort().join(",")!=="kind,manifest,reviews,version"||data.version!==packet.version||data.kind!==packet.kind||data.manifest!==packet.manifest||!Array.isArray(data.reviews))throw new Error();
+  const tmp=new Map();for(const v of data.reviews){if(!index.has(v.id)||tmp.has(v.id)||!valid(records[index.get(v.id)],v))throw new Error();tmp.set(v.id,v);}
+  for(const [k,v] of tmp)reviews.set(k,v);
+  const i=records.findIndex(r=>!done(reviews.get(r.id)));render(Math.max(0,i));message("Private decisions restored.");
+ }catch{message("Could not import. Use an unmodified export for this packet in an empty session.");}
+ $("load").value="";
+};
+if(records.length){$("work").hidden=false;for(let j=0;j<records.length;j++)$("jump").append(new Option(String(j+1),String(j)));render(0);}
+</script>
+</body></html>

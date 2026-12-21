@@ -8,6 +8,8 @@
 !/results/*.svg
 !/results/*.md
 !/review.html
+!/audit.html
+!/audit.test.cjs
 /private/
 /.venv/
 *.log
