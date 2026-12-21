@@ -1857,6 +1857,23 @@ def check_evidence_targets():
     print("Content limits, nomination sensitivity and file-name comparisons passed.")
 
 
+def check_completed_mass():
+    data=table("completed_mass")
+    require(len(data)==36,"All BF16 mass cells")
+    for p,cases in (("pilot",82),("mono",29),("excel",135)):
+        for rd in ("q1","phi"):
+            for view in ("full","bm1"):
+                for family,d in (("original",24),("rotated",72),("other",480)):
+                    r=one("completed_mass",project=p,reader=rd,view=view,family=family)
+                    require(int(r["n"])==d*cases==sumcols(r,"missing lead unknown"),"Every display counted once")
+                    require(int(r["lead"])==sumcols(r,"unique ties"),"Leading letters by uniqueness")
+                    require(int(r["unconfirmed_alarm"])<=int(r["alarm"])<=int(r["n"]),"Classified alarm mass")
+    for rd,expect in (("q1",(283392,270489,12903,110095)),("phi",(283392,264715,18677,32121))):
+        require(tuple(sum(int(r[k]) for r in data if r["reader"]==rd) for k in
+                      ("lead","unique","ties","alarm"))==expect,"Match first-token table")
+    print("Both readers have a leading letter on every saved BF16 presentation.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1925,6 +1942,7 @@ def main():
     check_review_subsets()
     check_governing()
     check_evidence_targets()
+    check_completed_mass()
     from display_data import build
     build(check=True)
     checksums()

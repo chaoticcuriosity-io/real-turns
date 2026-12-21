@@ -357,3 +357,9 @@ After the structural checks, `python shape_controls.py` reconstructs [35B](proto
 ## Audit of the two-message disagreement cases
 
 After the pilot, `transfer_audit.py` and `review_sets.py`, use [the private build and check instructions](COVERAGE_AUDIT.md). The offline runner invokes `python evidence_audit.py --build` and `node audit.test.cjs --evidence` but never opens reviewer exports. The private judgment summary requires an actual review. [Current suppression rules](release_cells.py) produce a local original and a reduced result table in the citation, budget, target, fidelity and string-response analyses. Use the additional [release check](public_counts.py) on a separate export copy of the older results.
+
+## First-token scores and completed answers
+
+Run `python completed_analysis.py --bounds` to verify the leading-letter condition from the existing BF16 score caches after the complete display study. It requires no new inference. [Protocol 37](protocols/37-completed-verdict.md) also uses fresh FP32 single-example scoring after the two-message run. On the workstation use `python program.py --completed`. This checks the prompt design, runs `completed.py q1` and `completed.py phi` in sequence and calls `completed_analysis.py`. It checks weight-file digests before inference, stores category codes and scores locally and resumes verified requests. The command follows the generation configuration’s terminal token IDs and uses raw full-vocabulary argmax without logits processors. The two analysis commands are included in `program.py --offline`.
+
+In the compute ledger, the completed-judgment rows count each initial prompt length once and include each predicted token, including the termination token. The verification forward passes recompute the whole prefix at each step. The separate response table accounts for these processed input lengths. The count cannot be equated with generated tokens from systems using cached context.
