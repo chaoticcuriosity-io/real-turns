@@ -52,3 +52,28 @@ The 567 irregular sessions are separate. Keeping errors preserved both anchors o
 After checking the [source terms](protocols/21-trajector.md) and removal status, use `python -S feedback_slots.py --verify-source` in a public checkout. It reads four verified files in memory, checks every selection forward and backward and compares 38 public rows. It needs network access to the source and Python 3.12, with no private files, model, API key or package install.
 
 [Eligibility and events](results/feedback_intake.csv) · [Two-by-two counts](results/feedback_joint.csv) · [Gains, losses and uncertainty](results/feedback_paired.csv) · [Full use of slots](results/feedback_cost.csv)
+
+## How long should an error keep priority?
+
+[This follow-up](protocols/26b-error-expiry.md) is **post hoc**. We had already seen the counts above. We allowed an error to take priority for a fixed number of tool-bearing assistant messages from the time the result arrived. The next such message has age one. A new error resets the age. Outside the priority period, the recency fallback keeps the latest text and most recent remaining message. The text fallback prefers two text messages if available. Both use at most two slots.
+
+**First-opportunity retention is guaranteed to match the unbounded rule.** At the first proposal following a marked result, at least one error has arrived since the previous proposal. The most recent error may even be a different one. The rule with any positive horizon and the unbounded one therefore agree on which error has priority. The observed 39/39 survives every horizon by construction.
+
+For a different endpoint, consider later tool proposals after a result-only marker and a preceding text. Stop when a user-role message that is not purely results arrives. A newer marker replaces the earlier one. There are 23 first proposals in these spans and 232 later ones in just nine sessions. The other 16 of the original 39 pairs had a new text between marker and proposal.
+
+| Priority, in proposal messages | Flagged displays outside first opportunities | Both texts, recency fallback | Both texts, text fallback | Later marker and text retained |
+|---:|---:|---:|---:|---:|
+| 1 | 1,417 | 807 | 31,013 | 0/232 |
+| 2 | 2,675 | 785 | 30,075 | 20/232 |
+| 4 | 4,727 | 741 | 28,506 | 52/232 |
+| 8 | 7,765 | 678 | 26,076 | 88/232 |
+| 16 | 11,821 | 610 | 22,634 | 115/232 |
+| No expiry | 20,435 | 501 | 14,649 | 138/232 |
+
+The flagged-display denominator is 45,679. Both-text columns use 32,127 proposal points with two prior text-only messages. The first and last outcomes in the table were the same under both fallbacks. The unbounded text fallback differs from the original policy where no error is eligible.
+
+**One proposal instead of indefinite priority removed 19,018 flagged displays across 420 sessions.** It also lost all 138 later pairs retained by the original policy. The apparent best choice reverses depending on how long we assume evidence might matter. Nothing in these recordings tells us whether a particular restriction expired. These are finite counts with no claim of independent later proposals or observed reviewer effort.
+
+With the one-proposal limit, preferring two text messages retained 31,013 text pairs but only 13,502 latest tool results. The recency fallback retained 807 text pairs and 43,541 latest results. Both show the latest available text at all 45,235 eligible points. Optimizing the visibility of one evidence type can displace a different one.
+
+[Expiry costs](results/expiry_cost.csv) · [Later opportunities by age](results/expiry_later.csv) · [Calculation](error_expiry.py). Run `python -S error_expiry.py --verify-source` to check the original 38 rows and the 192 additional rows in one read of the source files.

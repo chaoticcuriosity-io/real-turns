@@ -113,3 +113,7 @@ The unit is one **previously extracted episode** from an external study. The [ke
 ## 26 · Feedback carried by an error
 
 [Flow](results/feedback_intake.csv) counts results, marked messages and the next eligible proposal separately. `before_text` and `after_text` refer to the position of the marked result relative to the latest text. [Joint outcomes](results/feedback_joint.csv) count retained messages on the same action, with [paired gains and losses](results/feedback_paired.csv) of error priority relative to each baseline. [Cost](results/feedback_cost.csv) refers to exposure, not money or time. `available` sums prior user-role slots over decisions. `distinct_available` and `distinct_selected` count different positions within sessions. `no_target` excludes all first proposals following a marked message, even if they lack a text anchor. See [the interpretation](FEEDBACK.md).
+
+## 26B · Error priority
+
+[Expiry costs](results/expiry_cost.csv) use the same 45,811 alternating and 20,675 other windows. `outside` counts windows showing a flag away from first marker opportunities, `priority` counts when the rule could explicitly prioritize the last flag and text. The two-text comparison is against the original unbounded error selector. [Later visibility](results/expiry_later.csv) counts each later proposal while only result messages have followed a marker. `later` is the union of disjoint age bands after the first. A session can appear in several bands. See [the comparison](FEEDBACK.md).

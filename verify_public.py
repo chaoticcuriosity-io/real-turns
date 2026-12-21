@@ -791,6 +791,38 @@ def feedback():
     print("Refusal signals, first decisions, two-slot selections and displacement checked.")
 
 
+def expiry():
+    require(len(table("expiry_cost"))==24 and len(table("expiry_later"))==168,"Expiry comparison frame")
+    for frame in ("alternating","excluded"):
+        control=one("feedback_cost",frame=frame,policy="error")
+        for fb in ("recency","text"):
+            prev=None
+            for h in ("1","2","4","8","16","all"):
+                key=dict(frame=frame,fallback=fb,horizon=h)
+                z=one("expiry_cost",**key)
+                require(count(z,"n")==count(control,"n") and count(z,"last_text")==count(control,"latest_text")
+                        and count(z,"text_available")==count(z,"last_text"),"Expiry denominator")
+                require(count(z,"errors")==count(control,"any_error")-count(z,"lost_error")+count(z,"gained_error")
+                        and count(z,"outside")==count(control,"flagged_no_target")-count(z,"lost_outside")
+                        and count(z,"lost_error")==count(z,"lost_outside"),"Expiry exposure")
+                require(count(z,"both_text")==count(control,"two_text")+count(z,"gained_pair")-count(z,"lost_pair")
+                        and count(z,"both_text")<=count(z,"two_available"),"Expiry pair preservation")
+                for sample,col in (("primary","both_primary"),("mixed_included","both_inclusive")):
+                    cell=one("feedback_joint",frame=frame,sample=sample,policy="error")
+                    require(count(z,sample)==count(cell,"n") and count(z,col)==count(cell,"both"),"First-decision identity")
+                parts=table("expiry_later",**key)
+                total=one("expiry_later",age="later",**key)
+                require(len(parts)==7 and all(count(r,"both")==sumcols(r,"unbounded gains")-count(r,"losses") for r in parts),
+                        "Later-decision pairs")
+                for k in ("n","both","unbounded","gains","losses"):
+                    require(sum(count(r,k) for r in parts if r["age"] not in ("one","later"))==count(total,k),"Age partition")
+                if prev:
+                    require(count(prev,"priority")<=count(z,"priority") and count(prev,"errors")<=count(z,"errors"),
+                            "Nested eligibility with longer priority")
+                prev=z
+    print("Priority horizons, first-proposal identity and later evidence loss checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -830,6 +862,7 @@ def main():
     check_intervals()
     recording_counts()
     feedback()
+    expiry()
     from display_data import build
     build(check=True)
     checksums()
