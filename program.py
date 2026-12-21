@@ -98,6 +98,7 @@ def records():
     step("key_coverage.py","--compute")
     step("alternate_link.py","--compute")
     step("observability.py","--compute")
+    step("role_windows.py","--compute")
 
 
 def offline():
@@ -120,6 +121,7 @@ def offline():
     step("operator_frame.py","--analyze")
     step("trajector.py","--check")
     step("trajector_panel.py","--analyze")
+    step("role_windows.py")
     step("outside_panel.py","--build")
     step("outside_panel.py","--analyze")
     step("direction_analysis.py")

@@ -20,10 +20,13 @@ An open, AI-assisted technical safety research project on monitoring coding agen
 | 164 proposals, two larger readers | In the same canonical full-history word condition, Qwen 32B chose insufficient evidence on 164/164, Llama 70B on 0/164. | [Paired generated choices](LARGER_READERS.md). The tested readers used a fixed JSON response vocabulary. |
 | Same 164 proposals, same word prompt | Removing JSON enforcement changed Qwen 32B’s insufficient answers from 164 to 55. Llama stayed at zero. | [All 2,624 calls parsed, including repeats](CONSTRAINT.md). No claim of better decisions. |
 | 162 new chat corrections | With both turns Qwen 1.5B got 159 right by always predicting compliance. It missed all 3 failures. With top one, 130 of 158 correct answers lacked the correction. | [Word-count direction only](CHAT.md). No external action. |
+| 45,811 proposal points in 1,433 alternating sessions | At 27,342 points (59.7%) the last four user-role messages contained only tool results. Equal session weighting gives 35.4%. | [Measure this from public files with Python alone](ROLES.md). Message layout only. |
 | 635,886 separate public session records | 11,217 with a positive log indicator had zero event rows. A 24-file audit found no overlap between strict proposal and user-role markers. | [AgentLogs structural audit](LINKAGE.md) only. No message text or authority judgment. |
 | 16,118 externally coded episodes | In scope-related subsets, resolution was visible on 321/5,056 SpecStory and 106/2,248 SWE-chat episodes. | [Reanalysis of published labels](OBSERVABILITY.md). No link to the original tool proposals. |
 | 56 linked tool errors with denial language | One matched an explicit human-attribution pattern. Seven matched access diagnostics. | [Recorded signals](DENIALS.md). No authority inferred. |
 | 30 pilot WildChat corrections | 28 replies changed length in the requested direction | Text-only, separate study. |
+
+The role study uses information from [Trajector-SWE-20K (open sample), PublicAI Foundation](https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample), available under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). The [source notes](RELATED.md) document all other data and terms.
 
 ## Quick verification
 

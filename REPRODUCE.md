@@ -243,3 +243,7 @@ After `analysis02.py`, run `python transfer_sensitivity.py`. This [supplement](T
 ## Trajector open sample
 
 See [terms and intended use](protocols/21-trajector.md) and the [discrepancy in the source totals](protocols/21a-source-totals.md). Recheck upstream status before use. Run `python trajector.py --metadata` to verify the public sample and notices, then `python trajector.py --intake`, `python trajector.py --check` and `python trajector_panel.py --screen`. This uses the earlier coding frames to check overlap. Run `python trajector_panel.py q1`, repeat with `phi`, then `python trajector_panel.py --analyze`. No full-action transfer is available. One cell contains a single operation. Its reader responses are suppressed in the aggregate export to avoid disclosing a one-record annotation. The script includes checks on projection, adjacency, recall and judgment inputs. No gated data are needed. The scoring stage is included in the late workstation sequence.
+
+## A source-level result with the Python standard library
+
+[Protocol 21B](protocols/21b-role-windows.md) can be checked independently with `python -S role_windows.py --verify-source` after reviewing [the source conditions](protocols/21-trajector.md). The [role analysis](ROLES.md) gives the data volume and operations. A separate `python role_windows.py --compute` caches the anonymous pooled counters for use by the full offline analysis. Without flags it rebuilds the four aggregate CSVs. This scan is part of `program.py --records`.

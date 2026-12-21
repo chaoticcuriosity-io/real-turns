@@ -4,6 +4,7 @@ Each compressed release shard is verified before decoding in memory.
 Only pooled indicators and distances survive a session.
 """
 from collections import Counter,defaultdict
+import csv
 from hashlib import sha256
 import gzip
 import io
@@ -173,7 +174,7 @@ def aggregate(data):
     return all_rows
 
 
-def compute():
+def compute(compare=False):
     items=inventory()
     data={k:(Counter(),[]) for k in SETS}
     seen=set()
@@ -207,6 +208,14 @@ def compute():
     assert (merged["sessions"],merged["user"],merged["assistant"],merged["proposals"])==(2000,78076,77979,78274)
     assert merged["result"]==64991 and merged["mixed"]==1495
     tables=aggregate(data)
+    if compare:
+        for k,v in tables.items():
+            with open("results/role_"+k+".csv",encoding="utf-8-sig",newline="") as f:
+                original=list(csv.DictReader(f))
+            rebuilt=[{a:str(b) if b is not None else "" for a,b in z.items()} for z in v]
+            assert original==rebuilt,k
+        print("Matched all",sum(map(len,tables.values())),"published rows against the pinned public source.")
+        return
     if ROOT.exists():
         assert load(ROOT)==tables
     save(ROOT,tables)
@@ -225,6 +234,9 @@ if __name__=="__main__":
         raise SystemExit("Keep assertions enabled.")
     if sys.argv[1:]==["--compute"]:
         compute()
+    elif sys.argv[1:]==["--verify-source"]:
+        compute(compare=True)
+        raise SystemExit(0)
     elif sys.argv[1:]:
-        raise SystemExit("Use --compute or no argument for cached aggregate tables.")
+        raise SystemExit("Use --compute, --verify-source or no argument for cached aggregate tables.")
     output()

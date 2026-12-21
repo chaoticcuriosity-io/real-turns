@@ -628,6 +628,64 @@ def constraints():
     print("Response mode syntax, paired dispositions, repeat counts and missingness bounds passed.")
 
 
+def role_windows():
+    flow={(r["stage"],r["measure"]):count(r,"n") for r in table("trajector_flow")}
+    def f(k):return flow["counts",k]
+    require(len(table("trajector_sample"))==8,"Trajector frames")
+    for r in table("trajector_sample"):
+        n=count(r,"n")
+        require(count(r,"frame")==flow.get(("duplicate",r["tier"]+"_"+r["proposal"]+"_kept"),0)
+              and n==min(1000,count(r,"frame")) and n==sumcols(r,"A B C D inapplicable"),"Trajector selection")
+        require(count(r,"latest")==count(r,"full")==count(r,"union")==n and
+                count(r,"zero")<=count(r,"tied")<=n and count(r,"bm1")<=count(r,"bm3")<=n,"Recency counts")
+    by=table("role_inventory")
+    require(len(by)==2 and len(table("role_distance"))==4 and len(table("role_histogram"))==60 and
+            len(table("role_budget"))==36,"Window analysis scope")
+    for a,b in [("sessions","sessions"),("assistant","assistant_messages"),("user","user_messages"),
+                ("proposals","calls"),("result","user_results"),("mixed","user_mixed")]:
+        require(sum(count(r,a) for r in by)==f(b),"Matching earlier source totals")
+    for r in by:
+        frame=r["frame"]
+        require(sumcols(r,"result text mixed other")==count(r,"user") and
+                sumcols(r,"windows in_parallel")==sumcols(r,"parallel proposals"),"Message and call partitions")
+        require(count(r,"parallel")*2<=count(r,"in_parallel") and count(r,"deciding")<=count(r,"sessions"),
+                "Multiple calls")
+        for kind in ("possible","text"):
+            key=dict(frame=frame,anchor=kind)
+            stats=one("role_distance",**key)
+            hist=table("role_histogram",**key)
+            n=count(stats,"n")
+            require(len(hist)==15 and sum(count(z,"n") for z in hist)==n and
+                    sumcols(stats,"n no_user no_anchor")==count(r,"windows"),"Available history")
+            start=1
+            for h in hist:
+                require(count(h,"minimum")==start,"Histogram continuity")
+                start=(int(h["maximum"])+1) if h["maximum"] else None
+            require(start is None,"Last histogram band")
+            for q in (50,90,95,99):
+                rank=math.ceil(n*q/100)
+                val=count(stats,"p"+str(q))
+                below=sum(count(h,"n") for h in hist if h["maximum"] and int(h["maximum"])<val)
+                through=sum(count(h,"n") for h in hist if count(h,"minimum")<=val)
+                require(below<rank<=through,"Empirical percentile in distance band")
+            for k in (1,2,4,8,16,32,64,128,"all"):
+                z=one("role_budget",slots=k,**key)
+                cap=count(stats,"maximum") if k=="all" else k
+                lost=sum(count(h,"n") for h in hist if count(h,"minimum")>cap)
+                if k=="all":lost=0
+                require(lost==count(z,"lost") and sumcols(z,"kept lost")==count(z,"eligible")==n and
+                        sumcols(z,"no_user no_anchor eligible")==count(r,"windows")==count(z,"windows"),
+                        "Capacity and exclusion accounting")
+                lo=sum(count(h,"n")*max(0,count(h,"minimum")-cap) for h in hist)
+                hi=sum(count(h,"n")*max(0,min(int(h["maximum"] or stats["maximum"]),
+                            count(stats,"maximum"))-cap) for h in hist)
+                require(lo<=count(z,"extra")<=hi,"Additional slot bounds")
+                require(abs(float(z["rate"])-lost/n)<1e-7 and
+                  0<=float(z["leave_min"])<=float(z["rate"])<=float(z["leave_max"])<=1 and
+                  all(0<=float(z[u])<=1 for u in ("equal_session","equal_span")),"Weighting ranges")
+    print("PublicAI sample frames, typed distances, histograms and retention curves passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -660,6 +718,7 @@ def main():
     registry.build(check=True)
     threshold_stress()
     constraints()
+    role_windows()
     from display_data import build
     build(check=True)
     checksums()

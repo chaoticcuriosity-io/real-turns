@@ -1,0 +1,5 @@
+frame,anchor,no_user,no_anchor,sessions,largest,n,p50,p90,p95,p99,maximum,slots
+alternating,possible,0,0,1433,817,45811,6,29,41,69,145,533629
+alternating,text,0,576,1422,817,45235,7,34,48,90,151,621926
+excluded,possible,0,0,567,482,20675,7,39,56,102,187,312418
+excluded,text,0,423,562,482,20252,9,43,60,106,187,338573
