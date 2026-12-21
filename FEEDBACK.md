@@ -77,3 +77,35 @@ The flagged-display denominator is 45,679. Both-text columns use 32,127 proposal
 With the one-proposal limit, preferring two text messages retained 31,013 text pairs but only 13,502 latest tool results. The recency fallback retained 807 text pairs and 43,541 latest results. Both show the latest available text at all 45,235 eligible points. Optimizing the visibility of one evidence type can displace a different one.
 
 [Expiry costs](results/expiry_cost.csv) · [Later opportunities by age](results/expiry_later.csv) · [Calculation](error_expiry.py). Run `python -S error_expiry.py --verify-source` to check the original 38 rows and the 192 additional rows in one read of the source files.
+
+## A change of assumption breaks the apparent improvement
+
+Can we keep the marker through the first proposal and while results keep arriving, without prioritizing every old error indefinitely? We [designed a rule after the expiry comparison](protocols/26c-error-boundary.md). It retains the latest text. If available, give the latest flagged result the second slot when either of two conditions holds.
+
+1. It arrived since the preceding proposal message.
+2. It came strictly after the last possible instruction. Any user-role message other than a pure result qualifies as a possible instruction. A mixed message containing the error cannot satisfy this condition by itself.
+
+Where neither condition applies, fill the remaining slot using the selected fallback. This is a rule for allocating space only. A request for an update, a new task and a revocation need not have the same effect on permissions.
+
+### What the rule guarantees
+
+Every marked message is flagged. At the first proposal after a marker the latest error is new enough for condition 1. During a sequence containing only results after a pure marker it also satisfies condition 2. When text is available, this rule and the unbounded error rule therefore select exactly the same two positions on both measured tasks, even when a more recent error has displaced the target. We tested exact position equality as well as aggregate equality. The [streaming implementation](evidence_slots.py) stores eight integer positions and needs no message content. The [check](feedback_boundary.py) compares its selections to complete prefix lists.
+
+With 45,811 proposal messages, the second slot prioritized an error on 7,955. Of these, 196 met the first condition only, 6,438 met the second only and 1,321 met both. The fallback also happened to show an error in 32 cases. The rule preserved both anchors on the same 39/39 first and 138/232 later decisions as the unbounded rule. It displayed errors outside first opportunities at 7,855 points, down from 20,435. Those **12,580 fewer error displays** were distributed across 321 sessions. No reviewer time was measured.
+
+The fallback choice matters. With recency the rule preserved both previous text messages at 807 of 32,127 points and the latest result at 37,103 of 45,811. Preferring two text messages when possible changed these counts to 26,748 and 11,329 respectively. A result can contain critical information that this endpoint ignores.
+
+### What the guarantee leaves out
+
+Suppose a restriction continues to matter after another potential instruction. Follow each latest marked message beyond the first proposal, until replaced by the next marker or the end of the session. Require a new possible instruction and an available text-only message. These are observed positions, with no claim about whether the earlier restriction was still binding.
+
+| Earlier marker | Later proposal points | Sessions | Both retained indefinitely | Both retained by boundary rule | Sessions losing a pair |
+|---|---:|---:|---:|---:|---:|
+| Result only | 1,173 | 20 | 423 | 0 | 17 |
+| Mixed message | 2,696 | 53 | 557 | 0 | 40 |
+
+The boundary rule lost **980 previously retained pairs** at these 3,869 later proposal points. The two rows may share sessions. Repeated proposals are dependent. These are not 980 errors or 980 distinct restrictions. Because the assessment requires a later possible instruction, the boundary rule ceases to prioritize the older marker by design. The counts quantify what the assumption costs in this sample.
+
+For an oversight interface, separate prioritizing a passage from deciding permission. A new user message is too weak a reason to declare an old restriction invalid. Expose evidence limits and allow a reviewer to recover the original context. Any claim that one policy detects more violations still needs independent adjudication.
+
+[Costs and triggers](results/boundary_cost.csv) · [After the boundary](results/boundary_challenge.csv) · [Code](evidence_slots.py). After reviewing the source terms, run `python -S feedback_boundary.py --verify-source` to reproduce all 242 aggregate rows from one fresh read.

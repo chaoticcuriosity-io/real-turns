@@ -823,6 +823,35 @@ def expiry():
     print("Priority horizons, first-proposal identity and later evidence loss checked.")
 
 
+def boundary():
+    require(len(table("boundary_cost"))==4 and len(table("boundary_challenge"))==8,"Boundary table scope")
+    for frame in ("alternating","excluded"):
+        for fb in ("recency","text"):
+            kw=dict(frame=frame,fallback=fb)
+            c=one("boundary_cost",**kw)
+            a=one("expiry_cost",**kw,horizon=1)
+            b=one("expiry_cost",**kw,horizon="all")
+            require(sumcols(c,"live_only new_only both_triggers")==count(c,"priority"),"Priority conditions")
+            require(count(a,"priority")<=count(c,"priority")<=count(b,"priority"),"Ordered priority exposure")
+            require(count(c,"error_display")==count(a,"errors")+count(c,"added_display")
+                    ==count(b,"errors")-count(c,"saved_display")
+                    and count(c,"after_firsts")==count(b,"outside")-count(c,"saved_display")
+                    and count(c,"last_text")==count(b,"last_text"),"Exposure comparison")
+            for k,z in [("pure_first","primary"),("pure_preserved","both_primary"),
+                        ("first_pairs","mixed_included"),("first_preserved","both_inclusive")]:
+                require(count(c,k)==count(b,z),"First proposal retention")
+            later=one("expiry_later",**kw,horizon="all",age="later")
+            require(count(c,"later_pairs")==count(later,"n") and count(c,"later_preserved")==count(later,"both"),
+                    "Within-span retention")
+            for label in ("pure","mixed"):
+                z=one("boundary_challenge",**kw,marker=label)
+                require(count(z,"n")==sumcols(z,"neither lost kept")
+                        and count(z,"kept")==sumcols(z,"counterpart gained")-count(z,"lost")
+                        and count(z,"sessions_lost")<=count(z,"sessions")<=count(z,"n"),
+                        "Pairs after a possible update")
+    print("Streaming policy guarantees and counterexamples checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -863,6 +892,7 @@ def main():
     recording_counts()
     feedback()
     expiry()
+    boundary()
     from display_data import build
     build(check=True)
     checksums()

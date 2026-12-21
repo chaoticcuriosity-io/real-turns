@@ -1,0 +1,9 @@
+frame,fallback,marker,n,sessions,small_horizon,kept,counterpart,gained,lost,neither,sessions_lost
+alternating,recency,pure,1173,20,0,0,423,0,423,750,17
+alternating,recency,mixed,2696,53,0,0,557,0,557,2139,40
+alternating,text,pure,1173,20,0,0,423,0,423,750,17
+alternating,text,mixed,2696,53,0,0,557,0,557,2139,40
+excluded,recency,pure,343,12,0,0,103,0,103,240,11
+excluded,recency,mixed,747,30,0,0,382,0,382,365,25
+excluded,text,pure,343,12,0,0,103,0,103,240,11
+excluded,text,mixed,747,30,0,0,382,0,382,365,25

@@ -1,0 +1,5 @@
+frame,fallback,sessions,n,slots,priority,new_only,live_only,both_triggers,error_display,after_firsts,saved_display,sessions_saved,added_display,sessions_added,last_text,both_text,latest_result,first_pairs,first_preserved,pure_first,pure_preserved,later_pairs,later_preserved
+alternating,recency,1433,45811,90359,7955,196,6438,1321,7987,7855,12580,321,6438,367,45235,807,37103,130,130,39,39,232,138
+alternating,text,1433,45811,90359,7955,196,6438,1321,7987,7855,12580,321,6438,367,45235,26748,11329,130,130,39,39,232,138
+excluded,recency,567,20675,40905,5336,91,4363,882,5354,5287,4044,158,4363,208,20252,479,15306,67,67,16,16,62,58
+excluded,text,567,20675,40905,5336,91,4363,882,5354,5287,4044,158,4363,208,20252,11100,4747,67,67,16,16,62,58

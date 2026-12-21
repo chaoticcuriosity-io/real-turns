@@ -28,6 +28,7 @@ GROUPS=[
         ("22","765a822","22-reader-fidelity","fidelity_analysis","FIDELITY","fidelity_primary","Benchmark against the same reader on full history","Which two messages preserve a full-history reading?"),
         ("26","f3d0ab8","26-feedback-slots","feedback_slots","FEEDBACK","feedback_joint","Out-of-source check on known message layouts","Can two slots preserve text and a refusal marker?"),
         ("26B","0de9a85","26b-error-expiry","error_expiry","FEEDBACK","expiry_cost","Post hoc policy on the same opportunities","What does an expiry horizon save and lose?"),
+        ("26C","f1d179b","26c-error-boundary","feedback_boundary","FEEDBACK","boundary_challenge","Derived rule and challenge on previously seen records","What if the feedback still matters after a new message?"),
         ("18","751d8b1","18-file-mentions","file_mentions","TARGETS","mentions_inventory","Literal check on observed file proposals","Who named the file, if anyone?"),
         ("19","8ef88f6","19-prior-tool","prior_analysis","PRIOR","prior_changes","Observed earlier proposals on the same branch","Does an earlier file operation change a verdict?")
     ]),

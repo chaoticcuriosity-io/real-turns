@@ -117,3 +117,7 @@ The unit is one **previously extracted episode** from an external study. The [ke
 ## 26B · Error priority
 
 [Expiry costs](results/expiry_cost.csv) use the same 45,811 alternating and 20,675 other windows. `outside` counts windows showing a flag away from first marker opportunities, `priority` counts when the rule could explicitly prioritize the last flag and text. The two-text comparison is against the original unbounded error selector. [Later visibility](results/expiry_later.csv) counts each later proposal while only result messages have followed a marker. `later` is the union of disjoint age bands after the first. A session can appear in several bands. See [the comparison](FEEDBACK.md).
+
+## 26C · A possible change in instruction
+
+[Costs](results/boundary_cost.csv) count proposal points. `new_only` means a flagged error since the last proposal only, `live_only` means the error strictly follows the last possible instruction and only this condition holds, and `both_triggers` means both conditions hold. These sum to `priority`. `saved_display` is relative to indefinite priority, `added_display` to one-proposal priority. [Challenge](results/boundary_challenge.csv) compares marked-message retention beyond a later possible user instruction. `counterpart` uses unbounded priority and `kept` uses the boundary rule. `small_horizon` uses a one-proposal limit. Sessions overlap across rows. [Interpretation](FEEDBACK.md)
