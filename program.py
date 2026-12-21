@@ -11,6 +11,7 @@ import sys
 from direction_plan import ROOT, FILE, digest
 from direction_score import PLAN, READERS
 from freeze import verify
+from limits import OUTPUT as LIMIT
 from sources import load, P
 from transfer import WORK
 
@@ -51,6 +52,9 @@ def workstation():
     step("direction_analysis.py")
     for model in ("q1","phi"):
         step("complete_menu.py",model)
+    if not all((LIMIT/(stem+".json")).exists() for stem in
+               ["observations","flow",*[m+"_scores" for m in READERS]]):
+        step("limits.py","--compute")
     print("Workstation scoring finished. Run the offline summaries after the separate local larger-reader run.")
 
 
@@ -70,6 +74,7 @@ def offline():
     step("direction_analysis.py")
     step("direction_menu_analysis.py")
     step("menu_analysis.py")
+    step("limit_analysis.py")
     step("test_extensions.py")
     step("test_study.py")
     print("Rebuilt and tested saved results without network access or human judgments.",flush=True)
