@@ -42,6 +42,11 @@ def workstation():
     for m in ("q1","phi"):
         step("outside_panel.py",m)
     step("outside_panel.py","--analyze")
+    # Protocol 16 has no eligible cases. The reader functions skip empty panels.
+    if not (WORK/"operator.json").exists():
+        step("operator_frame.py","--intake")
+    for m in ("q1","phi"):
+        step("operator_frame.py",m)
     if not FILE.exists():
         step("direction_plan.py")
     if digest(load(FILE))!=PLAN:
@@ -84,6 +89,7 @@ def offline():
     step("balance.py")
     step("tie_analysis.py")
     step("outside.py")
+    step("operator_frame.py","--analyze")
     step("outside_panel.py","--build")
     step("outside_panel.py","--analyze")
     step("direction_analysis.py")

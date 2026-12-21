@@ -62,3 +62,7 @@ The [denial-marker protocol and rules](https://github.com/chaoticcuriosity-io/re
 ## Separate instruction reading and count comparison
 
 [Protocol 15](https://github.com/chaoticcuriosity-io/real-turns/commit/99b90be) followed the low direction failure count, the three readers' direct scores and the cyclic display comparisons. It preceded the first numerical-limit screen and new instruction-only prompts. Holding the number of requests fixed does not equalize prompt length or difficulty. Both sets use the same sealed group list. The direction records are reused and the limit study shares previously examined source groups. No new held-out population is asserted.
+
+## Additional publisher and decoding failure
+
+The [Wisp source commitment](https://github.com/chaoticcuriosity-io/real-turns/commit/520346e) and [initial code](https://github.com/chaoticcuriosity-io/real-turns/commit/fef2aee) preceded the first attempt. One of eight source files failed JSON decoding. After checking error counts we [changed the frame](https://github.com/chaoticcuriosity-io/real-turns/commit/bfda4a9), before inspecting candidate outcomes. We documented a main analysis of the seven intact files and an exploratory analysis of the eighth file's intact prefix, with [no retained proposals](OPERATOR.md) in either. The original eight-file analysis did not run.

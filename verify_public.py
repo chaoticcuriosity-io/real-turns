@@ -475,6 +475,35 @@ def denials():
     print("Possible denial signals, downstream censoring, event coverage and timing suppression passed.")
 
 
+def operator_frame():
+    inventory=table("operator_inventory")
+    require(len(inventory)==2 and sum(count(r,"lines") for r in inventory)==8823,"New source frames")
+    require(sum(count(r,"files") for r in inventory)==8 and sum(count(r,"errors") for r in inventory)==2,
+            "File and decoding counts")
+    for r in inventory:
+        require(sumcols(r,"entries censored_tail")==count(r,"lines"),"Decoder cutoff")
+        for tag in ("user","tool","text"):
+            require(sum(count(r,k) for k in r if k.startswith(tag+"_"))==count(r,tag),"Screen "+tag)
+        require(count(r,"broad")==sumcols(r,"broad_known broad_ambiguous broad_unlinked") and
+                count(r,"actor_retained")<=count(r,"actor_first")<=count(r,"actor")<=count(r,"broad_known"),
+                "Operator result indicators")
+    require(len(table("operator_flow"))==8 and len(table("operator_pairs"))==24,"Operator grid")
+    for frame in ("continuous","suffix","prefix_continuous","prefix_suffix"):
+        tool,note=[one("operator_flow",history=frame,kind=k) for k in ("tool","text")]
+        require(tool["followups"]==note["followups"],"Shared followups")
+        for r in (tool,note):
+            require(sumcols(r,"none ambiguous excluded candidate")==count(r,"followups") and
+                    sumcols(r,"earlier duplicate near kept")==count(r,"candidate") and
+                    sumcols(r,"A B C")==count(r,"kept")==count(r,"union"),"Operator flow")
+        for m in ("q1","phi"):
+            for pct in (25,50,75):
+                r=one("operator_pairs",history=frame,model=m,threshold_pct=pct)
+                require(sumcols(r,"paired excluded")==count(tool,"kept")==0 and
+                        sumcols(r,"sessions groups low_flags high_flags added lost ties")==0,
+                        "Unobserved comparison remains empty")
+    print("Eight operator sessions, syntax exclusions and empty reader panels checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -501,6 +530,7 @@ def main():
     larger_readers()
     visibility()
     denials()
+    operator_frame()
     from display_data import build
     build(check=True)
     checksums()

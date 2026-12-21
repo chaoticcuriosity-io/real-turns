@@ -32,7 +32,7 @@ Run `python verify_public.py` with Python 3.12 or later for the offline checks o
 * [Transfer protocol](protocols/02-replication.md) · [Larger-reader results](LARGER_READERS.md) · [Larger-reader protocol](protocols/03-larger-readers.md) · [Review allocation](results/transfer_allocation.csv)
 * [Pilot design](PLAN.md) · [local lock](lock.json) · [supplement](SUPPLEMENT.md) · [option-order analysis](ORDER.md)
 * [Code and reproduction](REPRODUCE.md) · [table guide](TABLES.md) · [aggregate tables and figures](results/) · [sources and incident disclosure](RELATED.md)
-* [Four-call results](BUDGET.md) · [Other publishers and failed screens](OUTSIDE.md) · [Unseen assignments](protocols/06-unseen-assignments.md)
+* [Four-call results](BUDGET.md) · [Other publishers and failed screens](OUTSIDE.md) · [Eight further sessions](OPERATOR.md) · [Unseen assignments](protocols/06-unseen-assignments.md)
 * [Budget-matched protocol](protocols/04-balanced-review.md) · [Blind transfer review](AUDIT.md) · [Sampling frame](results/transfer_audit.csv)
 * [Chat result and observed failures](CHAT.md) · [Response-constraint plan](protocols/07-response-constraint.md)
 * [Cross-publisher check](protocols/04-adapter-note.md) · [Separate chat protocol](protocols/05-chat-direction.md) · [Reporting checklist](CHECKLIST.md)

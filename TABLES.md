@@ -73,3 +73,8 @@ The unit is one **previously extracted episode** from an external study. The [ke
 ## 14 · Reported refusals and recorded time
 
 [Denial markers](results/denial_signals.csv) give unique linked calls and the results of the original error-prefix test. Broad families can overlap. Actor only, access only, both and neither partition verified signals. [Post-result paths](results/denial_paths.csv) stop at the first user, tool call, compaction, fork or end. Exact representation comparisons require two permitted calls. [Nominated tools](results/denial_cohort.csv) are the separate clean update-linked set. The [timing table](results/denial_times.csv) reports only aggregate seconds and suppresses intervals below three valid pairs. [Interpretation and exclusions](DENIALS.md)
+
+## Additional publisher
+
+* [operator_inventory](results/operator_inventory.csv) separates complete files from a truncated file. Entry totals exclude right-censored material. Broken chains count entries. The user, text and tool fields refer to parsed events, with mutually exclusive exclusion reasons. Broad and actor signals refer to results.
+* [operator_flow](results/operator_flow.csv) accounts for every first proposal after an eligible follow-up, including missing, ambiguous and excluded first events. Histories marked `prefix_` belong only to the damaged file. Each follow-up is assessed separately for tools and text. [operator_pairs](results/operator_pairs.csv) is the empty threshold grid. A zero column with no denominator is undefined as a rate. [Report](OPERATOR.md)

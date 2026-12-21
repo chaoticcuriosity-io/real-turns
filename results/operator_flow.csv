@@ -1,0 +1,9 @@
+history,kind,followups,none,ambiguous,excluded,candidate,earlier,duplicate,near,kept,sessions,groups,zero,tied,bm1,scope,union,A,B,C
+continuous,tool,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+continuous,text,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+suffix,tool,2,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+suffix,text,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+prefix_continuous,tool,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+prefix_continuous,text,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+prefix_suffix,tool,4,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+prefix_suffix,text,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
