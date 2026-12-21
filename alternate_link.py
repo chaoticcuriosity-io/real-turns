@@ -87,6 +87,14 @@ def read_partition(i,source,expected):
     print("Validated partition",i,"blocks",len(result),flush=True)
 
 
+def role_breakdown():
+    """Post hoc split of cached strict-frame records. No new data access."""
+    population=frame(validate_pairs()[1])
+    z=Counter((v[2],v[5]) for rows in population.values() for v in rows.values())
+    from linkage_analysis import STATES,write
+    write("role",[dict(state=k,user_marker=z[k,True],no_marker=z[k,False]) for k in STATES])
+
+
 def analyze():
     totals={s:Counter() for s in ("all","user_marker","no_marker")}
     checked=0
@@ -108,6 +116,7 @@ def analyze():
         w=csv.DictWriter(f,fieldnames=output[0])
         w.writeheader()
         w.writerows(output)
+    role_breakdown()
     print("Validated blocks",checked,"identified",totals["all"]["n"])
 
 

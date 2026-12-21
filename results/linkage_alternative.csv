@@ -1,0 +1,4 @@
+grouping,n,original,original_tool,alternate,alternate_tool,both,neither,original_before,alternate_before,alternate_repeated
+all,4455,1,1,0,0,0,4454,0,0,0
+user_marker,0,0,0,0,0,0,0,0,0,0
+no_marker,4455,1,1,0,0,0,4454,0,0,0

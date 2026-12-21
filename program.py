@@ -72,6 +72,7 @@ def offline():
     step("analysis02.py")
     step("analysis03.py")
     step("constraint_analysis.py")
+    step("govern_analysis.py")
     step("transfer_audit.py")
     step("node","audit.test.cjs")
     step("balance.py")
@@ -104,6 +105,8 @@ if __name__=="__main__":
         step("analysis03.py")
         step("constraint.py")
         step("constraint_analysis.py")
+        step("govern.py","--compute")
+        step("govern_analysis.py")
     elif flags==["--records"]:
         records()
     elif flags==["--offline"]:
