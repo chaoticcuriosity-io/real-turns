@@ -1,0 +1,38 @@
+main.wrap{padding-top:48px}
+h1{font-size:clamp(2.6rem,5.1vw,4.15rem);margin:13px 0 19px}
+.intro{max-width:780px;font-size:20px;margin-bottom:34px}
+.legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:16px 0 15px;font-size:14px}
+.key span+span+span::before{background:#dfe7e4}
+.pairing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.panel{padding:27px 29px 23px;background:white;border:1px solid var(--line);border-radius:5px;font-size:15px}
+.panel .eyebrow{font-size:12px}
+.panel h2{font-size:clamp(1.9rem,3.1vw,2.3rem);margin:7px 0 12px}
+.preface{color:var(--muted);font-size:15px;line-height:1.57;min-height:72px}
+label{display:block;margin:23px 0 5px;font-size:14px;font-weight:630}
+select{width:100%;min-height:43px;background:var(--desk);font-size:15px;padding:9px}
+.panel .row{margin:13px 0 18px;gap:8px}
+.switch button{min-height:39px;min-width:49px}
+.seats{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.total{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 11px;border-top:1px solid var(--line);padding-top:14px}
+.total span{font:400 3.3rem/1.1 Georgia,serif;color:var(--ink);letter-spacing:-2px}
+.total small{font-size:16px;font-weight:550}
+.tone{font-size:15px;color:var(--muted);line-height:1.5;margin:4px 0 17px}
+.ranklist{display:grid;gap:16px}
+.cap{display:flex;gap:10px;justify-content:space-between;align-items:baseline;line-height:1.25}
+.cap span{font-weight:600}
+.cap b{font:600 15px var(--mono)}
+.outcome svg{width:100%;height:15px;display:block;margin:6px 0 4px}
+.first{fill:var(--accent)}.repeat{fill:var(--warm)}.back{fill:#e7ecea}
+.split{font-size:13px;color:var(--muted);line-height:1.35;font-variant-numeric:tabular-nums}
+.comparison{font-size:15px;font-weight:530;line-height:1.5;color:var(--ink);background:var(--soft);padding:14px 16px;margin:22px 0 1px}
+details p{font-size:14px}summary{font-size:15px}
+.paperLink{display:inline-block;margin-top:15px;font-size:14px;font-weight:600}
+#reset{margin-top:14px}
+.fine{max-width:950px;margin-top:15px}
+#methods{max-width:800px;margin:56px 0}
+#methods h2{margin-top:7px}
+#methods h3{font-size:19px;margin:29px 0 10px}
+@media(max-width:990px){.panel{padding:21px}.pairing{gap:16px}.preface{min-height:96px}.switch button{min-width:44px}.switch{gap:0}.key{gap:12px}}
+@media(max-width:850px){.pairing{grid-template-columns:1fr}.preface{min-height:0}.intro{font-size:18px}.bar{gap:13px}.panel{padding:25px 6%}h1{font-size:clamp(2.5rem,7.7vw,3.7rem)}}
+@media(max-width:560px){main.wrap{padding-top:24px}.legend{font-size:13px}.intro{font-size:17px;margin-bottom:20px}.key{gap:10px}label{font-size:13px}select{font-size:14px}.panel{padding:18px 16px}.switch button{min-width:37px;padding:8px}.total small{font-size:14px}.total span{font-size:2.7rem}.tone,.comparison,.cap{font-size:14px}.preface{font-size:14px}.seats{font-size:13px}.panel .eyebrow{letter-spacing:.7px;font-size:11px}.key span::before{width:12px;height:6px}}
+@media print{.panel{break-inside:avoid}#reset,#permalink{display:none}.pairing{grid-template-columns:1fr}.panel{padding:16px}}

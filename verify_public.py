@@ -945,6 +945,8 @@ def main():
     forecast()
     from first_check import check as first_yields
     first_yields()
+    from forecast_data import build as ranking_chart, DEST as ranking_asset
+    require(ranking_asset.read_text(encoding="utf8")==ranking_chart(),"Regenerate the ranked comparison")
     from display_data import build
     build(check=True)
     checksums()

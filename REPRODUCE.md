@@ -10,7 +10,7 @@ In an extracted release or a fresh repository clone, Python 3.12 or newer is suf
 python verify_public.py
 ```
 
-The public site contains no private cases. Run `python display_data.py` to regenerate the four interactive figures from the CSVs and `python display_data.py --check` to verify that the committed files match. The [paired explorer](https://chaoticcuriosity-io.github.io/real-turns/explorer.html) shows each original pair of alarm counts, additions and losses, including equal-count substitutions. Its display links encode only public conditions.
+The public site contains no private cases. Run `python display_data.py` for the original four figures and `python display_data.py --check` to compare those outputs with the committed files. The website instructions below cover the additional figures. The [paired explorer](https://chaoticcuriosity-io.github.io/real-turns/explorer.html) shows each original pair of alarm counts, additions and losses, including equal-count substitutions. Its display links encode only public conditions.
 
 For a separate, offline DOM test of the public site, install the locked JavaScript test dependency and run the script. The tests cover all combinations of reader, sort order and selected row, and check the chart against the aggregate tables. The site itself has no npm runtime dependency.
 
@@ -277,7 +277,7 @@ After 21, 24, 24B, and the earlier coding samples, run `python recovered.py --co
 
 ## Rebuild the website
 
-After all aggregate tables are present, run `python display_data.py`, `python role_data.py`, `python feedback_data.py` and `python registry.py` to regenerate the data files and study registers. The public checker compares them with the checked-in versions. Run `npm ci --ignore-scripts --no-audit --no-fund` then `node site.test.cjs` for the interactive checks. The site itself needs no server-side program, external scripts, cookies, key or analytics account. It is served by GitHub Pages from the docs directory on main.
+After all aggregate tables are present, run `python display_data.py`, `python role_data.py`, `python feedback_data.py`, `python forecast_data.py` and `python registry.py` to regenerate the data files and study registers. The public checker compares them with the checked-in versions. Run `npm ci --ignore-scripts --no-audit --no-fund` then `node site.test.cjs` for the interactive checks. The site itself needs no server-side program, external scripts, cookies, key or analytics account. It is served by GitHub Pages from the docs directory on main.
 
 ## Prior signals and later responses
 

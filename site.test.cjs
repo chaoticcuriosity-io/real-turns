@@ -302,3 +302,51 @@ dom.window.close();
   console.log("Feedback figure passed all",n,"frame, fallback and priority settings.");
   page.window.close();
 }
+
+{
+  const page=new JSDOM(read("docs/ranking.html"),{runScripts:"outside-only",url:"https://example.invalid/ranking.html#full-5-transfer-1"});
+  const win=page.window,doc=win.document,el=id=>doc.getElementById(id);
+  for (const scr of doc.querySelectorAll("script")){
+    const src=scr.getAttribute("src");assert.match(src,/^[a-z]+\.js$/);win.eval(read("docs/"+src));
+  }
+  assert.equal(el("permalink").hash,"#full-5-transfer-1");
+  el("reset").click();
+  assert.equal(el("permalink").hash,"#error-1-clock-5");
+  assert.ok(el("firstDiff").textContent.includes("includes zero"));
+  assert.ok(el("priorDiff").textContent.includes("reverse"));
+  const fmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:2});
+  let tests=0;
+  for (const key of ["prior","first"]){
+    const prior=key==="prior",stem=prior?"forecast":"first",frame=prior?"all":"test";
+    const records=csv(stem+"_rank").filter(r=>r.frame===frame);
+    const sel=el(key+"Policy");
+    for(const option of [...sel.options]){
+      sel.value=option.value;sel.dispatchEvent(new win.Event("change"));
+      for(const pct of ["1","5","10"]){
+        const control=doc.querySelector('[data-sample="'+key+'"][data-percent="'+pct+'"]');
+        control.click();
+        assert.equal(control.getAttribute("aria-pressed"),"true");
+        assert.equal(doc.querySelectorAll('button[aria-pressed="true"]').length,2);
+        const expected=prior?[sel.value,"recent"]:["error",sel.value];
+        const values=expected.map(v=>records.find(r=>r.percent===pct&&(r.reader||r.policy)===v));
+        assert.equal(el(key+"Slots").textContent,fmt(values[0].slots)+" review positions");
+        assert.equal(el(key+"Mean").textContent,fmt(values[0].mean));
+        for(const [j,v] of values.entries()){
+          const first=v.new_mean===undefined?v.mean:v.new_mean;
+          assert.equal(el(key+"Count"+j).textContent,fmt(v.mean));
+          const a=+el(key+"First"+j).getAttribute("width"),b=+el(key+"Repeat"+j).getAttribute("width");
+          assert.ok(Math.abs(a-400*first/v.positive)<1e-6);
+          assert.ok(Math.abs(a+b-400*v.mean/v.positive)<1e-6);
+          assert.ok(el(key+"Detail"+j).textContent.includes(fmt(v.positive-v.mean)+" missed"));
+          assert.ok(el(key+"Ties").textContent.includes(fmt(v.tied)));
+        }
+        const parts=el("permalink").hash.slice(1).split("-");
+        assert.deepEqual(parts.slice(prior?0:2,prior?2:4),[option.value,pct]);
+        tests++;
+      }
+    }
+  }
+  assert.equal(tests,51);
+  console.log("Rankings and first signals passed",tests,"settings across the two panels.");
+  page.window.close();
+}
