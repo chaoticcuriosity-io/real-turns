@@ -567,6 +567,8 @@ def main():
     denials()
     operator_frame()
     file_mentions()
+    import registry
+    registry.build(check=True)
     from display_data import build
     build(check=True)
     checksums()

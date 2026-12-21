@@ -227,3 +227,7 @@ Use `python file_mentions.py --counts` to generate role-specific file mention co
 ## Earlier file operations
 
 [Protocol 19](protocols/19-prior-tool.md) uses an observed file proposal on the same branch. Run `python prior_tool.py --prepare` before scoring. It checks parent chains, action type, selected messages and display balance. [The sample table](results/prior_sample.csv) was public before scoring. Then run `python prior_tool.py q1`, repeat for `phi`, `q7` and `m7`, and run `python prior_analysis.py`. In the workstation runner these follow the chat analysis inputs. The original workstation driver had begun before these protocols were written. Run `python program.py --late` to execute just the shared 08 and 15 pass and these four readers after the 576-display scoring has stopped. The final analysis needs no network or inference.
+
+## Study register
+
+Run `python registry.py` to rebuild [the index of plans, code and results](STUDIES.md) and its [web version](https://chaoticcuriosity-io.github.io/real-turns/studies.html). The builder uses public filenames and a versioned crosswalk. `python registry.py --check` checks both copies without writing. This check is included in the public verifier.

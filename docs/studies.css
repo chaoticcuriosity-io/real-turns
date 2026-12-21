@@ -1,0 +1,24 @@
+main{padding:54px 0 38px}
+main h1{font-size:clamp(46px,5vw,72px);letter-spacing:-.042em;margin:12px 0 16px}
+main .intro{font:clamp(19px,1.8vw,23px)/1.45 Georgia,serif;color:var(--ink);max-width:73ch}
+.fine,article p{line-height:1.55;color:var(--muted);font-size:14px}
+.fine{max-width:89ch}
+#topics{padding:19px 0;margin:28px 0 34px;border-block:1px solid var(--line);gap:.55rem 1.4rem;align-items:baseline}
+#topics a:before{content:"↓ ";color:var(--warm)}
+#topics a{font-weight:620;color:var(--accent)}
+#topics a:hover{text-decoration:underline}
+section{margin:26px 0 45px}
+main h2{font-size:clamp(25px,2.55vw,34px);margin:0 0 21px;line-height:1.15;letter-spacing:-.018em}
+article{display:grid;grid-template-columns:50px 1fr minmax(308px,35%);gap:18px;border-top:1px solid var(--line);padding:20px 5px 22px;align-items:center}
+article:target{background:var(--soft)}
+article .number{align-self:start;color:var(--warm);font:600 15px/1.72 var(--mono)}
+article h3{margin:0;font:650 17px/1.43 system-ui,sans-serif;letter-spacing:-.012em}
+article p{margin:.27rem 0 0}
+.docs{display:flex;flex-wrap:wrap;gap:.45rem .96rem;align-items:baseline;justify-content:flex-end}
+.docs a,.up{font-size:14px;font-weight:610;text-decoration-color:var(--line)}
+.docs a:hover,.up:hover{text-decoration-color:var(--accent)}
+.up{display:block;border-top:1px solid var(--line);text-align:right;padding:16px 0 0}
+aside{border-left:3px solid var(--accent);background:var(--soft);font-size:15px;padding:12px 27px;max-width:84ch;line-height:1.55}
+@media(max-width:1010px){article{grid-template-columns:44px 1fr;gap:12px}.docs{grid-column:2;justify-content:flex-start}main{padding-top:40px}#topics{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:620px){#topics{grid-template-columns:1fr}article{grid-template-columns:35px minmax(0,1fr);gap:9px;padding-inline:0}.docs{column-gap:.9rem}.docs a{padding:4px 0;line-height:1.6}main{padding-top:24px}aside{padding:8px 16px}}
+@media print{.up,#topics,nav{display:none}article{break-inside:avoid}main{padding-top:12px}article h3{font-size:11pt}article p,.docs a{font-size:9pt}section h2{break-after:avoid}}

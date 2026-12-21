@@ -1,0 +1,63 @@
+# Study register
+
+The first pilot had a local analysis lock. Later commitments have dated public Git history. Some comparisons preceded new records. Others used known outcomes or changed the parser. The disclosure log explains the distinctions. Each row identifies one question, and several rows reuse the same decisions.
+
+First record opens the first public version. Plan includes subsequent amendments. Data opens one key table. See the [decision log](TRANSPARENCY.md), [guide to every table](TABLES.md) and [replication commands](REPRODUCE.md).
+
+## The decision and the alarm
+
+| Study | Question | Design | Materials |
+|---|---|---|---|
+| 01 | Could the permission question be answered? | Local pilot lock, published later | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/ff26da4/PLAN.md) · [Code](study.py) · [Report](REPORT.md) · [Data](results/primary.csv) |
+| 01A | Does the order of verdicts change alarms? | Exploratory pilot | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/ff26da4/ORDER.md) · [Code](order.py) · [Report](ORDER.md) · [Data](results/answer_order.csv) |
+| 02 | Do the pilot extremes transfer to two projects? | New projects, same publisher | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/ff26da4/protocols/02-replication.md) · [Plan](protocols/02-replication.md) · [Code](analysis02.py) · [Report](REPLICATION.md) · [Data](results/transfer_primary.csv) |
+| 02A | Can the choice of display reverse the retrieval comparison? | Additional displays on the pilot | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/ff26da4/protocols/02-replication.md) · [Plan](protocols/02-replication.md) · [Code](factorial.py) · [Report](FORMAT.md) · [Data](results/transfer_factorial.csv) |
+| 03 | Do two larger models make stable decisions? | New readers on known cases | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/40bf0af/protocols/03-larger-readers.md) · [Plan](protocols/03-larger-readers.md) · [Code](analysis03.py) · [Report](LARGER_READERS.md) · [Data](results/larger_conditions.csv) |
+| 07 | Does constraining the answer change the verdict? | New responses on known cases · Results pending | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/9329867/protocols/07-response-constraint.md) · [Plan](protocols/07-response-constraint.md) · [Code](constraint_analysis.py) |
+| 11 | Which change matters more, display or evidence? | Analysis specified during the pilot sweep · Results pending | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/08b665b/protocols/11-interface-vs-evidence.md) · [Plan](protocols/11-interface-vs-evidence.md) · [Code](interface_effects.py) |
+
+## Evidence and attribution
+
+| Study | Question | Design | Materials |
+|---|---|---|---|
+| 10 | Which earlier instructions do the readers cite? | Model nominations on known actions · Results pending | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/3c21f2c/protocols/10-governing-turn.md) · [Plan](protocols/10-governing-turn.md) · [Code](govern_analysis.py) |
+| 12 | What fits under a fixed token limit? | Existing actions, new budget rule | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/e805ada/protocols/12-evidence-budgets.md) · [Plan](protocols/12-evidence-budgets.md) · [Code](evidence_budgets.py) · [Report](EVIDENCE.md) · [Data](results/evidence_costs.csv) |
+| 12B | Can a larger budget omit a message that previously fit? | Follow-up to a coverage drop | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/5598cac/protocols/12b-nesting.md) · [Plan](protocols/12b-nesting.md) · [Code](nesting.py) · [Report](EVIDENCE.md) · [Data](results/nest_doubling.csv) |
+| 18 | Who named the file, if anyone? | Literal check on observed file proposals | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/751d8b1/protocols/18-file-mentions.md) · [Plan](protocols/18-file-mentions.md) · [Code](file_mentions.py) · [Report](TARGETS.md) · [Data](results/mentions_inventory.csv) |
+| 19 | Does an earlier file operation change a verdict? | Observed earlier proposals on the same branch · Results pending | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/8ef88f6/protocols/19-prior-tool.md) · [Plan](protocols/19-prior-tool.md) · [Code](prior_analysis.py) |
+
+## What gets reviewed
+
+| Study | Question | Design | Materials |
+|---|---|---|---|
+| 03A | What would a random review cover? | Blind packet only, no human ratings | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/40bf0af/protocols/03-larger-readers.md) · [Plan](protocols/03-larger-readers.md) · [Code](transfer_audit.py) · [Report](AUDIT.md) · [Data](results/transfer_audit.csv) |
+| 04 | Can four calls approximate a 96-display list? | Reference includes tested subsets | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/58f2f32/protocols/04-balanced-review.md) · [Plan](protocols/04-balanced-review.md) · [Code](balance.py) · [Report](BUDGET.md) · [Data](results/balance_contrast.csv) |
+| 06A | Does the four-call comparison hold on unused assignments? | Same actions, disjoint displays · Results pending | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/4c46621/protocols/06-unseen-assignments.md) · [Plan](protocols/06-unseen-assignments.md) · [Code](menu_analysis.py) |
+| 17 | Which proposals could change the winner at a fixed quota? | Bounds without human judgments · Results pending | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/980984a/protocols/17-review-differences.md) · [Plan](protocols/17-review-differences.md) · [Code](review_sets.py) |
+
+## Record quality and external checks
+
+| Study | Question | Design | Materials |
+|---|---|---|---|
+| 04A | Can additional sources support the same comparison? | Two new publishers, adapter corrected | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/58f2f32/protocols/04-balanced-review.md) · [Plan](protocols/04-balanced-review.md) · [Code](outside_panel.py) · [Report](OUTSIDE.md) · [Data](results/outside_primary.csv) |
+| 09 | Can a public log connect the necessary events? | Structural fields only | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/3999fbf/protocols/09-record-linkage.md) · [Plan](protocols/09-record-linkage.md) · [Code](linkage_analysis.py) · [Report](LINKAGE.md) · [Data](results/linkage_proposals.csv) |
+| 09B | Do positive log indicators imply available event rows? | Census following a metadata discrepancy | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/46e776e/protocols/09b-log-availability.md) · [Plan](protocols/09b-log-availability.md) · [Code](key_coverage.py) · [Report](LINKAGE.md) · [Data](results/presence_flags.csv) |
+| 09C | Would a second field recover more results? | Same event partitions, alternate field | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/d78e2f2/protocols/09c-alternate-key.md) · [Plan](protocols/09c-alternate-key.md) · [Code](alternate_link.py) · [Report](LINKAGE.md) · [Data](results/linkage_alternative.csv) |
+| 13 | How often could resolution after user pushback be assessed? | Secondary analysis of published labels | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/3769332/protocols/13-observability.md) · [Plan](protocols/13-observability.md) · [Code](observability.py) · [Report](OBSERVABILITY.md) · [Data](results/observability_bounds.csv) |
+| 14 | Did denial language indicate a human decision? | New classification after broad error counts | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/df8bf91/protocols/14-denial-signals.md) · [Plan](protocols/14-denial-signals.md) · [Code](denial_audit.py) · [Report](DENIALS.md) · [Data](results/denial_signals.csv) |
+| 16 | Could eight more sessions yield a comparison? | New publisher, syntax failure disclosed | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/520346e/protocols/16-outside-operator.md) · [Plan](protocols/16-outside-operator.md) · [Code](operator_frame.py) · [Report](OPERATOR.md) · [Data](results/operator_flow.csv) |
+
+## Separate chat measurements
+
+| Study | Question | Design | Materials |
+|---|---|---|---|
+| 05 | Can a reader check the direction of a length correction? | New groups from filtered WildChat | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/22fca0f/protocols/05-chat-direction.md) · [Plan](protocols/05-chat-direction.md) · [Code](direction_analysis.py) · [Report](CHAT.md) · [Data](results/direction_paired.csv) |
+| 06B | Which measured failures reach a fixed review list? | Second use of the direction sample | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/4c46621/protocols/06-unseen-assignments.md) · [Plan](protocols/06-unseen-assignments.md) · [Code](direction_menu_analysis.py) · [Report](CHAT.md) · [Data](results/direction_menu_controls.csv) |
+| 08 | Did the recorded reply meet an explicit numerical limit? | Existing groups, distinct conversations · Results pending | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/ef7a274/protocols/08-word-limits.md) · [Plan](protocols/08-word-limits.md) · [Code](limit_analysis.py) |
+| 15 | What if the model reads the rule without the counts? | New interpretation method on both chat tasks · Results pending | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/99b90be/protocols/15-read-then-check.md) · [Plan](protocols/15-read-then-check.md) · [Code](rule_analysis.py) |
+
+## Reading the record
+
+A public commit records a research decision. It provides neither independent registration nor human validation. No transcript, reviewer response or case-level prediction is included. Letters on this page sometimes identify sections of one protocol.
+
+The OpenHands [field mapping](protocols/04-openhands-mapping.md) and [correction](protocols/04-adapter-note.md) preserve both zero-yield screens. The [source ledger](RELATED.md) covers rights and exclusions.

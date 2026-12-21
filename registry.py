@@ -1,0 +1,132 @@
+"""Generate an audit trail from public paths only. No Git or network access required."""
+from html import escape
+from pathlib import Path
+import sys
+
+ROOT=Path(__file__).resolve().parent
+REPO="https://github.com/chaoticcuriosity-io/real-turns"
+MAIN=REPO+"/blob/main/"
+
+# Identifier, first public record, local protocol path, code, report, example CSV,
+# scope and readable question. Reports absent from the checkout stay marked pending.
+GROUPS=[
+    ("alarm","The decision and the alarm",[
+        ("01","ff26da4","PLAN","study","REPORT","primary","Local pilot lock, published later","Could the permission question be answered?"),
+        ("01A","ff26da4","ORDER","order","ORDER","answer_order","Exploratory pilot","Does the order of verdicts change alarms?"),
+        ("02","ff26da4","02-replication","analysis02","REPLICATION","transfer_primary","New projects, same publisher","Do the pilot extremes transfer to two projects?"),
+        ("02A","ff26da4","02-replication","factorial","FORMAT","transfer_factorial","Additional displays on the pilot","Can the choice of display reverse the retrieval comparison?"),
+        ("03","40bf0af","03-larger-readers","analysis03","LARGER_READERS","larger_conditions","New readers on known cases","Do two larger models make stable decisions?"),
+        ("07","9329867","07-response-constraint","constraint_analysis","CONSTRAINT","constraint_paired","New responses on known cases","Does constraining the answer change the verdict?"),
+        ("11","08b665b","11-interface-vs-evidence","interface_effects","INTERFACE","variation_fractions","Analysis specified during the pilot sweep","Which change matters more, display or evidence?")
+    ]),
+    ("evidence","Evidence and attribution",[
+        ("10","3c21f2c","10-governing-turn","govern_analysis","GOVERNING","govern_agreement","Model nominations on known actions","Which earlier instructions do the readers cite?"),
+        ("12","e805ada","12-evidence-budgets","evidence_budgets","EVIDENCE","evidence_costs","Existing actions, new budget rule","What fits under a fixed token limit?"),
+        ("12B","5598cac","12b-nesting","nesting","EVIDENCE","nest_doubling","Follow-up to a coverage drop","Can a larger budget omit a message that previously fit?"),
+        ("18","751d8b1","18-file-mentions","file_mentions","TARGETS","mentions_inventory","Literal check on observed file proposals","Who named the file, if anyone?"),
+        ("19","8ef88f6","19-prior-tool","prior_analysis","PRIOR","prior_changes","Observed earlier proposals on the same branch","Does an earlier file operation change a verdict?")
+    ]),
+    ("review","What gets reviewed",[
+        ("03A","40bf0af","03-larger-readers","transfer_audit","AUDIT","transfer_audit","Blind packet only, no human ratings","What would a random review cover?"),
+        ("04","58f2f32","04-balanced-review","balance","BUDGET","balance_contrast","Reference includes tested subsets","Can four calls approximate a 96-display list?"),
+        ("06A","4c46621","06-unseen-assignments","menu_analysis","DISJOINT","menu_contrast","Same actions, disjoint displays","Does the four-call comparison hold on unused assignments?"),
+        ("17","980984a","17-review-differences","review_sets","REVIEW_SETS","review_joint","Bounds without human judgments","Which proposals could change the winner at a fixed quota?")
+    ]),
+    ("records","Record quality and external checks",[
+        ("04A","58f2f32","04-balanced-review","outside_panel","OUTSIDE","outside_primary","Two new publishers, adapter corrected","Can additional sources support the same comparison?"),
+        ("09","3999fbf","09-record-linkage","linkage_analysis","LINKAGE","linkage_proposals","Structural fields only","Can a public log connect the necessary events?"),
+        ("09B","46e776e","09b-log-availability","key_coverage","LINKAGE","presence_flags","Census following a metadata discrepancy","Do positive log indicators imply available event rows?"),
+        ("09C","d78e2f2","09c-alternate-key","alternate_link","LINKAGE","linkage_alternative","Same event partitions, alternate field","Would a second field recover more results?"),
+        ("13","3769332","13-observability","observability","OBSERVABILITY","observability_bounds","Secondary analysis of published labels","How often could resolution after user pushback be assessed?"),
+        ("14","df8bf91","14-denial-signals","denial_audit","DENIALS","denial_signals","New classification after broad error counts","Did denial language indicate a human decision?"),
+        ("16","520346e","16-outside-operator","operator_frame","OPERATOR","operator_flow","New publisher, syntax failure disclosed","Could eight more sessions yield a comparison?")
+    ]),
+    ("chat","Separate chat measurements",[
+        ("05","22fca0f","05-chat-direction","direction_analysis","CHAT","direction_paired","New groups from filtered WildChat","Can a reader check the direction of a length correction?"),
+        ("06B","4c46621","06-unseen-assignments","direction_menu_analysis","CHAT","direction_menu_controls","Second use of the direction sample","Which measured failures reach a fixed review list?"),
+        ("08","ef7a274","08-word-limits","limit_analysis","LIMITS","limit_paired","Existing groups, distinct conversations","Did the recorded reply meet an explicit numerical limit?"),
+        ("15","99b90be","15-read-then-check","rule_analysis","RULES","reading_paired","New interpretation method on both chat tasks","What if the model reads the rule without the counts?")
+    ])
+]
+
+INTRO=("The first pilot had a local analysis lock. Later commitments have dated public Git history. "
+       "Some comparisons preceded new records. Others used known outcomes or changed the parser. "
+       "The disclosure log explains the distinctions. Each row identifies one question, and several rows reuse the same decisions.")
+NOTE=("A public commit records a research decision. It provides neither independent registration nor human validation. "
+      "No transcript, reviewer response or case-level prediction is included. Letters on this page sometimes identify sections of one protocol.")
+
+
+def links(key,sha,plan,program,report,example):
+    protocol=("" if plan.isupper() else "protocols/")+plan+".md"
+    assert (ROOT/protocol).is_file() and (ROOT/(program+".py")).is_file()
+    pinned=REPO+"/blob/"+sha+"/"+protocol
+    yield "First record",pinned
+    if not key.startswith("01"):
+        yield "Plan",protocol
+    yield "Code",program+".py"
+    if (ROOT/(report+".md")).is_file():
+        table="results/"+example+".csv"
+        assert (ROOT/table).is_file(),table
+        yield "Report",report+".md"
+        yield "Data",table
+
+
+
+def contents():
+    base=(ROOT/"docs/evidence.html").read_text(encoding="utf8")
+    pre=base.split('<meta name="description"')[0]
+    meta=base[base.index('<meta name="referrer"'):base.index('<title>')]
+    header=base[base.index('<body>'):base.index('<nav aria-label="Research">')]
+    page=[pre.rstrip(),'<meta name="description" content="Audit the experimental sequence in Real Turns, from the pilot to the follow-up checks.">',meta.rstrip(),"""<title>Study register · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studies.css">
+</head>""",header.rstrip(),f"""<nav aria-label="Research"><a href="index.html">← Main study</a>
+<a href="{MAIN}TRANSPARENCY.md">Disclosure log ↗</a><a href="{MAIN}TABLES.md">Table guide ↗</a>
+<a href="{MAIN}REPRODUCE.md">Reproduce ↗</a></nav></div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Research record &nbsp; / &nbsp; Methods and results</div>
+<h1>Study register</h1><p class="intro">{INTRO}</p>
+<p class="fine">First record opens the earliest public version. Plan includes later amendments. Data opens a key table. Use the table guide for all outputs.</p>"""]
+    page.append('<nav id="topics" aria-label="Sections">'+"".join(f'<a href="#{tag}">{title}</a>' for tag,title,_ in GROUPS)+'</nav>')
+    md=["# Study register","",INTRO,"",
+        "First record opens the first public version. Plan includes subsequent amendments. Data opens one key table. See the [decision log](TRANSPARENCY.md), [guide to every table](TABLES.md) and [replication commands](REPRODUCE.md)."]
+    seen=set()
+    for tag,title,items in GROUPS:
+        page.append(f'<section id="{tag}"><h2>{title}</h2>')
+        md.extend(["","## "+title,"","| Study | Question | Design | Materials |","|---|---|---|---|"])
+        for code,sha,plan,prog,rep,table,scope,q in items:
+            assert code not in seen
+            seen.add(code)
+            paths=list(links(code,sha,plan,prog,rep,table))
+            extra="" if paths[-1][0]=="Data" else " · Results pending"
+            hlinks="".join(f'<a href="{href if href.startswith("https:") else MAIN+href}">{label}</a>' for label,href in paths)
+            mlinks=" · ".join(f"[{label}]({href})" for label,href in paths)
+            md.append(f"| {code} | {q} | {scope}{extra} | {mlinks} |")
+            page.append(f'<article id="study-{code}"><span class="number">{code}</span>'
+                f'<div><h3>{escape(q)}</h3><p>{escape(scope+extra)}</p></div>'
+                f'<div class="docs" role="group" aria-label="Study {code} materials">{hlinks}</div></article>')
+        page.append('<a class="up" href="#topics">Back to sections ↑</a></section>')
+    md.extend(["","## Reading the record","",NOTE,"",
+        "The OpenHands [field mapping](protocols/04-openhands-mapping.md) and [correction](protocols/04-adapter-note.md) preserve both zero-yield screens. The [source ledger](RELATED.md) covers rights and exclusions."])
+    page.append(f"""<aside><p>{NOTE}</p><p>For OpenHands read the
+<a href="{MAIN}protocols/04-openhands-mapping.md">field mapping</a> and
+<a href="{MAIN}protocols/04-adapter-note.md">correction</a>. The
+<a href="{MAIN}RELATED.md">source ledger</a> covers rights and exclusions.</p></aside>
+</main><footer><div class="wrap">Real Turns &nbsp; / &nbsp; Independent technical AI safety research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
+</body></html>""")
+    return {"STUDIES.md":"\n".join(md)+"\n","docs/studies.html":"\n".join(page)+"\n"}
+
+
+def build(check):
+    for name,text in contents().items():
+        if check:
+            if text!=(ROOT/name).read_text(encoding="utf8"):
+                raise ValueError("Rebuild the study register with python registry.py")
+        else:
+            (ROOT/name).write_text(text,encoding="utf8",newline="\n")
+    print("Study register",sum(len(z) for _,_,z in GROUPS),"questions.")
+
+
+if __name__=="__main__":
+    if sys.argv[1:] not in ([],["--check"]):
+        raise SystemExit("Run plain or with --check")
+    build(bool(sys.argv[1:]))
