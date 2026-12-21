@@ -58,6 +58,17 @@ def govern(t):
                 hide(r,"overlap")
             if r["joint"]==1:
                 hide(r,"two_distinct overlap")
+    # When one current nomination ceases to be stable, do not expose
+    # its position by subtraction, either here or in the target summary.
+    for group in partition(t["agreement"],"source kind pool task"):
+        v={r["votes"]:r for r in group}
+        if v[4]["specific"] and v[6]["specific"] and abs(v[4]["specific"]-v[6]["specific"])==1:
+            hide(v[6],"latest earlier")
+    for group in partition(t["sets"],"source kind pool"):
+        v={r["votes"]:r for r in group}
+        for k,keys in (("direct","governing_latest overlap"),("support","overlap"),("joint","two_distinct overlap")):
+            if v[4][k] and v[6][k] and abs(v[4][k]-v[6][k])==1:
+                hide(v[6],keys)
     for key,marker in (("retention","hits"),("paired","bm2")):
         for r in t[key]:
             if r["frame"]==1:
@@ -211,6 +222,14 @@ def check_visible(name, rows):
                     raise ValueError("Intermediate choice disclosure")
         if name=="mentions_nominations" and r["project"]=="pi" and r["mentions"]=="neither":
             blank(r,"specific")
+    if name in ("govern_agreement","govern_sets"):
+        detail=name=="govern_agreement"
+        for group in partition(rows,"source kind pool"+(" task" if detail else "")):
+            a,b=sorted(group,key=lambda z:z["votes"])
+            k="specific" if detail else "direct"
+            if a[k] and b[k] and min(int(a[k]),int(b[k]))>0 and abs(int(a[k])-int(b[k]))==1:
+                if b["latest" if detail else "governing_latest"] or (detail and b["earlier"]):
+                    raise ValueError("Nested response position")
     if name in ("fidelity_primary","fidelity_selection","evidence_paired"):
         keys={"fidelity_primary":"project reader display","fidelity_selection":"project reader votes first second",
               "evidence_paired":"source budget target"}

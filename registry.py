@@ -23,6 +23,7 @@ GROUPS=[
         ("31","a2776c3","31-adjacent","adjacent","ADJACENT","adjacent_effects","Sensitivity after full-panel results","Does a single neighboring swap still matter more than retrieval?")
     ]),
     ("evidence","Evidence and attribution",[
+        ("36","7f8d1ec","36-review-evidence","evidence_audit","COVERAGE_AUDIT","evidence_audit","Review design only, no human labels","Which two-message disagreements merit review?"),
         ("10","3c21f2c","10-governing-turn","govern_analysis","GOVERNING","govern_agreement","Model nominations on known actions","Which earlier instructions do the readers cite?"),
         ("12","e805ada","12-evidence-budgets","evidence_budgets","EVIDENCE","evidence_costs","Existing actions, new budget rule","What fits under a fixed token limit?"),
         ("12B","5598cac","12b-nesting","nesting","EVIDENCE","nest_doubling","Follow-up to a coverage drop","Can a larger budget omit a message that previously fit?"),

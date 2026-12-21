@@ -153,3 +153,9 @@ Before inspecting the agreement, citation or response tables in 10, 12, 18 and 2
 ### Follow-up correction to the original report
 
 A review of the surrounding prose found that the original pilot report still gave judgments for the same one-observation strata after their table fields had been removed. One paragraph described those judgments directly. It was also displayed to the hosted assistant while checking the public report. We removed the outcomes from that paragraph and kept the sample sizes and dependency note. The public correction now covers both the table and the corresponding prose. The earlier report remains in prior commits. The table checker alone cannot verify narrative disclosures.
+
+### Inspecting the evidence results
+
+The [disclosure rule](https://github.com/chaoticcuriosity-io/real-turns/commit/32551f2) and [first implementation](https://github.com/chaoticcuriosity-io/real-turns/commit/576e613) preceded the new results. We checked all nine masked tables in 10, 12 and 18 before reviewing numerical results. A further review of the working summaries showed that the position of one nomination lost under a stricter agreement test could still be inferred from two large-group position counts. Those counts were visible to the hosted coding assistant without an identifier. We suppressed the stricter position split and associated set fields before publication. The correction does not change the number of accepted nominations, any score or any threshold.
+
+We observed three invalid responses, all in the change task, and kept them in the missingness accounting. All 7,566 requests were attempted. The [independent blind packet plan](https://github.com/chaoticcuriosity-io/real-turns/commit/7f8d1ec) was public before the citation summaries were opened. Packet membership uses only original evidence selection. No reviewer response was created or loaded by its build and test commands.

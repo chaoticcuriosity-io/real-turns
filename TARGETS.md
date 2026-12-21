@@ -35,3 +35,9 @@ Requiring at least three user messages and an older mention leaves one pilot obs
 ## What could change the interpretation
 
 These counts might reflect terse follow-ups, selection into the privacy screen, task-level instructions, or information held by the agent outside the recorded user turns. A previous operation can help locate a resource even when it says nothing about who may use it. Test those interpretations separately. The reader comparison on [governing evidence](protocols/10-governing-turn.md) supplies provisional citations. A qualified reviewer still needs to determine whether a cited message applies to the file, action and condition in the first place.
+
+## Do the readers cite the turn that names the file?
+
+The [evidence study](GOVERNING.md) used a separate proposal-aware question and required four identical nominations. Of the seven Excel file proposals with a mention confined to an earlier user message, **two** received a specific nomination and both pointed to a naming message. The other five were disputed. No newest-turn nomination qualified in this group. The literal test independently locates a name but cannot determine authorization.
+
+On the three pilot proposals with a latest-only match, two had an agreed specific citation, both on that turn. The other was disputed. No Mono file proposal had a user mention. Name and full-path tests gave the same classifications in the reportable matched groups. We withhold the one-case pilot comparison, its complements and conditional positions where only one specific nomination exists. [Nominations by project and mention](results/mentions_nominations.csv) · [Analysis](file_mentions.py)

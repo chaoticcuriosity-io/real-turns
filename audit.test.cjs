@@ -5,8 +5,10 @@ function check(value, what){ if (!value) throw new Error(what); }
 const tidy=s=>s.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n");
 const template=tidy(fs.readFileSync("audit.html","utf8"));
 check(!/innerHTML|outerHTML|fetch\(|sendBeacon|localStorage|sessionStorage|document\.write|eval\(|https?:/i.test(template),"unsafe markup");
-const routes=process.argv.includes("--lists") ? JSON.parse(fs.readFileSync("private/phase2/review_lists.json","utf8")).packets : null;
-const kinds=routes ? ["priority","addendum"] : ["tool","text"];
+const evidence=process.argv.includes("--evidence");
+const routes=evidence ? JSON.parse(fs.readFileSync("private/phase2/evidence_audit.json","utf8")).packets :
+  process.argv.includes("--lists") ? JSON.parse(fs.readFileSync("private/phase2/review_lists.json","utf8")).packets : null;
+const kinds=evidence ? ["evidence"] : routes ? ["priority","addendum"] : ["tool","text"];
 for(const kind of kinds){
   const name=routes ? "private/"+kind+"_tool.html" : "private/audit_"+kind+".html";
   if(routes&&!Object.keys(routes[kind].records).length){check(!fs.existsSync(name),"unexpected packet");continue;}

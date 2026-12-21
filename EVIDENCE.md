@@ -49,3 +49,33 @@ Across all 511 adjacent changes in the limit, at least one one-token increase re
 * For an evidence-selection regression test, compare the **sets of original turns per action** before and after a budget increase. An improved average can hide losses. If losing a known prerequisite matters, test it directly. Arbitrary recency and a monotone selector can both protect the wrong evidence.
 
 The [full curve](results/nest_curve.csv) gives charged tokens, messages, nonempty selections, most recent inclusions and full histories for all four policies and integer limits. None of these controls establish that any displaced message was the applicable instruction. No human adjudicated the proposal.
+
+## Which nominated evidence survived the token limit?
+
+**The planned transfer criterion failed.** At 128 Qwen content tokens, reserving the newest message produced a net gain of one in Mono and a net loss of one in Excel. Each nonzero difference can be eliminated by changing the assumed applicable message on just one action. This does not justify a default policy.
+
+These are the [Protocol 12](protocols/12-evidence-budgets.md) results on [specific governing nominations](GOVERNING.md). Four answers from two models had to agree before we counted a governing turn. The eligible test and transfer frames contain 65, 19 and 103 tool proposals with at least three user turns. The nomination rule retains 9, 4 and 16. The histories remain incomplete records of the user's situation.
+
+| 128 tokens | Specific | Target fits | Lexical | Recency | Reverse time | Recency gains / losses | 95% group interval, points |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Pi Extensions | 9 | 9 | 9 | 9 | 9 | 0 / 0 | Too few groups |
+| Pi Mono | 4 | 4 | 3 | 4 | 4 | 1 / 0 | Too few groups |
+| Pi for Excel | 16 | 16 | 16 | 15 | 13 | 0 / 1 | −18.75 to 0 |
+
+Every nominated turn would fit in isolation. In Excel, both policies kept all eight nominations on the latest turn. Lexical kept all eight older nominations and recency kept seven. Each count is over the same proposals at the same cap, but the two selections can spend different amounts. The Excel interval concerns a conditional change of −6.25 percentage points on 16 actions across 12 groups, resampled 5,000 times with seed 2106.
+
+If **both** a governing turn and the answer on earlier support must be agreed, the reportable samples at 128 tokens shrink to six in Pi Extensions and nine in Excel. Both policies cover the complete nominated set on all six in the pilot. In Excel, lexical covers nine and recency eight. The Mono joint outcome is withheld. [All 90 conditions](results/evidence_paired.csv)
+
+### How much do the missing judgments matter?
+
+For the single-turn task, a recorded message present only in the recency selection can contribute +1. One only in the lexical selection can contribute −1. Shared or absent targets contribute zero. Holding each specific nomination fixed, we sum the smallest and largest possible contributions over all remaining records. Each may have any recorded turn or no governing turn. These are **net counts across the whole frame**, never conditional recall estimates or statistical intervals.
+
+| Project | Fixed nominations / frame | 64 tokens | 128 tokens | 256 tokens | 512 tokens | Two messages |
+|---|---:|---|---|---|---|---|
+| Pi Extensions | 9/65 | −2 [−8, +4] | 0 [−2, +2] | 0 [−1, +1] | 0 [0, 0] | −1 [−29, +27] |
+| Pi Mono | 4/19 | +3 [+2, +4] | +1 [−1, +3] | 0 [0, 0] | 0 [0, 0] | +2 [−1, +5] |
+| Pi for Excel | 16/103 | +2 [+1, +3] | −1 [−9, +7] | 0 [0, 0] | 0 [0, 0] | 0 [−14, +14] |
+
+Before the brackets is the gain minus loss on specific nominations. The range holds those nominations fixed. At 64 tokens, a secondary cap, both transfers stay above zero under that assumption. The pilot does not. Excel’s gain at 64 becomes a loss at 128. Releasing the assumption that the model citations are correct widens the 64-token limits to −4 to +4 in Mono and −3 to +3 in Excel. Two altered nominations suffice to eliminate the 64-token advantage in Mono and one in Excel. At 128 tokens the completely unrestricted ranges are −4 to +4, −3 to +3 and −9 to +9 respectively.
+
+A zero-width range at 512 means the selectors return identical sets on this measure. It does not verify a single citation. A nonzero observed difference can disappear when a disputed instruction is adjudicated. The [bounds table](results/evidence_bounds.csv) gives every endpoint and the minimum number of changes. The [independent audit](COVERAGE_AUDIT.md) uses a different endpoint, a human-marked set of controlling messages at two slots.

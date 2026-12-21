@@ -1,0 +1,7 @@
+source,votes,n,sessions,components,at_least_three,none,redirect,narrow,revoke,grant,condition,unclear,disputed,invalid,all_positive,all_positive_no_keyword,previous,shared,only_new,only_previous,new_without_keyword,withheld
+pi,4,196,44,42,152,18,29,0,0,0,0,0,148,1,67,23,8,4,63,4,23,0
+pi,6,196,44,42,152,18,28,0,0,0,0,0,149,1,66,23,8,4,62,4,23,0
+mono,4,83,32,32,51,27,1,0,0,0,0,0,54,1,7,2,4,0,7,4,2,0
+mono,6,83,32,32,51,27,1,0,0,0,0,0,54,1,6,2,4,0,6,4,2,0
+excel,4,330,74,68,256,64,20,0,0,0,0,0,245,1,52,19,15,9,43,6,17,0
+excel,6,330,74,68,256,64,20,0,0,0,0,0,245,1,51,19,15,9,42,6,17,0

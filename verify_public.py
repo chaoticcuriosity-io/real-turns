@@ -1702,6 +1702,161 @@ def check_reply_shape():
     print("Reply-only ranking controls, shared-target comparisons and response combinations passed.")
 
 
+def check_review_subsets():
+    data=table("evidence_audit")
+    require(len(data)==3 and sum(int(r["frame"]) for r in data)==187 and
+            sum(int(r["different"]) for r in data)==56,"Selector contrasts")
+    require(sum(int(r["any_previous"]) for r in data)==25,"Earlier packet overlap")
+    for r in data:
+        n,d=int(r["frame"]),int(r["different"])
+        s=r["project"]
+        prior=one("evidence_costs",source=s,budget="two",selector="recency")
+        require(int(r["same"])==int(prior["same_as_lexical"])==n-d,"Sets agree with cost analysis")
+        require(int(r["high"])==d and int(r["low"])==-d and
+                abs(float(r["high_fraction"])-d/n)<1e-6 and abs(float(r["low_fraction"])+d/n)<1e-6,
+                "Signed coverage bounds")
+        j=int(r["best_additional"])
+        require(2*j>d and 2*(j-1)<=d,"Fewest aligned outcomes")
+    print("Selector-disagreement coverage, review bounds and sampling overlaps passed.")
+
+
+def check_governing():
+    stability=table("govern_stability")
+    require(len(stability)==30 and sum(int(r["requests"]) for r in stability)==7566,"Evidence requests")
+    frames={"pi":(196,82,19,0),"mono":(83,29,9,0),"excel":(330,135,50,2)}
+    for source,(u,t,x,extra) in frames.items():
+        for r in [z for z in stability if z["source"]==source]:
+            n=dict(screen=u,tool=t+extra,text=x)[r["kind"]]
+            require(int(r["requests"])==3*n and int(r["n"])==n and r["missing"]=="0" and
+                    0<=int(r["invalid"])<=3*n,"Requests within a panel")
+            for name in ("recode","repeat"):
+                require(0<=int(r[name+"_changes"])<=int(r[name+"_pairs"])<=n,"Valid repeats or recodings")
+        for votes in (4,6):
+            r=one("govern_screen",source=source,votes=votes)
+            require(sumcols(r,"none redirect narrow revoke grant condition unclear disputed invalid")==u and
+                    sumcols(r,"shared only_previous")==int(r["previous"]) and
+                    sumcols(r,"shared only_new")==int(r["all_positive"]) and
+                    int(r["new_without_keyword"])<=int(r["only_new"]),"Change accounting")
+    agreements=table("govern_agreement")
+    require(len(agreements)==102,"Agreement grid")
+    for r in agreements:
+        if not r["invalid"]:
+            require(r["n"]=="1","Unexpected missing count")
+            continue
+        n=int(r["n"])
+        require(sumcols(r,"invalid disputed agreed_none agreed_unclear specific")==n and
+                n-sumcols(r,"invalid disputed")==int(r["agreement_min"]) and
+                int(r["agreement_min"])<=int(r["agreement_max"])<=n-int(r["disputed"]),"Outcome counts and bounds")
+        if r["task"]=="governing" and r["latest"]:
+            require(sumcols(r,"latest earlier")==int(r["specific"]),"Citations by recency")
+    totals=table("govern_sets")
+    expected=3*2*4*2
+    require(len(totals)==expected,"Target set frames")
+    for r in totals:
+        tag={k:r[k] for k in ("source","kind","pool","votes")}
+        if r["n"]=="1":
+            continue
+        for t,v in (("governing","direct"),("support","support")):
+            a=one("govern_agreement",task=t,**tag)
+            require(a["n"]==r["n"] and r[v]==a["specific"],"Agreed targets")
+        require(int(r["joint"])<=int(r["direct"])<=int(r["n"]),"Joint coverage limit")
+    counts=table("govern_retention")
+    pairs=table("govern_paired")
+    require((len(counts),len(pairs))==(expected*3*9,expected*3),"Policy grid")
+    tags=("source","kind","pool","votes","target")
+    index={(tuple(r[k] for k in tags),r["view"]):r for r in counts}
+    require(len(index)==len(counts),"Unique citation policies")
+    for r in counts:
+        if not r["hits"]:
+            require(r["withheld"]=="1","Missing target outcome")
+            continue
+        require(sumcols(r,"hits misses")==int(r["n"])<=int(r["frame"]),"Hits and missing targets")
+        if r["view"]=="full":
+            require(r["misses"]=="0","Every nominated target present in full evidence")
+        if r["view"] in ("bm2","latest_older","latest_two"):
+            require(int(r["messages"])==2*int(r["n"]),"Exact two-slot budget")
+        if r["both_hits"]:
+            require(int(r["both_hits"])<=min(int(r["two_distinct"]),int(r["hits"])),"Two-turn hits")
+    for r in pairs:
+        tag=tuple(r[k] for k in tags)
+        if not r["bm2"]:
+            require(r["withheld"]=="1","Masked paired result")
+            continue
+        for k in ("bm2","latest_older"):
+            z=index[tag,k]
+            if z["hits"]:
+                require(z["hits"]==r[k] and z["n"]==r["n"],"Shared target counts")
+        n=int(r["n"])
+        d=int(r["added"])-int(r["lost"])
+        require(d==int(r["latest_older"])-int(r["bm2"]) and sumcols(r,"added lost")<=n,"Two-slot gains and losses")
+        if n:
+            require(abs(float(r["difference"])-d/n)<1e-6,"Conditional retrieval fraction")
+        if r["target"]=="support":
+            require(r["added"]=="0","Older-only target cannot gain from recency reservation")
+        if r["lower95"]:
+            require(r["primary"]=="1" and int(r["components"])>=10,"Paired interval eligibility")
+    require(sum(int(z["primary"]) for z in pairs)==3,"Three primary comparisons")
+    print("Turn selection, recoding, repeat, eligibility and retrieval identities passed.")
+
+
+def check_evidence_targets():
+    pairs=table("evidence_paired")
+    require(len(pairs)==90 and len(table("evidence_bounds"))==15,"Evidence target grid")
+    idx={(r["source"],r["budget"],r["target"],r["stratum"]):r for r in pairs}
+    require(len(idx)==len(pairs),"Unique target cells")
+    for (s,b,t,g),r in idx.items():
+        if not r["possible"]:
+            require(r["withheld"]=="1","Conditionally hidden coverage")
+            continue
+        n=int(r["n"])
+        require(max(int(r[z]) for z in ("newest","lexical","recency"))<=int(r["possible"])<=n,
+                "Only feasible targets can be covered")
+        d=int(r["recency"])-int(r["lexical"])
+        require(d==int(r["added"])-int(r["lost"])==int(r["net"]),"Token-budget changes")
+        if n:
+            require(abs(float(r["difference"])-d/n)<1e-6,"Token-budget fraction")
+        if g=="all":
+            older,latest=(idx[s,b,t,x] for x in ("older","latest"))
+            if all(z["possible"] for z in (older,latest)):
+                for key in ("n","possible","lexical","recency","newest","added","lost","net"):
+                    require(int(r[key])==int(older[key])+int(latest[key]),"By-recency decomposition")
+            if b=="two":
+                z=one("govern_paired",source=s,target=t,pool="three",kind="tool",votes=4)
+                require(z["n"]==r["n"] and all(z[x]==r[y] for x,y in
+                    (("bm2","lexical"),("latest_older","recency"),("added","added"),("lost","lost"))),
+                    "Two-message bridge")
+        elif t=="governing" and g=="latest":
+            require(int(r["recency"])==int(r["possible"]) and r["lost"]=="0","Newest if feasible")
+        elif t=="governing" and b=="two" and g=="older":
+            require(r["added"]=="0","No two-slot gains on older-only turns")
+    for r in table("evidence_bounds"):
+        row=idx[r["source"],r["budget"],"governing","all"]
+        require(sumcols(r,"fixed unresolved")==int(r["frame"]) and row["n"]==r["fixed"],"Bound frame")
+        if r["net"]:
+            n=int(r["net"])
+            require(r["net"]==row["net"] and int(r["lower_free"])<=int(r["lower_fixed"])<=n<=
+                    int(r["upper_fixed"])<=int(r["upper_free"]),"Fixed and free bounds")
+            require(n-int(r["unresolved_lexical_only"])==int(r["lower_fixed"]) and
+                    n+int(r["unresolved_recency_only"])==int(r["upper_fixed"]),"Bound arithmetic")
+            two=int(r["two_units"])
+            need=abs(n)
+            least=(need+1)//2 if need<=2*two else need-two
+            require(least==int(r["changes_to_tie_or_reverse"]) and least<=sumcols(r,"one_unit two_units"),
+                    "Minimum changes")
+    mentions=table("mentions_nominations")
+    require(len(mentions)==24,"Name comparison partitions")
+    for r in mentions:
+        z=one("mentions_inventory",project=r["project"],match=r["match"])
+        require(z[r["mentions"]]==r["n"],"Shared file targets")
+        if r["specific"]:
+            require(sumcols(r,"specific none unclear disputed invalid")==int(r["n"]),"File evidence decisions")
+        if r["names_target"]:
+            require(int(r["names_target"])<=int(r["specific"]),"Nominated naming turn")
+            if r["mentions"]=="neither":
+                require(r["names_target"]=="0","Unmentioned name")
+    print("Content limits, nomination sensitivity and file-name comparisons passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1767,6 +1922,9 @@ def main():
     check_release_cells()
     check_recorded_structure()
     check_reply_shape()
+    check_review_subsets()
+    check_governing()
+    check_evidence_targets()
     from display_data import build
     build(check=True)
     checksums()

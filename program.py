@@ -190,6 +190,8 @@ def offline():
     step("review_sets.py")
     step("node","audit.test.cjs","--lists")
     step("test_review_sets.py")
+    step("evidence_audit.py","--build")
+    step("node","audit.test.cjs","--evidence")
     step("limit_analysis.py")
     step("rule_analysis.py")
     step("prior_analysis.py")
