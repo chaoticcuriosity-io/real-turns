@@ -2,7 +2,7 @@
 
 **A stable specific nomination was rare.** On immediate tool proposals with at least three eligible user turns, the two larger readers and two assignments of answer codes agreed on a specific governing turn in 9 of 65 pilot cases, 4 of 19 in Mono and 16 of 103 in Excel. This is agreement about a reference to a message. No independent reviewer has established that it applies.
 
-[Protocol](protocols/10-governing-turn.md) · [Reader code](govern.py) · [Analysis](govern_analysis.py) · [Disclosure and timing](TRANSPARENCY.md) · [Budget comparison](EVIDENCE.md) · [Blind audit](COVERAGE_AUDIT.md)
+[Protocol](protocols/10-governing-turn.md) · [Reader code](govern.py) · [Analysis](govern_analysis.py) · [Disclosure and timing](TRANSPARENCY.md) · [Budget comparison](EVIDENCE.md) · [Blind audit](COVERAGE_AUDIT.md) · [Which selector wins under a single judge?](LABELS.md)
 
 ## What changed when the history did not?
 

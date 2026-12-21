@@ -151,6 +151,7 @@ def offline():
     step("string_analysis.py")
     step("fidelity_analysis.py")
     step("govern_analysis.py")
+    step("label_effects.py")
     step("evidence_budgets.py")
     step("file_mentions.py")
     step("nesting.py")

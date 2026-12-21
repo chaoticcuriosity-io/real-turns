@@ -1874,6 +1874,58 @@ def check_completed_mass():
     print("Both readers have a leading letter on every saved BF16 presentation.")
 
 
+def check_labels():
+    require([len(table("labels_"+x)) for x in ("changes","coverage","shifts")]==[12,36,24],
+            "Complete single-reader label study")
+    for r in table("labels_shifts"):
+        keys={k:r[k] for k in ("project","reader")}
+        v=r["compare"]
+        z=one("labels_changes",**keys,compare=v)
+        order=[one("labels_coverage",**keys,slots=r["slots"],assignment=c) for c in ("original",v)]
+        n=int(r["n"])
+        require(n=={"pi":65,"mono":19,"excel":103}[r["project"]] and
+                all(int(c["n"])==n and int(c["missing"])==0 for c in [z]+order+[r]),"Label frames")
+        if v=="rotated":
+            require(int(z["changes"])>=int(z["same_code"])==int(z["same_code_change"]),"Code reassignment")
+        else:
+            require(sumcols(z,"changes same_code")==n and int(z["same_code_change"])==0,"Exact repeat labels")
+        if z["changes"]=="1":
+            for c,k in ((z,"other_message"),(order[1],"nominations"),(r,"original")):
+                require(c["withheld"]=="1" and not any(c[j] for j in list(c)[list(c).index(k):-1]),"Single changed answer")
+            continue
+        require(sumcols(z,"other_message gained_citation lost_citation no_message_change")==int(z["changes"]),
+                "All semantic changes")
+        a,b=order
+        require(int(a["nominations"])+int(z["gained_citation"])-int(z["lost_citation"])==int(b["nominations"]),
+                "Entering and leaving the cited subset")
+        for c in order:
+            d=int(c["net"])
+            u=int(c["undetermined"])
+            require(d==int(c["recency"])-int(c["lexical"])==int(c["added"])-int(c["lost"]),
+                    "Net retained citations")
+            require(sumcols(c,"added lost undetermined")<=int(c["different"]),"Policy difference pool")
+            require(d-u==int(c["minimum"]) and d+u==int(c["maximum"]),"Unknown bounds")
+            require(abs(float(c["conditional"])-d/int(c["nominations"]))<1e-6 and
+                    abs(float(c["per_proposal"])-d/n)<1e-6,"Coverage denominators")
+            if r["slots"]=="2" and v=="rotated":
+                require(d-u<=0<=d+u,"Every two-slot range admits a tie")
+        x,y=int(a["net"]),int(b["net"])
+        expected=("reversal" if x*y<0 else "both_tied" if x==y==0 else "to_tie" if y==0
+                  else "from_tie" if x==0 else "same_sign")
+        require(int(r["shift"])==y-x and r["outcome"]==expected and r["original"]==a["net"]
+                and r["alternative"]==b["net"],"Ranking changes")
+        require(int(r["membership"])==sumcols(z,"lost_citation gained_citation") and
+                int(r["both"])+int(z["lost_citation"])==int(a["nominations"]),"Cited intersection")
+        if r["withheld"]=="1":
+            require(not r["common_shift"] and not r["membership_shift"],"Conditional shift suppression")
+        else:
+            require(int(r["common_shift"])+int(r["membership_shift"])==y-x,"Paired shift components")
+        require(bool(r["lower95"])==bool(r["upper95"])==(int(a["groups"])>=10),"Linked resample eligibility")
+    require([len(table("labels_shifts",slots=k,compare="rotated",outcome="reversal"))
+             for k in (1,2)]==[1,0],"One-slot and two-slot reversals")
+    print("Single-judge contribution changes and common-case decomposition passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1943,6 +1995,7 @@ def main():
     check_governing()
     check_evidence_targets()
     check_completed_mass()
+    check_labels()
     from display_data import build
     build(check=True)
     checksums()

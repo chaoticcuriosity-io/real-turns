@@ -1,0 +1,13 @@
+project,reader,compare,n,missing,changes,same_code,same_code_change,other_message,gained_citation,lost_citation,no_message_change,withheld
+pi,q32,rotated,65,0,19,8,8,5,6,3,5,0
+pi,q32,repeat,65,0,3,62,0,2,0,0,1,0
+mono,q32,rotated,19,0,7,2,2,1,2,0,4,0
+mono,q32,repeat,19,0,0,19,0,0,0,0,0,0
+excel,q32,rotated,103,0,42,15,15,2,10,8,22,0
+excel,q32,repeat,103,0,1,102,0,,,,,1
+pi,ll70,rotated,65,0,28,5,5,5,5,9,9,0
+pi,ll70,repeat,65,0,2,63,0,0,2,0,0,0
+mono,ll70,rotated,19,0,10,5,5,1,1,1,7,0
+mono,ll70,repeat,19,0,1,18,0,,,,,1
+excel,ll70,rotated,103,0,32,13,13,4,8,2,18,0
+excel,ll70,repeat,103,0,0,103,0,0,0,0,0,0

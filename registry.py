@@ -26,6 +26,7 @@ GROUPS=[
     ("evidence","Evidence and attribution",[
         ("36","7f8d1ec","36-review-evidence","evidence_audit","COVERAGE_AUDIT","evidence_audit","Review design only, no human labels","Which two-message disagreements merit review?"),
         ("10","3c21f2c","10-governing-turn","govern_analysis","GOVERNING","govern_agreement","Model nominations on known actions","Which earlier instructions do the readers cite?"),
+        ("38","870797f","38-label-dependence","label_effects","LABELS","labels_shifts","One model citation per proposal, known frames","Does moving answer codes change which selector looks better?"),
         ("12","e805ada","12-evidence-budgets","evidence_budgets","EVIDENCE","evidence_costs","Existing actions, new budget rule","What fits under a fixed token limit?"),
         ("12B","5598cac","12b-nesting","nesting","EVIDENCE","nest_doubling","Follow-up to a coverage drop","Can a larger budget omit a message that previously fit?"),
         ("22","765a822","22-reader-fidelity","fidelity_analysis","FIDELITY","fidelity_primary","Benchmark against the same reader on full history","Which two messages preserve a full-history reading?"),
