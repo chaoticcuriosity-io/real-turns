@@ -1,0 +1,5 @@
+reader,view,n,conditions,label_rotation,conflict_position,interaction,remaining_order,unstable25,unstable50,unstable75,averaged_flags25,averaged_flags50,averaged_flags75
+q1,full,82,96,0.1150846,0.3002718,0.0569227,0.5277209,82,82,82,76,9,0
+q1,bm1,82,96,0.1342506,0.2546873,0.0528878,0.5581742,82,82,82,80,21,0
+phi,full,82,96,0.1357813,0.156213,0.0708546,0.6371511,80,68,54,9,1,0
+phi,bm1,82,96,0.1602669,0.1411807,0.0601601,0.6383923,82,77,75,9,0,0

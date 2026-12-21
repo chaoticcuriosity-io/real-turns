@@ -30,7 +30,10 @@ def write_tables():
         with (OUT / f"transfer_{name}.csv").open("w", newline="", encoding="utf8") as target:
             writer = csv.DictWriter(target, fieldnames=rows[0])
             writer.writeheader()
-            writer.writerows(rows)
+            # Decimal notation preserves rounded tiny probabilities in plain numeric CSV cells.
+            for row in rows:
+                writer.writerow({k: format(v, ".7f") if isinstance(v, float) and "e" in str(v)
+                                 else v for k, v in row.items()})
 
 
 def avg(xs):
