@@ -1,0 +1,2 @@
+n,slots,changed_inputs,changed_scores,changed_inputs_positive,changed_scores_positive,gained,lost,replacements,difference,groups,affected,seed,per100,robust,draws,low95,high95
+15682,784,12985,12985,33,33,7.571428571,3.000000000,323.571428571,4.571428571,529,40,2106,0.58309,1,5000,-0.240619,1.419055

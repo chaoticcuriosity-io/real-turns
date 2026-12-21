@@ -150,6 +150,7 @@ def offline():
     step("first_signal.py")
     step("first_check.py")
     step("flag_composition.py")
+    step("flags_check.py")
     step("recording.py")
     step("recording_sensitivity.py")
     step("recovered.py")

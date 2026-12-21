@@ -60,3 +60,5 @@ python -S forecast_distribution.py
 ```
 
 These commands need only Python 3.12 and the aggregate cutoff tables. For a fresh calculation from the public files, review [the source safeguards](protocols/21-trajector.md) first, then run `python -S forecast.py --verify-source`. [The source pass](results/forecast_checks.csv) checked 45,811 prefixes and compared analytic gains, losses and bounds to 211,680 orderings across 294 six-point subset and cutoff tests drawn from the actual observations. They test arithmetic only. There are still 45,811 original points.
+
+[Which part of the response did the rule predict?](FLAGS.md) Higher error rates among selected points and higher marker rates among selected errors contributed about equally to the 1% difference. The pattern differed for first occurrences.

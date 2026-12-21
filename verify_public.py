@@ -1137,6 +1137,12 @@ def neighboring():
     print("Verified all 10,368 directed swaps and matched evidence counts in 108 panels.")
 
 
+def outcome_flags():
+    require(__debug__, "Enable assertions to reconstruct outcome composition")
+    from flags_check import check
+    check()
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1190,6 +1196,7 @@ def main():
     list_contrasts()
     orthogonal()
     neighboring()
+    outcome_flags()
     from display_data import build
     build(check=True)
     checksums()
