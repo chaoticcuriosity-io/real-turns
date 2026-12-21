@@ -101,7 +101,7 @@ def late_workstation():
 
 
 def records():
-    """Public, non-personal linkage fields and published categorical tables only."""
+    """Public structural, categorical and fixed marker analyses. Recheck source terms first."""
     step("linkage.py","--compute")
     step("linkage_analysis.py")
     step("key_coverage.py","--compute")
@@ -159,6 +159,7 @@ def offline():
     step("direction_cutoffs.py")
     step("menu_analysis.py")
     step("interface_effects.py")
+    step("orthogonal.py")
     step("review_sets.py")
     step("node","audit.test.cjs","--lists")
     step("test_review_sets.py")

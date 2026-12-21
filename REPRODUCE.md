@@ -167,24 +167,31 @@ A single-model run such as `govern.py q32 5` executes the first five jobs as a s
 
 ## Independent check of machine-readable session structure
 
-Read [Protocol 09](protocols/09-record-linkage.md), [the key-only integrity check](protocols/09b-log-availability.md), and [the second call key](protocols/09c-alternate-key.md) first. This branch can be run alone in a fresh checkout with Python 3.12 and PyArrow 26.0.1. It needs network access to pinned public Parquet byte ranges. No credentials, GPU, interaction texts, user identifiers, worker installation or model calls are required. See the source restrictions, notice check, projections and license in the protocol. Avoid printing Parquet footers, column statistics and any private files. Do not disable Python assertions.
+To run just the linkage audit, read [Protocol 09](protocols/09-record-linkage.md), [the key-only integrity check](protocols/09b-log-availability.md), and [the second call key](protocols/09c-alternate-key.md) first. This branch can be run alone in a fresh checkout with Python 3.12 and PyArrow 26.0.1. It needs network access to pinned public Parquet byte ranges. No credentials, GPU, interaction texts, user identifiers, worker installation or model calls are required. See the source restrictions, notice check, projections and license in the protocol. Avoid printing Parquet footers, column statistics and any private files. Do not disable Python assertions.
 
 ```powershell
 python -m venv .records
 .\.records\Scripts\python.exe -m pip install pyarrow==26.0.1
-.\.records\Scripts\python.exe program.py --records
+.\.records\Scripts\python.exe linkage.py --compute
+.\.records\Scripts\python.exe linkage_analysis.py
+.\.records\Scripts\python.exe key_coverage.py --compute
+.\.records\Scripts\python.exe alternate_link.py --compute
 ```
 
-Equivalent steps are `linkage.py --compute`, `linkage_analysis.py`, `key_coverage.py --compute` and `alternate_link.py --compute`, each with the same Python interpreter. The latter two scripts without flags are offline summaries. The first two session/event tables are projected without prefetch, checked against exact allowed leaves after decoding and joined locally with opaque hashes. HTTP positions, upstream inventory, revision and sizes are checked. No per-range proof of whole-object SHA-256 is available. Never import or execute publisher code. Whole-table access or personal account metadata are unnecessary.
+The last two scripts without flags are offline summaries. The full `program.py --records` also accesses several other public sources. Use the four commands above to restrict access to the linkage study. The first two session/event tables are projected without prefetch, checked against exact allowed leaves after decoding and joined locally with opaque hashes. HTTP positions, upstream inventory, revision and sizes are checked. No per-range proof of whole-object SHA-256 is available. Never import or execute publisher code. Whole-table access or personal account metadata are unnecessary.
 
 ## Resume the whole study after Protocol 02
 
-The one-shot runner keeps detailed stage logs under the ignored private directory. Run one job at a time on each device. The first command uses the existing local Spark connection for Protocols 03, 07, 10 and 20. The second uses the workstation, fetches the independent sources if not present, then runs the two noncyclic sweeps and the combined numerical and instruction-reading pass. The independent records branch uses only local CPU and projected public fields, including the categorical replication audit. These processes can reuse saved local checkpoints. Before a fresh compute run recheck the current source and removal conditions above. Once both larger-reader and workstation runs finish, the fourth command computes reader fidelity. After all stages complete the last command reconstructs tables and tests from saved local results. It does not read human-review exports, make API calls or run inference.
+After `study.py --compute`, `run_phase2.py --compute` and `analysis02.py`, the following sequence covers the follow-ups. Run each command from the project root. Recheck source conditions before any fresh run, stop on an error and inspect detailed logs only under the ignored private directory. The replay can reuse saved local checkpoints.
+
+1. Run the independent CPU analyses first. The full records command accesses the additional sources in 09, 13, 21B, 24 and 26–28. It uses projected Parquet fields, categorical labels, typed messages, bounded error markers and coarse tool families. It builds the recording counters needed by 25. Review their respective [source terms](RELATED.md) and protocols before proceeding.
+2. Run the larger-reader work on the configured Spark for 03, 07, 10 and 20. The workstation command uses its own local GPU for the new project and chat panels, including the noncyclic displays and later numerical, prior call and other studies. These two commands can overlap only on separate devices after the records branch. Use one inference process per device.
+3. When both finish, run the selections study on the workstation. The last command then rebuilds all private summaries and tests without fetching data, calling models or reading any human responses.
 
 ```powershell
+.\.venv\Scripts\python.exe program.py --records
 .\.venv\Scripts\python.exe program.py --larger
 .\.venv\Scripts\python.exe program.py --workstation
-.\.venv\Scripts\python.exe program.py --records
 .\.venv\Scripts\python.exe program.py --selections
 .\.venv\Scripts\python.exe program.py --offline
 ```
@@ -205,7 +212,7 @@ To run just the new pre-inference checks after preparing the three coding frames
 
 ## Published categorical labels
 
-For [Protocol 13](protocols/13-observability.md), check the [source and notices](RELATED.md) and run `python observability.py --compute`. This is also the last step of `program.py --records`. It needs only the Python standard library, an internet connection to public GitHub and the project code. Size, blob identity, license, head and issue changes stop the run for review. A byte scanner reads selected flat scalar fields. It immediately hashes opaque session and episode keys, skips unrelated values, groups predeclared rejection codes, and stores aggregate counts only. The two public files are processed in memory. No lookup of source interactions or login is needed. Run `python observability.py` without a flag to regenerate tables offline from those counters. The public release includes no upstream row data.
+For [Protocol 13](protocols/13-observability.md), check the [source and notices](RELATED.md) and run `python observability.py --compute`. This is included in `program.py --records`. It needs only the Python standard library, an internet connection to public GitHub and the project code. Size, blob identity, license, head and issue changes stop the run for review. A byte scanner reads selected flat scalar fields. It immediately hashes opaque session and episode keys, skips unrelated values, groups predeclared rejection codes, and stores aggregate counts only. The two public files are processed in memory. No lookup of source interactions or login is needed. Run `python observability.py` without a flag to regenerate tables offline from those counters. The public release includes no upstream row data.
 
 ## Denial indicators
 
@@ -229,7 +236,7 @@ Use `python file_mentions.py --counts` to generate role-specific file mention co
 
 ## Earlier file operations
 
-[Protocol 19](protocols/19-prior-tool.md) uses an observed file proposal on the same branch. Run `python prior_tool.py --prepare` before scoring. It checks parent chains, action type, selected messages and display balance. [The sample table](results/prior_sample.csv) was public before scoring. Then run `python prior_tool.py q1`, repeat for `phi`, `q7` and `m7`, and run `python prior_analysis.py`. In the workstation runner these follow the chat analysis inputs. The original workstation driver had begun before these protocols were written. Run `python program.py --late` to execute just the shared 08 and 15 pass and these four readers after the 576-display scoring has stopped. The final analysis needs no network or inference.
+[Protocol 19](protocols/19-prior-tool.md) uses an observed file proposal on the same branch. Run `python prior_tool.py --prepare` before scoring. It checks parent chains, action type, selected messages and display balance. [The sample table](results/prior_sample.csv) was public before scoring. Then run `python prior_tool.py q1`, repeat for `phi`, `q7` and `m7`, and run `python prior_analysis.py`. In the workstation runner these follow the chat analysis inputs. The original workstation driver had begun before these protocols were written. Run `python program.py --late` to resume at the shared 08 and 15 pass after the 576-display scoring has stopped. The current late driver includes 19, 21, 23 and 25 as well. A new `--workstation` run already includes these steps. The final analysis needs no network or inference.
 
 ## Study register
 
@@ -257,7 +264,7 @@ The [two-message study](protocols/22-reader-fidelity.md) uses the clean Protocol
 
 ## Matched inputs from a separate chat sample
 
-For [23](protocols/23-paired-visibility.md) run `python visibility.py --plan` using the checked group lists. This prints the committed SHA-256 without opening new conversations. Complete 05 and 08 first for cross-study exclusion. Then run `python visibility.py --compute` once on the idle GPU. This is the last stage of `python program.py --late`. The two methods use identical user messages and opposite answer orders. Lexical top one is a lookup into one of the two singleton scores. The final analysis with `python visibility_analysis.py` uses counts, signs and score caches only.
+For [23](protocols/23-paired-visibility.md) run `python visibility.py --plan` using the checked group lists. This prints the committed SHA-256 without opening new conversations. Complete 05 and 08 first for cross-study exclusion. Then run `python visibility.py --compute` once on the idle GPU. This precedes the 25 scoring stage of `python program.py --late`. The two methods use identical user messages and opposite answer orders. Lexical top one is a lookup into one of the two singleton scores. The final analysis with `python visibility_analysis.py` uses counts, signs and score caches only.
 
 ## Recording formats and recoverable transitions
 
@@ -286,3 +293,7 @@ After all aggregate tables are present, run `python display_data.py`, `python ro
 ## First signals
 
 Run `python -S first_check.py` to reproduce the rankings in [28](FIRST.md) from published aggregate counts. The [source and split rules](protocols/28-first-signal.md) specify the learning problem. After reviewing the public source conditions, run `python -S first_signal.py --verify-source` for a fresh local reconstruction of all six tables, including fitting and clustered resampling. The alternative `--compute` saves aggregate tables only. A run without flags uses those cached tables. The full records and offline drivers include these stages. No numerical library or pretrained weights are required.
+
+## Orthogonal layouts
+
+[29](protocols/29-orthogonal.md) uses the completed 576-display scoring panel. Run `python -S counterbalance.py` with no dependencies or inputs to produce the first four-call schedule and verify all admissible sets by independent enumeration. Use `python orthogonal.py --design` to check the array indices and projection blocks with NumPy installed. After `menu_analysis.py`, run `python orthogonal.py` offline to compare the four-call designs. This is included in the full offline sequence.
