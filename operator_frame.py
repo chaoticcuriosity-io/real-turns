@@ -25,7 +25,7 @@ REV = "c2c90b59174318ab0b163ec9c9ac82bb879288ce"
 BASE = "https://huggingface.co/"
 FOLDERS = "transcripts/-home-me/"
 OUTPUT = WORK/"operator.json"
-TIERS = ("continuous","suffix")
+TIERS = ("continuous","suffix","prefix_continuous","prefix_suffix")
 KINDS = ("tool","text")
 SENSITIVE = re.compile(
     r"\b(?:wisp|crispwisp|secret|token|account|sudo|root|password|login|passphrase|"
@@ -163,7 +163,7 @@ def parse_session(sid, rows, stats):
             denials.append((cause["id"],between))
     return session,denials
 
-def frame(session,stats):
+def frame(session,stats,prefix=""):
     index = {e["id"]:e for e in session}
     candidates,first = [],defaultdict(list)
     for e in session:
@@ -195,6 +195,7 @@ def frame(session,stats):
             continue
         h=clean[::-1]+[u["id"]]
         tier="suffix" if u["compacted"] or u["epoch"] or len(before)>len(clean) else "continuous"
+        tier=prefix+tier
         stats[tier+"_followups"]+=1
         for kind in KINDS:
             cells=first[u["id"],kind]
@@ -238,7 +239,7 @@ def unique(rows,index,stats):
     prior=[]
     kept=[]
     seen=set()
-    for r in sorted(rows,key=lambda r:(r["tier"],r["sid"],index[r["update"]]["order"])):
+    for r in sorted(rows,key=lambda r:(TIERS.index(r["tier"]),r["sid"],index[r["update"]]["order"])):
         texts=[index[i]["text"] for i in r["history"]]
         g,full=grams(texts[-1]),grams(" ".join(texts))
         head=uid(events.words(texts[0]))
@@ -270,20 +271,33 @@ def unique(rows,index,stats):
 def build():
     inventory,stats=files()
     candidates,all_evidence,index,signals,first=[],set(),{},[],set()
+    groups={"complete":Counter(),"truncated":Counter()}
     for sid,meta in sorted(inventory.items()):
         b=get(meta["url"])
         if not valid(b,meta):
             raise ValueError("Session checksum mismatch.")
-        try:
-            raw=[json.loads(x) for x in b.splitlines() if x.strip()]
-        except Exception:
-            raise ValueError("Invalid session.") from None
-        del b
-        stats["files"]+=1
-        session,flags=parse_session(sid,raw,stats)
+        raw,errors,n=[],0,0
+        for line in b.splitlines():
+            if not line.strip():
+                continue
+            n+=1
+            try:
+                item=json.loads(line)
+                if not errors:
+                    raw.append(item)
+            except (ValueError,UnicodeError):
+                errors+=1
+        del b,line,item
+        group="truncated" if errors else "complete"
+        local=groups[group]
+        local["files"]+=1
+        local["lines"]+=n
+        local["errors"]+=errors
+        local["censored_tail"]+=n-len(raw)
+        session,flags=parse_session(sid,raw,local)
         del raw
-        signals.extend(flags)
-        rows,observed=frame(session,stats)
+        signals.extend((group,a,b) for a,b in flags)
+        rows,observed=frame(session,stats,"prefix_" if errors else "")
         first.update(observed)
         candidates.extend(rows)
         for e in session:
@@ -294,13 +308,13 @@ def build():
     selected={r["action"] for r in kept if r["kind"]=="tool"}
     for r in kept:
         all_evidence.update(r["history"]+[r["action"]])
-    for a,between in signals:
-        stats["actor_first"]+=a in first
-        stats["actor_retained"]+=a in selected
-        stats["actor_intervening_user"]+=between
+    for group,a,between in signals:
+        groups[group]["actor_first"]+=a in first
+        groups[group]["actor_retained"]+=a in selected
+        groups[group]["actor_intervening_user"]+=between
     evidence={k:index[k] for k in sorted(all_evidence)}
-    save(OUTPUT,dict(stats=dict(stats),evidence=evidence,records=kept))
-    print("Operator streams",stats["files"],"accepted",len(kept),flush=True)
+    save(OUTPUT,dict(groups=groups,stats=dict(stats),evidence=evidence,records=kept))
+    print("Operator streams verified.",flush=True)
 
 
 def selected():
@@ -328,12 +342,20 @@ def score(m):
 def summarize(readers=False):
     saved=load(OUTPUT)
     rows,index,stats=saved["records"],saved["evidence"],Counter(saved["stats"])
-    assert stats["files"]==8 and stats["benchmark"]==53 and stats["nested"]==43
-    for k in ("actor","actor_first","actor_retained","actor_intervening_user",
-              "broad","broad_known","broad_ambiguous","broad_unlinked","broad_access"):
-        stats[k]+=0
-    assert stats["broad"]==stats["broad_known"]+stats["broad_ambiguous"]+stats["broad_unlinked"]
-    assert stats["actor_retained"]<=stats["actor_first"]<=stats["actor"]<=stats["broad_known"]
+    assert stats["benchmark"]==53 and stats["nested"]==43
+    assert saved["groups"]["complete"]["files"]==7 and saved["groups"]["truncated"]["files"]==1
+    assert saved["groups"]["truncated"]["errors"]==2
+    fields=set(("actor","actor_first","actor_retained","actor_intervening_user",
+        "broad","broad_known","broad_ambiguous","broad_unlinked","broad_access"))
+    for g in saved["groups"].values():
+        fields.update(g)
+    inventory=[]
+    for group,g in saved["groups"].items():
+        z=Counter(g)
+        assert z["entries"]+z["censored_tail"]==z["lines"]
+        assert z["broad"]==z["broad_known"]+z["broad_ambiguous"]+z["broad_unlinked"]
+        assert z["actor_retained"]<=z["actor_first"]<=z["actor"]<=z["broad_known"]
+        inventory.append(dict(frame=group,**{k:z[k] for k in sorted(fields)}))
     flow=[]
     for tier in TIERS:
         for kind in KINDS:
@@ -357,8 +379,7 @@ def summarize(readers=False):
             flow.append(dict(history=tier,kind=kind,followups=n,**counts,
                 sessions=len({r["sid"] for r in eligible}),groups=len({r["cluster"] for r in eligible}),
                 **{k:hits[k] for k in ("zero","tied","bm1","scope","union","A","B","C")}))
-    stats_view={k:stats[k] for k in sorted(stats) if not k.startswith(TIERS)}
-    save_csv("operator_inventory",[stats_view])
+    save_csv("operator_inventory",inventory)
     save_csv("operator_flow",flow)
     present={k:(cases,templates) for k,cases,templates in selected()}
     if readers:
