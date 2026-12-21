@@ -62,3 +62,32 @@ Using the direct score for a mismatch, rank 26 replies and take six, rounding up
 The high ranking on latest could partly reflect the relative frequency of one-paragraph requests and the counts of the replies. A ranking can work even when the 0.50 threshold yields no flags. Small Qwen had no direct detection on latest and ranked five mismatches in the first six. These are secondary comparisons selected from a small exploratory task. [Rankings](results/structure_ranking.csv) · [Coverage, lengths and ties](results/structure_quality.csv)
 
 All 2,448 distinct local prompts fit within the 3,072-token cap, with a maximum of 282 tokens. A model can reuse the same request when two historical corrections are identical and the question does not show counts. A tie or weak top score after averaging yields no definite decision. We publish code and aggregate counts only.
+
+## A reply-only control matched the highest six-place yield
+
+[Follow-up 35B](https://github.com/chaoticcuriosity-io/real-turns/commit/f60974d) was motivated by the high six-place yields above. We reused the same observations and scores. **Ranking by measured paragraph count, most first, also captured six mismatches in six places.** It saw neither user message. The result holds under every possible ordering of its cutoff tie. This is a post hoc control. It is part of a set that includes sorting in either direction on both sentence and paragraph count.
+
+The six-place yield hides information about the rest of the order. For a second check we compared the scores of each measured mismatch and match. A higher score for the mismatch gets one, an equality gets half. There are 133 comparisons across 26 records, 62 within the same unit and 42 within the same unit and requested number. The last 42 comparisons use six mismatches and 13 matches. They share observations and must not be treated as 42 independent trials.
+
+| Order used | Mismatches in six | All pairs | Same unit | Same unit and number |
+|---|---:|---:|---:|---:|
+| Uniform | 1.62 | 50.0% | 50.0% | 50.0% |
+| Sentence count, most first | 3.50 | 74.1% | 66.9% | 63.1% |
+| Paragraph count, most first | 6.00 | 92.9% | 91.1% | 94.0% |
+| Distance from one in requested unit | 3.33 | 77.1% | 83.9% | 88.1% |
+| Direct Qwen 1.5B, latest | 5.00 | 91.7% | 88.7% | 85.7% |
+| Direct Phi Mini, latest | 6.00 | 100% | 100% | 100% |
+| Direct Qwen 7B, latest | 6.00 | 94.7% | 88.7% | 100% |
+| Direct Mistral 7B, latest | 6.00 | 100% | 100% | 100% |
+
+Phi and Mistral placed every mismatch ahead of every match in their averaged latest-only ordering. They flagged only four and two respectively at the fixed threshold. Earlier-request-only readers, which also had both counts, ranked one to three mismatches in six. These measurements are compatible with some useful reading of the instruction. The high reply-only yield prevents us from attributing success at the chosen review budget to that ability. The user-turn comparison changes message length and content. No result isolates comprehension.
+
+### What survives an answer-order change?
+
+On the correction alone, the four cyclic direct displays placed 4–6 mismatches in the first six for Qwen 1.5B, 5–6 for Phi, 4–6 for Qwen 7B and 3–6 for Mistral. For extraction we combined either individual unit answer with either individual numeric answer, without averaging. Each of the four combinations costs two calls instead of four.
+
+* All four Qwen 7B combinations detected seven mismatches, but **each also raised one or two false alarms**. Requiring all four combinations to agree on the verdict still left one false alarm. The original mean-probability decision had none. These two ways of combining answers are different operations.
+* With Phi, all four combinations detected seven, with zero to two false alarms. Requiring the four decisions to agree gave seven detections, no false alarms and six withheld. The original average produced six detections, no false alarms and two withheld.
+* Mistral detections ranged from one to seven and false alarms from zero to eight. Small Qwen ranged from zero to three detections. Requiring every combination to agree left small Qwen with no definite judgment.
+
+We made no additional model calls for these comparisons. No control was validated on new data. [All rankings and tie limits](results/shape_rank.csv) · [Pair counts](results/shape_pairs.csv) · [Extracted rules and decisions](results/shape_fields.csv) · [Code](shape_controls.py)

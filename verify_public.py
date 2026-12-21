@@ -1661,6 +1661,46 @@ def check_recorded_structure():
     print("Structural counts, two-counter bounds, visible decisions and review slots passed.")
 
 
+def check_reply_shape():
+    rank=table("shape_rank")
+    pairs=table("shape_pairs")
+    fields=table("shape_fields")
+    require((len(rank),len(pairs),len(fields))==(40,120,96),"Shape grid")
+    for r in rank:
+        tag={k:r[k] for k in ("reader","view","display")}
+        selected=table("shape_pairs",**tag)
+        require(r["budget"]=="6" and 0<=int(r["minimum"])<=float(r["expected"])<=int(r["maximum"])<=6,
+                "Extremal six-place yields")
+        require(len(selected)==3,"Pair denominators")
+        for s in selected:
+            f,m,n={"any":(7,19,133),"unit":(7,19,62),"target":(6,13,42)}[s["subset"]]
+            require((int(s["failures"]),int(s["matches"]),int(s["pairs"]))==(f,m,n) and
+                sumcols(s,"wins losses ties")==n and
+                abs((int(s["wins"])+int(s["ties"])/2)/n-float(s["concordance"]))<1e-6,
+                "Paired ranking fractions")
+        if r["display"]=="average" and r["view"]!="earlier":
+            old=one("structure_ranking",reader=r["reader"],view=r["view"])
+            require(float(r["expected"])==float(old["expected"]),"Reused review list")
+    baseline=one("shape_rank",reader="control",view="paragraph_descending")
+    require(baseline["minimum"]==baseline["maximum"]=="6","Paragraph-only sorting")
+    for r in fields:
+        require(sumcols(r,"detected accepted_miss")<=7 and
+                sumcols(r,"false_alarm correct accepted_miss withheld")==26,"One-order outcomes")
+        if r["visible"]=="26":
+            require(sumcols(r,"exact other_correct")==int(r["correct"]),"Extraction versus verdict")
+        if r["display"]=="average":
+            v=one("structure_outcomes",reader=r["reader"],view=r["view"],method="read_first")
+            require(all(v[k]==r[k] for k in ("correct","detected","false_alarm","withheld","visible"))
+                    and v["accepted_fail"]==r["accepted_miss"] and v["both"]==r["fields"],"Read-first agreement")
+    for m in ("phi","m7"):
+        t=one("shape_pairs",reader=m,view="latest",display="average",subset="any")
+        require(int(t["wins"])==133,"Ranking separation")
+    cells=table("shape_fields",reader="q7",view="latest")
+    require(sorted((int(r["detected"]),int(r["false_alarm"])) for r in cells if r["display"].startswith("unit"))==
+            [(7,1),(7,1),(7,2),(7,2)],"Order-specific false alarms")
+    print("Reply-only ranking controls, shared-target comparisons and response combinations passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1725,6 +1765,7 @@ def main():
     check_signal_qualifications()
     check_release_cells()
     check_recorded_structure()
+    check_reply_shape()
     from display_data import build
     build(check=True)
     checksums()

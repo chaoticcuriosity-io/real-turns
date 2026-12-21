@@ -351,3 +351,5 @@ To recreate the results starting with the full study, `program.py --records` use
 ## Sentence and paragraph requests
 
 [Protocol 35](protocols/35-structure.md) reuses the 560-group draw. After 05, 08 and 23, run `python structure.py --compute` once on the workstation. The command rechecks the source, accesses only the approved fields, checks both primary counters by two separate implementations and scores the four local readers in a single in-memory pass. It is also included in `program.py --late`. Run `python structure_analysis.py` to verify the private joins and regenerate the released tables. This step is included in `program.py --offline`. The final 28 unused groups play no role in either command.
+
+After the structural checks, `python shape_controls.py` reconstructs [35B](protocols/35b-shape-controls.md) from the private caches, with no user text or new inference. The offline runner includes this command. Compare `shape_rank`, `shape_pairs` and `shape_fields` with the released tables.
