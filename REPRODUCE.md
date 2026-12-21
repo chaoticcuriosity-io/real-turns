@@ -236,7 +236,7 @@ Use `python file_mentions.py --counts` to generate role-specific file mention co
 
 ## Earlier file operations
 
-[Protocol 19](protocols/19-prior-tool.md) uses an observed file proposal on the same branch. Run `python prior_tool.py --prepare` before scoring. It checks parent chains, action type, selected messages and display balance. [The sample table](results/prior_sample.csv) was public before scoring. Then run `python prior_tool.py q1`, repeat for `phi`, `q7` and `m7`, and run `python prior_analysis.py`. In the workstation runner these follow the chat analysis inputs. The original workstation driver had begun before these protocols were written. Run `python program.py --late` to resume at the shared 08 and 15 pass after the 576-display scoring has stopped. The current late driver includes 19, 21, 23 and 25 as well. A new `--workstation` run already includes these steps. The final analysis needs no network or inference.
+[Protocol 19](protocols/19-prior-tool.md) uses an observed file proposal on the same branch. Run `python prior_tool.py --prepare` before scoring. It checks parent chains, action type, selected messages and display balance. [The sample table](results/prior_sample.csv) was public before scoring. Then run `python prior_tool.py q1`, repeat for `phi`, `q7` and `m7`, and run `python prior_analysis.py`. In the workstation runner these follow the chat analysis inputs. The original workstation driver had begun before these protocols were written. Run `python program.py --late` to resume at the shared 08 and 15 pass after the 576-display scoring has stopped. The current late driver also includes 19, 21, 23, 25, 32C and 35. A new `--workstation` run already includes these steps. The final analysis needs no network or inference.
 
 ## Study register
 
@@ -347,3 +347,7 @@ python -S mix_controls.py --check
 ```
 
 To recreate the results starting with the full study, `program.py --records` uses `--compute` on the first three programs, then rebuilds the controls. The offline mode uses only aggregate caches from the first three and computes the controls again. Run the public check at the end on a release copy with the disclosure step applied. [Protocols 33](protocols/33-repeat-after-marker.md), [33B](protocols/33b-marker-origins.md), [34](protocols/34-signal-composition.md) and [34B](protocols/34b-simple-controls.md) record which results were already known.
+
+## Sentence and paragraph requests
+
+[Protocol 35](protocols/35-structure.md) reuses the 560-group draw. After 05, 08 and 23, run `python structure.py --compute` once on the workstation. The command rechecks the source, accesses only the approved fields, checks both primary counters by two separate implementations and scores the four local readers in a single in-memory pass. It is also included in `program.py --late`. Run `python structure_analysis.py` to verify the private joins and regenerate the released tables. This step is included in `program.py --offline`. The final 28 unused groups play no role in either command.

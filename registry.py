@@ -69,6 +69,7 @@ GROUPS=[
         ("06B","4c46621","06-unseen-assignments","direction_menu_analysis","CHAT","direction_menu_controls","Second use of the direction sample","Which measured failures reach a fixed review list?"),
         ("08","ef7a274","08-word-limits","limit_analysis","LIMITS","limit_paired","Existing groups, distinct conversations","Did the recorded reply meet an explicit numerical limit?"),
         ("23","aead1a4","23-paired-visibility","visibility_analysis","VISIBILITY","visibility_paired","Unseen draw of chat turns","Does a reader know when a correction is missing?"),
+        ("35","8606358","35-structure","structure_analysis","STRUCTURE","structure_paired","New count definitions on reused chat groups","Which sentence and paragraph requests can a reader check?"),
         ("15","99b90be","15-read-then-check","rule_analysis","RULES","reading_paired","New interpretation method on both chat tasks","What if the model reads the rule without the counts?")
     ])
 ]

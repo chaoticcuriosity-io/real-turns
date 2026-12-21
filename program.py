@@ -60,7 +60,7 @@ def workstation():
 
 
 def late_workstation():
-    """Run 08, 15, 19, 21, 23 and 25 once the full workstation scoring phase has stopped."""
+    """Run the later workstation studies once the full workstation scoring phase has stopped."""
     from direction_score import READERS
     from limits import OUTPUT as LIMIT
     from read_then_check import WORK as RULES, ROOTS
@@ -91,6 +91,9 @@ def late_workstation():
     from visibility import ROOT as VIS
     if not all((VIS/f"{m}_links.json").exists() for m in CHECKPOINTS):
         step("visibility.py","--compute")
+    from structure import ROOT as STRUCTURE
+    if not all((STRUCTURE/f"{m}_links.json").exists() for m in CHECKPOINTS):
+        step("structure.py","--compute")
     from recovered import OUTPUT as RECOVERED
     if not RECOVERED.exists():
         step("recovered.py","--compute")
@@ -191,6 +194,7 @@ def offline():
     step("rule_analysis.py")
     step("prior_analysis.py")
     step("visibility_analysis.py")
+    step("structure_analysis.py")
     step("linkage_analysis.py")
     step("key_coverage.py")
     step("alternate_link.py")

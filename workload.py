@@ -123,6 +123,7 @@ def collect():
                                  for i in range(n)] if present else [])
     for m in (*SMALL,"q7","m7"):
         add("visibility",m,[BASE/"visibility"/f"{m}_cache.json"])
+        add("structure",m,[BASE/"structure"/f"structure_{m}_cache.json"])
         add("fidelity",m,[BASE/"fidelity"/f"{m}_{j}.json" for j in range(17)])
         add("prior_proposal",m,[BASE/"earlier"/f"{m}_{j}.json" for j in range(17)])
     recovered=load(BASE/"recordings"/"recovered.json")["records"]
