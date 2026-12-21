@@ -1,0 +1,9 @@
+project,family,to_compare,probability,supplement,additional,sessions,components,both_readers,opposite_readers,possible_under_ties,absolute_yields,fixed,unknown_positive_weight,unknown_negative_weight,lower,upper
+mono,noncyclic,10,4,4,2,6,6,0,0,10,14,0,5,5,-5,5
+mono,canonical,10,5,5,0,8,8,0,0,10,14,0,5,5,-5,5
+mono,cyclic,10,4,4,2,6,6,0,0,10,14,0,5,5,-5,5
+mono,all,10,4,4,2,6,6,0,0,10,14,0,5,5,-5,5
+excel,noncyclic,41,4,33,4,19,19,7,2,41,54,0,22,22,-22,22
+excel,canonical,38,3,35,0,23,22,6,2,38,51,0,20,20,-20,20
+excel,cyclic,38,4,30,4,19,19,8,2,38,52,0,21,21,-21,21
+excel,all,41,4,33,4,19,19,7,2,41,54,0,22,22,-22,22

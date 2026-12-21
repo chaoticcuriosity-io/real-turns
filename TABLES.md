@@ -129,3 +129,19 @@ The unit is one **previously extracted episode** from an external study. The [ke
 ## 28 · Learning before the first marker
 
 [Splits](results/first_split.csv) group sessions by opening signatures. `leave_group` describes the test points retained in the deletion check. [Fits](results/first_fit.csv) count distinct training feature vectors in `cells`. The gradient norm is the largest absolute penalized derivative multiplied by one billion. [Scores](results/first_scores.csv) show levels after rounding, average binary log loss in natural units and the sum of predicted probabilities as `expected`. [Rankings](results/first_rank.csv) give cutoff totals and tie-averaged counts. `missed` is the observed positive count less the expected count in the list. [Paired](results/first_pairs.csv) signs are Error minus the named baseline. The [bootstrap](results/first_bootstrap.csv) resamples held-out opening groups, keeping the fitted weights fixed. [Interpretation](FIRST.md)
+
+## 06A · The complete display panel
+
+[Conditions](results/menu_conditions.csv) give 24 verdict orders × 24 verdict-to-letter assignments per project, reader and evidence view. The four cyclic assignments are the earlier 96 displays. [Changes](results/menu_changes.csv) partition proposals into four paired alarm states, and [evidence](results/menu_evidence.csv) distinguishes the mean of alarm counts from thresholding the mean score. [Reference](results/menu_reference.csv) compares the cyclic and remaining averages. `crosses` counts proposals on both sides of the threshold somewhere among 576 displays. The four variation shares sum to one within rounding. [Policies](results/menu_policies.csv) count sets of displays, their replacements relative to the other 480 displays, action-level decision changes and mean squared score error. [Contrasts](results/menu_contrast.csv) subtract unrestricted four-call averages from balanced ones. [Interpretation](DISJOINT.md)
+
+## 11 · Presentation and evidence
+
+[Fractions](results/variation_fractions.csv) count ordered within-proposal comparisons with distinct displays and matched comparisons with distinct evidence views. `difference` is the display fraction minus the evidence fraction. Intervals resample components. [Variance](results/variation_variance.csv) uses the continuous score scale. [Ordering](results/variation_ordering.csv) gives the pilot alarm ranks and tail membership on the 480 noncyclic displays. [Transfer](results/variation_transfer.csv) summarizes both tails and rank correlations in the other two projects. [Interpretation](INTERFACE.md)
+
+## 17 · Review sets
+
+[Per reader](results/review_sets.csv), `to_compare` counts the symmetric difference between full-history and top-one lists at the fixed tie rule. `absolute_yields` counts the union. `probability`, `supplement` and `additional` partition the comparison set by earlier review packet. [Joint](results/review_joint.csv) counts distinct proposals across readers. `opposite_readers` counts those with opposite membership signs. The joint limits on the sum combine weights on a proposal before taking their positive and negative parts. [Interpretation](REVIEW_SETS.md)
+
+## 29 · Four-call schedules
+
+[Design](results/square_design.csv) gives the 24 assignment groups, eligibility and counts of allowed schedules. [Lists](results/square_lists.csv) give totals, tie ranges holding the reference fixed, policy counts, threshold changes and mean squared score error by group. [Effects](results/square_effects.csv) give equally weighted differences in fractions of review positions replaced, relative to the named baseline. Negative differences favor the named design. The [decomposition](results/square_decomposition.csv) reports shares of within-proposal score variation. The last four numeric shares subdivide `residual_share` on the same denominator. [Interpretation](ORTHOGONAL.md)

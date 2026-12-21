@@ -899,6 +899,186 @@ def forecast():
             count(tests,"with_shared_positive")>0 and count(tests,"variable")>0,"Shared permutation tests")
 
 
+def display_panels():
+    """Recount disjoint-review and threshold summaries from the released counts."""
+    cases={"pilot":82,"mono":29,"excel":135}
+    readers=("q1","phi")
+    panels=table("menu_conditions")
+    changes=table("menu_changes")
+    require(len(panels)==6912 and len(changes)==3456,"Display catalog")
+    require(all(sumcols(r,"n excluded")==cases[r["project"]] and
+                count(r,"n")>=count(r,"top_ties") and 0<=float(r["min_mass"])<=1.0001
+                and count(r,"max_tokens")<=3072 for r in panels),"Input limits and scores")
+    early=["ABCD","BCDA","CDAB","DABC"]
+    use={"all":lambda x:True,"cyclic":lambda x:x["assignment"] in early,
+         "noncyclic":lambda x:x["assignment"] not in early}
+    for project,n in cases.items():
+        for model in readers:
+            tags=dict(project=project,reader=model)
+            ch=[r for r in changes if (r["project"],r["reader"])==(project,model)]
+            require(len(ch)==576,"Complete matched display coverage")
+            for family,include in use.items():
+                subset=[r for r in ch if include(r)]
+                ev=one("menu_evidence",**tags,family=family)
+                delta=[count(r,"top_only")-count(r,"full_only") for r in subset]
+                require(len(delta)==int(ev["displays"]) and
+                    [int(ev[k]) for k in ("fewer","same","more")]==
+                    [sum(t<0 for t in delta),delta.count(0),sum(t>0 for t in delta)],"Sign of display effects")
+                require((min(delta),max(delta))==(int(ev["min_change"]),int(ev["max_change"])) and
+                        abs(sum(delta)/len(delta)-float(ev["mean_change"]))<1e-6,"Display contrast")
+                require(count(ev,"avg_top_flags")-count(ev,"avg_full_flags")==
+                        count(ev,"avg_added")-count(ev,"avg_lost"),"Averaged contrasts")
+                for view in ("full","bm1"):
+                    name="full_only" if view=="full" else "top_only"
+                    mean=sum(sumcols(r,"both "+name) for r in subset)/len(delta)
+                    field="mean_full_alarms" if view=="full" else "mean_top_alarms"
+                    require(abs(mean-float(ev[field]))<1e-6,"Mean total alarms")
+            for view in ("full","bm1"):
+                arm=dict(**tags,view=view)
+                ref=one("menu_reference",**arm)
+                require(abs(1-sum(float(ref[z]) for z in ("position_share","letter_share",
+                        "interaction_share","residual_share")))<1e-6,"Display variation shares")
+                control=one("menu_contrast",**arm)
+                policies={r["design"]:r for r in table("menu_policies",**arm)}
+                require(len(policies)==5,"Disjoint family count")
+                for d,size in (("uniform_four",3321960),("balanced_four",31104),("canonical",1),
+                               ("reverse_pair",1),("uniform_one",96)):
+                    z=policies[d]
+                    require(int(z["policies"])==size and count(z,"slots")==math.ceil(.2*n) and
+                            abs(float(z["mean_fraction"])-int(z["total_replaced"])/size/int(z["slots"]))<1e-6 and
+                            abs(float(z["decision_fraction"])-int(z["decision_changes"])/size/n)<1e-6,
+                            "Replacement and alarm fractions")
+                require(abs(float(policies["balanced_four"]["mean_fraction"])-
+                    float(policies["uniform_four"]["mean_fraction"])-float(control["fraction_difference"]))<1e-6,
+                    "Paired policy difference")
+    print("Disjoint-policy counts, thresholds and full factorial alarm changes checked.")
+
+
+def variation():
+    """Reproduce all threshold comparisons and the pilot-to-transfer alarm contrast."""
+    a=table("menu_conditions")
+    b=table("menu_changes")
+    design=table("variation_ordering")
+    require(len(design)==960 and len(table("variation_transfer"))==6,"Selected display counts")
+    require(len(table("variation_variance"))==24 and
+            len(table("variation_fractions"))==24,"Perturbation panels")
+    for r in table("variation_fractions"):
+        n,m=int(r["n"]),int(r["displays"])
+        tags={k:r[k] for k in ("project","reader","family","view")}
+        require(m==(480 if r["family"]=="new" else 576),"Display counts")
+        require(n*m*(m-1)==int(r["display_pairs"]) and n*m==int(r["evidence_pairs"]),"Paired denominators")
+        require(sumcols(r,"display_higher same evidence_higher")==n,"Case direction")
+        match=lambda t:t["reader"]==r["reader"] and t["project"]==r["project"] and (
+                m==576 or t["assignment"] not in ["ABCD","BCDA","CDAB","DABC"])
+        require(sum(sumcols(t,"full_only top_only") for t in b if match(t))==int(r["evidence_changes"]),
+                "Evidence disagreements")
+        for name in ("display","evidence"):
+            require(abs(int(r[name+"_changes"])/int(r[name+"_pairs"])-float(r[name+"_fraction"]))<1e-8,
+                    "Fraction of disagreements")
+        require(abs(float(r["display_fraction"])-float(r["evidence_fraction"])-float(r["difference"]))<1e-8,
+                "Display minus evidence")
+        primary=r["family"]=="new" and r["view"]=="full" and r["project"]!="pilot"
+        require(primary==bool(int(r["primary"]))==bool(r["lower9875"]),"Primary panel")
+        v=one("variation_variance",**tags)
+        require(abs(float(v["total"])-sum(float(v[k]) for k in ("proposal","display","residual")))<1e-8 and
+                abs(1-sum(float(v[k+"_share"]) for k in ("proposal","display","residual")))<1e-8,
+                "Orthogonal variance decomposition")
+    for r in table("variation_transfer"):
+        n,m=int(r["n"]),r["reader"]
+        def panel(project,view):
+            return {(t["assignment"],t["meanings"]):int(t["alarms"]) for t in a
+                    if t["reader"]==m and t["project"]==project and t["view"]==view and t["cyclic"]=="0"}
+        pilot=panel("pilot","full")
+        ordered=sorted(pilot,key=lambda k:(pilot[k],*k))
+        for z in design:
+            if z["reader"]==m:
+                k=z["assignment"],z["meanings"]
+                pos=int(z["rank"])
+                require(k==ordered[pos-1] and int(z["pilot_count"])==pilot[k] and
+                        z["band"]==("low" if pos<=48 else "high" if pos>432 else "middle"),"Pilot ordering")
+        for view,field in (("full","fraction_gain"),("bm1","bm1_contrast")):
+            scores=panel(r["project"],view)
+            low,high=[sum(scores[k] for k in group)/48 for group in (ordered[:48],ordered[-48:])]
+            require(abs((high-low)/n-float(r[field]))<1e-8,"Out-of-project alarm contrast")
+    print("Order, reassignment, evidence and transfer contrasts checked.")
+
+
+def list_contrasts():
+    require(len(table("review_sets"))==16 and len(table("review_joint"))==8,"Blind lists")
+    for r in table("review_sets"):
+        k=int(r["full_only"])
+        require(k==int(r["top_only"]) and k+int(r["both"])==int(r["slots"]) and
+          2*k==int(r["to_compare"])==sumcols(r,"probability supplement additional"),"Exclusive review items")
+        require(sumcols(r,"both neither full_only top_only")==int(r["eligible"]) and
+                int(r["absolute_yields"])==int(r["slots"])+k and
+                int(r["always_different"])<=2*k<=int(r["possibly_different"]),"Membership counts")
+        require(int(r["lower"])==-k and int(r["upper"])==k,"Unseen labels")
+        if r["family"]!="canonical":
+            ref=one("menu_evidence",project=r["project"],reader=r["model"],family=r["family"])
+            require(int(ref["avg_replacements"])==k,"Match to original ranks")
+    for r in table("review_joint"):
+        x,y=table("review_sets",project=r["project"],family=r["family"])
+        require(sum(int(t["to_compare"]) for t in (x,y))-int(r["both_readers"])==int(r["to_compare"])==
+                sumcols(r,"probability supplement additional"),"Pooled review counts")
+        require(int(r["lower"])==int(x["lower"])+int(y["lower"])+int(r["opposite_readers"])==
+                -int(r["upper"]),"Pooled limits")
+    print("Exclusive cases, blind packets and no-label bounds checked.")
+
+
+def orthogonal():
+    """Rebuild the group-weighted comparisons from the finite totals."""
+    import counterbalance as cb
+    groups=cb.verify()
+    require(groups=={0:18,48:6},"Orthogonal Latin schedules")
+    design=table("square_design")
+    require(len(design)==24 and sum(count(r,"eligible") for r in design)==6,"Assignment groups")
+    for r,g in zip(design,cb.groups()):
+        require(tuple(r["assignment_"+str(j+1)] for j in range(4))==g and count(r,"pairs")==len(cb.orthogonal(g))
+                and bool(count(r,"cyclic"))==(g==cb.CYCLIC),"Assignment recoding")
+        require(count(r,"conflict")==24*6**4 and count(r,"positions")==576 and
+                count(r,"free")==count(r,"eligible")*24**4,"Four-call group sizes")
+    lists=table("square_lists")
+    require(len(lists)==732 and len(table("square_effects"))==48 and len(table("square_decomposition"))==12,
+            "Orthogonal summary inventory")
+    for r in lists:
+        size=count(r,"policies")
+        require(int(design[count(r,"group")-1][r["design"]])==size,"Number of sets evaluated")
+        require(0<=count(r,"total_min")<=count(r,"total_replaced")<=count(r,"total_max")<=size*count(r,"slots"),
+                "Tie extrema")
+        require(abs(int(r["total_replaced"])/size/int(r["slots"])-float(r["mean_fraction"]))<1e-6 and
+                abs(int(r["decision_changes"])/size/int(r["n"])-float(r["decision_fraction"]))<1e-6,
+                "Four-call replacement and decision means")
+        if r["design"]=="conflict" and design[int(r["group"])-1]["cyclic"]=="1":
+            base=one("menu_policies",project=r["project"],reader=r["reader"],view=r["view"],design="balanced_four")
+            require(all(base[k]==r[k] for k in ("total_replaced","boundary_ties","decision_changes","score_mse")),
+                    "Reuse of the original four-call design")
+    for r in table("square_decomposition"):
+        ref=one("menu_reference",**{k:r[k] for k in ("project","reader","view")})
+        require(all(ref[k]==r[k] for k in ("letter_share","position_share","interaction_share","residual_share")),
+                "Original factorial decomposition")
+        require(abs(float(r["residual_share"])-sum(float(r[k]) for k in ("order","assignment","printed","unexplained")))<1e-6,
+                "Within-cell decomposition")
+    for r in table("square_effects"):
+        arm=[z for z in lists if all(r[k]==z[k] for k in ("project","reader","view"))]
+        a,b=r["design"],r["baseline"]
+        dataset={(z["group"],z["design"]):z for z in arm}
+        keys={k for k,d in dataset if d==a and (k,b) in dataset}
+        n=len(keys)
+        require(n==int(r["groups"]) and n in (6,24),"Matched groups")
+        def frac(k,d,field="total_replaced"):
+            z=dataset[k,d]
+            return int(z[field])/int(z["policies"])/int(z["slots"])
+        differences=[frac(k,a)-frac(k,b) for k in keys]
+        require(abs(sum(differences)/n-float(r["difference"]))<1e-8 and
+                abs(min(differences)-float(r["minimum"]))<1e-8 and abs(max(differences)-float(r["maximum"]))<1e-8,
+                "Group-weighted effect")
+        require(sum(x<0 for x in differences)==int(r["better"]) and sumcols(r,"better same worse")==n,
+                "Direction by group")
+        for goal,l,u in (("lower","total_min","total_max"),("upper","total_max","total_min")):
+            require(abs(sum(frac(k,a,l)-frac(k,b,u) for k in keys)/n-float(r[goal]))<1e-8,"Tie sensitivity")
+    print("Four-call layouts, 732 group comparisons and residual projection shares checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -947,6 +1127,10 @@ def main():
     first_yields()
     from forecast_data import build as ranking_chart, DEST as ranking_asset
     require(ranking_asset.read_text(encoding="utf8")==ranking_chart(),"Regenerate the ranked comparison")
+    display_panels()
+    variation()
+    list_contrasts()
+    orthogonal()
     from display_data import build
     build(check=True)
     checksums()

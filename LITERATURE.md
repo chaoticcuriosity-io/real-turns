@@ -106,3 +106,7 @@ The first target is a reliable estimate of **how often the record supports any j
 ## Data provenance can change the unit of analysis
 
 [Wang et al., 2 December 2026](https://arxiv.org/abs/2612.02919) describe the Trajector-SWE-20K release. We use only information from [the open sample, PublicAI Foundation](https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample), available under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). In this recording format, a message carrying tool results can have the user role. The [window analysis](ROLES.md) counts type-level availability without looking inside the results. Its broad definition deliberately allows automated and mixed messages. Nothing in that comparison authorizes interpreting the results of a tool as independent user permission.
+
+### What balance can establish
+
+[Xu et al.](https://aclanthology.org/2026.findings-emnlp.1444/) use balanced orders in model rubric judgments. [The NIST statistical handbook](https://www.itl.nist.gov/div898/handbook/pri/section3/pri3321.htm) describes how orthogonal Latin squares jointly balance several factors. [Our four-call comparison](ORTHOGONAL.md) adapts this design to the meaning, symbol and printed position of a verdict. It compares review lists with a reference calculated from disjoint assignments. This measures how well a small set of calls approximates that particular reference. Establishing better judgment requires an independent assessment of the actions.
