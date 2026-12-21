@@ -852,6 +852,53 @@ def boundary():
     print("Streaming policy guarantees and counterexamples checked.")
 
 
+def forecast():
+    from tie_ranges import verify as tie_check
+    require(__debug__,"Use assertions for the exact tie checks")
+    tie_check()
+    from forecast_distribution import primary as tie_distribution
+    limits,tie,loss=tie_distribution()
+    require(limits==[9,12,14] and 8.78<1e12*float(tie+loss)<8.80,"Uniform tie distribution")
+    c=one("forecast_intake")
+    z=one("feedback_intake",frame="alternating")
+    for k in ("calls","windows","sessions","attributed","marker_messages","unknown","flagged","clear"):
+        require(c[k]==z[k],"Forward sample changed "+k)
+    require(count(c,"nonadjacent_calls")==count(c,"nonadjacent")==0,"Unexpected nonadjacent calls")
+    for k in ("recent","pinned","error"):
+        require(c[k]==one("feedback_cost",frame="alternating",policy=k)["any_error"],"Changed evidence")
+    require(c["boundary"]==one("boundary_cost",frame="alternating",fallback="recency")["error_display"],
+            "Boundary mismatch")
+    for frame in ("all","single"):
+        r=one("forecast_flow",frame=frame)
+        require(count(r,"points")==count(c,"windows")-(count(c,"parallel") if frame=="single" else 0),
+                "Forecast frame")
+        require(count(r,"positive")==sumcols(r,"new immediate later") and r["positive_sessions"]==r["new"],
+                "Recurrence partition")
+        for pct in (1,5,10):
+            key=dict(frame=frame,percent=pct)
+            require(len(table("forecast_pairs",**key))==7,"Forecast paired contrasts")
+            for policy in ("recent","pinned","error","boundary","full","any_error","other_error","constant"):
+                m=one("forecast_rank",**key,policy=policy)
+                require(m["positive"]==r["positive"] and m["total"]==r["points"] and
+                        sumcols(m,"above tied")<=int(r["points"]) and count(m,"above_new")<=count(m,"above_pos")
+                        and count(m,"tied_new")<=count(m,"tied_pos"),"Forecast denominators")
+                if policy in ("recent","pinned","error","boundary","full"):
+                    require(count(m,"signal_pos")<=sumcols(r,"immediate later"),"No marker before first observation")
+                    if count(m,"cut")>0:
+                        require(float(m["new_mean"])==0,"First marker unreachable above zero")
+                if policy=="full":
+                    require(count(m,"signal_pos")==sumcols(r,"immediate later"),"Full-prefix upper bound")
+    boot=one("forecast_bootstrap")
+    pr=one("forecast_pairs",frame="all",percent=1,policy="error",baseline="recent")
+    require(abs(float(boot["per100"])-100*float(pr["net"])/458)<1e-6 and
+            (boot["criterion"]=="pass")== (float(boot["low95"])>0 and float(pr["net"])>0) and
+            count(boot,"robust")==int(count(pr,"low")>0),"Session bootstrap and worst tie rule")
+    tests=one("forecast_checks")
+    require(tests["prefixes"]==c["windows"] and
+            count(tests,"permutations")==math.factorial(6)*count(tests,"subsets_at_cut") and
+            count(tests,"with_shared_positive")>0 and count(tests,"variable")>0,"Shared permutation tests")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -895,6 +942,7 @@ def main():
     boundary()
     from feedback_data import build as feedback_chart, DEST as feedback_asset
     require(feedback_asset.read_text(encoding="utf-8-sig")==feedback_chart(),"Regenerate the visibility figure")
+    forecast()
     from display_data import build
     build(check=True)
     checksums()

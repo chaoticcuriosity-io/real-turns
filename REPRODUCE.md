@@ -278,3 +278,7 @@ After 21, 24, 24B, and the earlier coding samples, run `python recovered.py --co
 ## Rebuild the website
 
 After all aggregate tables are present, run `python display_data.py`, `python role_data.py`, `python feedback_data.py` and `python registry.py` to regenerate the data files and study registers. The public checker compares them with the checked-in versions. Run `npm ci --ignore-scripts --no-audit --no-fund` then `node site.test.cjs` for the interactive checks. The site itself needs no server-side program, external scripts, cookies, key or analytics account. It is served by GitHub Pages from the docs directory on main.
+
+## Prior signals and later responses
+
+[Protocol 27](protocols/27-feedback-ranking.md) has two offline public checks. Run `python -S tie_ranges.py` for the 48 expected yield rows, 42 contrasts and the primary gains and losses. Then run `python -S forecast_distribution.py` for the additional exact distribution. To reproduce all 95 rows from the original public files after [checking the source terms](protocols/21-trajector.md), run `python -S forecast.py --verify-source`. Use `--compute` instead to store and export local aggregate counters, then no flag for a rebuild from those counters. This scan is included in `program.py --records`. The [report](FORECAST.md) explains the paired session bootstrap and shared ties.
