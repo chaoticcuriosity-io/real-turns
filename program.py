@@ -108,6 +108,7 @@ def records():
     step("alternate_link.py","--compute")
     step("observability.py","--compute")
     step("role_windows.py","--compute")
+    step("feedback_slots.py","--compute")
     step("recording.py","--compute")
     step("recording_sensitivity.py","--compute")
 
@@ -135,6 +136,7 @@ def offline():
     step("trajector.py","--check")
     step("trajector_panel.py","--analyze")
     step("role_windows.py")
+    step("feedback_slots.py")
     step("recording.py")
     step("recording_sensitivity.py")
     step("recovered.py")

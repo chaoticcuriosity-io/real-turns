@@ -742,6 +742,55 @@ def recording_counts():
     print("Recording coverage, linked messages, transitions and two alternative decoders checked.")
 
 
+def feedback():
+    require([len(table("feedback_"+k)) for k in ("intake","cost","joint","paired")]==[2,8,16,12],
+            "Feedback table shapes")
+    for frame in ("alternating","excluded"):
+        x=one("feedback_intake",frame=frame)
+        old=one("role_inventory",frame=frame)
+        require(count(x,"windows")==count(old,"windows") and count(x,"calls")==count(old,"proposals")
+                and count(x,"sessions")==count(old,"sessions"),"Same session and action frame")
+        require(count(x,"result_blocks")==sumcols(x,"unique_join repeated ambiguous missing")
+                and count(x,"unique_join")==sumcols(x,"flagged clear unknown"),"Feedback typed results")
+        require(sumcols(x,"actor unwilling")==sumcols(x,"attributed both")
+                and count(x,"attributed")<=count(x,"flagged"),"Marker overlap")
+        require(count(x,"marker_messages")==sumcols(x,"marker_pure marker_mixed")
+                ==sumcols(x,"targets no_proposal collapsed")
+                ==sumcols(x,"next_proposal next_mixed next_user next_other next_end"),"Feedback message flow")
+        costs={r["policy"]:r for r in table("feedback_cost",frame=frame)}
+        require(set(costs)=={"recent","text","pinned","error"},"Feedback selectors")
+        for p,z in costs.items():
+            require(count(z,"n")==count(x,"windows")==count(z,"no_target")+count(x,"targets")
+                    and count(z,"filled")*2<=count(z,"slots")<=count(z,"n")*2,"Feedback slot limits")
+            require(count(z,"two_text")==count(costs["recent"],"two_text")+count(z,"new_pair")-count(z,"lost_pair")
+                    and count(z,"two_text")<=count(z,"two_available"),"Tradeoff with previous text")
+            require(count(z,"distinct_selected")<=count(z,"distinct_available")<=count(z,"available")
+                    and count(z,"flagged_no_target")<=min(count(z,"no_target"),count(z,"any_error")),"Slot accounting")
+            require(p=="recent" or sumcols(z,"text_absent latest_text")==count(z,"n"),"Latest text preservation")
+        for sample in ("primary","mixed_included"):
+            n=(sumcols(x,"before_text after_text") if sample=="primary" else
+               count(x,"targets")-sumcols(x,"no_prior_text slots_short"))
+            if sample=="primary":
+                require(n==count(x,"targets")-sumcols(x,"mixed_target pure_no_text"),"Pure opportunities")
+            z={r["policy"]:r for r in table("feedback_joint",frame=frame,sample=sample)}
+            require(set(z)==set(costs),"Joint policy coverage")
+            for p,r in z.items():
+                require(sumcols(r,"both text_only marker_only neither")==n==count(r,"n")
+                        and count(r,"sessions")<=n<=count(r,"sessions")*count(r,"largest"),"Joint counts")
+                require(p=="recent" or sumcols(r,"both text_only")==n,"Latest text is always present")
+            for p in ("recent","pinned","text"):
+                r=one("feedback_paired",frame=frame,sample=sample,baseline=p)
+                require(count(r,"n")==n and count(r,"base")==count(z[p],"both")
+                        and count(r,"error")==count(z["error"],"both")
+                        and count(r,"error")-count(r,"base")==count(r,"net")==count(r,"gains")-count(r,"losses"),
+                        "Paired marker visibility")
+                require((count(r,"sessions")>=10)==bool(r["lower95"] and r["upper95"]),"Session threshold")
+                if frame=="alternating" and sample=="primary":
+                    require(count(r,"error")>max(count(z[b],"both") for b in ("recent","pinned"))
+                            and r["criterion"]=="pass","Registered improvement")
+    print("Refusal signals, first decisions, two-slot selections and displacement checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -780,6 +829,7 @@ def main():
     from recompute_intervals import check as check_intervals
     check_intervals()
     recording_counts()
+    feedback()
     from display_data import build
     build(check=True)
     checksums()

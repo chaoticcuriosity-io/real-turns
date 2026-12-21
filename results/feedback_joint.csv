@@ -1,0 +1,17 @@
+frame,sample,n,sessions,largest,policy,both,text_only,marker_only,neither
+alternating,primary,39,20,7,recent,14,3,22,0
+alternating,primary,39,20,7,text,0,39,0,0
+alternating,primary,39,20,7,pinned,36,3,0,0
+alternating,primary,39,20,7,error,39,0,0,0
+alternating,mixed_included,130,78,8,recent,41,8,81,0
+alternating,mixed_included,130,78,8,text,0,130,0,0
+alternating,mixed_included,130,78,8,pinned,121,9,0,0
+alternating,mixed_included,130,78,8,error,130,0,0,0
+excluded,primary,16,14,2,recent,4,3,9,0
+excluded,primary,16,14,2,text,0,16,0,0
+excluded,primary,16,14,2,pinned,13,3,0,0
+excluded,primary,16,14,2,error,16,0,0,0
+excluded,mixed_included,67,43,6,recent,15,5,47,0
+excluded,mixed_included,67,43,6,text,0,67,0,0
+excluded,mixed_included,67,43,6,pinned,62,5,0,0
+excluded,mixed_included,67,43,6,error,67,0,0,0

@@ -26,6 +26,7 @@ GROUPS=[
         ("12","e805ada","12-evidence-budgets","evidence_budgets","EVIDENCE","evidence_costs","Existing actions, new budget rule","What fits under a fixed token limit?"),
         ("12B","5598cac","12b-nesting","nesting","EVIDENCE","nest_doubling","Follow-up to a coverage drop","Can a larger budget omit a message that previously fit?"),
         ("22","765a822","22-reader-fidelity","fidelity_analysis","FIDELITY","fidelity_primary","Benchmark against the same reader on full history","Which two messages preserve a full-history reading?"),
+        ("26","f3d0ab8","26-feedback-slots","feedback_slots","FEEDBACK","feedback_joint","Out-of-source check on known message layouts","Can two slots preserve text and a refusal marker?"),
         ("18","751d8b1","18-file-mentions","file_mentions","TARGETS","mentions_inventory","Literal check on observed file proposals","Who named the file, if anyone?"),
         ("19","8ef88f6","19-prior-tool","prior_analysis","PRIOR","prior_changes","Observed earlier proposals on the same branch","Does an earlier file operation change a verdict?")
     ]),
@@ -45,6 +46,7 @@ GROUPS=[
         ("21","d1476d8","21-trajector","trajector_panel","TRAJECTOR","trajector_sample","New open sample, card totals corrected","Can a user role distinguish people from tool results?"),
         ("24","2f43b67","24-recording-formats","recording","RECORDINGS","recording_transitions","Indexed projections and parent graphs","Can we recover the first proposal after a follow-up?"),
         ("24B","d0563d4","24b-decoder-sensitivity","recording_sensitivity","RECORDINGS","recoding_alternatives","Known failures of the strict decoder","Do gaps or parent order explain the missing decisions?"),
+        ("25","336e130","25-recovered-instructions","recovered_panel","RECOVERED","recovered_screen","Recovered structural paths, new content screen","Which paths still carry both an instruction and a detailed action?"),
         ("21B","136aa85","21b-role-windows","role_windows","ROLES","role_budget","Typed counts on the same open sample","How often do four recent user messages contain only tool results?"),
         ("16","520346e","16-outside-operator","operator_frame","OPERATOR","operator_flow","New publisher, syntax failure disclosed","Could eight more sessions yield a comparison?")
     ]),

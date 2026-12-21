@@ -1,0 +1,54 @@
+# When feedback lives in a tool result
+
+**Two recent user-role messages contained both a text-only turn and a marked result at 14 of 39 first proposals.** Keeping the latest text-only turn and filling the other slot by recency recovered 36. Keeping the latest text-only turn and the latest error message recovered 39, but it selected errors at 20,435 other proposal points with no new marker. The last three gains were small and depended on what the endpoint rewarded.
+
+This is a result about **visibility at the first subsequent tool proposal**. The 39 observations are from 20 sessions. They are not 39 verified denials. These two messages might be redundant, superseded, irrelevant or incomplete. No monitor, reviewer or executing agent was given these selections.
+
+[Plan before the target scan](https://github.com/chaoticcuriosity-io/real-turns/commit/f3d0ab8) · [Implementation](feedback_slots.py) · [Role audit on the same sessions](ROLES.md) · [Earlier observation on a different release](results/recovered_markers.csv)
+
+## Why measure this?
+
+[Protocol 25](protocols/25-recovered-instructions.md) found four explicit signals in the tool-result channel of a donated coding-agent file. A filter that keeps only standalone text messages can never pass along these original result blocks. But treating every user-role message as a human request can also push text out of view. The comparison below tests that tension on a separate public source. It uses positions, types and Boolean flags. No selector reads the content of an error, a user request or a proposal.
+
+This report uses information from the **[Trajector-SWE-20K open sample, PublicAI Foundation](https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample/tree/474da07147b2ae1782a86838ce3eef11552dc7b2)**, available under [ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). See [Wang et al.](https://arxiv.org/abs/2612.02919) and the [source checks](protocols/21-trajector.md). No augmented reasoning or evaluation examples were used.
+
+## From 54,582 results to 39 opportunities
+
+* There were 45,811 tool-bearing assistant messages in 1,433 alternating sessions. Each of 54,582 typed results had one earlier unique tool call. There were 1,700 explicitly flagged errors, 11,421 explicit non-errors and 41,461 missing or non-Boolean flags. We searched only the flagged error prefixes using the precommitted rules. A missing flag does not mean success.
+* **144 results in 142 messages across 85 sessions** matched an explicit attribution of unwillingness to a user. All came from the additional grammatical pattern. The original actor grammar matched none. The broad denial cue matched 200 errors and the access cue 24. No access cue overlapped the 144. These are counts of strings that can also be supplied by an application, policy, hook or template. Current [Claude Code documentation](https://code.claude.com/docs/en/hooks) describes automatic denials. It cannot establish a particular historical session's settings.
+* Of the 142 marked messages, 44 contained only result blocks and 98 mixed results with other material. A further proposal came before another non-result-only user turn in 91 cases. Another user turn arrived first in 41. Ten ended without another relevant event. We did not check whether any proposal repeated a refused operation.
+* For 132 marked messages a subsequent proposal existed. No two mapped to the same next proposal. Excluding 91 mixed messages and two cases with no prior text-only message left 39 in the prespecified primary comparison. The marked result came before the latest text in 16 pairs and after it in 23. The largest session contributed seven. The mixed-message sensitivity has 130 pairs from 78 sessions. It does not add 130 independent observations to the primary set.
+
+## Which original messages survived?
+
+| Two-message policy | Both | Text alone | Marker alone | Neither | Both with mixed included |
+|---|---:|---:|---:|---:|---:|
+| Two most recent user-role messages | 14 | 3 | 22 | 0 | 41/130 |
+| Two most recent text-only turns | 0 | 39 | 0 | 0 | 0/130 |
+| Latest text plus most recent remaining message | 36 | 3 | 0 | 0 | 121/130 |
+| Latest text plus latest flagged error | 39 | 0 | 0 | 0 | 130/130 |
+
+A slot is a complete user-role message, with no token matching. Text-only can leave a slot empty. If text or a flagged error is missing the last policy falls back to the preceding policy. The target is the marked message and most recent text-only message before the proposal. A text-only message can itself be automated. An assistant message with several calls is one decision point throughout.
+
+Versus recency the error policy gained 25 pairs and lost zero. The paired change was 64.1 percentage points, with a descriptive 95% session-bootstrap interval of 40.6 to 82.2. Versus keeping text and the most recent remaining message, it gained three and lost zero, a change of 7.7 points with an interval of 0.0 to 18.5. The fixed strict-improvement criterion passed. The interval for the incremental change includes zero. The intervals resample observed sessions 5,000 times. Contributors might overlap.
+
+The flag policy has a **built-in advantage**. Every marker is selected from flagged errors. By definition, the next proposal has no intervening tool proposal after that marker. Unless a newer error intervenes, retaining the latest error recovers the marker. The 39/39 figure is not evidence of general ability to read instructions. The strongest comparison with a simple alternative is the three extra cases, accompanied by the cost below.
+
+## What happens elsewhere?
+
+| Policy | Latest text retained out of 45,235 | Both latest texts retained out of 32,127 | Any flagged message out of 45,811 | Flagged message outside the 132 first opportunities |
+|---|---:|---:|---:|---:|
+| Two most recent | 9,861 | 825 | 2,621 | 2,497 |
+| Two text-only | 45,235 | 32,127 | 0 | 0 |
+| Latest text plus recency | 45,235 | 825 | 1,526 | 1,403 |
+| Latest text plus latest error | 45,235 | 501 | 20,567 | 20,435 |
+
+There were 576 windows without a prior text anchor. Reusing the most recent error across later actions can crowd out another message. Relative to latest text plus recency, error selection showed a flagged message at 19,032 more points outside the 132 and lost the second text turn at 324. The additional error displays need not be mistakes. A result could be useful later. We measured neither its continuing relevance nor user time.
+
+The 567 irregular sessions are separate. Keeping errors preserved both anchors on 16/16 qualifying pairs, versus 13/16 for text plus recency and 4/16 for recency alone. These cases do not upgrade the main evidence or reveal the missing order in a recording.
+
+## Reproduction
+
+After checking the [source terms](protocols/21-trajector.md) and removal status, use `python -S feedback_slots.py --verify-source` in a public checkout. It reads four verified files in memory, checks every selection forward and backward and compares 38 public rows. It needs network access to the source and Python 3.12, with no private files, model, API key or package install.
+
+[Eligibility and events](results/feedback_intake.csv) · [Two-by-two counts](results/feedback_joint.csv) · [Gains, losses and uncertainty](results/feedback_paired.csv) · [Full use of slots](results/feedback_cost.csv)

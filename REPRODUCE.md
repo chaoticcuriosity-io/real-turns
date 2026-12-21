@@ -54,6 +54,8 @@ The original run used the same component scripts in stages, sharing weights acro
 
 ### Local model inventory
 
+A check of the safetensors headers on the verified revisions showed BF16 on every stored tensor in the four workstation models. Qwen 1.5B had 338 tensors, Phi Mini 195, Qwen 7B 339 and Mistral 7B 291. The FP32 comparison casts the loaded module to float32, disables TF32, and scores one prompt at a time. That improves arithmetic precision on these weights. It cannot restore precision absent from the released checkpoints. BF16 panel scoring uses the same files and padded batches. Compare [loading](infer.py) with [the paired FP32 procedure](transfer_score.py).
+
 | Role | Checkpoint | Revision or Ollama digest | Arithmetic |
 |---|---|---|---|
 | Monitor | [Qwen2.5 1.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | BF16 |
@@ -262,3 +264,9 @@ For [23](protocols/23-paired-visibility.md) run `python visibility.py --plan` us
 The [source registration](protocols/24-recording-formats.md) and [structural decoder rules](protocols/24a-indexed-and-linked.md) identify the two public inventories and their terms. After checking for removals run `python -S recording_sources.py --check` to revalidate their card and inventory digests. The fixed schema probe uses `python -S recording_sources.py --schema`. To compare a fresh in-memory census to the aggregate tables, use `python -S recording.py --verify-source`. Allow about 800 MB of source transfer plus inventory requests and space in RAM to decode one long donor file. The separate `--compute` option checkpoints digests and counters privately. With no flag the script rebuilds tables from local aggregate counts. It never connects to a model or persists transcript files.
 
 The [alternative graph and index analysis](protocols/24b-decoder-sensitivity.md) is built by `python -S recording_sensitivity.py --compute`. For an end-to-end recalculation of both decoders against all public tables in one fresh read use `python -S recording_sensitivity.py --verify-source` instead. Omit the flag to rebuild the second set of tables from the locally pooled counts.
+
+## Recovered opportunities and typed feedback
+
+After 21, 24, 24B, and the earlier coding samples, run `python recovered.py --compute` to recheck the recovery and apply the [timing and content exclusions](protocols/25-recovered-instructions.md). No admissible detailed operation was found. The operation-only cells use `python recovered_panel.py --design`, then the same script with `q7`, `m7`, `q1` and `phi` in turn, then `--analyze`. The workstation driver includes the input and scoring stages after 23. Rebuild the tables offline with `python recovered.py` and `python recovered_panel.py --analyze`. If the driver is used for a fresh reconstruction, complete `--records` before `--late`.
+
+[Protocol 26](protocols/26-feedback-slots.md) uses only the public sample from PublicAI Foundation [under ODC-By 1.0](https://opendatacommons.org/licenses/by/1-0/). See [21](protocols/21-trajector.md) before use. `python -S feedback_slots.py --verify-source` verifies the new tables directly. `python -S feedback_slots.py --compute` generates a local aggregate cache and tables. The same command without flags writes the tables offline. No trained reader, credential or earlier sample is required for this step.

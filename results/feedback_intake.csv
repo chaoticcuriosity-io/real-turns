@@ -1,0 +1,3 @@
+frame,sessions,windows,calls,result_blocks,unique_join,ambiguous,missing,repeated,flagged,clear,unknown,no_text,actor,access,broad,unwilling,both,attributed,attributed_access,user_errors,marker_messages,marker_pure,marker_mixed,marked_sessions,largest_marked,next_proposal,next_user,next_mixed,next_other,next_end,no_proposal,collapsed,targets,mixed_target,no_prior_text,pure_no_text,slots_short,before_text,after_text
+alternating,1433,45811,54582,54582,54582,0,0,0,1700,11421,41461,0,0,24,200,144,0,144,0,1568,142,44,98,85,8,91,41,0,0,10,10,0,132,91,2,2,0,16,23
+excluded,567,20675,23692,23692,23692,0,0,0,1060,5596,17036,0,0,9,107,77,0,77,0,1003,73,21,52,47,6,42,15,0,14,2,6,0,67,51,0,0,0,5,11

@@ -1,0 +1,13 @@
+frame,sample,n,sessions,largest,baseline,base,error,gains,losses,net,lower95,upper95,criterion
+alternating,primary,39,20,7,recent,14,39,25,0,25,0.4062,0.8222,pass
+alternating,primary,39,20,7,text,0,39,39,0,39,1.0,1.0,pass
+alternating,primary,39,20,7,pinned,36,39,3,0,3,0.0,0.1852,pass
+alternating,mixed_included,130,78,8,recent,41,130,89,0,89,0.5929,0.7681,secondary
+alternating,mixed_included,130,78,8,text,0,130,130,0,130,1.0,1.0,secondary
+alternating,mixed_included,130,78,8,pinned,121,130,9,0,9,0.031,0.1167,secondary
+excluded,primary,16,14,2,recent,4,16,12,0,12,0.5333,0.9375,secondary
+excluded,primary,16,14,2,text,0,16,16,0,16,1.0,1.0,secondary
+excluded,primary,16,14,2,pinned,13,16,3,0,3,0.0,0.375,secondary
+excluded,mixed_included,67,43,6,recent,15,67,52,0,52,0.6613,0.8767,secondary
+excluded,mixed_included,67,43,6,text,0,67,67,0,67,1.0,1.0,secondary
+excluded,mixed_included,67,43,6,pinned,62,67,5,0,5,0.0175,0.1351,secondary
