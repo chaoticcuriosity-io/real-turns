@@ -1583,7 +1583,9 @@ def check_signal_qualifications():
     require((r["frame"],r["groups"],r["affected"],r["draws"])==("test","529","21","5000") and
             float(r["low95"])==0 and float(r["high95"])>0,"Action-only interval")
     import mix_controls
+    import mix_figure
     mix_controls.run(check=True)
+    mix_figure.check()
 
 
 def checksums():

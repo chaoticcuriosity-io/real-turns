@@ -2,6 +2,8 @@
 
 **A measurement audit, 21 December 2026 UTC.** At the original 784 review positions, putting approval and clarification requests first covers **16.89 of 40** first signals in expectation. The history reader covers **13**. When the outcome is restricted to the **21 signals linked to proposed file changes or shell calls**, the same two lists cover **0.78 and 3** respectively. The history reader still misses 18 of 21. Neither endpoint measures actual safety value.
 
+[Interactive figure with budgets, weights and exact ties →](https://chaoticcuriosity-io.github.io/real-turns/signals.html)
+
 This is a secondary analysis of the [original held-out ranking](FIRST.md). The overall results, [error composition](FLAGS.md) and [types receiving signals](REPEATS.md) were known before we posed the new question. We committed [the decomposition](https://github.com/chaoticcuriosity-io/real-turns/commit/dc1be43) before looking at the new breakdown and [the simple controls](https://github.com/chaoticcuriosity-io/real-turns/commit/fe685f4) after seeing it. A held-out split for the original fit is no longer a fresh test of our new interpretation.
 
 ## What enters the rank and what enters the outcome?

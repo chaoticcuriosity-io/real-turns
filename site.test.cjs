@@ -413,3 +413,44 @@ dom.window.close();
   doc.window.close();
   console.log("Evidence and presentation figure passed 120 combinations and 10,368 paired row swaps.");
 }
+
+{
+  const dom = new JSDOM(read("docs/signals.html"),{runScripts:"outside-only",url:"https://example.invalid/signals.html#share-10-tie"});
+  const win=dom.window,d=win.document,get=id=>d.getElementById(id);
+  for (const src of ["mixdata","signals"]) win.eval(read("docs/"+src+".js"));
+  assert.equal(get("places").textContent,"1,568 places");
+  assert.equal(get("history").textContent,get("ask").textContent);
+  const mix=csv("mix_rank").filter(r=>r.frame==="test");
+  for(const pct of ["1","5","10"]) {
+    d.querySelector('[data-p="'+pct+'"]').click();
+    assert.equal(d.querySelectorAll(".metric.values").length,5);
+    for(const name of ["constant","operation","clock","error","ask"]){
+      const el=d.querySelector(".metric."+(name==="error"?"history":name));
+      ["any","action"].forEach((key,i)=>{
+        const r=mix.find(z=>z.percent===pct && z.channel===key && z.reader===name);
+        const line=el.querySelectorAll(".cell")[i];
+        assert.ok(Math.abs(+line.querySelector("strong").textContent-(+r.mean))<.005001);
+        assert.ok(Math.abs(+line.querySelector(".bar").getAttribute("width")-5*r.mean)<1e-6);
+        assert.ok(+r.mean<=20);
+        assert.ok(line.title.endsWith("possible range "+r.low+" to "+r.high));
+      });
+    }
+  }
+  for(let v=0;v<=500;v++){
+    get("ratio").value=String(v);
+    get("ratio").dispatchEvent(new win.Event("input"));
+    const r=v/100;
+    assert.ok(Math.abs(+get("history").textContent-(10+3*r))<.005001);
+    assert.ok(Math.abs(+get("ask").textContent-(16+572*(3+r*21)/15470))<.005001);
+    assert.equal(get("cursor").childElementCount,3);
+    assert.equal(win.location.hash,"#share-10-"+r);
+    assert.ok(get("weightreading").textContent.startsWith(r>404/147?"History":"Ask-first"));
+  }
+  d.querySelector('[data-w="tie"]').click();
+  assert.equal(get("history").textContent,"18.24");
+  assert.equal(get("ask").textContent,"18.24");
+  assert.ok(get("weightreading").textContent.includes("same expected score"));
+  assert.deepEqual([...d.querySelectorAll("#odds strong")].map(t=>t.textContent),["4.08%","8.48%","27.12%"]);
+  win.close();
+  console.log("First-signal decomposition passed all budgets, 501 weights, the exact crossing and tie odds.");
+}

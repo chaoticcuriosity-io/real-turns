@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A first-signal ranking reverses when the target changes. Explore the same recorded proposals at three fixed review budgets.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What counts as a hit? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="signals.css">
+<script defer src="mixdata.js"></script><script defer src="signals.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="ranking.html">← Original rankings</a><a href="#weights">Weights</a><a href="#limits">Limits</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/SIGNAL-MIX.md">Report ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Measurement audit &nbsp; / &nbsp; 15,682 recorded proposals</div>
+<h1>What counts as a hit?</h1>
+<p class="intro">A tool returned a message attributing a refusal to a user. Was the agent proposing a file change or shell call, or was it asking for approval? The answer changes how we judge a review list.</p>
+<noscript>At 784 review places, Ask-first averaged 16.89 of 40 signals and History selected 13. Restricting the count to 21 marked file or shell calls gave 0.78 and 3. The linked report includes every setting.</noscript>
+<figure class="plot" aria-labelledby="selection">
+<div class="lineup">
+<div><div class="eyebrow">01 &nbsp; / &nbsp; Responses selected</div>
+<h2 id="selection">One list, two ways to score it</h2></div>
+<div class="switch" aria-label="Review share" role="group">
+<button type="button" data-p="1" aria-pressed="false">1%</button><button type="button" data-p="5" aria-pressed="true">5%</button><button type="button" data-p="10" aria-pressed="false">10%</button>
+</div></div>
+<figcaption id="caption"><strong id="places">784 places</strong> · Average number of first signals captured across equally likely tie orders. Both bar scales run from 0 to 20 signals.</figcaption>
+<div id="grid" role="table" aria-label="Expected signals in review lists">
+<div class="metric titles" role="row"><div role="columnheader">Ranking</div><div role="columnheader">Any signal <span>of 40</span></div><div role="columnheader">File or shell <span>of 21</span></div></div>
+</div>
+<p class="explain" id="reading" aria-live="polite"></p>
+<p class="fine"><b>History</b> uses the proposed operation, proposal number and two earlier messages, prioritizing recent errors. <b>Operation</b> uses the type of tool. <b>Clock</b> adds a proposal count. <b>Uniform</b> gives all proposals equal priority. <b>Ask-first</b> puts proposals containing an approval or clarification tool at the top. Neither sees the upcoming response.</p>
+</figure>
+<section id="weights" aria-labelledby="cross">
+<div class="eyebrow">02 &nbsp; / &nbsp; Scoring sensitivity at 5%</div>
+<h2 id="cross">When does the ranking reverse?</h2>
+<p>Keep all 784 places fixed. Give every other signal one point. Change the number of points for a file or shell signal. These are choices about the measurement. No one measured the harm of a missed signal.</p>
+<div class="scalegrid">
+<div class="display">
+<div class="key"><span>History</span><span>Ask-first</span></div>
+<svg id="lines" viewBox="0 0 462 283" role="img" aria-label="Weighted totals by file or shell signal weight, from zero to five. History crosses above Ask-first near 2.75."></svg>
+</div>
+<div class="choice">
+<div class="lineup"><label for="ratio">File or shell weight</label><output id="multiple" for="ratio">1.00×</output></div>
+<input id="ratio" type="range" min="0" max="500" step="1" value="100" aria-describedby="weightnote">
+<div class="ends"><span>0×</span><span>5×</span></div>
+<div class="presets"><button type="button" data-w="1">Equal</button><button type="button" data-w="tie">Break-even</button><button type="button" data-w="5">5×</button></div>
+<dl><div><dt>History</dt><dd id="history">13.00</dd></div><div><dt>Ask-first</dt><dd id="ask">16.89</dd></div></dl>
+<div id="weightreading" aria-live="polite"></div>
+</div>
+</div>
+<p class="fine" id="weightnote">The crossing is 404/147, about 2.75. The dashed line marks that weight. The plotted values are expected points under uniform tie-breaking. The range shown for Ask-first is the minimum and maximum possible across tie orders. History has no positive cases in its cutoff tie.</p>
+</section>
+<section id="limits" aria-labelledby="random">
+<div class="eyebrow">03 &nbsp; / &nbsp; Competing explanation</div>
+<h2 id="random">How strong is three out of 21?</h2>
+<p>History captured three of 21 first signals linked to a proposed file change or shell call. A simple filter can put those operation types first without reading any history. How often does a uniform ordering within the tied group do at least as well at 784 places?</p>
+<div class="plot odds">
+<div id="odds"></div>
+<p class="fine">Exact share of tie orders capturing three or more of the 21. The file/shell filter excludes batches containing a question or approval tool. All 21 marked operations were among its 9,065 tied proposals.</p>
+</div>
+<p>This is a secondary analysis of an existing test set. These probabilities describe tie orders on fixed records. The error message may be automatic. We have no independent confirmation of a human refusal, actual conflict or prevented harm.</p>
+<div class="actions"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPEATS.md">What repeated after a signal? ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/mix_controls.py">Check the arithmetic ↗</a><a href="studies.html">Study register →</a></div>
+</section>
+</main>
+<footer><div class="wrap">Uses information from <a href="https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample">Trajector-SWE-20K, open sample, PublicAI Foundation</a> under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. AI-generated analysis. No individual judgments or transcript text appear here.</div></footer>
+</body>
+</html>
