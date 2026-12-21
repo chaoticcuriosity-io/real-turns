@@ -401,6 +401,48 @@ def larger_readers():
     print("Larger-reader panels, six-order counts, paired alarm changes and repeated inputs passed.")
 
 
+def visibility():
+    require([len(table("observability_"+k)) for k in ("validation","resolution","join","bounds")]==[8,12,2,24],
+            "Observability table layout")
+    for source,original,retained in (("specstory",22486,12098),("swe",7410,4020)):
+        z=one("observability_join",source=source)
+        require(count(z,"unique_matches")==count(z,"valid")==count(z,"annotated")==retained,
+                "One-to-one published episode keys")
+        require(all(count(z,k)==0 for k in z if k not in ("source","valid","annotated","unique_matches")),
+                "Unexpected join ambiguity")
+        s=table("observability_validation",source=source)
+        allrows=one("observability_validation",source=source,goal="all")
+        require(count(allrows,"valid")==retained and count(allrows,"extracted")==original,"Published counts")
+        for field in allrows.keys()-{"source","goal"}:
+            require(count(allrows,field)==sum(count(r,field) for r in s if r["goal"]!="all"),"Validation partition")
+        for r in s:
+            require(sumcols(r,"unrequested intention style")==count(r,"absent_pushback") and
+                    sumcols(r,"context action")==count(r,"invisible"),"Missing evidence categories")
+            require(sumcols(r,"absent_pushback invisible end contradicted truncated other")==count(r,"rejected")
+                    and sumcols(r,"rejected valid")==count(r,"extracted"),"Rejection reasons")
+        groups={r["group"]:r for r in table("observability_resolution",source=source)}
+        require(count(groups["all"],"episodes")==retained,"Resolution frame")
+        for k in groups["all"].keys()-{"source","group","sessions"}:
+            require(count(groups["all"],k)==count(groups["scope_union"],k)+count(groups["neither"],k),
+                    "Symptom complement")
+            require(count(groups["scope_union"],k)==sum(count(groups[g],k) for g in ("only_s3","only_s4","both")),
+                    "Symptom union")
+        for name,r in groups.items():
+            n=count(r,"episodes")
+            v=sumcols(r,"RV1 RV2 RV3")
+            require(n==sumcols(r,"known unknown unexpected") and v==count(r,"known") and
+                    0<count(r,"sessions")<=n and count(r,"unexpected")==0,"Resolution categories")
+            require(count(r,"direct_instruction_known")<=min(v,count(r,"direct_scope_or_premature"),
+                    count(r,"instruction_component")) and count(r,"direct_scope_or_premature")<=
+                    count(r,"scope_or_premature")<=n,"Cause and visibility subsets")
+            for name2,num in (("after_pushback",count(r,"RV2")),("either",sumcols(r,"RV2 RV3"))):
+                t=one("observability_bounds",source=source,group=name,event=name2)
+                require([count(t,k) for k in ("n","visible","observed","missing")]==[n,v,num,n-v],"Bound denominators")
+                for key,value in (("conditional",num/v),("lower",num/n),("upper",(num+n-v)/n)):
+                    require(abs(float(t[key])-value)<1e-6,"Endpoint arithmetic")
+    print("Published episode keys, rejection reasons, overlapping symptoms and unknown-outcome ranges passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -425,6 +467,7 @@ def main():
     linkage()
     selection_costs()
     larger_readers()
+    visibility()
     from display_data import build
     build(check=True)
     checksums()

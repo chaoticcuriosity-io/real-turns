@@ -50,3 +50,7 @@ For removal notices, follow the upstream publishers' procedures. If an aggregate
 ## Evidence budget decisions
 
 The [intact-turn protocol](https://github.com/chaoticcuriosity-io/real-turns/commit/e805ada) at 17:48 UTC on 21 December 2026 precedes the token accounting and new governing-turn nominations. After inspecting that accounting, we added the [nonmonotonicity diagnostic](protocols/12b-nesting.md) because a larger budget had reduced latest-turn coverage in Excel. It is an exploratory analysis of known records. The reported arithmetic includes negative and zero changes.
+
+## Secondary labels
+
+The [13th plan](https://github.com/chaoticcuriosity-io/real-turns/commit/3769332) was committed at 18:05 UTC. The source authors' overall validation and resolution results were already known. We inspected only documentation and package metadata before fixing the source-specific label cuts. No rights to gated data were requested or inferred from the availability of separate public labels. We replicated the original aggregate totals, and the new [scope subsets](OBSERVABILITY.md) use only Tang et al.'s published categorical codes. The researchers in that separate study assessed a sample. They have not assessed or endorsed this project. Their label checks cannot replace the missing human review here.

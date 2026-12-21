@@ -1,0 +1,13 @@
+source,group,sessions,episodes,known,unknown,unexpected,RV1,RV2,RV3,outcome_unknown,both_unknown,instruction_component,scope_or_premature,direct_scope_or_premature,context_loss,direct_context_loss,direct_instruction_known
+specstory,all,6345,12098,1088,11010,0,40,976,72,115,115,10403,2714,1013,527,139,90
+specstory,scope_union,3700,5056,321,4735,0,7,277,37,60,60,4784,1354,733,226,54,43
+specstory,neither,4453,7042,767,6275,0,33,699,35,55,55,5619,1360,280,301,85,47
+specstory,only_s3,2920,3715,218,3497,0,6,191,21,39,39,3669,127,50,208,53,3
+specstory,only_s4,868,946,85,861,0,0,72,13,10,10,725,872,437,13,1,29
+specstory,both,374,395,18,377,0,1,14,3,11,11,390,355,246,5,0,11
+swe,all,2285,4020,416,3604,0,5,400,11,31,31,3493,566,204,166,44,18
+swe,scope_union,1596,2248,106,2142,0,3,98,5,27,27,2187,303,153,61,12,7
+swe,neither,1230,1772,310,1462,0,2,302,6,4,4,1306,263,51,105,32,11
+swe,only_s3,1441,1945,74,1871,0,3,68,3,21,21,1935,34,10,55,11,2
+swe,only_s4,167,180,25,155,0,0,24,1,1,1,133,164,76,3,0,4
+swe,both,117,123,7,116,0,0,6,1,5,5,119,105,67,3,1,1

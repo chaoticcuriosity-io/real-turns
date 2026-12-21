@@ -59,11 +59,12 @@ def workstation():
 
 
 def records():
-    """Only the public, non-personal linkage fields. Never request an event body."""
+    """Public, non-personal linkage fields and published categorical tables only."""
     step("linkage.py","--compute")
     step("linkage_analysis.py")
     step("key_coverage.py","--compute")
     step("alternate_link.py","--compute")
+    step("observability.py","--compute")
 
 
 def offline():
@@ -91,6 +92,7 @@ def offline():
     step("linkage_analysis.py")
     step("key_coverage.py")
     step("alternate_link.py")
+    step("observability.py")
     step("test_extensions.py")
     step("test_followups.py")
     step("test_study.py")
