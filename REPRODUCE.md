@@ -131,6 +131,18 @@ This is an expensive extension. Reuse the 96-display files from Protocols 02 and
 .\.venv\Scripts\python.exe menu_analysis.py
 ```
 
+## Resume the whole study after Protocol 02
+
+The one-shot runner keeps detailed stage logs under the ignored private directory. Run one job at a time on each device. The first command uses the existing local Spark connection for Protocol 03. The second uses the workstation, fetches the independent sources if not present, then runs the two noncyclic sweeps. Both can reuse saved local checkpoints. Before a fresh compute run recheck the current source and removal conditions above. After both complete the last command reconstructs tables and tests from saved local results. It does not read human-review exports, make API calls or run inference.
+
+```powershell
+.\.venv\Scripts\python.exe program.py --larger
+.\.venv\Scripts\python.exe program.py --workstation
+.\.venv\Scripts\python.exe program.py --offline
+```
+
+The original experiment performed some stages separately as their protocols were published. The commands above are the current replay sequence. The individual experiment scripts remain callable to check a particular table.
+
 ## Data boundaries
 
 Never commit or share private/, node_modules/, .venv/ or review exports. The local bundle uses Base64 to keep data out of HTML markup. It is not encrypted. The private directory contains pinned file references and raw coding traces, including fields ignored by analysis. Do not display raw files or inference logs in a hosted session. Private models and case metadata are also excluded. Keep the package on an access-controlled workstation. Record-level links are recoverable locally through the source inventory, opaque session filename and original zero-based entry order. No actions from records are executed. No reviewer, intervention or time saving is presumed.

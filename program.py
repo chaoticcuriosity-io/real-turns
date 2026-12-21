@@ -1,0 +1,89 @@
+"""One-shot continuation after the locked pilot and Protocol 02. No scheduler.
+
+Each stage is also independently runnable. No task is started on a remote
+host unless the explicit --larger command is selected.
+"""
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+from direction_plan import ROOT, FILE, digest
+from direction_score import PLAN, READERS
+from freeze import verify
+from sources import load, P
+from transfer import WORK
+
+LOG = P / "program"
+LOG.mkdir(exist_ok=True)
+
+
+def step(*args):
+    name = "-".join(args)
+    cmd = list(args) if args[0]=="node" else [sys.executable,"-u",*args]
+    print("Stage",name,flush=True)
+    with (LOG/(name+".log")).open("w",encoding="utf8") as f:
+        code = subprocess.run(cmd,stdin=subprocess.DEVNULL, stdout=f,stderr=subprocess.STDOUT,
+            env={**os.environ,"PYTHONUTF8":"1","PYTHONHASHSEED":"0"}).returncode
+    if code:
+        raise SystemExit("Stopped at "+name+". Inspect the private stage locally.")
+
+
+def workstation():
+    """Run without concurrent GPU jobs. Reuse completed outputs, validate at analysis."""
+    for model in ("q1","phi"):
+        if not all((WORK/f"balance_{key}_{model}.json").exists() for key in ("mono","excel")):
+            step("balance_score.py",model)
+    if not (WORK/"outside_cases.json").exists():
+        step("outside.py","--fetch")
+        step("outside_panel.py","--build")
+    for m in ("q1","phi"):
+        step("outside_panel.py",m)
+    step("outside_panel.py","--analyze")
+    if not FILE.exists():
+        step("direction_plan.py")
+    if digest(load(FILE))!=PLAN:
+        raise SystemExit("Review change in group selection.")
+    # Download sampled ranges again only if the memory-only text pass was interrupted.
+    if not all((ROOT/(stem+".json")).exists() for stem in
+              ["observations","flow",*[m+"_scores" for m in READERS],"menu_q1","menu_phi"]):
+        step("direction_menu.py","--compute")
+    step("direction_analysis.py")
+    for model in ("q1","phi"):
+        step("complete_menu.py",model)
+    print("Workstation scoring finished. Run the offline summaries after the separate local larger-reader run.")
+
+
+def offline():
+    """Rebuild from the local-only observations and scores. Never fetch, infer or open reviews."""
+    step("study.py","--offline")
+    step("analysis02.py")
+    step("analysis03.py")
+    step("transfer_audit.py")
+    step("node","audit.test.cjs")
+    step("balance.py")
+    step("outside.py")
+    step("outside_panel.py","--build")
+    step("outside_panel.py","--analyze")
+    step("direction_analysis.py")
+    step("direction_menu_analysis.py")
+    step("menu_analysis.py")
+    step("test_extensions.py")
+    step("test_study.py")
+    print("Rebuilt and tested saved results without network access or human judgments.",flush=True)
+
+
+if __name__=="__main__":
+    if Path.cwd()!=Path(__file__).resolve().parent:
+        raise SystemExit("Run from the checkout root.")
+    verify()
+    flags=sys.argv[1:]
+    if flags==["--workstation"]:
+        workstation()
+    elif flags==["--larger"]:
+        step("larger.py")
+        step("analysis03.py")
+    elif flags==["--offline"]:
+        offline()
+    else:
+        raise SystemExit("Choose --workstation, --larger or --offline.")
