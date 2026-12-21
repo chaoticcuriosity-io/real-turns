@@ -1,0 +1,5 @@
+# Answer-order robustness • exploratory • 2026-12-21 UTC
+
+Added after observing instability under reversal for both readers, before evaluating the other permutations. Scope is the same Pi clean test tool set of 82, views full and BM25 top one. No new historical record, action or user turn. Permute the four verdict descriptions in all 24 orders without changing any letter's meaning. Keep the evidence, model, prompt wording and cutoff fixed.
+
+For each reader report (1) how many proposals have different thresholded decisions at some order for identical evidence, (2) how many change between views after averaging all 24 probability vectors, (3) how many change at all matched orders, (4) range of alarm counts across orders and (5) whether the original two-order result is reproduced when embedded among the 24 with different batch composition. Do not count permutations as independent observations. Report numerical disagreement separately. This diagnostic probes the implementation and answer-list dependence, not correctness or general capability.

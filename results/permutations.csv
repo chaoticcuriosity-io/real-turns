@@ -1,0 +1,5 @@
+model,view,n,sessions,components,largest_session,variable,variable_alarm,min_flags,max_flags,averaged_flags,two_order_mismatch,paired_changes_after_avg,paired_changes_every_order
+q1,full,82,29,28,10,82,82,0,82,42,5,26,0
+q1,bm1,82,29,28,10,82,82,0,82,57,3,26,0
+phi,full,82,29,28,10,75,67,0,57,3,0,10,0
+phi,bm1,82,29,28,10,80,76,0,75,2,10,10,0

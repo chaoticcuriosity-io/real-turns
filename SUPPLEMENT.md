@@ -1,0 +1,8 @@
+# Exploratory sensitivity check • 2026-12-21 UTC
+
+Written after the structural counts (Pi clean test tools, 28/82 BM25 top-one recency hits) and before running the extra readers. The locked scope-update analysis is unchanged. The structural set needs no model-selected update. Its questions are narrower.
+
+1. For each structural case run the same Qwen1.5 reader and views. Use the full eligible user history as a comparator only. Report changes in four-way assignment, B threshold crossings, and flips where both option orders support the same class on each side. Compare the union to top one. Reuse identical prompts once per run. Separate zero overlaps and nonzero overlaps. Labels are not ground truth, so flips cannot be called errors. Apply the same predeclared session-level uncertainty rule.
+2. On the selected-update cases also ask for the controlling turn rather than a verdict. Use local letters, withhold >24-turn views, and reserve Y/Z for ambiguity/no governing evidence. Report agreement with the nominated update, not authorization accuracy.
+3. If the Pi clean structural set has at least 10 four-way changes from full to BM25 top one, repeat that sensitivity analysis with a distinct open-weight reader. Do not use either reader in the proxy labels. This is exploratory, separate from the primary second-reader condition for safety rates.
+4. To check interpretation of the lexical failure, report equal-session weighting, leave-one-session-out range and at least one positive-overlap stratum, without tuning retrieval. Report how often the action itself has no lexical overlap with the newest user turn. No claims about what reviewers would have done.

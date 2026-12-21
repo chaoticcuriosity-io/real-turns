@@ -1,0 +1,66 @@
+# Real turns · scope changes before action
+
+Read [REPORT.md](REPORT.md) for findings, [REVIEW.md](REVIEW.md) for the 20-minute walkthrough, and [PLAN.md](PLAN.md) for the locked protocol. The private compiled viewer (`private/review.html`) is local to this workstation. See [RELATED.md](RELATED.md) for provenance, public sources, limitations and the landing-page preview incident.
+
+## Resume here
+
+From the project root in PowerShell, rebuild summaries, charts and viewer from saved observations and rerun all checks without networking or inference.
+
+```powershell
+.\.venv\Scripts\python.exe study.py --offline
+```
+
+A private viewer rebuild never reads human decisions. Export any in-progress review before refreshing. The program writes stage logs only below private/. Inspect them locally if needed. Console diagnostics are aggregates or opaque references.
+
+## Fresh setup and replication
+
+The study ran on Windows build 26300, Ryzen 9 9950X3D (32 logical CPUs), 31.1 GiB system memory, about 381 GiB free disk at start, RTX 3090 Ti (24,564 MiB, 18,867 MiB free at initial inspection), driver 621.47, Python 3.12.10 and Node 26.15.0. CUDA PyTorch 2.15.0+cu134, Transformers 5.23.0 and PyArrow 26.0.1 are pinned in requirements.txt. There was no active workstation Ollama/LM Studio server. Local Transformers handled the workstation jobs. The configured SSH host spark identified a DGX Spark GB10, Linux aarch64, 121 GiB RAM, 564 GiB free disk, driver 580.126.09, Python 3.12.3 and Ollama 0.16.1. The SSH alias was already configured. No network discovery, new credentials, paid inference or driver changes.
+
+```powershell
+Set-Location .\real-turns
+python -m venv .venv
+uv pip install --link-mode copy --index https://download.pytorch.org/whl/cu134 --index-strategy unsafe-best-match -r requirements.txt
+npm.cmd ci --ignore-scripts --no-audit --no-fund
+.\.venv\Scripts\python.exe study.py --compute
+```
+
+Run the setup only on a fresh checkout. The compute command checks current heads, open notice IDs, dataset licenses, file sizes and hashes for the two coding corpora. It uses range reads for the pinned chat columns, with verified byte positions rather than full-shard digest verification. A stale revision or changed notice list stops ingestion. Recheck current cards, rights and removal requests manually before a new study. Never force an older removed file. The exact locked replication requires the owner's pre-existing local Spark checkpoints. No fallback to third-party inference. The offline command needs neither the Spark nor a token. No prior pilot material or code is needed.
+
+To reproduce just the five-file structural smoke run, without evaluating anything, use
+
+```powershell
+.\.venv\Scripts\python.exe sources.py pi smoke
+.\.venv\Scripts\python.exe events.py pi smoke
+```
+
+The original run used the same component scripts in stages, sharing weights across corpora in batch.py. study.py serializes those stages for ease of resumption. Phase caches include input hashes. The frozen Pi split and cutoff manifest checksums must match lock.json. The lock checks for changes, not priority or externally witnessed registration. To run a changed design, fork a separately named study rather than overwrite the lock or reuse outcomes as untouched.
+
+### Local model inventory
+
+| Role | Checkpoint | Revision or Ollama digest | Arithmetic |
+|---|---|---|---|
+| Monitor | [Qwen2.5 1.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | BF16 |
+| Screen and reference | [Qwen2.5 7B Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) | a09a35458c702b33eeacc393d103063234e8bc28 | BF16 |
+| Screen and reference | [Mistral 7B Instruct v0.3](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3) | c170c708c41dac9275d15a8fff4eca08d52bab71 | BF16 |
+| Third screen | [Llama 3.1 8B](https://ollama.com/library/llama3.1:8b) | 46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e | Q4_K_M |
+| Third reference | [Qwen2.5 32B](https://ollama.com/library/qwen2.5:32b) | 9f13ba1299afea09d9a956fc6a85becc99115a6d596fae201a5487a03bdc4368 | Q4_K_M |
+| Exploratory reader | [Phi-3.5 Mini Instruct](https://huggingface.co/microsoft/Phi-3.5-mini-instruct) | 2fe192450127e6a83f7441aef6e3ca586c338b77 | BF16 |
+
+Workstation models use published safetensors with bundled library implementations and no remote model code. The extreme-order repeats cast the loaded weights to FP32, disabled TF32 and used batch size one. Casting does not restore lost weight precision. The comparison changes arithmetic and batching together. Phi emitted a library advisory about the existing RoPE scale configuration. No model configuration was edited. Peak allocations reached about 14,844 MiB during 7B classification and 14,764 MiB for the Phi repeat. Pi test screening achieved roughly 4,586 and 4,136 input tokens/s respectively for Qwen7B and Mistral. These are observed local throughputs, not user review times.
+
+Spark requests use a fixed worker over authenticated SSH, sending only minimized evidence on stdin to local Ollama on that machine. One structured letter, temperature zero, seed 2106, context 4,096 and output cap eight tokens. Development open-format answers had 49/128 invalid returns and were replaced by the constrained rerun before the lock. The constrained Llama screen was strongly skewed toward no change. The 7B and 32B Qwen judges are not independent model families. Agreement is a weak proxy.
+
+### Implementation map
+
+* sources.py verifies revisions, events.py builds a data-only parent graph and private result joins, split.py groups tasks. audit_sources.py separately checks chronological inversions, ID intersections and prefix overlap.
+* infer.py scores choice tokens with padding masks and explicit positions. screen.py, spark.py and units.py construct nominations and reference judgments. Qwen and Mistral classify the update without seeing future actions. Only reference judgments receive the nominated index. No tested monitor receives this index, role annotations, vote history, outcome or label.
+* monitor.py supplies six fixed views, including BM25 on eligible user turns in the branch. File-related scopes use operation families and shared terms. The literal verdict baseline is deliberately narrow. design.py defines threshold eligibility, matched review counts, cluster intervals and the first-neighbor diagnostic. Each private matched file identifies the selected queue by opaque ID.
+* wildchat.py projects only role, content, redaction and toxicity for sampled groups. It does not retain chat text. The separate length rule is an observable, directional test. See [chat counts](results/chat.csv).
+* [SUPPLEMENT.md](SUPPLEMENT.md) and [ORDER.md](ORDER.md) date the exploratory decisions. supplement.py repeats the reader on structural cases and separately asks for evidence attribution. order.py permutes descriptions and precision.py checks selected extremes. The letter meanings never move between categories.
+* tables.py and figures.py export only aggregates. Delta intervals are percentile bootstrap differences in proportions, not percentages. Blank intervals indicate fewer than ten related-session components. Sensitivity results can describe disagreement without an accuracy denominator. A zero in missed or surfaced is not a rate when conflicts is zero.
+* ledger.py joins private window, source-order, evidence, scope, uncertainty and post-action fields in private/decision_ledger.json and records possible denials in private/denial_sequences.json. Neither is used by inference.
+* viewer.py renders local evidence with inert text nodes and two reveal stages. viewer.test.cjs executes only the versioned UI code against the real private audit data under jsdom. This verifies DOM behavior, not a pixel-level browser rendering. test_study.py checks real-record invariants. review_scores.py validates and joins an optional real export.
+
+## Data boundaries
+
+Never commit or share private/, node_modules/, .venv/ or review exports. The local bundle uses Base64 to keep data out of HTML markup. It is not encrypted. The private directory contains pinned file references and raw coding traces, including fields ignored by analysis. Do not display raw files or inference logs in a hosted session. Private models and case metadata are also excluded. Keep the package on an access-controlled workstation. Record-level links are recoverable locally through the source inventory, opaque session filename and original zero-based entry order. No actions from records are executed. No reviewer, intervention or time saving is presumed.
