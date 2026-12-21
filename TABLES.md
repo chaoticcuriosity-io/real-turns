@@ -82,3 +82,7 @@ The unit is one **previously extracted episode** from an external study. The [ke
 ## File arguments
 
 [mentions_inventory](results/mentions_inventory.csv) counts file operations and literal visibility under two definitions. Collisions count names appearing under different recorded arguments. Ambiguous counts the affected observations. Tool history always requires the whole normalized argument. [mentions_coverage](results/mentions_coverage.csv) measures retrieval of any or the last naming turn, the newest user message and both. [mentions_pairs](results/mentions_pairs.csv) compares the two equal-size policies on older-only mentions when at least three messages are available. Gains and losses are relative to BM25 top two. [Report](TARGETS.md)
+
+## Prior proposals
+
+[prior_sample](results/prior_sample.csv) counts file proposals with an eligible prior call on the same path. The matched row also requires an earlier call on another path with the same operation type as the prior same-path call. The number of files and size of the prior-path frame repeat across subsets. Other counts use the indicated subset. `same_operation` compares the prior same-path operation to the candidate. `same_interval` compares the two prior calls' positions relative to user messages.

@@ -29,9 +29,7 @@ def step(*args):
 def workstation():
     """Run without concurrent GPU jobs. Reuse completed outputs, validate at analysis."""
     from direction_plan import ROOT, FILE, digest
-    from direction_score import PLAN, READERS
-    from limits import OUTPUT as LIMIT
-    from read_then_check import WORK as RULES, ROOTS
+    from direction_score import PLAN
     from transfer import WORK
     for model in ("q1","phi"):
         if not all((WORK/f"balance_{key}_{model}.json").exists() for key in ("mono","excel")):
@@ -58,11 +56,33 @@ def workstation():
     step("direction_analysis.py")
     for model in ("q1","phi"):
         step("complete_menu.py",model)
+    late_workstation()
+
+
+def late_workstation():
+    """Run 08, 15 then 19 once the full workstation scoring phase has stopped."""
+    from direction_score import READERS
+    from limits import OUTPUT as LIMIT
+    from read_then_check import WORK as RULES, ROOTS
+    from prior_tool import CHECKPOINTS, cache_file, DISPLAYS, condition, prepare
     limits_done=all((LIMIT/(stem+".json")).exists() for stem in
                ["observations","flow",*[m+"_scores" for m in READERS]])
     reading_done=all((RULES/f"{task}_{m}_links.json").exists() for task in ROOTS for m in READERS)
     if not limits_done or not reading_done:
         step("read_then_check.py","--compute")
+    step("prior_tool.py","--prepare")
+    pairs=prepare()
+    for model in CHECKPOINTS:
+        complete=False
+        if all(cache_file(model,j).exists() for j in range(len(DISPLAYS))):
+            try:
+                for j in range(len(DISPLAYS)):
+                    list(condition(pairs,model,j))
+                complete=True
+            except (KeyError,AssertionError):
+                pass
+        if not complete:
+            step("prior_tool.py",model)
     print("Workstation scoring finished. Run the offline summaries after the separate local larger-reader run.")
 
 
@@ -103,6 +123,7 @@ def offline():
     step("test_review_sets.py")
     step("limit_analysis.py")
     step("rule_analysis.py")
+    step("prior_analysis.py")
     step("linkage_analysis.py")
     step("key_coverage.py")
     step("alternate_link.py")
@@ -131,9 +152,11 @@ if __name__=="__main__":
         step("govern.py","--compute")
         step("govern_analysis.py")
         step("evidence_budgets.py")
+    elif flags==["--late"]:
+        late_workstation()
     elif flags==["--records"]:
         records()
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --larger, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --records or --offline.")

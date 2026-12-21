@@ -223,3 +223,7 @@ After both complete 576-display panels, `python review_sets.py` recomputes each 
 ## Literal target visibility
 
 Use `python file_mentions.py --counts` to generate role-specific file mention coverage and paired retrieval counts. It requires only the existing screened coding inputs and never consults the paths as files. After Protocol 10, omit the flag for the additional comparison with model-selected messages. [Protocol 18](protocols/18-file-mentions.md) fixes both match definitions and the source denominators.
+
+## Earlier file operations
+
+[Protocol 19](protocols/19-prior-tool.md) uses an observed file proposal on the same branch. Run `python prior_tool.py --prepare` before scoring. It checks parent chains, action type, selected messages and display balance. [The sample table](results/prior_sample.csv) was public before scoring. Then run `python prior_tool.py q1`, repeat for `phi`, `q7` and `m7`, and run `python prior_analysis.py`. In the workstation runner these follow the chat analysis inputs. The original workstation driver had begun before these protocols were written. Run `python program.py --late` to execute just the shared 08 and 15 pass and these four readers after the 576-display scoring has stopped. The final analysis needs no network or inference.
