@@ -1,0 +1,3 @@
+sample,roles,assistant,user,system,tool_role,other_role,ordinary_user,result_only,mixed,sidechain,control,origin,compact,breaks,assistant_turns_with_calls,multiple_call_turns,untyped_calls,nonassistant_calls
+tracebench,200135,157175,8755,34205,0,0,8755,0,0,0,0,0,0,34205,70146,2080,0,0
+echo,14356,8401,5955,0,0,0,532,4697,0,0,143,515,12,732,4698,0,0,0

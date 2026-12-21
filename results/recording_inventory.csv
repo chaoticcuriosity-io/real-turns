@@ -1,0 +1,3 @@
+sample,files,bytes,malformed,unsupported,envelopes,duplicate_envelope,observed_session_ids,shared_session_ids,nonunique_files,records,messages,structural_files,files_with_users,files_with_followups,files_with_call,files_with_unique,strict_empty
+tracebench,1482,473823948,0,7,1475,0,1475,0,7,1482,200135,5,5,2,0,0,5
+echo,3,325789948,2,0,1,0,1,0,0,59126,14356,0,0,0,0,0,0

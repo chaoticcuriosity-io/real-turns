@@ -1,0 +1,3 @@
+sample,calls,call_ids,duplicate_call_ids,calls_no_id,arguments_present,attached_result,error_present,results,results_no_id,no_matching_call,ambiguous_call,not_downstream,linked_results,calls_with_link,extra_links
+tracebench,77729,77729,0,0,77729,77729,3647,0,0,0,0,0,0,0,0
+echo,4698,4698,0,0,4698,0,0,4697,0,0,0,3811,886,886,0
