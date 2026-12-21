@@ -214,6 +214,8 @@ def offline():
     step("completed_analysis.py","--bounds")
     step("completed_analysis.py")
     step("structure_analysis.py")
+    step("matched_chat_analysis.py")
+    step("check_coupling.py")
     step("shape_controls.py")
     step("linkage_analysis.py")
     step("key_coverage.py")
@@ -258,6 +260,11 @@ if __name__=="__main__":
         step("small_transfer.py","--analyze")
         step("check_pairing.py","--new")
         step("schedule_rank.py","--new")
+    elif flags==["--matched-chat"]:
+        step("matched_chat.py","--plan")
+        step("matched_chat.py","--compute")
+        step("matched_chat_analysis.py")
+        step("check_coupling.py")
     elif flags==["--completed"]:
         completed_verdicts()
     elif flags==["--selections"]:
@@ -270,4 +277,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --binding, --completed, --seven, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --completed, --seven, --matched-chat, --selections, --records or --offline.")

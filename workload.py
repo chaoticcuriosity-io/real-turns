@@ -78,6 +78,7 @@ def collect():
             add("pilot_neighbors","q1",group("q1_sensitivity_cache"))
             add("pilot_neighbors","phi",[BASE/"pi_test_phi_sensitivity_cache.json"])
     for m in SMALL:
+        add("matched_chat",m,[BASE/"matched_chat"/f"{m}_{j}_scores.json" for j in range(576)])
         add("seven",m,[BASE/"seven"/f"{m}_{j}.json" for j in range(576)])
         add("completed_verdict",m,[PHASE/"completed"/f"{frame}_{m}_{o}.json"
             for frame in ("pilot","mono","excel") for o in ORDERS],"fp32",layout="completion",expected=11808)
