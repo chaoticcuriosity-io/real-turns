@@ -195,6 +195,7 @@ def offline():
     step("prior_analysis.py")
     step("visibility_analysis.py")
     step("structure_analysis.py")
+    step("shape_controls.py")
     step("linkage_analysis.py")
     step("key_coverage.py")
     step("alternate_link.py")
