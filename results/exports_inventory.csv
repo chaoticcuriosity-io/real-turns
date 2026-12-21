@@ -1,0 +1,4 @@
+source,format,distinct_files,files,byte_count,records,dict,array,scalar,string,null,failures,affected
+vt,json,56,56,319786,56,56,0,0,0,0,0,0
+vt,jsonl,44,44,21148809,94546,0,0,2,4,0,94540,44
+codex,jsonl,1,1,222722379,79,79,0,0,0,0,0,0
