@@ -93,6 +93,8 @@ def describe(a, reference, target, q, policy):
     if n == math.comb(len(a), k):
         # Exact variance of a simple random sample mean without replacement.
         expected = float(np.var(a,axis=0).mean()) * (len(a)-k)/(k*(len(a)-1))
+        # Add the squared offset when the reference is a separate format panel (Protocol 06).
+        expected += float(np.square(a.mean(axis=0)-reference).mean())
         assert math.isclose(mean_error,expected,rel_tol=1e-9,abs_tol=1e-12)
     info = dict(calls=k, policies=n, total_replaced=total, mean_slots=round7(total/n),
                 median_slots=quantile(.5), p90_slots=quantile(.9), mean_fraction=round7(total/(q*n)),

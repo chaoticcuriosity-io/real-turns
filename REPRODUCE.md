@@ -114,8 +114,21 @@ Read [Protocol 05](protocols/05-chat-direction.md) first. The group plan exclude
 
 ```powershell
 .\.venv\Scripts\python.exe direction_plan.py
-.\.venv\Scripts\python.exe direction_score.py --compute
+.\.venv\Scripts\python.exe direction_menu.py --compute
 .\.venv\Scripts\python.exe direction_analysis.py
+.\.venv\Scripts\python.exe direction_menu_analysis.py
+```
+
+The shared command runs the original Protocol 05 scoring pass, then the extra two 96-display chat panels from [Protocol 06](protocols/06-unseen-assignments.md) while the sampled corrections are still in memory. For Protocol 05 alone use `direction_score.py --compute` in place of `direction_menu.py --compute` and omit the final analysis.
+
+## Additional coding-agent display checks
+
+This is an expensive extension. Reuse the 96-display files from Protocols 02 and 04. The new prompts change only the assignment of each verdict to one letter and the order of the four descriptions. The original 96 are checked for exact agreement with a second prompt constructor. The analysis checks the new input digests and all remapped scores.
+
+```powershell
+.\.venv\Scripts\python.exe complete_menu.py q1
+.\.venv\Scripts\python.exe complete_menu.py phi
+.\.venv\Scripts\python.exe menu_analysis.py
 ```
 
 ## Data boundaries
