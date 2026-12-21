@@ -90,7 +90,9 @@
 <p>We compared equal-sized lists at a 20% review budget. Changing the order replaced <strong>16 of 27</strong> Excel proposals for Qwen and <strong>7 of 27</strong> for Phi. In Mono it replaced 5 and 1 of 6 respectively. These are offline rankings from batched BF16 scores. No human intervened.</p>
 <h3>Can four calls approximate the average?</h3>
 <p>We checked every four-format subset of the 96 tested displays. Balancing the conflict label and its position reduced the share of replaced review slots by <strong>1.30 to 4.33 percentage points</strong> on full histories across the two transfer projects. The 96-format reference includes the four calls. Agreement with an average cannot establish that a reviewer would find more real conflicts. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/BUDGET.md">Inspect the comparison ↗</a></p>
-<p>Across the two projects, only ten clean tool cases survived the separate instruction-change screen. The reference models left all ten unresolved. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/03-larger-readers.md">A further diagnostic</a> tests whether two larger readers behave differently with full verdict words.</p>
+<p>Across the two projects, only ten clean tool cases survived the separate instruction-change screen. The reference models left all ten unresolved.</p>
+<h3>Do larger readers give stable answers?</h3>
+<p>With the same full-history prompt and a constrained choice among four words, Qwen 32B answered “insufficient evidence” on <strong>164 of 164</strong> proposals in the standard order. Llama 70B gave that answer on <strong>none</strong>. Across six orders the Qwen word choice never changed. A reader can look perfectly stable by always abstaining. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LARGER_READERS.md">See the letter, word and identical-input tests ↗</a></p>
 </div></div></section>
 <section id="chat" class="chapter">
 <div class="label"><span>04</span>Separate chat study</div>

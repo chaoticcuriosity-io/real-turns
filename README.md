@@ -16,6 +16,7 @@ An open, AI-assisted technical safety research project on monitoring coding agen
 | 24 list orders on the same 82 observations | Full-history Qwen flags ranged from 0 to 82, Phi from 0 to 57 | Sensitivity of two prompted readers. No ground truth about violations. |
 | 96 combinations of answer wording order and labels | Top one minus full ranged from −9 to +30 Qwen alarms and −13 to +36 Phi alarms. | Same 82 proposals reused. Sign depends on format. |
 | Matched four-call budget | Balancing positions and symbols reduced mean review-list replacements by 1.30 to 4.33 percentage points across four transfers. | The 96-format reference includes the subsets. No accuracy claim. |
+| 164 proposals, two larger readers | In the same canonical full-history word condition, Qwen 32B chose insufficient evidence on 164/164, Llama 70B on 0/164. | [Paired generated choices](LARGER_READERS.md). The tested readers used a fixed JSON response vocabulary. |
 | 162 new chat corrections | With both turns Qwen 1.5B got 159 right by always predicting compliance. It missed all 3 failures. With top one, 130 of 158 correct answers lacked the correction. | [Word-count direction only](CHAT.md). No external action. |
 | 635,886 separate public session records | 11,217 with a positive log indicator had zero event rows. A 24-file audit found no overlap between strict proposal and user-role markers. | [AgentLogs structural audit](LINKAGE.md) only. No message text or authority judgment. |
 | 30 pilot WildChat corrections | 28 replies changed length in the requested direction | Text-only, separate study. |
@@ -26,7 +27,7 @@ Run `python verify_public.py` with Python 3.12 or later for the offline checks o
 
 ## Audit the work
 
-* [Transfer protocol](protocols/02-replication.md) · [Larger-reader protocol](protocols/03-larger-readers.md) · [Review allocation](results/transfer_allocation.csv)
+* [Transfer protocol](protocols/02-replication.md) · [Larger-reader results](LARGER_READERS.md) · [Larger-reader protocol](protocols/03-larger-readers.md) · [Review allocation](results/transfer_allocation.csv)
 * [Pilot design](PLAN.md) · [local lock](lock.json) · [supplement](SUPPLEMENT.md) · [option-order analysis](ORDER.md)
 * [Code and reproduction](REPRODUCE.md) · [table guide](TABLES.md) · [aggregate tables and figures](results/) · [sources and incident disclosure](RELATED.md)
 * [Four-call results](BUDGET.md) · [Other publishers and failed screens](OUTSIDE.md) · [Unseen assignments](protocols/06-unseen-assignments.md)

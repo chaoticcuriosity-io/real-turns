@@ -1,0 +1,5 @@
+project,reader,n,excluded,sessions,components,letter_only,word_only,both,neither,word_minus_letter,lower_95,upper_95
+mono,q32,29,0,16,16,0,0,0,29,0,0.0,0.0
+excel,q32,135,0,44,42,9,0,0,126,-0.0666667,-0.1157,-0.0229
+mono,ll70,29,0,16,16,2,1,1,25,-0.0344828,-0.1786,0.08
+excel,ll70,135,0,44,42,8,3,1,123,-0.037037,-0.0864,0.0096

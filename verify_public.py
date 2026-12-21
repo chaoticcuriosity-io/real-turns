@@ -357,6 +357,50 @@ def selection_costs():
     print("Content budgets, 6,144 selector-cap rows, nesting and paired turn losses passed.")
 
 
+def larger_readers():
+    labels="ABCD"
+    full=("ABCD","DCBA","ACDB","BDAC","ADCB","CABD")
+    require(len(table("larger_conditions"))==64 and len(table("larger_transitions"))==16,"Larger design")
+    for model in ("q32","ll70"):
+        for proj,n in dict(mono=29,excel=135).items():
+            base=dict(project=proj,reader=model)
+            z=one("larger_contrast",**base)
+            require(sumcols(z,"n excluded")==n and sumcols(z,"letter_only word_only both neither")==count(z,"n"),
+                    "Matched stability panel")
+            delta=count(z,"word_only")-count(z,"letter_only")
+            require(abs(delta/count(z,"n")-float(z["word_minus_letter"]))<1e-6,"Interface contrast")
+            for interface in ("letter","word"):
+                scope=dict(**base,interface=interface)
+                c={r["variant"]:r for r in table("larger_conditions",**scope)}
+                require(set(c)=={*full,"bm1","repeat"},"Variants")
+                for r in c.values():
+                    require(count(r,"planned")==n==sumcols(r,"invalid valid") and
+                            sum(count(r,x) for x in labels)==count(r,"valid"),"Valid verdicts")
+                st=one("larger_stability",**scope)
+                hist=[count(st,"B_in_"+str(i)) for i in range(7)]
+                require(sumcols(st,"n excluded")==n and sum(hist)==count(st,"n"),"Stability coverage")
+                require(sum(hist[1:6])==count(st,"varies_alarm")<=count(st,"varies_verdict") and
+                        sum(hist[1:])==count(st,"any_B")<=count(st,"any_AB") and hist[6]==count(st,"always_B"),
+                        "Six-order alarms")
+                if count(st,"n")==n:
+                    require(sum(j*t for j,t in enumerate(hist))==sum(count(c[k],"B") for k in full),
+                            "Full-panel alarm distribution")
+                    if count(z,"n")==n:
+                        require(count(st,"varies_alarm")==count(z,"both")+count(z,interface+"_only"),"Discordance")
+                for which in ("bm1","repeat"):
+                    r=one("larger_transitions",other=which,**scope)
+                    require(sumcols(r,"pairs excluded")==n and
+                            sum(count(r,x+y) for x in labels for y in labels)==count(r,"pairs"),"Transition total")
+                    require(sum(count(r,x+y) for x in labels for y in labels if x!=y)==count(r,"changed") and
+                            sumcols(r,"AB CB DB")==count(r,"added") and sumcols(r,"BA BC BD")==count(r,"lost"),
+                            "Paired changes")
+                    if count(r,"pairs")==n:
+                        for x in labels:
+                            require(sum(count(r,x+y) for y in labels)==count(c["ABCD"],x) and
+                                    sum(count(r,y+x) for y in labels)==count(c[which],x),"Canonical marginals")
+    print("Larger-reader panels, six-order counts, paired alarm changes and repeated inputs passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -380,6 +424,7 @@ def main():
     chat_menu()
     linkage()
     selection_costs()
+    larger_readers()
     from display_data import build
     build(check=True)
     checksums()
