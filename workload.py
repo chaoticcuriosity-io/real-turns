@@ -1,0 +1,137 @@
+"""Count stored model evaluations from a closed list of inference caches.
+
+Never report prompts, hashes, file names, answer text or individual costs.
+The ledger covers published comparisons only. It is not a billing record.
+"""
+from collections import Counter
+import csv
+from itertools import permutations
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+BASE = ROOT / "private"
+PHASE = BASE / "phase2"
+SMALL = ("q1", "phi")
+BIG = ("ll70", "q32")
+CHAT = (*SMALL, "q7")
+ORDERS = ["".join(z) for z in permutations("ABCD")]
+EXTRA = sorted(set(ORDERS) - {"ABCD","BCDA","CDAB","DABC"})
+FIELDS = "study model format files rows skipped evaluations tokens generated".split()
+
+
+def load(p):
+    with p.open(encoding="utf-8-sig") as src:
+        return json.load(src)
+
+
+def collect():
+    rows, visited = [], set()
+
+    def add(stage, model, files, fmt="bf16", *, layout="plain", expected=None):
+        stats = Counter()
+        for f in files:
+            assert f not in visited and f.is_relative_to(BASE)
+            visited.add(f)
+            stats["files"] += 1
+            cache = load(f)
+            assert isinstance(cache, dict)
+            for item in cache.values():
+                if layout=="single":
+                    records = list(item["scores"].values())
+                    assert len(records)==2
+                elif layout=="precision":
+                    records = item
+                    assert len(records)==2
+                else:
+                    records = [item]
+                for r in records:
+                    stats["rows"] += 1
+                    if r.get("exclude")=="overflow" or r.get("abstain")=="over_budget":
+                        assert fmt != "q4_k_m"
+                        stats["skipped"] += 1
+                        continue
+                    if fmt=="q4_k_m":
+                        assert type(r["generated"]) is int and r["generated"]>=0
+                        stats["generated"] += r["generated"]
+                    else:
+                        assert "p" in r or "prob" in r or r.get("exclude")=="nonfinite"
+                    assert type(r["tokens"]) is int and r["tokens"]>0
+                    stats["evaluations"] += 1
+                    stats["tokens"] += r["tokens"]
+        if expected is not None:
+            assert stats["rows"]==expected,(stage, model, stats["rows"], expected)
+        rows.append(dict(study=stage,model=model,format=fmt,**{k:stats[k] for k in FIELDS[3:]}))
+
+    for stage, sources in (("pilot",("pi_dev","pi_test","tc_external")),
+                            ("transfer",("mono_transfer","excel_transfer"))):
+        def group(suffix):
+            return [BASE/f"{s}_{suffix}.json" for s in sources]
+        for m in ("q7","m7"):
+            for task in ("screen","ref"):
+                add(stage+"_"+task,m,group(m+"_"+task))
+        add(stage+"_screen","ll8",group("llama_screen"),"q4_k_m")
+        add(stage+"_ref","q32",group("q32_ref"),"q4_k_m")
+        add(stage+"_reader","q1",group("q1"))
+        add(stage+"_attribute","q1",group("q1_attribution_cache"))
+        if stage=="pilot":
+            add("pilot_neighbors","q1",group("q1_sensitivity_cache"))
+            add("pilot_neighbors","phi",[BASE/"pi_test_phi_sensitivity_cache.json"])
+    for m in SMALL:
+        add("pilot_order",m,[BASE/f"order_{m}_cache.json"])
+        add("pilot_extremes",m,[BASE/f"precision_{m}.json"],"fp32",layout="precision",expected=164)
+        add("transfer_extremes",m,[PHASE/f"{s}_{m}_single.json" for s in ("mono","excel")],
+            "fp32",layout="single",expected=328)
+        add("outside_extremes",m,[PHASE/f"openhands_exploratory_{s}_{m}_single.json"
+                                 for s in ("continuous","older_gap")],"fp32",layout="single",expected=58)
+        quota = [f for s in ("mono","excel") for f in sorted(PHASE.glob(f"{s}_{m}_quota_0_????.json"))]
+        assert len(quota)==6 and all(f.stem[-4:] in ORDERS for f in quota)
+        add("transfer_quota",m,quota)
+        def cycle(root, prefix):
+            return [root/f"{prefix}_{r}_{o}.json" for r in range(4) for o in ORDERS]
+        add("pilot_cycle",m,cycle(PHASE,f"pilot_{m}"))
+        add("transfer_cycle",m,[f for s in ("mono","excel") for f in cycle(PHASE,f"balance_{s}_{m}")])
+        add("direction_cycle",m,cycle(BASE/"direction",f"menu_{m}"))
+    for m in ("m7","q7"):
+        files=sorted(PHASE.glob(f"pilot_{m}_0_????.json"))
+        assert len(files)==5 and all(f.stem[-4:] in ORDERS for f in files)
+        add("pilot_five",m,files)
+    for m in CHAT:
+        add("direction_direct",m,[BASE/"direction"/f"{m}_cache.json"])
+    for m in BIG:
+        add("large",m,[PHASE/f"large_{m}.json"],"q4_k_m",expected=2624)
+    for m in BIG:
+        add("response_mode",m,[PHASE/f"constraint_{m}.json"],"q4_k_m",expected=1312)
+        add("citation",m,[BASE/"governing"/f"codes_{m}.json"],"q4_k_m",expected=3783)
+    for m in SMALL:
+        for project in ("pilot","mono","excel"):
+            files=[PHASE/"menu"/f"{project}_{m}_{a}_{o}.json" for a in EXTRA for o in ORDERS]
+            assert len(files)==480
+            add(project+"_remaining",m,files)
+    for m in CHAT:
+        if load(BASE/"limit"/f"{m}_scores.json"):
+            add("limit_direct",m,[BASE/"limit"/f"{m}_cache.json"])
+        else:
+            add("limit_direct",m,[])
+        for task, n in (("direction",17),("limit",50)):
+            present=load(BASE/"rule_reading"/f"{task}_{m}_links.json")
+            add(task+"_rule",m,[BASE/"rule_reading"/f"{task}_{m}_{i}.json"
+                                 for i in range(n)] if present else [])
+    assert len(set((r["study"],r["model"]) for r in rows))==len(rows)
+    return rows
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Verification requires Python assertions.")
+    rows=collect()
+    with (ROOT/"results"/"compute_ledger.csv").open("w",encoding="utf8",newline="") as out:
+        writer=csv.DictWriter(out,fieldnames=FIELDS,lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    for fmt in sorted(set(r["format"] for r in rows)):
+        print(fmt,{k:sum(r[k] for r in rows if r["format"]==fmt) for k in FIELDS[3:]})
+
+
+if __name__=="__main__":
+    main()

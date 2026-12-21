@@ -98,6 +98,7 @@ def offline():
     step("alternate_link.py")
     step("observability.py")
     step("denial_audit.py")
+    step("workload.py")
     step("test_extensions.py")
     step("test_followups.py")
     step("test_study.py")

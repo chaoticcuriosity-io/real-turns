@@ -207,3 +207,7 @@ For [Protocol 13](protocols/13-observability.md), check the [source and notices]
 ## Denial indicators
 
 Run `python denial_audit.py` offline with the four verified local input sets and frozen event graphs. The indicator verification needs the original local result blocks. The script inspects a fixed prefix and exports counts only. It neither alters the locked pilot nor populates the pre-action prompts with any result. It is included in `program.py --offline`.
+
+## Counting inference work
+
+After scoring all panels, run `python workload.py`. This offline command counts saved evaluations, prompt lengths and generated tokens by model and study. It reads an explicit list of raw score caches, counting one per input in a batch and each intended repeat separately. Cached results reused for several views count once within a pass. Derived rankings and per-view tables do not add inference. Old attempts replaced during development, interrupted unsaved work, compiler warmup, padding, downloads, CPU analysis and research assistance are outside these counts. Different tokenizers, arithmetic, batch sizes, prefix caching, model sizes and response modes prevent converting a token total into power use or elapsed time. The command is included in `program.py --offline`.
