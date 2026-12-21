@@ -78,3 +78,7 @@ The [Wisp source commitment](https://github.com/chaoticcuriosity-io/real-turns/c
 ## Sensitivity of the main order contrast
 
 The [threshold and grouping analysis](https://github.com/chaoticcuriosity-io/real-turns/commit/fa6fa47) is post hoc. The three original cutoff counts, intervals, and the transfer signal were already known. We committed [code](https://github.com/chaoticcuriosity-io/real-turns/commit/1896ac8) before computing the every-score comparison, exact threshold integrals, alternative component linkages and exact bootstrap endpoints. [New estimates](THRESHOLDS.md) are presented beside the original ones. The selected display pairs remain extreme by design.
+
+## Response format and replay correction
+
+[Protocol 07](https://github.com/chaoticcuriosity-io/real-turns/commit/9329867) compared the response setting after seeing unanimous Qwen word abstentions with the original setting. We reported [all eight first-call comparisons and their controls](CONSTRAINT.md). While testing the later one-shot driver, we found an import of the reader list had been omitted in a revision of the workstation resume function. The scoring process had started under an earlier version. We restored the import and checked the sequence with execution disabled. It affected restarting from that revision. It did not modify inputs or completed scores.

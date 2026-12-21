@@ -29,7 +29,7 @@ def step(*args):
 def workstation():
     """Run without concurrent GPU jobs. Reuse completed outputs, validate at analysis."""
     from direction_plan import ROOT, FILE, digest
-    from direction_score import PLAN
+    from direction_score import PLAN, READERS
     from transfer import WORK
     for model in ("q1","phi"):
         if not all((WORK/f"balance_{key}_{model}.json").exists() for key in ("mono","excel")):
