@@ -1,0 +1,5 @@
+project,reader,low_order,high_order,n,sessions,components,excluded,low_flags,high_flags,added,lost,delta,lower_9875,upper_9875,equal_session_delta,positive_components,negative_components,median_tokens,max_tokens,ties,min_choice_mass,median_choice_mass
+mono,q1,BDAC,ACDB,29,16,16,0,0,29,29,0,1,1.0,1.0,1,16,0,275.0,476,0,0.9997368,0.9999847
+mono,phi,CABD,ADCB,29,16,16,0,1,25,24,0,0.8275862,0.55,1.0,0.8,13,0,281.0,490,0,0.9999924,1.0
+excel,q1,BDAC,ACDB,135,44,42,0,1,135,134,0,0.9925926,0.965812,1.0,0.9772727,41,0,276.0,754,0,0.998243,0.9999866
+excel,phi,CABD,ADCB,135,44,42,0,5,106,101,0,0.7481481,0.601626,0.8802395,0.7787879,37,0,281.0,806,0,0.9999924,1.0

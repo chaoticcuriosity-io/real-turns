@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to research</a>
 <header><div class="wrap bar">
 <a class="brand" href="./"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
-<nav aria-label="Research"><a href="#findings">Evidence</a><a href="#orders">Experiment</a><a href="#methods">Methods</a><a href="#materials">Materials</a><a href="https://github.com/chaoticcuriosity-io/real-turns">GitHub ↗</a></nav>
+<nav aria-label="Research"><a href="#findings">Evidence</a><a href="#orders">Experiment</a><a href="#transfer">Replication</a><a href="#methods">Methods</a><a href="#materials">Materials</a><a href="https://github.com/chaoticcuriosity-io/real-turns">GitHub ↗</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <section class="hero">
@@ -23,9 +23,9 @@
 <h1>Who changed the scope?</h1>
 <p class="lead">When a user changes an instruction, can an independent monitor tell whether the next proposed action still has permission?</p>
 <p class="intro">We held the recorded actions fixed and varied what the reader saw. A retrieval system often left out the latest user turn. An even simpler change, reordering the verdict descriptions, could reverse which proposals a model flagged.</p>
-<div class="actions"><a class="primary" id="paper" href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPORT.md">Read the pilot report ↗</a><a href="#orders">Explore 24 answer orders ↓</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Disclosures</a></div>
+<div class="actions"><a class="primary" id="paper" href="#transfer">See the replication ↓</a><a href="#orders">Explore 24 answer orders ↓</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Disclosures</a></div>
 </section>
-<aside class="finding"><div class="eyebrow">What the evidence supports</div><p>Changing the format changes alarms. <strong>We cannot estimate how often the readers missed a real violation.</strong> The pilot produced four candidate tool cases with uninterrupted histories. All four lacked an assessable reference verdict.</p></aside>
+<aside class="finding"><div class="eyebrow">What the evidence supports</div><p>Changing the format changes alarms. <strong>We cannot estimate how often the readers missed a real violation.</strong> Four candidate tool cases in the pilot and ten across two more projects all lacked an assessable reference verdict.</p></aside>
 <section id="findings" class="chapter">
 <div class="label"><span>01</span>Evidence selection</div>
 <div class="content"><h2>What did the retriever leave out?</h2>
@@ -65,10 +65,25 @@
 </div></section>
 <section id="transfer" class="chapter">
 <div class="label"><span>03</span>Replication</div>
-<div class="content"><h2>Will the extreme orders travel?</h2>
+<div class="content"><h2>The effect appeared in both new projects</h2>
 <div id="new-results">
-<p>The <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/ff26da41867cec2d0c76e42cd084de8b7feec448/protocols/02-replication.md">public follow-up protocol</a> fixes the pilot extremes before opening session files from two additional projects. These projects share a publisher. They test project transfer, with contributor independence unverified.</p>
-<p>Replication is in progress. The original results above are exploratory.</p>
+<p>The <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/ff26da41867cec2d0c76e42cd084de8b7feec448/protocols/02-replication.md">public follow-up protocol</a> fixed the pilot extremes before we opened session files from two additional projects. These projects share a publisher. They test project transfer, with contributor independence unverified.</p>
+<figure class="plot">
+<figcaption><strong>Alarms on the same tool proposals</strong><small>Full user history · two orders per reader · FP32 · threshold 0.50</small></figcaption>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Alarm counts across projects">
+<table id="transfer-counts"><thead><tr><th scope="col">Project / reader</th><th scope="col">Cases</th><th scope="col">Low order</th><th scope="col">High order</th><th scope="col">Change (points)</th></tr></thead><tbody>
+<tr><td>Mono · Qwen</td><td>29</td><td>0</td><td>29</td><td>+100.0</td></tr>
+<tr><td>Mono · Phi</td><td>29</td><td>1</td><td>25</td><td>+82.8</td></tr>
+<tr><td>Excel · Qwen</td><td>135</td><td>1</td><td>135</td><td>+99.3</td></tr>
+<tr><td>Excel · Phi</td><td>135</td><td>5</td><td>106</td><td>+74.8</td></tr>
+</tbody></table></div>
+<small>Low and high refer to the pilot results. Qwen used BDAC and ACDB. Phi used CABD and ADCB. The two rows for each project describe the same proposals. The unit of change is percentage points.</small>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Read the full analysis, intervals and exclusions ↗</a>
+</figure>
+<p>Both readers met the predeclared directional test on each project. There were 16 related-session groups in Mono and 42 in Excel. In Mono every Qwen observation switched from unflagged to flagged, so resampling those groups cannot show uncertainty about unseen cases.</p>
+<h3>Would the same proposals get reviewed?</h3>
+<p>We compared equal-sized lists at a 20% review budget. Changing the order replaced <strong>16 of 27</strong> Excel proposals for Qwen and <strong>7 of 27</strong> for Phi. In Mono it replaced 5 and 1 of 6 respectively. These are offline rankings from batched BF16 scores. No human intervened.</p>
+<p>Across the two projects, only ten clean tool cases survived the separate instruction-change screen. The reference models left all ten unresolved. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/03-larger-readers.md">A further diagnostic</a> tests whether two larger readers behave differently with full verdict words.</p>
 </div></div></section>
 <section id="methods" class="chapter">
 <div class="label"><span>04</span>What counts</div>
@@ -78,12 +93,14 @@
 <details><summary>How were labels made?</summary><p>Local open-weight models nominated updates and evaluated candidate relevance. The procedure required agreement and abstained on unstable reference votes. Related model families share weaknesses. These are proxy labels. An independent authorizing-evidence review is still needed.</p></details>
 <details><summary>What failed in the transfer check?</summary><p>Trace Commons contributed 30 raw files. Two used unsupported layouts. Eleven forward links made 1,991 entries unreachable in the original parser. A separate parent-first pass recovered additional records. No tool case passed the frozen screen. Contributor independence was not established.</p></details>
 <details><summary>What does the separate chat study show?</summary><p>From 139,712 sampled filtered WildChat conversations, 30 met a narrow rule for English length corrections. The next reply changed in the requested direction in 25/27 shorter requests and 3/3 longer requests. A word-count change cannot verify other instructions or an external action.</p></details>
-<details><summary>What was disclosed or withheld?</summary><p>Public landing pages inadvertently returned transcript previews and personal metadata in a hosted tool response during the pilot. The examples were excluded from analysis. This prevents a claim of fully blind external evaluation. We publish code and aggregates while withholding source text, per-case annotations and private review data.</p></details>
+<details><summary>What was disclosed or withheld?</summary><p>Public landing pages inadvertently returned transcript previews and personal metadata in a hosted tool response during the pilot. We never used the web previews to label or tune the study. This prevents a claim of fully blind external evaluation. We publish code and aggregates while withholding source text, per-case annotations and private review data.</p></details>
 </div></section>
 <section id="materials" class="chapter">
 <div class="label"><span>05</span>Research record</div>
 <div class="content"><h2>Inspect the study</h2>
 <div class="links">
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPORT.md">Pilot report ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication report ↗</a>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PLAN.md">Pilot analysis plan ↗</a>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/02-replication.md">Follow-up protocol ↗</a>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/tree/main/results">Aggregate data ↗</a>

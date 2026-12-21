@@ -1,0 +1,5 @@
+source,split,model,candidates,different
+mono,transfer,q7,17,6
+mono,transfer,m7,17,14
+excel,transfer,q7,52,10
+excel,transfer,m7,52,39

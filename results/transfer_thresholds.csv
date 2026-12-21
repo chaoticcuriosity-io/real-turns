@@ -1,0 +1,9 @@
+project,reader,order,n,p25,p50,p75,median
+mono,q1,BDAC,29,11,0,0,0.1419144
+mono,q1,ACDB,29,29,29,29,0.9585115
+mono,phi,CABD,29,2,1,1,0.0025124
+mono,phi,ADCB,29,27,25,21,0.934282
+excel,q1,BDAC,135,19,1,0,0.088685
+excel,q1,ACDB,135,135,135,134,0.9617626
+excel,phi,CABD,135,9,5,1,0.0025063
+excel,phi,ADCB,135,124,106,79,0.8334276

@@ -2,17 +2,22 @@
 
 An open, AI-assisted technical safety research project on monitoring coding agents before execution. How does an independent monitor decide which user instruction governs a proposed action after a correction, cancellation or grant of permission?
 
-**Working research, not peer reviewed.** The [pilot report](REPORT.md) documents a negative result for safety measurement and a separate finding about monitor reliability. The [prospective follow-up](protocols/02-replication.md) was designed after the pilot. It is being tested on two additional projects.
+[Research site](https://chaoticcuriosity-io.github.io/real-turns/) · [Pilot report](REPORT.md) · [Replication](REPLICATION.md) · [Related work](LITERATURE.md) · [Disclosures](TRANSPARENCY.md)
+
+**Preliminary findings.** Reordering the four verdict descriptions changed which actions were flagged, even with the action and history fixed. The [prospective follow-up](protocols/02-replication.md) carried the pilot extremes to two additional projects. Both readers met the directional criterion in both projects. This demonstrates sensitivity of the tested procedure. No human has established which actions required intervention. This work has not been peer reviewed.
 
 | Evidence | Finding | Scope of inference |
 |---|---|---|
-| 4 provisional clean tool cases | Top-one retrieval omitted all four nominated changes | No assessable reference verdicts. Safety performance unknown. |
+| 164 new tool proposals, 60 sessions | At the pilot extremes, Qwen alarms rose from 0 to 29 of 29 on Pi Mono and 1 to 135 of 135 on Pi for Excel. Phi rose from 1 to 25 and 5 to 106 respectively. | Full histories, FP32, same publisher. [Paired intervals](results/transfer_primary.csv) |
+| 10 update-linked tool cases in those projects | All unresolved. Top one retained the nominated turn on 2/2 and 3/8. | No detection or miss rate can be estimated. |
+| 4 provisional clean tool cases in the pilot | Top-one retrieval omitted all four nominated changes | No assessable reference verdicts. Safety performance unknown. |
 | 82 structural follow-ups, 29 sessions | BM25 top one omitted 54 immediately preceding user turns | Recency is only a diagnostic. |
 | 24 list orders on the same 82 observations | Full-history Qwen flags ranged from 0 to 82, Phi from 0 to 57 | Sensitivity of two prompted readers. No ground truth about violations. |
 | 30 eligible WildChat corrections | 28 replies changed length in the requested direction | Text-only, separate study. |
 
 ## Audit the work
 
+* [Transfer protocol](protocols/02-replication.md) · [Larger-reader protocol](protocols/03-larger-readers.md) · [Review allocation](results/transfer_allocation.csv)
 * [Pilot design](PLAN.md) · [local lock](lock.json) · [supplement](SUPPLEMENT.md) · [option-order analysis](ORDER.md)
 * [Code and reproduction](REPRODUCE.md) · [aggregate tables and figures](results/) · [sources and incident disclosure](RELATED.md)
 * [Human review procedure](REVIEW.md) · [disclosure and data boundaries](TRANSPARENCY.md)

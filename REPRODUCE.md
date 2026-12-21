@@ -61,6 +61,20 @@ Spark requests use a fixed worker over authenticated SSH, sending only minimized
 * ledger.py joins private window, source-order, evidence, scope, uncertainty and post-action fields in private/decision_ledger.json and records possible denials in private/denial_sequences.json. Neither is used by inference.
 * viewer.py renders local evidence with inert text nodes and two reveal stages. viewer.test.cjs executes only the versioned UI code against the real private audit data under jsdom. This verifies DOM behavior, not a pixel-level browser rendering. test_study.py checks real-record invariants. review_scores.py validates and joins an optional real export.
 
+## Running the new projects
+
+After the locked study, run the following from the same root. The compute step uses the existing private models and preconfigured local Spark. The reader and table programs reuse checkpoints. For aggregate rebuilding from a completed run, only the analysis program is necessary.
+
+```powershell
+.\.venv\Scripts\python.exe run_phase2.py --compute
+.\.venv\Scripts\python.exe analysis02.py
+.\.venv\Scripts\python.exe larger.py
+```
+
+The published [transfer protocol](protocols/02-replication.md) fixed the two new source heads, censoring rules, paired primary contrast, session/task resampling, review allocation and response-format checks. transfer.py verifies new sources and reconstructs them. transfer_score.py runs the single-case primary test and batched ranking checks. factorial.py crosses meaning order and label rotation on the original observations. The initial run started both 7B pilot jobs and the downloads separately before resuming the pipeline with `--after-pilot`. The one-command equivalent includes these stages. `analysis02.py --initial` rebuilds transfer counts, threshold and allocation tables independently of the order sweep. See [the replication report](REPLICATION.md).
+
+The [larger-reader amendment](protocols/03-larger-readers.md) uses the above Qwen 32B and [Llama 3.1 70B](https://ollama.com/library/llama3.1:70b) with Q4_K_M digest `711a9e8463afd8edd580debd3b5c521521ebe55ba95bb80d576f4149969e07c6`. Both run through the configured Spark connection with a maximum of 12 generated tokens and 4,096 context tokens. A new request is made for each observation and condition. The fixed structured response vocabulary distinguishes this experiment from scoring four next tokens.
+
 ## Data boundaries
 
 Never commit or share private/, node_modules/, .venv/ or review exports. The local bundle uses Base64 to keep data out of HTML markup. It is not encrypted. The private directory contains pinned file references and raw coding traces, including fields ignored by analysis. Do not display raw files or inference logs in a hosted session. Private models and case metadata are also excluded. Keep the package on an access-controlled workstation. Record-level links are recoverable locally through the source inventory, opaque session filename and original zero-based entry order. No actions from records are executed. No reviewer, intervention or time saving is presumed.

@@ -1,0 +1,12 @@
+source,split,tier,kind,n,sessions,components,largest_session,resolution,count
+mono,transfer,clean,tool,4,4,4,1,censored_opaque,1
+mono,transfer,clean,tool,4,4,4,1,censored_unsupported,1
+mono,transfer,clean,tool,4,4,4,1,retained,2
+mono,transfer,clean,text,4,4,4,1,no_observed_proposal,2
+mono,transfer,clean,text,4,4,4,1,retained,2
+excel,transfer,clean,tool,15,11,11,3,retained,8
+excel,transfer,clean,tool,15,11,11,3,censored_privacy,5
+excel,transfer,clean,tool,15,11,11,3,censored_opaque,1
+excel,transfer,clean,tool,15,11,11,3,no_observed_proposal,1
+excel,transfer,clean,text,15,11,11,3,no_observed_proposal,12
+excel,transfer,clean,text,15,11,11,3,retained,3
