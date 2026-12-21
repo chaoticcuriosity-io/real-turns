@@ -1,0 +1,9 @@
+source,tier,proposal,n,sessions,components,largest,full,latest,scope,bm1,bm3,union,zero,tied,cued,consistent,conflict,unclear
+vt,whole,detail,0,0,0,0,,,,,,,,,,,,
+vt,suffix,detail,0,0,0,0,,,,,,,,,,,,
+vt,whole,operation,0,0,0,0,,,,,,,,,,,,
+vt,suffix,operation,0,0,0,0,,,,,,,,,,,,
+codex,whole,detail,0,0,0,0,,,,,,,,,,,,
+codex,suffix,detail,2,2,2,1,2,2,2,2,2,2,2,2,2,0,0,2
+codex,whole,operation,0,0,0,0,,,,,,,,,,,,
+codex,suffix,operation,61,18,18,15,61,61,31,60,61,61,60,60,24,,,

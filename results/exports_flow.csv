@@ -1,0 +1,5 @@
+source,tier,followup,cued,no_proposal,opaque,detail,operation,detail_earlier,detail_duplicate,detail_near,detail_kept,operation_earlier,operation_duplicate,operation_near,operation_kept
+vt,whole,7,0,5,2,0,0,0,0,0,0,0,0,0,0
+vt,suffix,3,0,3,0,0,0,0,0,0,0,0,0,0,0
+codex,whole,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+codex,suffix,123,60,54,5,2,62,0,0,0,2,1,0,0,61
