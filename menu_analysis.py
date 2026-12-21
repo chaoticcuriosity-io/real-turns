@@ -124,6 +124,11 @@ def analyze(frame,model,policies):
                           slot_difference=round7(change),fraction_difference=round7(change/q)))
         print("Disjoint reference",frame,model,v,n,flush=True)
     a,b=matrices["full"],matrices["bm1"]
+    for j,(assignment,order) in enumerate(product(MAPPINGS,ALL)):
+        f,t=a[j]>=.5,b[j]>=.5
+        out["changes"].append(dict(**common,assignment=assignment,meanings=order,
+            full_only=int(np.sum(f&~t)),top_only=int(np.sum(t&~f)),
+            both=int(np.sum(f&t)),neither=int(np.sum(~f&~t))))
     for family,s in [("cyclic",slice(0,96)),("noncyclic",slice(96,None)),("all",slice(None))]:
         full,top=a[s],b[s]
         delta=(top>=.5).sum(axis=1)-(full>=.5).sum(axis=1)

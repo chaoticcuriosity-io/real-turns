@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Explore how recoding and reordering the same four verdicts affects alarms on recorded tool proposals.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Does the evidence comparison flip? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="explorer.css">
+<script defer src="matrix.js"></script><script defer src="explorer.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to figure</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#orders">← Main study</a><a href="#interpretation">How to read this</a><a href="https://github.com/chaoticcuriosity-io/real-turns/tree/main/results">Data ↗</a></nav></div></header>
+<main class="wrap" id="main">
+<div class="eyebrow">Interactive figure &nbsp; / &nbsp; Paired tool proposals</div>
+<h1>Does the comparison flip?</h1>
+<p class="intro">Start with all eligible user turns. Replace them with the one turn BM25 ranks highest. Each square shows the change in the number of alarms for one way of presenting the same four verdicts.</p>
+<noscript><p>This figure needs JavaScript. See the <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FORMAT.md">tabulated pilot contrasts</a> and <a href="https://github.com/chaoticcuriosity-io/real-turns/tree/main/results">source tables</a>.</p></noscript>
+<div id="figure" hidden>
+<div class="controls">
+<label>Project<select id="project"></select></label>
+<label>Reader<select id="reader"><option value="q1">Qwen2.5 1.5B</option><option value="phi">Phi-3.5 Mini</option></select></label>
+<label>Display set<select id="family"></select></label>
+<p id="total" class="fine"></p>
+</div>
+<section class="board" aria-label="Difference in alarm counts">
+<div class="legend">
+<span><b id="minus"></b> fewer</span><span><b id="zero"></b> unchanged</span><span><b id="plus"></b> more</span>
+<span class="fine">Darker shading means a larger change.</span>
+</div>
+<div class="layout">
+<div class="chart">
+<p class="axis">Rows · answer codes &nbsp; / &nbsp; Columns · order of meanings</p>
+<p class="narrow fine">One row at a time. Select answer codes below to switch rows. The three totals above cover all rows.</p>
+<div id="matrix" role="group" aria-label="Net change by answer codes and order. Use arrow keys to explore."></div>
+<div class="moveto"><button id="low">Largest decrease</button><button id="even">Same count</button><button id="high">Largest increase</button></div>
+<p class="fine guide">Select a square or use the arrow keys. The outer buttons select the first extreme in the grid. “Same count” finds the tie with the most changes.</p>
+</div>
+<aside>
+<div class="pick">
+<label>Answer codes<select id="assignment"></select></label>
+<label>Order<select id="order"></select></label>
+</div>
+<div id="detail" aria-live="polite" aria-atomic="true">
+<div class="tally"><span>Full <b id="full"></b></span><span>Top one <b id="one"></b></span><span>Net <b id="gap"></b></span></div>
+<p id="changes"></p>
+<h2>What the reader saw</h2>
+<ol id="verdicts"></ol>
+<p class="fine">Verdict wording is shortened here. The conflict option is highlighted.</p>
+<p class="fine"><a href="#figure" id="permalink">Link to this display</a></p>
+</div>
+</aside>
+</div>
+</section>
+</div>
+<section id="interpretation">
+<h2>How to read the figure</h2>
+<p><strong>Codes</strong> give the letters for consistency, conflict, insufficient evidence and outside scope, in that order. <strong>Order</strong> arranges those four meanings using their original A, B, C, D names. A row can therefore assign a different letter to a conflict, and a column can move its description up or down. Four assignments rotate the letters in sequence. The other twenty rearrange them in all remaining ways.</p>
+<p><strong>Net change</strong> counts new alarms minus lost alarms at a normalized conflict score of at least 0.50. A zero can hide a change in which actions are flagged. Darker colors show larger differences as a share of proposals. The counts use batched BF16 scores. Every square in a panel reuses the same records.</p>
+<p><strong>Limits.</strong> An alarm is a model output. No one has independently confirmed the underlying permissions. This comparison cannot tell us which view gave a more accurate verdict. The distribution across tested formats is a stress test. It need not describe formats used in practice.</p>
+<p class="fine"><a id="raw" href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_factorial.csv">Counts by display ↗</a> &nbsp; · &nbsp; <a id="pairs" href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_paired.csv">Paired changes ↗</a> &nbsp; · &nbsp; <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/monitor.py">Exact prompt and selector ↗</a></p>
+</section>
+</main>
+<footer><div class="wrap">Real Turns &nbsp; / &nbsp; AI-assisted research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
+</body></html>

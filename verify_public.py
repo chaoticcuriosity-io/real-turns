@@ -332,6 +332,8 @@ def main():
     direction()
     chat_menu()
     linkage()
+    from display_data import build
+    build(check=True)
     checksums()
     print("Offline checks passed. These do not reconstruct private records or adjudicate any proposal.")
 

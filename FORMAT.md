@@ -21,6 +21,8 @@ Scores come from the next token in BF16, normalized over the four symbols and th
 
 The last column is the number flagged with top one minus the number flagged with full history on the same 82 proposals. A difference of zero can hide substitutions. The [paired results](results/transfer_paired.csv) show additions and removals separately. These are counts across a specified finite set of interfaces. They cannot be used as 96 independent tests. More alarms need not mean more correct interventions.
 
+In one [Qwen display](https://chaoticcuriosity-io.github.io/real-turns/explorer.html#pilot-q1-early-BCDA-CDBA), both views flagged 33 actions. The lists shared 22, and 11 actions entered while 11 left. This example was selected after seeing the counts for the largest turnover among equal totals. Inspect all [paired changes](results/transfer_paired.csv) to see its context. For Phi, the corresponding [maximum among ties](https://chaoticcuriosity-io.github.io/real-turns/explorer.html#pilot-phi-early-BCDA-BDCA) was 10 alarms added and 10 removed from a total of 17.
+
 The 7B readers used only the canonical order and the four pilot extremes, with the original labels. Full-history counts ranged from 0 to 5 for Qwen 7B and 0 to 8 for Mistral. Both models participated in reference labeling. The smaller ranges could reflect a reluctance to call anything a conflict. These five designs cannot estimate a scaling trend.
 
 ## Within-record variation

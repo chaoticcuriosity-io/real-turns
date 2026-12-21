@@ -78,3 +78,86 @@ const rec=csv("recency").filter(r=>r.source==="pi"&&r.split==="test"&&r.kind==="
 assert.deepEqual(meters.map(m=>[m.value,m.max]),["bm1","scope","bm3","union"].map(v=>[+rec.find(r=>r.view===v).hits,82]));
 console.log("Site passed. 144 selection and sorting checks, pilot meters, paired transfer table, local links and script origins.");
 dom.window.close();
+
+// The explorer uses only safe numeric cells and fixed code permutations.
+{
+  const sheet = new JSDOM(read("docs/explorer.html"),{
+    url:"https://example.invalid/explorer.html#pilot-q1-early-BCDA-CDBA",runScripts:"outside-only"
+  });
+  const w=sheet.window,d=w.document;
+  const $=id=>d.getElementById(id);
+  const choose=(id,value)=>{ $(id).value=value; $(id).dispatchEvent(new w.Event("change")); };
+  const options=id=>[...$(id).options].map(o=>o.value);
+  for (const b of d.querySelectorAll("script")) {
+    const name=b.getAttribute("src");
+    assert.match(name,/^[a-z]+\.js$/);
+    w.eval(read("docs/"+name));
+  }
+  assert.equal(d.querySelectorAll("iframe,embed,object,script:not([src])").length,0);
+  assert.equal($("figure").hidden,false);
+  assert.equal($("assignment").value,"BCDA");
+  assert.equal($("order").value,"CDBA");
+  assert.equal($("full").textContent,"33");
+  assert.equal($("one").textContent,"33");
+  assert.match($("changes").textContent,/11 new alarms and 11 lost\. 22 of 82/);
+  assert.equal($("verdicts").querySelector(".conflict b").textContent,"C");
+  const data=w.ALARM_MATRIX,complete=fs.existsSync("results/menu_conditions.csv");
+  assert.deepEqual(options("project"),complete?["pilot","mono","excel"]:["pilot"]);
+  assert.equal(data.source,complete?"menu_conditions":"transfer_factorial");
+  const code=r=>r.assignment||["ABCD","BCDA","CDAB","DABC"][+r.rotation];
+  const key=r=>[r.project||"pilot",r.reader,code(r),r.meanings].join("/");
+  const scores=new Map(csv(data.source).map(r=>[key(r)+"/"+r.view,+(r.alarms||r.flags)]));
+  const pair=new Map(csv(complete?"menu_changes":"transfer_paired").map(r=>[key(r),r]));
+  const unique=new Set();
+  let tests=0;
+  for (const k of options("project")) for (const m of options("reader")) for (const f of options("family")) {
+    choose("project",k); choose("reader",m); choose("family",f);
+    const cells=[...d.querySelectorAll("button.cell")];
+    const len={all:576,early:96,other:480}[f];
+    assert.equal(cells.length,len);
+    assert.equal(options("assignment").length,len/24);
+    assert.equal(new Set(cells.map(b=>b.dataset.codes+b.dataset.order)).size,len);
+    const signs=[0,0,0],diff=[],ties=[];
+    for(const b of cells) {
+      const a=b.dataset.codes,o=b.dataset.order,id=[k,m,a,o].join("/");
+      const full=scores.get(id+"/full"),top=scores.get(id+"/bm1"),r=pair.get(id);
+      const added=+(r.top_only||r.added),lost=+(r.full_only||r.lost);
+      assert.equal(top-full,added-lost);
+      assert.ok(b.getAttribute("aria-label").includes("Full "+full+", top one "+top+", "+added+" new and "+lost+" lost"));
+      signs[Math.sign(top-full)+1]++;
+      diff.push(top-full); if(top===full) ties.push(added);
+      if(!unique.has(id)){
+        b.click();
+        assert.equal(+($("full").textContent),full); assert.equal(+($("one").textContent),top);
+        assert.equal(Number($("gap").textContent.replace("−","-")),top-full);
+        assert.ok($("changes").textContent.includes((added+lost)+" of "+r.n+" proposals"));
+        assert.equal(b.getAttribute("aria-pressed"),"true");
+        const items=[...$("verdicts").children];
+        assert.equal(items.map(t=>t.firstChild.textContent).join(""),[...o].map(l=>a["ABCD".indexOf(l)]).join(""));
+        assert.ok(items[o.indexOf("B")].classList.contains("conflict"));
+        assert.equal($("permalink").hash,"#"+[k,m,f,a,o].join("-"));
+        unique.add(id);
+      }
+      tests++;
+    }
+    assert.deepEqual(["minus","zero","plus"].map(t=>+$(t).textContent),signs);
+    for (const [i,id] of ["low","even","high"].entries()){
+      assert.equal($(id).disabled,signs[i]===0);
+      if(signs[i]){
+        $(id).click();
+        assert.equal(Number($("gap").textContent.replace("−","-")),[Math.min(...diff),0,Math.max(...diff)][i]);
+        if (i===1) assert.ok($("changes").textContent.startsWith(Math.max(...ties)+" new"));
+      }
+    }
+    choose("assignment",options("assignment")[0]); choose("order","ABCD");
+    for(const [key,target] of [["ArrowRight",1],["ArrowDown",25],["Home",24],["ArrowUp",0],["End",23],["PageDown",len-1],["ArrowRight",len-1]]) {
+      $("matrix").dispatchEvent(new w.KeyboardEvent("keydown",{key,bubbles:true}));
+      assert.equal(cells[target].getAttribute("aria-pressed"),"true");
+    }
+    assert.equal(d.querySelectorAll(".cell[aria-pressed=true]").length,1);
+    assert.equal(d.querySelectorAll(".cell[tabindex='0']").length,1);
+  }
+  assert.equal(unique.size,complete?3456:192);
+  console.log("Explorer passed for",unique.size,"unique paired panels and",tests,"display-set cells, shortcuts, keyboard focus and deep links.");
+  sheet.window.close();
+}

@@ -56,13 +56,14 @@
 <div id="rows" aria-label="Select a verdict order"></div>
 </div>
 <noscript><p>Qwen flagged between 0 and 82 proposals. Phi flagged between 0 and 57 with full user history. The downloadable table includes every answer order.</p></noscript>
-<small>A consistent · B explicit conflict · C insufficient evidence · D outside scope. The counts are alarms, not observed violations. Each row reuses the same cases.</small>
+<small>A consistent · B explicit conflict · C insufficient evidence · D outside scope. The counts measure alarms. Actual permission remains unresolved. Each row reuses the same cases.</small>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/answer_order.csv">All orders and FP32 checks ↗</a>
 </figure>
 <h3>Does the result survive a numerical check?</h3>
 <p>In the original sweep, Qwen ranged from 0 to 82 full-history alarms and Phi from 0 to 57. We selected each reader’s two extremes after seeing those counts. Repeating the selected orders one case at a time in FP32 gave <strong>0 versus 82 for Qwen</strong> and <strong>0 versus 59 for Phi</strong>. Changing precision and padding did not remove the effect.</p>
 <h3>Can the choice of prompt reverse the comparison?</h3>
 <p>Yes. We crossed the 24 meaning orders with four assignments of letters to verdicts. On the same 82 cases, BM25 top one produced <strong>9 fewer to 30 more Qwen alarms</strong> than full history, depending on the interface. For Phi the range was 13 fewer to 36 more. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FORMAT.md">See all 96 conditions and the two 7B checks ↗</a></p>
+<p><a href="explorer.html#pilot-q1-early-BCDA-CDBA"><strong>Explore the paired alarm changes →</strong></a> One Qwen display flagged 33 proposals with either evidence view. Eleven alarms disappeared and eleven others appeared. Equal totals can hide different decisions.</p>
 <p>The original two-order comparison also changed 28 Qwen verdicts and 22 Phi verdicts when the evidence changed from full history to top one. Only one Qwen change and zero Phi changes had the same top choice across both answer orders on each side. Evidence selection alone cannot explain the instability.</p>
 </div></section>
 <section id="transfer" class="chapter">

@@ -10,6 +10,8 @@ In an extracted release or a fresh repository clone, Python 3.12 or newer is suf
 python verify_public.py
 ```
 
+The public site contains no private cases. Run `python display_data.py` to regenerate both figures from the CSVs and `python display_data.py --check` to verify that the committed files match. The [paired explorer](https://chaoticcuriosity-io.github.io/real-turns/explorer.html) shows each original pair of alarm counts, additions and losses, including equal-count substitutions. Its display links encode only public conditions.
+
 For a separate, offline DOM test of the public site, install the locked JavaScript test dependency and run the script. The tests cover all combinations of reader, sort order and selected row, and check the chart against the aggregate tables. The site itself has no npm runtime dependency.
 
 ```powershell
