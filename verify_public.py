@@ -719,6 +719,8 @@ def main():
     threshold_stress()
     constraints()
     role_windows()
+    from role_data import build as role_chart, DEST as role_asset
+    require(role_asset.read_text(encoding="utf-8-sig")==role_chart(),"Regenerate role display from counts")
     from display_data import build
     build(check=True)
     checksums()

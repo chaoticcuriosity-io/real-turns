@@ -2,6 +2,8 @@
 
 **27,342 of 45,811 proposal points (59.7%)** had only tool-result blocks in the last four messages labeled `user`. A prior message with something other than a tool result existed in all 45,811 histories. Giving each session equal weight reduces the fraction to **35.4%**. This difference matters when estimating how often a busy system would present the problem versus how often it appears in an average recorded session.
 
+[Explore the nine window sizes and three weighting rules](https://chaoticcuriosity-io.github.io/real-turns/roles.html#alternating-possible-4)
+
 This is a test of what a selector could see. A tool result might itself include feedback from a person. The presence of another message cannot prove human authorship, relevance, permission or a violation. We did not inspect text to produce this result or test any deployed product's selection policy.
 
 [Protocol 21B](protocols/21b-role-windows.md) was committed at [136aa85](https://github.com/chaoticcuriosity-io/real-turns/commit/136aa85) after seeing how often the user role carried results and before counting distances at proposed actions. [Code](role_windows.py) was public at [a5ca1cb](https://github.com/chaoticcuriosity-io/real-turns/commit/a5ca1cb) before the second pass. The original [absence of detailed transfer cases](protocols/21a-source-totals.md) is unchanged.

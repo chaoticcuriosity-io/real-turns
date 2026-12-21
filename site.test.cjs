@@ -229,3 +229,34 @@ dom.window.close();
   console.log("Budget explorer passed for 6,144 cost and coverage cells, 36 paired comparisons and fixed-cap controls.");
   sheet.window.close();
 }
+
+{
+  const page=new JSDOM(read("docs/roles.html"),{runScripts:"outside-only",url:"https://example.invalid/roles.html#excluded-text-8"});
+  const w=page.window,d=w.document,el=id=>d.getElementById(id);
+  for(const s of d.querySelectorAll("script")){
+    const src=s.getAttribute("src"); assert.match(src,/^[a-z]+\.js$/); w.eval(read("docs/"+src));
+  }
+  const pct=x=>+x===0?"0%":x<.0001?"<0.01%":(100*x).toFixed(x<.01?2:1)+"%";
+  const num=x=>(+x).toLocaleString("en-US");
+  assert.equal(el("roleStudy").hidden,false);
+  assert.equal(el("permalink").hash,"#excluded-text-8");
+  assert.equal(d.querySelectorAll("iframe,embed,object,script:not([src])").length,0);
+  const data=csv("role_budget");
+  for(const r of data){
+    for(const k of ["frame","anchor"]){el(k).value=r[k];el(k).dispatchEvent(new w.Event("change"));}
+    const target=d.querySelector('[data-slot="'+r.slots+'"]'); target.click();
+    assert.equal(el("share").textContent,pct(r.rate));
+    assert.equal(el("session").textContent,pct(r.equal_session));
+    assert.equal(el("span").textContent,pct(r.equal_span));
+    assert.ok(el("meaning").textContent.startsWith(num(r.lost)+" of "+num(r.eligible)+" "));
+    assert.ok(el("note").textContent.includes(+r.no_anchor ? num(r.no_anchor)+" points" : "Every decision"));
+    assert.equal(el("permalink").hash,"#"+[r.frame,r.anchor,r.slots].join("-"));
+    assert.equal(d.querySelectorAll("button[aria-pressed=true]").length,1);
+    assert.equal(target.getAttribute("aria-pressed"),"true");
+    assert.equal(d.querySelectorAll("#curves circle").length,27);
+    const row=[...d.querySelectorAll("#details tr.active td")].map(td=>td.textContent);
+    assert.deepEqual(row,[num(r.lost),pct(r.rate),pct(r.equal_session),pct(r.equal_span)]);
+  }
+  console.log("Role windows passed for",data.length,"selections with three weighting curves and excluded histories.");
+  page.window.close();
+}
