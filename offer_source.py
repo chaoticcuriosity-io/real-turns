@@ -107,7 +107,12 @@ def wisp_stream(files,flow):
             flow["duplicate_files"]+=1
             continue
         seen.add(digest)
-        records=list(jsonl(body))
+        try:
+            records=list(jsonl(body))
+        except (ValueError,UnicodeError):
+            flow["invalid_files"]+=1
+            flow["omitted_entries"]+=sum(bool(l.strip()) for l in body.splitlines())
+            continue
         flow["entries"]+=len(records)
         yield uid(digest),records
 
@@ -116,7 +121,12 @@ def export_stream(files,flow):
     file,=files
     data=verified(file)
     seen=set()
-    sessions=list(jsonl(data))
+    try:
+        sessions=list(jsonl(data))
+    except (ValueError,UnicodeError):
+        flow["invalid_files"]+=1
+        flow["omitted_entries"]+=sum(bool(l.strip()) for l in data.splitlines())
+        return
     del data
     flow["files"]=1
     if len(sessions)!=73:

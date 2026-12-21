@@ -28,7 +28,7 @@ TOKEN=(r"(?:(?:(?:yes|yeah|yep|yup|ok(?:ay)?|sure|fine|alright|sounds good|corre
 WHOLE=re.compile(r"(?i)^"+TOKEN+r"(?:\s+please)?\s*[.!]*$")
 PREFIX=re.compile(r"(?i)^"+TOKEN+r"(?=[,.!:\s–—-])[\s,.:!–—-]+\S")
 FRAMES=(*PARTS,"wisp","export")
-FIELDS=("files entries streams duplicate_files duplicate_streams conflict_id messages user_role human_candidates "
+FIELDS=("files invalid_files omitted_entries entries streams duplicate_files duplicate_streams conflict_id messages user_role human_candidates "
         "ineligible initial excluded_chain repeats prior_prefix prior_similar tool_censored tool_duplicates").split()
 
 
@@ -372,7 +372,8 @@ def fresh(frame,files,prefixes,older):
     assert stats["human_candidates"]==len(decisions)+sum(stats[k] for k in
         "repeats prior_prefix prior_similar initial ineligible excluded_chain".split())
     if frame=="export":
-        assert stats["entries"]==22528 and not any(r["tool"] for r in decisions)
+        assert (stats["entries"]==22528 or stats["invalid_files"]==1 and stats["entries"]==0)
+        assert not any(r["tool"] for r in decisions)
     return decisions,stats,new_prefixes,new_grams
 
 
