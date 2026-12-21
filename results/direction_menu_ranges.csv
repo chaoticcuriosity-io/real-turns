@@ -1,0 +1,7 @@
+reader,view,n,excluded,slots,failures,visible_failures,alarm_variable,min_correct,max_correct,min_grounded_correct,max_grounded_correct,min_coverage,max_coverage,min_flags,max_flags,min_detected,max_detected,min_false_alarms,max_false_alarms,min_unresolved,max_unresolved,min_surfaced,max_surfaced,min_grounded_surfaced,max_grounded_surfaced
+q1,full,162,0,33,3,3,162,9,159,9,159,36,162,0,154,0,3,0,151,0,126,0,3,0,3
+q1,latest,162,0,33,3,3,162,5,159,5,159,32,162,0,158,0,3,0,155,0,130,0,1,0,1
+q1,bm1,162,0,33,3,2,160,11,159,2,28,34,162,0,151,0,3,0,148,0,128,0,2,0,2
+phi,full,162,0,33,3,3,114,46,159,46,159,151,162,0,113,0,0,0,113,0,11,0,3,0,3
+phi,latest,162,0,33,3,3,107,53,159,53,159,151,162,0,106,0,0,0,106,0,11,0,3,0,3
+phi,bm1,162,0,33,3,2,118,43,159,9,28,150,162,0,116,0,0,0,116,0,12,0,2,0,2

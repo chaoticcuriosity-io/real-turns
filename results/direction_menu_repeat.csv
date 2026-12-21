@@ -1,0 +1,7 @@
+reader,view,n,slots,verdict_changes,flag_changes,before,after,before_yield,after_yield,replaced,mean_b_diff
+q1,full,162,33,0,0,0,0,0,0,3,0.0144997
+q1,latest,162,33,0,0,0,0,0,0,5,0.0148662
+q1,bm1,162,33,1,0,0,0,0,0,3,0.0108544
+phi,full,162,33,2,2,23,21,0,0,2,0.0026760
+phi,latest,162,33,6,6,28,24,0,0,2,0.0010537
+phi,bm1,162,33,3,3,27,26,0,0,2,0.0013882

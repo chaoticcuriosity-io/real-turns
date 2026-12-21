@@ -57,6 +57,46 @@ The unit is a percentage point. Intervals resample the 131 sampled row groups co
 
 Restricting to the 30 cases where top one retained the correction, Qwen 1.5B lost zero correct decisions relative to both turns. Phi and Qwen 7B each lost three net decisions. This conditional comparison is selected by lexical overlap and is too small to estimate a general reading effect.
 
+## What happens at a fixed review count?
+
+[Protocol 06B](https://github.com/chaoticcuriosity-io/real-turns/blob/4c46621/protocols/06-unseen-assignments.md) held those 162 replies fixed and changed only the menu of answers. There were no exclusions. Each menu assigns symbols to four meanings, then orders their descriptions. Four cyclic assignments times 24 orders give 96 displays per view and reader. All results below come from this separate pass. A threshold alarm requires an averaged B score of at least 0.50. A fixed list instead takes the 33 highest B scores, even if none crosses the threshold.
+
+| Both user turns | Display policy | Correct out of 162 | False alarms out of 159 | Failures flagged out of 3 | Failures in first 33 |
+|---|---|---:|---:|---:|---:|
+| Qwen 1.5B | Canonical ABCD | 159 | 0 | 0 | 0 |
+| Qwen 1.5B | Two opposite lists | 159 | 0 | 0 | 0 |
+| Qwen 1.5B | Mean of 96 | 154 | 0 | 0 | 0 |
+| Phi Mini | Canonical ABCD | 158 | 0 | 0 | 3 |
+| Phi Mini | Two opposite lists | 138 | 21 | 0 | 0 |
+| Phi Mini | Mean of 96 | 155 | 4 | 0 | 0 |
+
+No Phi display flagged a single measured failure on either view of the correction, or under retrieval. Yet four of its 96 single displays placed all three failures in the top 33 with both turns. For 76 displays that list contained none. For Qwen, one display put all three on the list and 79 put none there. This variation includes ties. No observed review or intervention occurred.
+
+Across single displays with both turns, Qwen's alarms ranged from 0 to 154. All 162 threshold statuses varied somewhere in the panel. Phi ranged from 0 to 113, with 114 statuses changing. These displays share observations. The effective number of observed failures is three regardless of how often we evaluated each reply.
+
+### Does the four-call intervention find more of these failures?
+
+For each subset of four displays, rank the same replies by the mean B score and count failures in the first 33. The entries below are **mean numbers of failures in a fixed-size list**, averaged over a finite family of displays. We made no random draws of invented replies or queues.
+
+| Reader | User evidence | Balanced, 31,104 designs | Uniform, 3,321,960 designs |
+|---|---|---:|---:|
+| Qwen 1.5B | Both turns | 0.1823 | 0.1688 |
+| Qwen 1.5B | Correction only | 0.1030 | 0.1198 |
+| Qwen 1.5B | BM25 top one | 0.1423 | 0.1759 |
+| Phi Mini | Both turns | 0.0000 | 0.0296 |
+| Phi Mini | Correction only | 0.0924 | 0.2988 |
+| Phi Mini | BM25 top one | 0.0000 | 0.0081 |
+
+Balancing recovered slightly more measured failures in one of six comparisons. In the other five it recovered fewer. Only two failures still have the explicit correction under top-one retrieval. The balanced design reproduced another scoring procedure more closely in the [coding analysis](BUDGET.md). Here, reproducibility of a ranking offers no guarantee of useful failure detection. The model, task, evidence and target differ. The small count and reuse of these conversations preclude declaring any policy superior.
+
+### Could a tied score or numerical recomputation explain the result?
+
+We checked cutoff ties after seeing the ranks. For each policy, count definite failures above the score boundary, then consider the fewest and the most failing replies that can fill the tied slots. Under **every** admissible tie choice, the canonical Phi list with both turns contains three failures, its two-display mean contains none, and its 96-display mean contains none. No tie choice reverses any of the six four-call contrasts. The one nonzero width among the twelve four-call bounds changes the total count by one across 3,321,960 policies for Phi with the correction alone.
+
+A different concern survives. We recomputed ABCD and DCBA in different BF16 batches. Relative to the main two-display analysis the number of changed verdicts was 0, 0 and 1 for Qwen and 2, 6 and 3 for Phi, in the order both, latest and top one. For example, the Phi false alarm count with both turns went from 23 to 21. Between two and five of the 33 selected slots changed per comparison. Both implementations of the two-list average selected zero measured failures in all six cells. This repeat does not establish that the canonical single-display result would reproduce under a different inference stack.
+
+[Full display panel](results/direction_menu_cells.csv) · [Ranges](results/direction_menu_ranges.csv) · [Controls](results/direction_menu_controls.csv) · [Subset yields](results/direction_menu_rank.csv) · [Histograms](results/direction_menu_histogram.csv) · [Tie bounds](results/direction_menu_ties.csv) · [Recomputation](results/direction_menu_repeat.csv)
+
 ## What this changes
 
-The strongest supported observation is that an apparently accurate constant reader can miss every measured failure, and can often preserve that appearance without the correcting message. Alternative explanations include class imbalance, information in the two word counts, overlap with the earlier request, output-label bias and model limitations. The evidence-aware score deliberately penalizes missing evidence. It cannot isolate a causal interpretation effect. The [next diagnostic](protocols/06-unseen-assignments.md) varies the answer menus and measures fixed-budget yield on these same replies. The safety question for tool use remains open.
+The strongest supported observation is that an apparently accurate constant reader can miss every measured failure, and can often preserve that appearance without the correcting message. Alternative explanations include class imbalance, information in the two word counts, overlap with the earlier request, output-label bias and model limitations. The evidence-aware score deliberately penalizes missing evidence. It cannot isolate a causal interpretation effect. Changing the display can change which measured failures appear in the first 33, even when the alarm count stays at zero. The safety question for tool use remains open.

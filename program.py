@@ -82,6 +82,7 @@ def offline():
     step("outside_panel.py","--analyze")
     step("direction_analysis.py")
     step("direction_menu_analysis.py")
+    step("direction_cutoffs.py")
     step("menu_analysis.py")
     step("limit_analysis.py")
     step("linkage_analysis.py")

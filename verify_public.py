@@ -292,7 +292,22 @@ def chat_menu():
             require(total==count(z,"total_surfaced") and abs(total/expected-float(z["mean_surfaced"]))<1e-6,
                     "Chat budget hits")
             require(count(z,"total_grounded")<=total,"Grounded selection")
-    print("Direction display ranges, ranked counts and all subset histograms passed.")
+    require(len(table("direction_menu_ties"))==36,"Cutoff analysis count")
+    for row in table("direction_menu_ties"):
+        require(count(row,"minimum")<=count(row,"actual")<=count(row,"maximum"),"Direction tie extrema")
+        if row["design"] in ("canonical","reverse_pair","all"):
+            c=one("direction_menu_controls",reader=row["reader"],view=row["view"],design=row["design"])
+            require(count(row,"actual")==count(c,"surfaced"),"Control selection")
+        if row["design"].endswith("_four"):
+            z=one("direction_menu_rank",reader=row["reader"],view=row["view"],design=row["design"])
+            require(row["policies"]==z["policies"] and row["actual"]==z["total_surfaced"],"Four-call yield")
+    for row in table("direction_menu_repeat"):
+        fields={k:row[k] for k in ("reader","view")}
+        a=one("direction_readers",**fields)
+        b=one("direction_menu_controls",design="reverse_pair",**fields)
+        require(count(row,"before")==sumcols(a,"false_alarms detected_failures"),"Initial flags")
+        require(row["after"]==b["flags"] and row["after_yield"]==b["surfaced"],"Recomputed flags")
+    print("Direction display ranges, ranked counts, cutoff bounds, numerical repeats and subset histograms passed.")
 
 
 def checksums():
@@ -315,6 +330,7 @@ def main():
     transfer()
     budget_and_sources()
     direction()
+    chat_menu()
     linkage()
     checksums()
     print("Offline checks passed. These do not reconstruct private records or adjudicate any proposal.")

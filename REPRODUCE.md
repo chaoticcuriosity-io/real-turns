@@ -122,9 +122,10 @@ Read [Protocol 05](protocols/05-chat-direction.md) first. The group plan exclude
 .\.venv\Scripts\python.exe direction_menu.py --compute
 .\.venv\Scripts\python.exe direction_analysis.py
 .\.venv\Scripts\python.exe direction_menu_analysis.py
+.\.venv\Scripts\python.exe direction_cutoffs.py
 ```
 
-The shared command runs the original Protocol 05 scoring pass, then the extra two 96-display chat panels from [Protocol 06](protocols/06-unseen-assignments.md) while the sampled corrections are still in memory. For Protocol 05 alone use `direction_score.py --compute` in place of `direction_menu.py --compute` and omit the final analysis.
+The shared command runs the original Protocol 05 scoring pass, then the extra two 96-display chat panels from [Protocol 06](protocols/06-unseen-assignments.md) while the sampled corrections are still in memory. For Protocol 05 alone use `direction_score.py --compute` in place of `direction_menu.py --compute` and omit both display analysis commands. The final cutoff check is a post hoc numerical sensitivity test.
 
 ## Additional coding-agent display checks
 
