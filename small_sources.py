@@ -31,6 +31,8 @@ NOTICE="47c4f38bc41f91d5f1e7217989d74c1e56994bb7b0e7f77dbe31bc284f8d2a14"
 OUT=P/"seven"
 OUT.mkdir(exist_ok=True)
 LOCK=OUT/"frozen.json"
+# Published before scoring. This is a checksum of the entire reconstruction.
+EXPECTED="3d653ea47fdf7619e76b69b35d7bf02fe78effbc5b98d3c1ee4e961a990fcf4b"
 
 
 def inventory(k):
@@ -184,6 +186,8 @@ def build():
             tr.build(k,sessions,earlier)
     rows,flow=extract()
     result=lock(rows,flow)
+    if result["digest"]!=EXPECTED:
+        raise ValueError("Different aggregate input digest. Preserve this discrepancy for review.")
     if LOCK.exists() and load(LOCK)!=result:
         raise ValueError("Source-derived prompt frame changed")
     save(LOCK,result)
@@ -194,7 +198,7 @@ def build():
 
 def checked():
     rows,flow=extract()
-    if lock(rows,flow)!=load(LOCK):
+    if load(LOCK)["digest"]!=EXPECTED or lock(rows,flow)!=load(LOCK):
         raise ValueError("Frozen prompt or component mismatch")
     from paired_schedule import save as write
     write("sources",flow)

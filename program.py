@@ -193,6 +193,10 @@ def offline():
     step("direction_menu_analysis.py")
     step("direction_cutoffs.py")
     step("menu_analysis.py")
+    step("paired_schedule.py","--previous")
+    step("check_pairing.py","--previous")
+    step("small_transfer.py","--analyze")
+    step("check_pairing.py","--new")
     step("interface_effects.py")
     step("orthogonal.py")
     step("adjacent.py")
@@ -245,6 +249,12 @@ if __name__=="__main__":
         step("binding_analysis.py")
     elif flags==["--late"]:
         late_workstation()
+    elif flags==["--seven"]:
+        step("small_sources.py","--check")
+        for m in ("q1","phi"):
+            step("small_transfer.py",m)
+        step("small_transfer.py","--analyze")
+        step("check_pairing.py","--new")
     elif flags==["--completed"]:
         completed_verdicts()
     elif flags==["--selections"]:
@@ -257,4 +267,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --binding, --completed, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --completed, --seven, --selections, --records or --offline.")
