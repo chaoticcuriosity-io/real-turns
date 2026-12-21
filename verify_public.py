@@ -1995,6 +1995,75 @@ def check_paired_design():
     print("Paired error, covariance, pilot choice, sign counts and cost controls checked.")
 
 
+def check_fidelity():
+    from itertools import product
+    names=("quality","views","primary","selection","coverage")
+    expect=(108,324,108,360,240)
+    require(tuple(len(table("fidelity_"+k)) for k in names)==expect,"Complete reader coverage")
+    frames={"pi":(65,33,17),"mono":(19,5,9),"excel":(103,18,33)}
+    cols=[a+b for a,b in product("ABCD",repeat=2)]
+    for key in ("primary","selection","coverage"):
+        for r in table("fidelity_"+key):
+            if r["withheld"]=="1":
+                continue
+            n=int(r["n"])
+            if not n:
+                require(not any(r[k] for k in cols+["closer","farther","tied","change"]),"Empty comparisons remain blank")
+                continue
+            require(n==sumcols(r,"closer farther tied")==sumcols(r," ".join(cols)),"All paired outcomes")
+            require(n-int(r["different"])<=int(r["tied"]) and int(r["different"])<=n,
+                    "Identical inputs give identical probabilities")
+            if n:
+                d=float(r["second_distance"])-float(r["first_distance"])
+                require(abs(d-float(r["change"]))<2e-8,"Reader fidelity gap")
+    for r in table("fidelity_quality"):
+        if r["withheld"]=="0":
+            n=int(r["n"])
+            require(n==int(r["retained"]) and n*17==int(r["logical"]) and r["over_budget"]=="0",
+                    "All requested evidence displays present")
+            require(int(r["ties"])<=17*n and int(r["max_tokens"])<=3072,"Display input and tie checks")
+    for r in table("fidelity_views"):
+        if r["withheld"]=="1":
+            continue
+        n=int(r["n"])
+        require(n==sumcols(r,"full_A full_B full_C full_D")==sumcols(r,"view_A view_B view_C view_D"),
+                "Traffic of four verdicts")
+        require(int(r["view_B"])-int(r["full_B"])==int(r["added"])-int(r["lost"]) and
+                sumcols(r,"added lost")<=int(r["changes"])<=n,"Cross-threshold accounting")
+        if n:
+            require(-1e-7<=float(r["conflict_change"])<=float(r["distance"])+1e-7<=1.000001,
+                    "Total variation bounds any single-label change")
+        if r["view"]=="full":
+            require(float(r["distance"])==0 and int(r["changes"])==0,"Full-history self check")
+    primary=0
+    for a in table("fidelity_primary",subset="all"):
+        tags={k:a[k] for k in ("project","reader","display")}
+        n,h,g=frames[tags["project"]]
+        require((n,h,g)==tuple(int(a[k]) for k in ("n","different","components")),"Two-turn selection frame")
+        for pos in ("first","second"):
+            v=one("fidelity_views",view=a[pos],**tags)
+            require(v["distance"]==a[pos+"_distance"] and int(v["messages"])==2*n,"Same two-message cost")
+            for c in "ABCD":
+                total=sum(int(a[p]) for p in cols if p[int(pos=="second")]==c)
+                require(total==int(v["view_"+c]),"Paired verdict flow matches each evidence view")
+        same=one("fidelity_primary",subset="same",**tags)
+        changed=one("fidelity_primary",subset="different",**tags)
+        require(int(same["n"])==n-h and int(same["tied"])==n-h and float(same["change"])==0,
+                "Shared selections tie exactly")
+        require(int(changed["n"])==h and abs(h*float(changed["change"])-n*float(a["change"]))<2e-6,
+                "Only distinct selections contribute")
+        require(bool(a["lower_95"])==bool(a["upper_95"])==(a["display"]=="balanced" and g>=10),
+                "Fidelity interval conditions")
+        if a["display"]=="balanced" and a["reader"] in ("q1","phi") and a["project"]!="pi":
+            primary+=float(a["change"])<0
+    require(primary==1,"Only one primary transfer favors newest first")
+    for rd in ("q1","phi","q7","m7"):
+        group=table("fidelity_selection",reader=rd,votes=4,first="bm1",subset="all")
+        require(len(group)==3 and all((float(r["change"])<0)==(rd in ("q1","m7")) for r in group),
+                "Agreed single nominations change distance differently across readers")
+    print("Full-history fidelity, discrete verdicts, selection overlap and reader reversals passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2066,6 +2135,7 @@ def main():
     check_completed_mass()
     check_labels()
     check_paired_design()
+    check_fidelity()
     from display_data import build
     build(check=True)
     checksums()
