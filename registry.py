@@ -32,6 +32,10 @@ GROUPS=[
         ("26C","f1d179b","26c-error-boundary","feedback_boundary","FEEDBACK","boundary_challenge","Derived rule and challenge on previously seen records","What if the feedback still matters after a new message?"),
         ("27","b6bdce3","27-feedback-ranking","forecast","FORECAST","forecast_pairs","New timing contrast on the same recorded markers","Can prior feedback predict which proposals receive a refusal signal?"),
         ("28","4b7f89a","28-first-signal","first_signal","FIRST","first_pairs","Held-out groups within a previously analyzed sample","Does message structure predict the first marked response?"),
+        ("33","ce59259","33-repeat-after-marker","repeat_after","REPEATS","repeat_comparison","Post hoc linkage after observing attribution signals","Did the next proposal repeat the same recorded input?"),
+        ("33B","2b531d9","33b-marker-origins","marker_origins","REPEATS","origins_calls","Operation classes after unassessable later matches","Was the earlier call a request for approval or clarification?"),
+        ("34","dc1be43","34-signal-composition","signal_mix","SIGNAL-MIX","mix_rank","New outcome classes on the original ranking","Which kinds of proposed calls reached a review position?"),
+        ("34B","fe685f4","34b-simple-controls","mix_controls","SIGNAL-MIX","mix_controls","Exact combinatorics on known scores","What would a proposal-type shortcut recover?"),
         ("30","a589435","30-flag-composition","flag_composition","FLAGS","flags_comparison","Conditional accounting on earlier rankings","Which part of a marked response did the readers predict?"),
         ("18","751d8b1","18-file-mentions","file_mentions","TARGETS","mentions_inventory","Literal check on observed file proposals","Who named the file, if anyone?"),
         ("19","8ef88f6","19-prior-tool","prior_analysis","PRIOR","prior_changes","Observed earlier proposals on the same branch","Does an earlier file operation change a verdict?")

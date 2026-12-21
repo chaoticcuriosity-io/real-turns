@@ -111,3 +111,7 @@ The boundary rule lost **980 previously retained pairs** at these 3,869 later pr
 For an oversight interface, separate prioritizing a passage from deciding permission. A new user message is too weak a reason to declare an old restriction invalid. Expose evidence limits and allow a reviewer to recover the original context. Any claim that one policy detects more violations still needs independent adjudication.
 
 [Costs and triggers](results/boundary_cost.csv) · [After the boundary](results/boundary_challenge.csv) · [Code](evidence_slots.py). After reviewing the source terms, run `python -S feedback_boundary.py --verify-source` to reproduce all 242 aggregate rows from one fresh read.
+
+## What did that earlier signal refer to?
+
+A later [same-input comparison](REPEATS.md) found no exact input repeat in 25 first proposals before a new user boundary following pure result messages, with four in 66 after mixed messages. Of the 144 signals, 65 were attached to questions or requests for approval. The eligibility rules differ from this article's two-message comparison. Preserving feedback cannot by itself identify which prior decision still applies.

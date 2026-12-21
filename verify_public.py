@@ -1450,6 +1450,142 @@ def check_supplementary_sources():
     print("Redacted export inventory, structural recovery, empty primary cells and repeated contrasts passed.")
 
 
+def check_source_entry_points():
+    """Detect missing module-level names even on a source-only code path."""
+    import builtins
+    import symtable
+    def scopes(tree):
+        yield tree
+        for child in tree.get_children():
+            yield from scopes(child)
+    checked=0
+    for path in ROOT.glob("*.py"):
+        src=path.read_text(encoding="utf-8-sig")
+        compile(src,path.name,"exec")
+        if "--verify-source" not in src or path.name=="verify_public.py":
+            continue
+        root=symtable.symtable(src,path.name,"exec")
+        defined=set(dir(builtins))|{"__file__","__name__","__package__","__doc__","__annotations__",
+                                    "__spec__","__cached__","__loader__","__class__","__builtins__"}
+        defined.update(x.get_name() for x in root.get_symbols()
+                       if x.is_imported() or x.is_assigned() or x.is_namespace())
+        for scope in scopes(root):
+            for x in scope.get_symbols():
+                if x.is_global() and x.is_referenced():
+                    require(x.get_name() in defined,"Unbound global in "+path.name+" ("+x.get_name()+")")
+        checked+=1
+    require(checked>=14,"Missing public source check")
+    print("Compiled all Python programs and checked global names on",checked,"source entry points.")
+
+
+def check_signal_qualifications():
+    x=one("repeat_source")
+    old=one("feedback_intake",frame="alternating")
+    require(all(x[k]==old[k] for k in old.keys() & x.keys()),"Original result partition")
+    require(count(x,"returned")==count(x,"calls")==count(x,"with_name")==54582 and
+            count(x,"with_object")==54294,"Release argument availability")
+    flow=table("repeat_flow")
+    require(len(flow)==4 and sum(count(r,"messages") for r in flow)==count(x,"user_errors"),"Flag grouping")
+    for r in flow:
+        tag=dict(group=r["group"],tier=r["tier"])
+        require(count(r,"messages")==sumcols(r,"pure_span new_user end")==sumcols(r,"pure_span after no_future"),
+                "Temporal order before matching")
+        z={p["window"]:p for p in table("repeat_comparison",**tag)}
+        require(set(z)=={"first","batch","span","after"},"Four scopes of comparison")
+        for name,a in z.items():
+            n=count(a,"n")
+            require(count(r,"after" if name=="after" else "pure_span")==n
+                     ==sumcols(a,"exact unknown_name missing_input changed different"),"Equality partition")
+            require(count(a,"unmasked")<=count(a,"exact")<=count(a,"same_name")<=n and
+                    count(a,"target")<=count(a,"same_name") and
+                    n==count(a,"assessable")+sumcols(a,"unknown_name missing_input"),"Equality nesting")
+            require(abs(n*float(a["measured"])-count(a,"exact"))<1e-5 and
+                    abs(n*float(a["max_possible"])-sumcols(a,"exact unknown_name missing_input"))<1e-5,
+                    "Observed and unassessable repeats")
+        for k in ("exact","same_name","target","unmasked"):
+            require(count(z["first"],k)<=count(z["batch"],k)<=count(z["span"],k),"Nested time windows")
+        later=one("repeat_returns",**tag)
+        require(later["joint"]==later["n"]==z["first"]["n"] and later["repeats"]==z["first"]["exact"],
+                "Return linkage")
+        hide=count(later,"repeats")<5 or count(later,"n")-count(later,"repeats")==1
+        fields="attributed other_error clear unknown"
+        require(bool(count(later,"suppressed"))==hide,"Outcome suppression")
+        if hide:
+            require(all(not later[k] for k in fields.split()),"Withheld post-call judgments")
+        else:
+            require(sumcols(later,fields)==count(later,"repeats"),"Recorded later status")
+        if r["group"]!="attributed":
+            continue
+        for frame in ("all","first"):
+            data=table("origins_messages",tier=r["tier"],frame=frame)
+            require(min(count(a,"n") for a in data)>=5 and
+                    sum(count(a,"n") for a in data)==count(r,"messages" if frame=="all" else "pure_span"),
+                    "Origin partitions")
+        for k,col in (("same","same_name"),("target","target"),("exact","exact")):
+            require(sum(count(a,k) for a in data)==count(z["first"],col),"First proposal across origin classes")
+        missing=one("origins_missing",tier=r["tier"])
+        require(count(missing,"n")==count(z["span"],"missing_input"),"Origin of missing inputs")
+        if count(missing,"n")<5:
+            require(not any(list(missing.values())[2:]),"Small missingness cell")
+        else:
+            require(sumcols(missing,"earlier later both")==sumcols(missing,"empty other")==count(missing,"n"),
+                    "Who has empty inputs")
+    for r in table("origins_fields"):
+        k="n"
+        for col in ("available","target","full"):
+            if r[k] and count(r,k)>=5:
+                require(count(r,col)<=count(r,k),"Target nesting")
+            else:
+                require(not r[col],"Small field group")
+            k=col
+    calls=table("origins_calls")
+    for r in calls:
+        require(sumcols(r,"attributed other_error clear unknown")==count(r,"n"),"Call outcome states")
+    require(sum(count(r,"attributed") for r in calls)==144 and sum(count(r,"n") for r in calls)==54582
+            and count(one("origins_calls",family="approval"),"attributed")==65,"Approval request classes")
+    c=one("origins_chronology")
+    require(c["marked_sessions"]=="85" and c["ordered_different"]=="0" and
+            c["first_result_approval"]==c["first_proposal_approval"]==c["first_batch_approval"]=="33",
+            "First-event orderings")
+    print("Signal origins, first and subsequent matches, missing input and later status checks passed.")
+
+    for row in table("mix_frames"):
+        frame=row["frame"]
+        n=count(row,"n")
+        require(sumcols(row,"ask action other")==n==sum(count(z,"n") for z in table("mix_offers",frame=frame)),
+                "Proposed class totals")
+        published=bool(count(row,"components_shown"))
+        for pct in (1,5,10):
+            kw=dict(frame=frame,percent=pct)
+            for model in ("constant","operation","clock","error","ask"):
+                channels={r["channel"]:r for r in table("mix_rank",reader=model,**kw)}
+                require(len(channels)==(6 if published else 4),"Declared outcome classes")
+                for k,r in channels.items():
+                    require(count(r,"total")==n and count(r,"slots")==n*pct//100==sumcols(r,"above open_slots"),
+                            "Review budget")
+                    m=count(r,"above_pos")+count(r,"tied_pos")*count(r,"open_slots")/count(r,"tied")
+                    require(abs(float(r["mean"])-m)<5.01e-7 and count(r,"low")<=m<=count(r,"high"),
+                            "Expected count under tied selection")
+                require(abs(sum(float(r["mean"]) for k,r in channels.items() if k.startswith("offers_"))-n*pct//100)
+                        <2e-6,"Assigned slots")
+                if published:
+                    require(abs(float(channels["any"]["mean"])-float(channels["action"]["mean"])-
+                                float(channels["remainder"]["mean"]))<2e-6,"Outcome decomposition")
+                if frame=="test" and model!="ask":
+                    base=one("first_rank",reader=model,**kw)
+                    require(all(channels["any"][k]==v for k,v in base.items()),"No change to original ranking")
+            for d in table("mix_pairs",**kw):
+                ka=dict(channel=d["channel"],**kw)
+                difference=float(one("mix_rank",reader="error",**ka)["mean"])-float(one("mix_rank",reader="clock",**ka)["mean"])
+                require(abs(difference-float(d["difference"]))<2e-6 and
+                        count(d,"low")-1e-6<=difference<=count(d,"high")+1e-6,"Paired tie bounds")
+    r=one("mix_interval")
+    require((r["frame"],r["groups"],r["affected"],r["draws"])==("test","529","21","5000") and
+            float(r["low95"])==0 and float(r["high95"])>0,"Action-only interval")
+    import mix_controls
+    mix_controls.run(check=True)
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1510,6 +1646,8 @@ def main():
     change_figures(check=True)
     check_prior_and_visibility()
     check_supplementary_sources()
+    check_source_entry_points()
+    check_signal_qualifications()
     from display_data import build
     build(check=True)
     checksums()

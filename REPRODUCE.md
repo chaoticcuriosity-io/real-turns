@@ -334,3 +334,16 @@ python export_panel.py --analyze
 ```
 
 `private/exports_tool.html` is the separate blind review of the two detailed suffixes. No reviewer choices, personal paths or actual interactions are in the public tree. Do not combine suffixes with the uninterrupted-history experiment. The workstation runs in 19, 21, 23, 25 and 32C have separate model caches. Run [the disclosure step](#public-copy-disclosure-step) only on the aggregate release copy after completing every offline reconstruction.
+
+### Same-input checks and ranking outcomes
+
+With no private cache, review the PublicAI sample access notes above and run each of the following from the repository root. These methods are secondary analyses on the same release. Their verification checks exact string representations of aggregate rows, so a software or data change can cause the command to stop. Only the first three commands fetch a public release. The fourth is a combinatorial calculation on the existing public tables.
+
+```text
+python -S repeat_after.py --verify-source
+python -S marker_origins.py --verify-source
+python -S signal_mix.py --verify-source
+python -S mix_controls.py --check
+```
+
+To recreate the results starting with the full study, `program.py --records` uses `--compute` on the first three programs, then rebuilds the controls. The offline mode uses only aggregate caches from the first three and computes the controls again. Run the public check at the end on a release copy with the disclosure step applied. [Protocols 33](protocols/33-repeat-after-marker.md), [33B](protocols/33b-marker-origins.md), [34](protocols/34-signal-composition.md) and [34B](protocols/34b-simple-controls.md) record which results were already known.

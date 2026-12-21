@@ -124,6 +124,10 @@ def records():
     step("recording_sensitivity.py","--compute")
     step("export_shapes.py","--compute")
     step("export_links.py","--compute")
+    step("repeat_after.py","--compute")
+    step("marker_origins.py","--compute")
+    step("signal_mix.py","--compute")
+    step("mix_controls.py")
 
 
 def offline():
@@ -167,6 +171,10 @@ def offline():
     step("export_links.py")
     step("export_frame.py")
     step("export_panel.py","--analyze")
+    step("repeat_after.py")
+    step("marker_origins.py")
+    step("signal_mix.py")
+    step("mix_controls.py")
     step("outside_panel.py","--build")
     step("outside_panel.py","--analyze")
     step("direction_analysis.py")
