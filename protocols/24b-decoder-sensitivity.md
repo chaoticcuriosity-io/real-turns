@@ -1,0 +1,18 @@
+# Protocol 24B · Did a decoding assumption remove the opportunities?
+
+**Exploratory, 21 December 2026 UTC.** The [registered structural decoder](24a-indexed-and-linked.md) found no identifiable first proposal after a follow-up in either source. We knew the following before specifying this diagnostic. Only six of 1,475 TraceBench envelopes had a complete index sequence from 0 or 1. We counted 30,660 branch-marker occurrences. Two ContextEcho files failed strict decoding. Among 46,361 identifiers in the third file, 112 parent pointers went forward in the file and 37,957 nodes did not have a strictly earlier path from a root. These findings are retained even if a different decoder works better.
+
+Use the same [pinned releases and protections](24-recording-formats.md). Recompute the original counters during the second source read. Require exact equality. Do not inspect user strings, tool names, argument or result text. Do not recover a line by editing or guessing its content. Never reconstruct historical order from a sort on the timestamp. Never infer that an unfilled index is a harmless event.
+
+## Indexed exports
+
+* Separate empty or invalid envelopes, missing or non-integer indices, a contiguous sequence with an unexpected initial index, strictly increasing nonconsecutive indices, repeated values and inversions. Count the individual transitions as well as whole files. Inspect types and frequencies only for the prelisted branch fields. Check strict adjacency, parent identifiers where available and the relation of any parent indices to released indices. Never publish identifiers or the value of an index on a particular record.
+* Count a conservative **within-run** diagnostic only on projected arrays that are strictly increasing on integer indices and have no recorded branch markers. Cut the chain at every non-unit increment. Do not connect a user and assistant across a gap. Retain all other role boundaries, call checks and order rules. Give its structural transition counts separately. A contiguous fragment is not a complete history. Never promote a contiguous numerical sequence to a verified branch or eligible human interaction.
+
+## Native parent graphs
+
+* Count nonempty lines and JSON syntax or decoding failures including whether they were terminal. Distinguish a valid line containing a value other than an object. Check if the bytes are a single JSON array or object. Use no permissive repair. Leave every strict failure out of the alternative graph as well.
+* On each file with intact objects use identifiers to make a directed graph, without imposing file order. Require unique keys, a single reported session per file, a declared parent or explicit null root for every linked row, no unlinked message and full reachability from roots. Check every edge for timestamp order where usable, without persisting dates. Report reversed and missing clocks. A recovered parent order may still conflict with the clock. Use the parent order as a structural hypothesis only.
+* Keep child lists separate. Never treat siblings as consecutive. Report the full reachable graph under the same role and fork rules. Additionally count transitions after pruning just subtrees that contain no message, compaction or control boundary, preserving every original ancestor of any of these. Compute separate counts of calls with linked result descendants. No determination of who initiated a follow-up or why a result was produced. A separate commitment is required for any new content study.
+
+The two alternative screens have different premises and no combined effect. No new model calls or incident labels are permitted in this diagnostic.
