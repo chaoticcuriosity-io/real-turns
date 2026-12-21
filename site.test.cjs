@@ -32,6 +32,29 @@ for(const s of all("script")){
   assert.ok(/^[a-z]+\.js$/.test(s.src));
   w.eval(read("docs/"+s.src));
 }
+assert.ok(!$("#cutcontrols").hidden);
+for(const row of csv("transfer_primary")){
+  $("#cutchoice").value=row.project+"_"+row.reader;
+  $("#cutchoice").dispatchEvent(new w.Event("change"));
+  const counts=csv("threshold_grid").filter(x=>x.project===row.project&&x.reader===row.reader);
+  assert.equal(counts.length,101);
+  for(const q of counts){
+    $("#cutrange").value=q.cutoff_pct;
+    $("#cutrange").dispatchEvent(new w.Event("input"));
+    assert.deepEqual(all("#cutstats strong").map(x=>x.textContent),[q.low+"/"+q.n,q.high+"/"+q.n,q.delta]);
+    assert.equal($("#cutvalue").textContent,(q.cutoff_pct/100).toFixed(2));
+    assert.equal($("#cutmax").textContent,row.n);
+    assert.ok($("#cutstats").textContent.includes(row.low_order)&&$("#cutstats").textContent.includes(row.high_order));
+    assert.equal(Number($("#cutpoint").getAttribute("cy")),196-176*Number(q.low)/Number(q.n));
+    assert.equal(Number($("#cutsquare").getAttribute("y")),196-176*Number(q.high)/Number(q.n)-6);
+  }
+  for(const btn of all("[data-cut]")) {
+    btn.click();
+    assert.equal($("#cutrange").value,btn.dataset.cut);
+    assert.equal(btn.getAttribute("aria-pressed"),"true");
+  }
+}
+console.log("Decision threshold curves, 404 paired count cells and cutoff controls passed.");
 assert.ok(!$("#interactive").hidden);
 const original=csv("answer_order");
 assert.equal(original.length,48);

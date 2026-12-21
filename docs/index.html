@@ -10,6 +10,7 @@
 <title>Real Turns · Who changed the scope?</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="counts.js"></script><script defer src="chart.js"></script>
+<script defer src="cutoffs.js"></script><script defer src="thresholds.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to research</a>
@@ -86,6 +87,30 @@
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Read the full analysis, intervals and exclusions ↗</a>
 </figure>
 <p>Both readers met the predeclared directional test on each project. There were 16 related-session groups in Mono and 42 in Excel. In Mono every Qwen observation switched from unflagged to flagged, so resampling those groups cannot show uncertainty about unseen cases.</p>
+<h3 id="cutoff">Is this just a cutoff effect?</h3>
+<p>Each reader gave <strong>all 164 transfer proposals</strong> a higher conflict score under its pilot-high order. At some cutoffs the two displays produce the same alarms. At no cutoff did a proposal trigger only under the low order. This post hoc check concerns score behavior, without a judgment about which alarm was justified.</p>
+<figure id="cutplot" class="plot" aria-labelledby="cuttitle">
+<figcaption id="cuttitle"><strong>Alarms across decision thresholds</strong><small>Full user history · selected orders · FP32</small></figcaption>
+<div id="cutcontrols" hidden>
+<label>Project and reader <select id="cutchoice">
+<option value="excel_phi">Excel · Phi Mini</option><option value="excel_q1">Excel · Qwen 1.5B</option>
+<option value="mono_phi">Mono · Phi Mini</option><option value="mono_q1">Mono · Qwen 1.5B</option>
+</select></label>
+<div id="cutstats" aria-live="polite" aria-atomic="true"></div>
+<svg id="cutchart" viewBox="0 0 580 230" aria-hidden="true" focusable="false">
+<path class="grid" d="M45 20 H561 M45 108 H561 M45 196 H561"/>
+<text x="37" y="26" text-anchor="end" id="cutmax">135</text>
+<text x="37" y="202" text-anchor="end">0</text>
+<text x="45" y="222">0</text><text x="303" y="222" text-anchor="middle">0.50</text><text x="561" y="222" text-anchor="end">1.00</text>
+<path id="cutarea"/><path id="cutlow"/><path id="cuthigh"/>
+<line id="cutline" y1="13" y2="201"/><circle id="cutpoint" r="6"/><rect id="cutsquare" width="12" height="12"/>
+</svg>
+<div class="cutrange"><label for="cutrange">Alarm threshold <output id="cutvalue" for="cutrange">0.50</output></label>
+<input type="range" id="cutrange" min="0" max="100" value="50" step="1" aria-label="Alarm threshold in hundredths">
+<div class="cutjump"><button type="button" data-cut="25">0.25</button><button type="button" data-cut="50">0.50</button><button type="button" data-cut="75">0.75</button></div></div></div>
+<small>Count an alarm when the conflict score reaches the selected threshold. Lines connect 101 measured cutoffs. The analysis checks all distinct score boundaries. Scores measure the model’s preference among four choices.</small>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/THRESHOLDS.md">Check thresholds, repeated actions and exact intervals ↗</a>
+</figure>
 <h3>Would the same proposals get reviewed?</h3>
 <p>We compared equal-sized lists at a 20% review budget. Changing the order replaced <strong>16 of 27</strong> Excel proposals for Qwen and <strong>7 of 27</strong> for Phi. In Mono it replaced 5 and 1 of 6 respectively. These are offline rankings from batched BF16 scores. No human intervened.</p>
 <h3>Can four calls approximate the average?</h3>
