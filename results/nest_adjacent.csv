@@ -1,0 +1,13 @@
+source,selector,n,comparisons,lost_latest_steps,lost_latest_proposals,lost_content_steps,lost_content_proposals,fewer_steps,fewer_proposals,gained_latest_steps,gained_latest_proposals,gained_content_steps,gained_content_proposals
+pi,lexical,65,33215,89,28,673,62,367,44,153,65,2761,65
+pi,recency,65,33215,0,0,653,61,355,45,64,64,2704,65
+pi,newest,65,33215,0,0,713,60,334,44,64,64,2154,65
+pi,prefix,65,33215,0,0,0,0,0,0,65,65,539,65
+mono,lexical,19,9709,7,5,108,19,21,14,24,17,234,19
+mono,recency,19,9709,0,0,105,19,21,13,17,17,231,19
+mono,newest,19,9709,0,0,93,18,20,13,17,17,217,19
+mono,prefix,19,9709,0,0,0,0,0,0,17,17,93,19
+excel,lexical,103,52633,52,40,587,99,176,72,153,103,1536,103
+excel,recency,103,52633,0,0,567,97,161,66,101,101,1486,103
+excel,newest,103,52633,0,0,473,93,132,52,101,101,1307,103
+excel,prefix,103,52633,0,0,0,0,0,0,103,103,611,103

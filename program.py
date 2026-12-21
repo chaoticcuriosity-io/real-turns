@@ -74,6 +74,7 @@ def offline():
     step("constraint_analysis.py")
     step("govern_analysis.py")
     step("evidence_budgets.py")
+    step("nesting.py")
     step("transfer_audit.py")
     step("node","audit.test.cjs")
     step("balance.py")

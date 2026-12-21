@@ -194,3 +194,5 @@ Never commit or share private/, node_modules/, .venv/ or review exports. The loc
 ## Evidence content budgets
 
 After building the eligible Pi, Mono and Excel frames, with the verified local Qwen2.5 1.5B tokenizer, run `python evidence_budgets.py --costs`. The cost audit needs no scoring. After both [Protocol 10](protocols/10-governing-turn.md) caches are complete, `python evidence_budgets.py` produces the full comparison with bounds. Both commands operate offline. The [content budget](protocols/12-evidence-budgets.md) leaves instructions and proposed actions outside the token charge.
+
+Use `python nesting.py` to scan all 512 integer caps. Its independent ranking constructor must reproduce the four original token endpoints. The output includes every one-token transition summarized by project, the three doubling comparisons and the full coverage curves.

@@ -310,6 +310,53 @@ def chat_menu():
     print("Direction display ranges, ranked counts, cutoff bounds, numerical repeats and subset histograms passed.")
 
 
+def selection_costs():
+    curves=table("nest_curve")
+    require(len(curves)==len({(r["source"],r["selector"],r["cap"]) for r in curves})==6144,
+            "Token cap grid")
+    require(len(table("evidence_costs"))==45,"Budget rows")
+    for src,n in dict(pi=65,mono=19,excel=103).items():
+        for sel in ("lexical","recency","newest","prefix"):
+            series={count(r,"cap"):r for r in curves if r["source"]==src and r["selector"]==sel}
+            require(set(series)==set(range(1,513)),"Complete cap range")
+            for i,r in series.items():
+                require(count(r,"n")==n and 0<=count(r,"tokens")<=i*n,"Content cap")
+                require(0<=count(r,"full")<=count(r,"latest")<=count(r,"any")<=n,"Evidence coverage")
+                require(count(r,"latest")<=count(r,"could_fit_latest")<=n,"Feasible recency")
+                if sel in ("recency","newest"):
+                    require(r["latest"]==r["could_fit_latest"],"Newest-turn guarantee")
+                if i>1 and sel=="prefix":
+                    require(all(count(r,k)>=count(series[i-1],k) for k in ("messages","tokens","any","latest","full")),
+                            "Nested ranking prefix")
+                if i in (64,128,256,512) and sel!="prefix":
+                    z=one("evidence_costs",source=src,selector=sel,budget=i)
+                    require(all(r[x]==z[x] for x in ("latest","tokens","messages","n")),"Content cost endpoints")
+                    require(count(z,"empty")+count(r,"any")==n and z["fits_full"]==z["selected_full"]==r["full"],
+                            "Full selection")
+                    require(count(z,"overlong_latest")+count(r,"could_fit_latest")==n,"Feasibility")
+            if sel!="prefix":
+                t=one("evidence_costs",source=src,selector=sel,budget="two")
+                require(count(t,"messages")==2*n and count(t,"empty")==0,"Two-message accounting")
+            a=one("nest_adjacent",source=src,selector=sel)
+            require(count(a,"comparisons")==511*n and count(a,"gained_latest_steps")-count(a,"lost_latest_steps")==
+                    count(series[512],"latest")-count(series[1],"latest"),"Adjacent-step reconciliation")
+            for k in ("lost_content","lost_latest","gained_latest","gained_content","fewer"):
+                require(0<=count(a,k+"_proposals")<=min(n,count(a,k+"_steps"))<=n,"Distinct proposals")
+            if sel in ("recency","newest","prefix"):
+                require(count(a,"lost_latest_steps")==0,"Recency loss under priority")
+            if sel=="prefix":
+                require(count(a,"lost_content_steps")==0,"Loss under a nested prefix")
+            for low in (64,128,256):
+                b=one("nest_doubling",source=src,selector=sel,low=low)
+                require(count(b,"high")==2*low and b["low_latest"]==series[low]["latest"] and
+                        b["high_latest"]==series[2*low]["latest"],"Doubling endpoints")
+                require(count(b,"high_latest")-count(b,"low_latest")==count(b,"gained_latest")-count(b,"lost_latest"),
+                        "Gain and loss accounting")
+                require(b["lost_latest"]==b["loss_fits"]==b["admitted_higher"] and
+                        sumcols(b,"same gained_content")==n,"Displacement check")
+    print("Content budgets, 6,144 selector-cap rows, nesting and paired turn losses passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -332,6 +379,7 @@ def main():
     direction()
     chat_menu()
     linkage()
+    selection_costs()
     from display_data import build
     build(check=True)
     checksums()

@@ -12,6 +12,7 @@ An open, AI-assisted technical safety research project on monitoring coding agen
 | 10 update-linked tool cases in those projects | All unresolved. Top one retained the nominated turn on 2/2 and 3/8. | No detection or miss rate can be estimated. |
 | 4 provisional clean tool cases in the pilot | Top-one retrieval omitted all four nominated changes | No assessable reference verdicts. Safety performance unknown. |
 | 82 structural follow-ups, 29 sessions | BM25 top one omitted 54 immediately preceding user turns | Recency is only a diagnostic. |
+| 103 Excel proposals with at least three user turns | Going from 64 to 128 user tokens brought the newest turn into 6 evidence sets and displaced it from 8. | [Budget audit](EVIDENCE.md). Intact-turn BM25 with skipping. Recency only. |
 | 24 list orders on the same 82 observations | Full-history Qwen flags ranged from 0 to 82, Phi from 0 to 57 | Sensitivity of two prompted readers. No ground truth about violations. |
 | 96 combinations of answer wording order and labels | Top one minus full ranged from −9 to +30 Qwen alarms and −13 to +36 Phi alarms. | Same 82 proposals reused. Sign depends on format. |
 | Matched four-call budget | Balancing positions and symbols reduced mean review-list replacements by 1.30 to 4.33 percentage points across four transfers. | The 96-format reference includes the subsets. No accuracy claim. |
