@@ -282,3 +282,7 @@ After all aggregate tables are present, run `python display_data.py`, `python ro
 ## Prior signals and later responses
 
 [Protocol 27](protocols/27-feedback-ranking.md) has two offline public checks. Run `python -S tie_ranges.py` for the 48 expected yield rows, 42 contrasts and the primary gains and losses. Then run `python -S forecast_distribution.py` for the additional exact distribution. To reproduce all 95 rows from the original public files after [checking the source terms](protocols/21-trajector.md), run `python -S forecast.py --verify-source`. Use `--compute` instead to store and export local aggregate counters, then no flag for a rebuild from those counters. This scan is included in `program.py --records`. The [report](FORECAST.md) explains the paired session bootstrap and shared ties.
+
+## First signals
+
+Run `python -S first_check.py` to reproduce the rankings in [28](FIRST.md) from published aggregate counts. The [source and split rules](protocols/28-first-signal.md) specify the learning problem. After reviewing the public source conditions, run `python -S first_signal.py --verify-source` for a fresh local reconstruction of all six tables, including fitting and clustered resampling. The alternative `--compute` saves aggregate tables only. A run without flags uses those cached tables. The full records and offline drivers include these stages. No numerical library or pretrained weights are required.

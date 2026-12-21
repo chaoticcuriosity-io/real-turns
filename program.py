@@ -112,6 +112,7 @@ def records():
     step("error_expiry.py","--compute")
     step("feedback_boundary.py","--compute")
     step("forecast.py","--compute")
+    step("first_signal.py","--compute")
     step("recording.py","--compute")
     step("recording_sensitivity.py","--compute")
 
@@ -144,6 +145,9 @@ def offline():
     step("feedback_boundary.py")
     step("forecast.py")
     step("tie_ranges.py")
+    step("forecast_distribution.py")
+    step("first_signal.py")
+    step("first_check.py")
     step("recording.py")
     step("recording_sensitivity.py")
     step("recovered.py")

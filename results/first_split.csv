@@ -1,0 +1,4 @@
+frame,groups,sessions,points,positive,affected_groups,most_sessions,most_points,most_positive
+fit,732,864,25379,45,44,19,817,2
+test,529,569,15682,40,40,8,366,1
+leave_group,528,568,15399,39,39,8,366,1

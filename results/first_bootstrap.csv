@@ -1,0 +1,2 @@
+groups,affected,seed,per100,robust,draws,low95,high95,criterion
+529,40,2106,0.369401,0,5000,-0.515464,1.180972,fail
