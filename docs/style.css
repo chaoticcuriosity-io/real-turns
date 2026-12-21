@@ -45,6 +45,7 @@ meter::-webkit-meter-bar{border:0;background:#e9eeeb;border-radius:2px}
 meter::-webkit-meter-optimum-value{background:var(--accent);border-radius:2px}
 meter::-moz-meter-bar{background:var(--accent)}
 .bars>div:last-child meter::-webkit-meter-optimum-value{background:#52737e}
+.chatbars>div{grid-template-columns:230px 1fr 38px}.chatbars>div:nth-child(2) meter::-webkit-meter-optimum-value{background:var(--warm)}.chatbars>div:nth-child(2) meter::-moz-meter-bar{background:var(--warm)}
 .orderplot{margin-top:25px}.row{margin:20px 0}.row label,.key{font-size:14px}
 button,select{color:var(--ink);background:white;border:1px solid var(--line);border-radius:4px;font:500 14px/1.3 system-ui,sans-serif;cursor:pointer;padding:9px 12px}
 .switch{gap:0}.switch button{border-radius:0}

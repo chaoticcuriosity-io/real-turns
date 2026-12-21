@@ -142,6 +142,46 @@ def transfer():
     print("Prospective paired rates, intervals, budget overlap, unresolved cases and sampling probabilities passed.")
 
 
+def budget_and_sources():
+    reports=table("balance_policies")
+    require(len(reports)==60,"Budget family size")
+    for row in reports:
+        k=row["design"]
+        g={f:row[f] for f in ("project","reader","view")}
+        count_p=int(row["policies"])
+        expected={"canonical":1,"reverse_pair":1,"uniform_one":96,
+                  "uniform_four":math.comb(96,4),"balanced_four":24*6**4}[k]
+        require(count_p==expected,"Enumeration size")
+        hist=table("balance_histogram",design=k,**g)
+        require(sum(int(r["policies"]) for r in hist)==count_p,"Subset histogram total")
+        slots=sum(int(r["replacements"])*int(r["policies"]) for r in hist)
+        require(slots==int(row["total_replaced"]),"Subset histogram first moment")
+        require(abs(slots/count_p-float(row["mean_slots"]))<1e-6,"Mean review replacements")
+        if k.endswith("_four"):
+            tie=one("balance_ties",design=k,**g)
+            require(int(tie["total_min"])<=slots<=int(tie["total_max"]),"Worst and best tie bounds")
+            require(tie["boundary_ties"]==row["boundary_ties"],"Cutoff tie count")
+    for r in table("balance_contrast"):
+        g={f:r[f] for f in ("project","reader","view")}
+        b=one("balance_policies",design="balanced_four",**g)
+        u=one("balance_policies",design="uniform_four",**g)
+        delta=float(b["mean_slots"])-float(u["mean_slots"])
+        require(abs(delta-float(r["slot_difference"]))<2e-6,"Four-call paired difference")
+        require(abs(delta/int(r["slots"])-float(r["fraction_difference"]))<2e-6,"Four-call fraction")
+        hi=one("balance_ties",design="balanced_four",**g)
+        lo=one("balance_ties",design="uniform_four",**g)
+        require(float(hi["maximum_mean"])<float(lo["minimum_mean"]),"Tie finding")
+    src={r["outcome"]:int(r["n"]) for r in table("outside_flow",source="openhands",stage="exploratory_null_mapping")}
+    require(src["received"]==src["missing_id"]+src["time_sequence"]+src["eligible_stream"],"OpenHands streams")
+    require(src["followup"]==sum(src[k] for k in ("no_call_at_end","no_call_before_user","censor_first_privacy",
+           "censor_first_unsupported","censor_first_opaque","continuous_n","older_gap_n","matching_prefix")),
+           "OpenHands follow-up censoring")
+    for r in table("outside_primary"):
+        require(int(r["high_flags"])-int(r["low_flags"])==int(r["added"])-int(r["lost"]),"Outside pairs")
+        require(bool(r["lower_9875"])==(int(r["components"])>=10),"Small-group suppression")
+    print("Every four-call allocation histogram, mean, tie bound and additional source flow passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -160,6 +200,7 @@ def main():
     check_visible_material()
     pilot()
     transfer()
+    budget_and_sources()
     checksums()
     print("Offline checks passed. These do not reconstruct private records or adjudicate any proposal.")
 

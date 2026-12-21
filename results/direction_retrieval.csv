@@ -1,0 +1,7 @@
+pool,direction,n,groups,shards,bm1_retained,bm1_omitted,no_overlap,ties,with_match_retained
+eligible,both,162,131,14,30,132,27,28,3
+eligible,shorter,136,114,14,23,113,21,22,2
+eligible,longer,26,25,12,7,19,6,6,1
+paired,both,162,131,14,30,132,27,28,3
+paired,shorter,136,114,14,23,113,21,22,2
+paired,longer,26,25,12,7,19,6,6,1

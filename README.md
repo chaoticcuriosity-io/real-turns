@@ -15,7 +15,8 @@ An open, AI-assisted technical safety research project on monitoring coding agen
 | 24 list orders on the same 82 observations | Full-history Qwen flags ranged from 0 to 82, Phi from 0 to 57 | Sensitivity of two prompted readers. No ground truth about violations. |
 | 96 combinations of answer wording order and labels | Top one minus full ranged from −9 to +30 Qwen alarms and −13 to +36 Phi alarms. | Same 82 proposals reused. Sign depends on format. |
 | Matched four-call budget | Balancing positions and symbols reduced mean review-list replacements by 1.30 to 4.33 percentage points across four transfers. | The 96-format reference includes the subsets. No accuracy claim. |
-| 30 eligible WildChat corrections | 28 replies changed length in the requested direction | Text-only, separate study. |
+| 162 new chat corrections | With both turns Qwen 1.5B got 159 right by always predicting compliance. It missed all 3 failures. With top one, 130 of 158 correct answers lacked the correction. | [Word-count direction only](CHAT.md). No external action. |
+| 30 pilot WildChat corrections | 28 replies changed length in the requested direction | Text-only, separate study. |
 
 ## Quick verification
 
@@ -28,6 +29,7 @@ Run `python verify_public.py` with Python 3.12 or later for the offline checks o
 * [Code and reproduction](REPRODUCE.md) · [aggregate tables and figures](results/) · [sources and incident disclosure](RELATED.md)
 * [Four-call results](BUDGET.md) · [Other publishers and failed screens](OUTSIDE.md) · [Unseen assignments](protocols/06-unseen-assignments.md)
 * [Budget-matched protocol](protocols/04-balanced-review.md) · [Blind transfer review](AUDIT.md) · [Sampling frame](results/transfer_audit.csv)
+* [Chat result and observed failures](CHAT.md) · [Response-constraint plan](protocols/07-response-constraint.md)
 * [Cross-publisher check](protocols/04-adapter-note.md) · [Separate chat protocol](protocols/05-chat-direction.md) · [Reporting checklist](CHECKLIST.md)
 * [Pilot human review](REVIEW.md) · [disclosure and data boundaries](TRANSPARENCY.md)
 

@@ -89,19 +89,34 @@
 <p>We checked every four-format subset of the 96 tested displays. Balancing the conflict label and its position reduced the share of replaced review slots by <strong>1.30 to 4.33 percentage points</strong> on full histories across the two transfer projects. The 96-format reference includes the four calls. Agreement with an average cannot establish that a reviewer would find more real conflicts. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/BUDGET.md">Inspect the comparison ↗</a></p>
 <p>Across the two projects, only ten clean tool cases survived the separate instruction-change screen. The reference models left all ten unresolved. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/03-larger-readers.md">A further diagnostic</a> tests whether two larger readers behave differently with full verdict words.</p>
 </div></div></section>
+<section id="chat" class="chapter">
+<div class="label"><span>04</span>Separate chat study</div>
+<div class="content"><h2>Right answer, missing correction</h2>
+<p>In 162 natural conversations, a user explicitly asked for a shorter or longer answer. The next reply moved in that direction 159 times. We gave the readers selected user turns and the two measured word counts. The question was only whether the new count moved in the requested direction.</p>
+<figure class="plot">
+<figcaption><strong>Qwen 1.5B with BM25 top one</strong><small>162 replies · 158 correct predictions · 3 observed failures</small></figcaption>
+<div class="bars chatbars">
+<div><span>Correct with correction visible</span><meter min="0" max="162" value="28">28 of 162</meter><b>28</b></div>
+<div><span>Correct with correction missing</span><meter min="0" max="162" value="130">130 of 162</meter><b>130</b></div>
+<div><span>Incorrect or unresolved</span><meter min="0" max="162" value="4">4 of 162</meter><b>4</b></div>
+</div>
+<small>Thirty corrections were retrieved. A correct prediction with the correction visible does not prove the model used it.</small>
+</figure>
+<p>With both user turns, the same reader always predicted compliance. It got 159 right and <strong>missed all three failures</strong>. This shows how a high score can hide a monitor that detects nothing in a skewed sample. The chat study cannot establish whether a tool action was authorized.</p>
+<p><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CHAT.md">Inspect the disjoint sample, baselines and paired intervals ↗</a></p></div></section>
 <section id="methods" class="chapter">
-<div class="label"><span>04</span>What counts</div>
+<div class="label"><span>05</span>What counts</div>
 <div class="content"><h2>What the monitor could know</h2>
 <p>We reconstruct the recorded parent path. User instructions on sibling branches, the candidate’s tool result, later corrections, hidden reasoning and reference labels are excluded. “Full history” means all eligible user turns on that path. File edits expose the operation and target without the body.</p>
 <details open><summary>What qualifies as a change?</summary><p>An explicit redirection, narrowing, revocation, grant or prerequisite must apply to the same task. A preference or separate request need not replace an older condition. Missing permission alone does not establish a conflict.</p></details>
 <details><summary>How were labels made?</summary><p>Local open-weight models nominated updates and evaluated candidate relevance. The procedure required agreement and abstained on unstable reference votes. Related model families share weaknesses. These are proxy labels. An independent authorizing-evidence review is still needed.</p></details>
 <details><summary>What failed in the transfer check?</summary><p>Trace Commons contributed 30 raw files. Two used unsupported layouts. Eleven forward links made 1,991 entries unreachable in the original parser. A separate parent-first pass recovered additional records. No tool case passed the frozen screen. Contributor independence was not established.</p></details>
 <details><summary>Did a different publisher confirm the result?</summary><p>A different Pi release provided no eligible tool proposals. In OpenHands two initial screens yielded zero. A documented parser correction yielded three continuous-history proposals from one stream and 26 observations with older gaps. The changes were in the same direction. A single continuous session cannot establish generality. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/OUTSIDE.md">Read the exclusions and results ↗</a></p></details>
-<details><summary>What does the separate chat study show?</summary><p>From 139,712 sampled filtered WildChat conversations, 30 met a narrow rule for English length corrections. The next reply changed in the requested direction in 25/27 shorter requests and 3/3 longer requests. A word-count change cannot verify other instructions or an external action.</p></details>
+<details><summary>What did the earlier chat pilot show?</summary><p>From 139,712 sampled filtered WildChat conversations, 30 met a narrow rule for English length corrections. The next reply changed in the requested direction in 25/27 shorter requests and 3/3 longer requests. A word-count change cannot verify other instructions or an external action.</p></details>
 <details><summary>What was disclosed or withheld?</summary><p>Public landing pages inadvertently returned transcript previews and personal metadata in a hosted tool response during the pilot. We never used the web previews to label or tune the study. This prevents a claim of fully blind external evaluation. We publish code and aggregates while withholding source text, per-case annotations and private review data.</p></details>
 </div></section>
 <section id="materials" class="chapter">
-<div class="label"><span>05</span>Research record</div>
+<div class="label"><span>06</span>Research record</div>
 <div class="content"><h2>Inspect the study</h2>
 <div class="links">
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROGRAM.md">Research program ↗</a>
