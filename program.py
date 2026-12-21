@@ -103,6 +103,7 @@ def records():
     step("observability.py","--compute")
     step("role_windows.py","--compute")
     step("recording.py","--compute")
+    step("recording_sensitivity.py","--compute")
 
 
 def offline():
@@ -129,6 +130,7 @@ def offline():
     step("trajector_panel.py","--analyze")
     step("role_windows.py")
     step("recording.py")
+    step("recording_sensitivity.py")
     step("outside_panel.py","--build")
     step("outside_panel.py","--analyze")
     step("direction_analysis.py")

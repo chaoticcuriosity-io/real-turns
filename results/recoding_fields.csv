@@ -1,0 +1,8 @@
+field,envelope,turns,integer,string,null,other,prior_index,adjacent_index,prior_identifier
+parent,0,0,0,0,0,0,0,0,0
+branch,0,0,0,0,0,0,0,0,0
+parentId,0,0,0,0,0,0,0,0,0
+parentUuid,0,0,0,0,0,0,0,0,0
+parent_id,0,0,0,0,0,0,0,0,0
+branchId,0,0,0,0,0,0,0,0,0
+parentIndex,0,30660,30660,0,0,0,30653,30639,0

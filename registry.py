@@ -44,6 +44,7 @@ GROUPS=[
         ("14","df8bf91","14-denial-signals","denial_audit","DENIALS","denial_signals","New classification after broad error counts","Did denial language indicate a human decision?"),
         ("21","d1476d8","21-trajector","trajector_panel","TRAJECTOR","trajector_sample","New open sample, card totals corrected","Can a user role distinguish people from tool results?"),
         ("24","2f43b67","24-recording-formats","recording","RECORDINGS","recording_transitions","Indexed projections and parent graphs","Can we recover the first proposal after a follow-up?"),
+        ("24B","d0563d4","24b-decoder-sensitivity","recording_sensitivity","RECORDINGS","recoding_alternatives","Known failures of the strict decoder","Do gaps or parent order explain the missing decisions?"),
         ("21B","136aa85","21b-role-windows","role_windows","ROLES","role_budget","Typed counts on the same open sample","How often do four recent user messages contain only tool results?"),
         ("16","520346e","16-outside-operator","operator_frame","OPERATOR","operator_flow","New publisher, syntax failure disclosed","Could eight more sessions yield a comparison?")
     ]),

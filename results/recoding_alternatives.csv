@@ -1,0 +1,4 @@
+sample,method,structural_files,files_with_followups,files_with_call,files_with_unique,ordinary_user,followups,first_assignment,next_user,boundary,fork,end,first_call,first_batch,first_no_unique_id,first_unique,calls,results,linked_results,calls_with_link,extra_links,forks
+tracebench,runs,379,90,84,84,3024,1657,1367,1461,6,0,63,127,99,0,127,21718,0,0,0,0,0
+echo,ancestry,1,1,1,1,532,239,293,95,12,2,0,130,0,0,130,4698,4697,4697,4697,0,2668
+echo,pruned,1,1,1,1,532,354,178,128,17,2,0,207,0,0,207,4698,4697,4697,4697,0,201

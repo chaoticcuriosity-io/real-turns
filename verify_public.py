@@ -686,6 +686,62 @@ def role_windows():
     print("PublicAI sample frames, typed distances, histograms and retention curves passed.")
 
 
+def recording_counts():
+    sources = {"tracebench":(1482,473823948),"echo":(3,325789948)}
+    for src,(n,b) in sources.items():
+        kw = dict(sample=src)
+        inv = one("recording_inventory",**kw)
+        chain = one("recording_chains",**kw)
+        roles = one("recording_roles",**kw)
+        links = one("recording_links",**kw)
+        frame = one("recording_transitions",**kw)
+        require(n==count(inv,"files")==sumcols(inv,"envelopes duplicate_envelope malformed unsupported")
+                and count(inv,"bytes")==b,"Pinned recording inventory")
+        require(count(inv,"files_with_unique")+count(inv,"strict_empty")==count(inv,"structural_files")
+                <=count(inv,"envelopes"), "Eligible recording files")
+        require(count(roles,"roles")==sumcols(roles,"assistant user system tool_role other_role")
+                <=count(inv,"messages"),"Recorded roles")
+        require(count(links,"results")==sumcols(links,"results_no_id no_matching_call ambiguous_call not_downstream linked_results")
+                and count(links,"linked_results")==sumcols(links,"calls_with_link extra_links"), "Typed outcome links")
+        require(count(links,"calls_with_link")<=count(links,"call_ids")<=count(links,"calls")
+                and count(roles,"assistant_turns_with_calls")<=count(links,"calls"),"Recorded calls")
+        require(sumcols(frame,"first_assignment followups")<=count(roles,"ordinary_user")<=count(roles,"user"),
+                "Structural follow-up denominator")
+        require(count(frame,"first_unique")==count(inv,"files_with_unique")==0,"Empty strict selection")
+        if src=="tracebench":
+            require(sumcols(chain,"bad_index indexed_files")==count(inv,"envelopes"),"Index coverage")
+        else:
+            require(sumcols(chain,"linked_messages unusable_messages")==count(inv,"messages"),"Observed parent graph")
+    alt = table("recoding_alternatives")
+    require(len(alt)==3 and {r["method"] for r in alt}=={"runs","ancestry","pruned"},"Decoder sensitivity")
+    for r in alt+table("recording_transitions"):
+        require(count(r,"followups")==sumcols(r,"next_user boundary fork end first_call")
+                and count(r,"first_call")==sumcols(r,"first_no_unique_id first_unique")
+                and count(r,"first_batch")<=count(r,"first_call"),"Transitions reconcile")
+    index = one("recoding_index")
+    require(count(index,"files")==sumcols(index,"envelopes absent_envelope bad_id bad_turns empty_turns non_object")
+            and count(index,"envelopes")==sumcols(index,"integer_errors same_index nonascending increasing_complete")
+            and count(index,"increasing_complete")==sumcols(index,"contiguous_offset contiguous_origin increasing_gaps")
+            and count(index,"steps")==sumcols(index,"adjacent_steps positive_gaps repeated_steps inversions"),
+            "Projected array exclusions")
+    flags=table("recoding_fields")
+    require(len(flags)==7 and all(sumcols(r,"envelope turns")==sumcols(r,"integer string null other") for r in flags),
+            "Marker type accounting")
+    syntax=one("recoding_syntax")
+    require(count(syntax,"delivered_lines")==sumcols(syntax,"valid_objects invalid_end invalid_interior")
+            ==sumcols(syntax,"valid_objects nonobjects syntax_errors decode_errors recursion_errors"),
+            "Donor file syntax accounting")
+    g=one("recoding_graph")
+    require(count(g,"edges")==sumcols(g,"comparable time_absent")==sumcols(g,"time_equal time_negative time_later time_absent")
+            and count(g,"late_negative")<=count(g,"late_comparable")<=count(g,"later_parent")<=count(g,"edges"),
+            "Edge and clock accounting")
+    original=one("recoding_alternatives",method="ancestry")
+    pruned=one("recoding_alternatives",method="pruned")
+    require(all(original[k]==pruned[k] for k in ("calls","results","ordinary_user","linked_results","calls_with_link")),
+            "No event losses in graph reduction")
+    print("Recording coverage, linked messages, transitions and two alternative decoders checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -723,6 +779,7 @@ def main():
     require(role_asset.read_text(encoding="utf-8-sig")==role_chart(),"Regenerate role display from counts")
     from recompute_intervals import check as check_intervals
     check_intervals()
+    recording_counts()
     from display_data import build
     build(check=True)
     checksums()
