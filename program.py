@@ -133,6 +133,13 @@ def records():
     step("mix_controls.py")
 
 
+def completed_verdicts():
+    step("completed.py","--plan")
+    for m in ("q1","phi"):
+        step("completed.py",m)
+    step("completed_analysis.py")
+
+
 def offline():
     """Rebuild from the local-only observations and scores. Never fetch, infer or open reviews."""
     step("study.py","--offline")
@@ -196,6 +203,8 @@ def offline():
     step("rule_analysis.py")
     step("prior_analysis.py")
     step("visibility_analysis.py")
+    step("completed_analysis.py","--bounds")
+    step("completed_analysis.py")
     step("structure_analysis.py")
     step("shape_controls.py")
     step("linkage_analysis.py")
@@ -230,6 +239,8 @@ if __name__=="__main__":
         step("string_analysis.py")
     elif flags==["--late"]:
         late_workstation()
+    elif flags==["--completed"]:
+        completed_verdicts()
     elif flags==["--selections"]:
         step("fidelity.py","--validate")
         for model in ("q1","phi","q7","m7"):
@@ -240,4 +251,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --completed, --selections, --records or --offline.")

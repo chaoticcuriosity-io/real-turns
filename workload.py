@@ -51,7 +51,7 @@ def collect():
                         assert fmt != "q4_k_m"
                         stats["skipped"] += 1
                         continue
-                    if fmt=="q4_k_m":
+                    if fmt=="q4_k_m" or layout=="completion":
                         assert type(r["generated"]) is int and r["generated"]>=0
                         stats["generated"] += r["generated"]
                     else:
@@ -78,6 +78,8 @@ def collect():
             add("pilot_neighbors","q1",group("q1_sensitivity_cache"))
             add("pilot_neighbors","phi",[BASE/"pi_test_phi_sensitivity_cache.json"])
     for m in SMALL:
+        add("completed_verdict",m,[PHASE/"completed"/f"{frame}_{m}_{o}.json"
+            for frame in ("pilot","mono","excel") for o in ORDERS],"fp32",layout="completion",expected=11808)
         add("pilot_order",m,[BASE/f"order_{m}_cache.json"])
         add("pilot_extremes",m,[BASE/f"precision_{m}.json"],"fp32",layout="precision",expected=164)
         add("transfer_extremes",m,[PHASE/f"{s}_{m}_single.json" for s in ("mono","excel")],
