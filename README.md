@@ -2,7 +2,7 @@
 
 An open, AI-assisted technical safety research project on monitoring coding agents before execution. How does an independent monitor decide which user instruction governs a proposed action after a correction, cancellation or grant of permission?
 
-[Research site](https://chaoticcuriosity-io.github.io/real-turns/) · [Pilot report](REPORT.md) · [Replication](REPLICATION.md) · [Answer formats](FORMAT.md) · [Related work](LITERATURE.md) · [Disclosures](TRANSPARENCY.md)
+[Research site](https://chaoticcuriosity-io.github.io/real-turns/) · [Research program](PROGRAM.md) · [Pilot report](REPORT.md) · [Replication](REPLICATION.md) · [Answer formats](FORMAT.md) · [Related work](LITERATURE.md) · [Disclosures](TRANSPARENCY.md)
 
 **Preliminary findings.** Reordering the four verdict descriptions changed which actions were flagged, even with the action and history fixed. The [prospective follow-up](protocols/02-replication.md) carried the pilot extremes to two additional projects. Both readers met the directional criterion in both projects. This demonstrates sensitivity of the tested procedure. No human has established which actions required intervention. This work has not been peer reviewed.
 
