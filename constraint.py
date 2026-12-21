@@ -78,10 +78,16 @@ def plan(model):
     return planned
 
 
-def run(model):
+def run(model, *, extra=None):
     verify()
-    planned=plan(model)
-    path=WORK/f"constraint_{model}.json"
+    if extra is None:
+        planned=plan(model)
+        path=WORK/f"constraint_{model}.json"
+    else:
+        assert extra=="strings"
+        from string_modes import plan as string_plan
+        planned=string_plan(model)
+        path=WORK/f"strings_{model}.json"
     cache=load(path) if path.exists() else {}
     process=None
     t=time.monotonic()

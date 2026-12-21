@@ -101,6 +101,7 @@ def collect():
     for m in BIG:
         add("large",m,[PHASE/f"large_{m}.json"],"q4_k_m",expected=2624)
     for m in BIG:
+        add("string_mode",m,[PHASE/f"strings_{m}.json"],"q4_k_m",expected=2624)
         add("response_mode",m,[PHASE/f"constraint_{m}.json"],"q4_k_m",expected=1312)
         add("citation",m,[BASE/"governing"/f"codes_{m}.json"],"q4_k_m",expected=3783)
     for m in SMALL:

@@ -177,7 +177,7 @@ Equivalent steps are `linkage.py --compute`, `linkage_analysis.py`, `key_coverag
 
 ## Resume the whole study after Protocol 02
 
-The one-shot runner keeps detailed stage logs under the ignored private directory. Run one job at a time on each device. The first command uses the existing local Spark connection for Protocols 03, 07 and 10. The second uses the workstation, fetches the independent sources if not present, then runs the two noncyclic sweeps and the combined numerical and instruction-reading pass. The independent records branch uses only local CPU and projected public fields, including the categorical replication audit. These processes can reuse saved local checkpoints. Before a fresh compute run recheck the current source and removal conditions above. After all three complete the last command reconstructs tables and tests from saved local results. It does not read human-review exports, make API calls or run inference.
+The one-shot runner keeps detailed stage logs under the ignored private directory. Run one job at a time on each device. The first command uses the existing local Spark connection for Protocols 03, 07, 10 and 20. The second uses the workstation, fetches the independent sources if not present, then runs the two noncyclic sweeps and the combined numerical and instruction-reading pass. The independent records branch uses only local CPU and projected public fields, including the categorical replication audit. These processes can reuse saved local checkpoints. Before a fresh compute run recheck the current source and removal conditions above. After all three complete the last command reconstructs tables and tests from saved local results. It does not read human-review exports, make API calls or run inference.
 
 ```powershell
 .\.venv\Scripts\python.exe program.py --larger
@@ -235,3 +235,7 @@ Run `python registry.py` to rebuild [the index of plans, code and results](STUDI
 ## Main contrast sensitivity
 
 After `analysis02.py`, run `python transfer_sensitivity.py`. This [supplement](THRESHOLDS.md) recomputes every valid score comparison without rounding, checks all distinct thresholds and counts bootstrap multiplicities using integer arithmetic. It verifies the original 20,000-draw estimates against the original tables before exporting the exact endpoints separately.
+
+## Format request and value restriction
+
+[Protocol 20](protocols/20-json-strings.md) reuses the word prompts from 03 and the strict parser and local inference code from 07. From the prepared workstation checkout run `python string_modes.py --check` to compare all 5,248 planned payloads against the original prompts and four choices. No inference is needed for the check. Once the existing Spark job has stopped, run `python string_modes.py --compute` for inference and `python string_analysis.py` offline using both 07 and 20 responses. This computation is included at the end of the larger-reader runner. The prompt and service constraint can be varied independently. No choice ordering in the service changes the interpretation of an output word.

@@ -18,6 +18,7 @@ GROUPS=[
         ("02B","fa6fa47","02b-transfer-sensitivity","transfer_sensitivity","THRESHOLDS","threshold_integral","Post hoc check of original scores","Could a threshold or repeated work explain the effect?"),
         ("03","40bf0af","03-larger-readers","analysis03","LARGER_READERS","larger_conditions","New readers on known cases","Do two larger models make stable decisions?"),
         ("07","9329867","07-response-constraint","constraint_analysis","CONSTRAINT","constraint_paired","New responses on known cases","Does constraining the answer change the verdict?"),
+        ("20","976e2ff","20-json-strings","string_analysis","STRINGS","strings_paths","Prompt and service controls on known actions","Does a generic JSON string change the verdict?"),
         ("11","08b665b","11-interface-vs-evidence","interface_effects","INTERFACE","variation_fractions","Analysis specified during the pilot sweep","Which change matters more, display or evidence?")
     ]),
     ("evidence","Evidence and attribution",[
