@@ -1,0 +1,5 @@
+tier,family,n,available,target,full
+pure,shell,1,,,
+pure,change,4,,,
+mixed,shell,12,12,0,
+mixed,change,10,10,10,3

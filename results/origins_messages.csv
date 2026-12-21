@@ -1,0 +1,10 @@
+tier,frame,origin,n,same,target,exact
+pure,all,approval,31,,,
+pure,all,change,8,,,
+pure,all,shell,5,,,
+pure,first,approval,15,1,0,0
+pure,first,not_all_approval,10,5,4,0
+mixed,all,approval,34,,,
+mixed,all,not_all_approval,64,,,
+mixed,first,approval,23,4,0,0
+mixed,first,not_all_approval,43,24,11,4
