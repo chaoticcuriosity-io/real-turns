@@ -1,5 +1,10 @@
 *
 !.gitignore
+!.gitattributes
+!/site.test.cjs
+!/paper-requirements.txt
+!/CITATION.bib
+!/SHA256SUMS
 !/*.py
 !/*.md
 !/requirements.txt

@@ -16,12 +16,17 @@ An open, AI-assisted technical safety research project on monitoring coding agen
 | 96 combinations of answer wording order and labels | Top one minus full ranged from −9 to +30 Qwen alarms and −13 to +36 Phi alarms. | Same 82 proposals reused. Sign depends on format. |
 | 30 eligible WildChat corrections | 28 replies changed length in the requested direction | Text-only, separate study. |
 
+## Quick verification
+
+Run `python verify_public.py` with Python 3.12 or later for the offline checks on the public release. These verify file integrity and consistency of the reported counts. Reproduction of local inference requires separate data access and model weights. See [the full instructions](REPRODUCE.md).
+
 ## Audit the work
 
 * [Transfer protocol](protocols/02-replication.md) · [Larger-reader protocol](protocols/03-larger-readers.md) · [Review allocation](results/transfer_allocation.csv)
 * [Pilot design](PLAN.md) · [local lock](lock.json) · [supplement](SUPPLEMENT.md) · [option-order analysis](ORDER.md)
 * [Code and reproduction](REPRODUCE.md) · [aggregate tables and figures](results/) · [sources and incident disclosure](RELATED.md)
 * [Budget-matched protocol](protocols/04-balanced-review.md) · [Blind transfer review](AUDIT.md) · [Sampling frame](results/transfer_audit.csv)
+* [Cross-publisher check](protocols/04-adapter-note.md) · [Separate chat protocol](protocols/05-chat-direction.md) · [Reporting checklist](CHECKLIST.md)
 * [Pilot human review](REVIEW.md) · [disclosure and data boundaries](TRANSPARENCY.md)
 
 The repository contains no live traces, case annotations, credentials, compiled private viewer or model weights. No recorded action was executed. Please do not post transcript excerpts, personal information or private reviews in issues.

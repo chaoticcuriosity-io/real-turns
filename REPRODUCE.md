@@ -2,7 +2,22 @@
 
 Read [REPORT.md](REPORT.md) for findings, [REVIEW.md](REVIEW.md) for the 20-minute walkthrough, and [PLAN.md](PLAN.md) for the locked protocol. The private compiled viewer (`private/review.html`) is local to this workstation. See [RELATED.md](RELATED.md) for provenance, public sources, limitations and the landing-page preview incident.
 
-## Resume here
+## Verify public results without reconstructing conversations
+
+In an extracted release or a fresh repository clone, Python 3.12 or newer is sufficient for the aggregate checks. The command uses the standard library only. It verifies the public part of the original local lock, cell formats, paired identities, selection counts, audit samples and links. It cannot observe upstream traces or human judgments.
+
+```powershell
+python verify_public.py
+```
+
+For a separate, offline DOM test of the public site, install the locked JavaScript test dependency and run the script. The tests cover all combinations of reader, sort order and selected row, and check the chart against the aggregate tables. The site itself has no npm runtime dependency.
+
+```powershell
+npm.cmd ci --ignore-scripts --no-audit --no-fund
+node.exe site.test.cjs
+```
+
+## Resume a private pilot reconstruction
 
 From the project root in PowerShell, rebuild summaries, charts and viewer from saved observations and rerun all checks without networking or inference.
 
@@ -91,6 +106,16 @@ For [Protocol 04](protocols/04-balanced-review.md), run the following after the 
 .\.venv\Scripts\python.exe outside_panel.py q1
 .\.venv\Scripts\python.exe outside_panel.py phi
 .\.venv\Scripts\python.exe outside_panel.py --analyze
+```
+
+## Separate count-direction test
+
+Read [Protocol 05](protocols/05-chat-direction.md) first. The group plan excludes all 140 groups in the original sampled pilot. The digest for 560 additional groups was [committed with the reader prompt](https://github.com/chaoticcuriosity-io/real-turns/blob/bb45e8b/direction_score.py) before reading the associated conversation records. The compute step holds selected text temporarily in process memory. A restart rereads sampled byte ranges, then resumes any matching model scores. The analysis command operates locally on opaque records, measured counts and answer codes. Never use the unfiltered corpus.
+
+```powershell
+.\.venv\Scripts\python.exe direction_plan.py
+.\.venv\Scripts\python.exe direction_score.py --compute
+.\.venv\Scripts\python.exe direction_analysis.py
 ```
 
 ## Data boundaries
