@@ -1,0 +1,5 @@
+group,tier,n,joint,repeats,suppressed,attributed,other_error,clear,unknown
+attributed,pure,25,25,0,1,,,,
+attributed,mixed,66,66,4,1,,,,
+other_error,pure,1313,1313,36,0,0,26,6,4
+other_error,mixed,38,38,3,1,,,,

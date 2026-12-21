@@ -1,0 +1,5 @@
+group,tier,messages,links,pure_span,new_user,end,no_future,after
+attributed,pure,44,46,25,16,3,3,16
+attributed,mixed,98,98,66,25,7,7,25
+other_error,pure,1383,1511,1313,55,15,20,50
+other_error,mixed,43,45,38,3,2,3,2
