@@ -107,6 +107,19 @@ def main():
         quality.extend(q)
         changes.extend(c)
     save_csv("prior_quality",quality)
+    from sources import P,save
+    save(P/"phase2"/"prior_counts_private.json",changes)
+    # Complements could otherwise reveal a single reader judgment by subtraction.
+    # The subgroup computation remains local. Keep margins out of both public cells.
+    small={(r["project"],r["model"]) for r in changes
+           if r["subset"] in ("with_name","without_name") and r["paired"]==1}
+    for r in changes:
+        suppressed=(r["paired"]==1 or (r["subset"] in ("with_name","without_name") and
+                    (r["project"],r["model"]) in small))
+        if suppressed:
+            for key in list(r)[list(r).index("increased"):]:
+                r[key]=None
+        r["small_cell"]=int(suppressed)
     save_csv("prior_changes",changes)
     print("Earlier operations",len(quality),"marginals",len(changes),"paired rows.")
 

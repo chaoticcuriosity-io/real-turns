@@ -1,6 +1,6 @@
 source,split,tier,kind,n,sessions,components,largest_session,resolution,count
-pi,dev,clean,tool,1,1,1,1,no_observed_proposal,1
-pi,dev,clean,text,1,1,1,1,no_observed_proposal,1
+pi,dev,clean,tool,1,1,1,1,withheld,
+pi,dev,clean,text,1,1,1,1,withheld,
 pi,dev,partial,tool,17,3,3,10,no_observed_proposal,4
 pi,dev,partial,tool,17,3,3,10,retained,8
 pi,dev,partial,tool,17,3,3,10,censored_privacy,4

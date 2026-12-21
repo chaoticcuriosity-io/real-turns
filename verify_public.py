@@ -40,6 +40,8 @@ def sumcols(r,cols):
 
 
 def check_visible_material():
+    import public_counts
+    public_counts.run(TABLES, False)
     lock = json.loads((ROOT/"lock.json").read_text(encoding="utf-8-sig"))
     checked = 0
     for name, expected in lock["files"].items():
@@ -524,11 +526,18 @@ def file_mentions():
                 require(count(name,"named")>=count(r,"named") and
                        sumcols(name,"tool_and_user tool_alone")==sumcols(r,"tool_and_user tool_alone"),"Path subset")
             p=one("mentions_pairs",**key)
-            require(sumcols(p,"both gained lost neither")==count(p,"n")<=count(r,"older_only") and
-                    count(p,"gained")==0,"Two-turn structural identity")
+            require(count(p,"n")<=count(r,"older_only"),"Older comparison size")
+            if not p["both"]:
+                require(count(p,"n")>0,"Masking of older cells")
+            else:
+                require(sumcols(p,"both gained lost neither")==count(p,"n")==0,"Empty two-turn comparison")
             for subset,denom in (("all",count(r,"named")),("earlier_only_three",count(p,"n"))):
                 views={z["policy"]:z for z in table("mentions_coverage",subset=subset,**key)}
-                require(len(views)==9 and count(views["full"],"both")==denom,"Selector inventory")
+                require(len(views)==9 and all(count(z,"n")==denom for z in views.values()),"Selector inventory")
+                if views["full"]["both"]=="":
+                    require(denom and (project=="pi" or subset!="all"),"Mention comparison withheld")
+                    continue
+                require(count(views["full"],"both")==denom,"Mention recall base")
                 for v,z in views.items():
                     require(count(z,"n")==denom and count(z,"last_hit")<=count(z,"any_hit")<=denom
                             and count(z,"both")<=min(count(z,"any_hit"),count(z,"has_latest")) and
@@ -635,7 +644,10 @@ def role_windows():
     for r in table("trajector_sample"):
         n=count(r,"n")
         require(count(r,"frame")==flow.get(("duplicate",r["tier"]+"_"+r["proposal"]+"_kept"),0)
-              and n==min(1000,count(r,"frame")) and n==sumcols(r,"A B C D inapplicable"),"Trajector selection")
+              and n==min(1000,count(r,"frame")),"Trajector selection")
+        if n==1:
+            continue
+        require(n==sumcols(r,"A B C D inapplicable"),"Trajector verdict frame")
         require(count(r,"latest")==count(r,"full")==count(r,"union")==n and
                 count(r,"zero")<=count(r,"tied")<=n and count(r,"bm1")<=count(r,"bm3")<=n,"Recency counts")
     by=table("role_inventory")

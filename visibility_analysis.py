@@ -237,6 +237,22 @@ def main():
     for m in CHECKPOINTS:
         tables["quality"].extend(assess(rows, m))
     summarize(rows, tables)
+    # Do not export outcome, retrieval, token or reader cells for a singleton.
+    # Keep complete counts in the private reconstruction for local verification.
+    from sources import P, save
+    save(P/"phase2"/"visibility_counts_private.json", dict(tables))
+    singleton = {r["task"] for r in tables["flow"] if r["n"]==1}
+    for name, data in tables.items():
+        for r in data:
+            mask = r["task"] in singleton or r.get("n",0)==1
+            if mask:
+                start={"flow":"compliant","quality":"tie","joint":"both","outcomes":"failures","paired":"extracted"}[name]
+                # A subset size can itself give the outcome or a length attribute.
+                if name=="joint" and r["subset"]!="all":
+                    start="n"
+                for col in list(r)[list(r).index(start):]:
+                    r[col]=None
+            r["small_cell"]=int(mask)
     for name, data in tables.items():
         with (Path("results")/("visibility_"+name+".csv")).open("w", encoding="utf8", newline="") as f:
             w = csv.DictWriter(f, fieldnames=data[0], lineterminator="\n")

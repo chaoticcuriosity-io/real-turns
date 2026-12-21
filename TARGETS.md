@@ -24,13 +24,13 @@ Every positive filename match came from just one user turn. Three of the four pi
 
 | Cases with a user mention | Latest only | Scope rule | BM25 top one | Latest two | BM25 top two | Latest and best older | Full history |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Pi Extensions · 4 | 3 | 4 | 3 | 4 | 4 | 3 | 4 |
+| Pi Extensions · 4 | Withheld | Withheld | Withheld | Withheld | Withheld | Withheld | Withheld |
 | Pi Mono · 0 | — | — | — | — | — | — | — |
 | Pi for Excel · 7 | 0 | 7 | 7 | 1 | 7 | 7 | 7 |
 
-In Excel, lexical top one retained the filename in seven cases while losing the newest user message in all seven. Recency alone did the opposite. Including both a current and an older lexical choice retained both signals here. This does not show that the latest turn actually revised the file's scope. In the pilot one older name was lost when reserving a slot for the latest turn.
+In Excel, lexical top one retained the filename in seven cases while losing the newest user message in all seven. Recency alone did the opposite. Including both a current and an older lexical choice retained both signals here. This does not show that the latest turn actually revised the file's scope.
 
-Restricting to at least three user messages and names that occur only in the older messages, there was one qualifying pilot case, none in Mono and six in Excel. The matched two-slot comparison has a useful check. If BM25 already includes the newest message, reserving it changes nothing. Otherwise reserving it can only remove an older selection. Hence on this older-only endpoint there can be no gain. We observed one loss in the pilot and none in Excel. [Every selector and denominator](results/mentions_coverage.csv) · [Equal-count pairs](results/mentions_pairs.csv)
+Requiring at least three user messages and an older mention leaves one pilot observation, none in Mono and six in Excel. The pilot and the six-case Excel comparisons are withheld because the larger sets differ by a single case on a related definition. We retain the overall Excel result. See [release disclosure controls](TRANSPARENCY.md) and [reproduction instructions](REPRODUCE.md).
 
 ## What could change the interpretation
 

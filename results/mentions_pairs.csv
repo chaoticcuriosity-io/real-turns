@@ -1,7 +1,7 @@
 project,match,n,both,gained,lost,neither
-pi,name,1,0,0,1,0
+pi,name,1,,,,
 pi,path,0,0,0,0,0
 mono,name,0,0,0,0,0
 mono,path,0,0,0,0,0
-excel,name,6,6,0,0,0
-excel,path,6,6,0,0,0
+excel,name,6,,,,
+excel,path,6,,,,
