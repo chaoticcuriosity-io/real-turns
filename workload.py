@@ -125,6 +125,13 @@ def collect():
         add("visibility",m,[BASE/"visibility"/f"{m}_cache.json"])
         add("fidelity",m,[BASE/"fidelity"/f"{m}_{j}.json" for j in range(17)])
         add("prior_proposal",m,[BASE/"earlier"/f"{m}_{j}.json" for j in range(17)])
+    recovered=load(BASE/"recordings"/"recovered.json")["records"]
+    cells=Counter((r["tier"],r["detail"]) for r in recovered)
+    for m in ("q7","m7"):
+        add("recovered_changes",m,[PHASE/f"recovered_{m}_changes.json"] if max(cells.values(),default=0)>1 else [])
+    for m in SMALL:
+        files=[PHASE/f"recovered_{t}_{d}_{v}_{m}_single.json" for (t,d),n in cells.items() if n>1 for v in ("full","bm1")]
+        add("recovered_orders",m,files,"fp32",layout="single",expected=sum(v*4 for v in cells.values() if v>1))
     assert len(set((r["study"],r["model"]) for r in rows))==len(rows)
     return rows
 

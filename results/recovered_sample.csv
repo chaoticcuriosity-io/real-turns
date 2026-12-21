@@ -1,0 +1,9 @@
+tier,proposal,n,files,full,latest,scope,bm1,bm3,union,zero,tied,cued,A,B,C,D
+donor,detail,0,0,,,,,,,,,,,,,
+donor,operation,29,1,29,29,22,28,29,29,26,26,20,,,,
+additional,detail,0,0,,,,,,,,,,,,,
+additional,operation,32,1,32,32,18,31,32,32,31,31,12,,,,
+single,detail,0,0,,,,,,,,,,,,,
+single,operation,8,7,8,8,7,8,8,8,8,8,2,,,,
+batch,detail,0,0,,,,,,,,,,,,,
+batch,operation,5,5,5,5,4,5,5,5,5,5,3,,,,
