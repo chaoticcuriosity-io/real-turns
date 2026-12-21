@@ -28,6 +28,7 @@ GROUPS=[
         ("31","a2776c3","31-adjacent","adjacent","ADJACENT","adjacent_effects","Sensitivity after full-panel results","Does a single neighboring swap still matter more than retrieval?")
     ]),
     ("evidence","Evidence and attribution",[
+        ("42","4552917","42-question-answer","offers","OFFERS","offers_links","Known follow-ups and two further sources with parser exceptions","What if a short reply refers to the assistant’s question?"),
         ("36","7f8d1ec","36-review-evidence","evidence_audit","COVERAGE_AUDIT","evidence_audit","Review design only, no human labels","Which two-message disagreements merit review?"),
         ("10","3c21f2c","10-governing-turn","govern_analysis","GOVERNING","govern_agreement","Model nominations on known actions","Which earlier instructions do the readers cite?"),
         ("38","870797f","38-label-dependence","label_effects","LABELS","labels_shifts","One model citation per proposal, known frames","Does moving answer codes change which selector looks better?"),

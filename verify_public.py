@@ -2064,6 +2064,53 @@ def check_fidelity():
     print("Full-history fidelity, discrete verdicts, selection overlap and reader reversals passed.")
 
 
+def check_offers():
+    counts={"pi":(196,44,42),"mono":(83,32,32),"excel":(330,74,68),"wisp":(0,0,0),"export":(1,1,1)}
+    total=0
+    eligible=0
+    leading=0
+    require([len(table("offers_"+s)) for s in ["flow","links","recovery","attrition"]]==[5,10,4,3],"Adjacency inventories")
+    for source,expected in counts.items():
+        r=one("offers_flow",frame=source)
+        require(tuple(int(r[k]) for k in ("n","sessions","groups"))==expected,"Adjacency frame")
+        a=one("offers_links",frame=source,form="whole")
+        b=one("offers_links",frame=source,form="leading")
+        require(all(a[k]==b[k] for k in ("assistant","questions","n")),"Study-wide question screen")
+        if source in ("wisp","export"):
+            require(sumcols(r,"n ineligible initial excluded_chain repeats prior_prefix prior_similar")==int(r["human_candidates"]),"Fresh user roles")
+        else:
+            z=one("offers_attrition",frame=source)
+            require(sum(int(z[k]) for k in list(z)[2:])==int(z["n"])==int(r["n"]),"Parent exclusion stages")
+            require(a["assistant"]==z["eligible"],"Direct parent release")
+            eligible+=int(a["assistant"])
+            total+=int(z["n"])-int(z["not_assistant"])
+            leading+=int(a["questions"])
+        for v in (a,b):
+            require(v["n"]==r["n"],"Adjacency denominator")
+            if v["n"]=="1":
+                require(v["withheld"]=="1" and not any(v[k] for k in list(v)[3:-1]),"Singleton export")
+            else:
+                require(int(v["questions"])<=int(v["assistant"])<=int(r["n"]) and
+                        int(a["answer"])+int(b["answer"])<=int(r["n"]),"Grammar denominators")
+                if "1" in (v["questions"],v["answer"]):
+                    require(v["withheld"]=="1" and not v["intersection"],"Question intersection protection")
+                if v["intersection"]:
+                    require(int(v["intersection"])<=min(int(v["answer"]),int(v["questions"])),"Question and answer")
+                if v["withheld"]=="1" or v["intersection"]=="1":
+                    require(v["withheld"]=="1" and not any(v[k] for k in list(v)[7:-1]),"Nested loss")
+        if source!="export":
+            z=one("offers_recovery",frame=source)
+            require(z["n"]==a["with_tool"] and z["n"] in ("","0") and
+                    not any(z[k] for k in "user_only expanded_answer expanded_question expanded_both extra_words lower upper".split()),"Unavailable recovery outcomes")
+    require((total,eligible,leading)==(503,20,7),"Question flow")
+    w=one("offers_flow",frame="wisp")
+    require(sumcols(w,"entries omitted_entries")==8823 and sumcols(w,"invalid_files streams")==8 and
+            int(w["invalid_files"])==1 and w["omitted_entries"]=="5546","Excluded entire file")
+    c=one("offers_flow",frame="export")
+    require(sumcols(c,"streams conflict_id")==79 and int(c["entries"])==22876 and int(c["messages"])==17520,"Conflict and export losses")
+    print("Question adjacency, missing records and withheld recovery comparisons checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2138,6 +2185,7 @@ def main():
     import matching_data
     matching_data.build(check=True)
     check_fidelity()
+    check_offers()
     from display_data import build
     build(check=True)
     checksums()

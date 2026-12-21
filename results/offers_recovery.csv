@@ -1,0 +1,5 @@
+frame,n,sessions,groups,user_only,expanded_answer,expanded_question,expanded_both,extra_words,interval_floor,lower,upper,withheld
+pi,0,0,0,,,,,,0,,,0
+mono,,,,,,,,,,,,1
+excel,,,,,,,,,,,,1
+wisp,0,0,0,,,,,,0,,,0

@@ -1,0 +1,11 @@
+frame,form,n,assistant,questions,answer,intersection,sessions,groups,direct_offer,with_tool,withheld
+pi,whole,196,6,4,7,0,0,0,0,0,0
+pi,leading,196,6,4,36,0,0,0,0,0,0
+mono,whole,83,3,2,3,1,,,,,1
+mono,leading,83,3,2,19,0,0,0,0,0,0
+excel,whole,330,11,1,15,,,,,,1
+excel,leading,330,11,1,75,,,,,,1
+wisp,whole,0,0,0,0,0,0,0,0,0,0
+wisp,leading,0,0,0,0,0,0,0,0,0,0
+export,whole,1,,,,,,,,,1
+export,leading,1,,,,,,,,,1

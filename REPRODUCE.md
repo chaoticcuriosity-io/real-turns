@@ -389,3 +389,7 @@ After the governing votes use `python program.py --selections` on the workstatio
 ## Four-call ranking sensitivity
 
 Rebuild the per-schedule losses after the paired comparison with `python schedule_rank.py --previous` and `python schedule_rank.py --new` on a complete local reconstruction. The latter requires the seven-project scores. Run `python -S schedule_rank.py` with no flags to check only the public aggregates using the standard library. Run `python -S matching_data.py` to recreate the figure’s inputs. The site tests check every one of the 576 displayed answer mappings.
+
+## Visibility of the preceding question
+
+Run `python offers.py --acquire` from a local reconstruction with the earlier [Pi results](GOVERNING.md). The program verifies the current heads, cards, notices and file digests, then reads only the pinned release files specified by [42](protocols/42-question-answer.md). It keeps the additional interactions in memory. See the [Wisp error](protocols/42a-record-integrity.md) and [export inventory discrepancy](protocols/42b-export-counts.md) before interpreting the flow. `python offers.py --offline` regenerates three aggregate outputs from private flags. `python offer_loss.py` reads verified local Pi sources and regenerates [the post hoc breakdown](results/offers_attrition.csv). No model is used. The additional two sources do not enter the seven-release result.

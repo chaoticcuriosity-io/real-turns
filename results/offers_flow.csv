@@ -1,0 +1,6 @@
+frame,files,invalid_files,omitted_entries,entries,streams,duplicate_files,duplicate_streams,conflict_id,messages,user_role,human_candidates,ineligible,initial,excluded_chain,repeats,prior_prefix,prior_similar,tool_censored,tool_duplicates,n,sessions,groups
+pi,44,0,0,6738,44,0,0,0,6484,471,,,,,,,,,,196,44,42
+mono,32,0,0,2871,32,0,0,0,2502,178,,,,,,,,,,83,32,32
+excel,74,0,0,39293,74,0,0,0,38881,1049,,,,,,,,,,330,74,68
+wisp,8,1,5546,3277,7,0,0,0,2048,758,94,68,2,24,0,0,0,0,0,0,0,0
+export,1,0,0,22876,65,0,0,14,17520,1140,1140,448,3,688,0,0,0,0,0,1,1,1
