@@ -60,7 +60,7 @@ def workstation():
 
 
 def late_workstation():
-    """Run 08, 15 then 19 once the full workstation scoring phase has stopped."""
+    """Run 08, 15, 19, 21 and 23 once the full workstation scoring phase has stopped."""
     from direction_score import READERS
     from limits import OUTPUT as LIMIT
     from read_then_check import WORK as RULES, ROOTS
@@ -88,6 +88,9 @@ def late_workstation():
     step("trajector.py","--check")
     for model in ("q1","phi"):
         step("trajector_panel.py",model)
+    from visibility import ROOT as VIS
+    if not all((VIS/f"{m}_links.json").exists() for m in CHECKPOINTS):
+        step("visibility.py","--compute")
     print("Workstation scoring finished. Run the offline summaries after the separate local larger-reader run.")
 
 
@@ -136,6 +139,7 @@ def offline():
     step("limit_analysis.py")
     step("rule_analysis.py")
     step("prior_analysis.py")
+    step("visibility_analysis.py")
     step("linkage_analysis.py")
     step("key_coverage.py")
     step("alternate_link.py")
