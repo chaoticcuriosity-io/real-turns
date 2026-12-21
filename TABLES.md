@@ -55,3 +55,7 @@ The [96-display conditions](results/direction_menu_cells.csv), [ranges](results/
 [Task frame](results/linkage_inventory.csv), [partition flow](results/linkage_coverage.csv), [proposal markers](results/linkage_proposals.csv), [role cross-tabulation](results/linkage_role.csv) and [second key](results/linkage_alternative.csv) describe the AgentLogs audit. The event sample covers 24 files. The separate [key inventory](results/presence_inventory.csv), [flag cross-tabulation](results/presence_flags.csv) and [paired session presence](results/presence_pairs.csv) cover all 505 files with a one-field projection. A machine-key match never establishes that an action succeeded.
 
 The [public verifier](verify_public.py) checks internal consistency. To examine a case-level or causal claim, start with the [source boundaries](TRANSPARENCY.md) and [reconstruction instructions](REPRODUCE.md).
+
+## 12 · Intact-turn selection and token budgets
+
+[Content charges](results/evidence_costs.csv) cover only immediate tools with three or more eligible messages. Each row is a project, a cap or the fixed two-turn view, and a selector. The unit of cost is the sum of independently tokenized user turns. The lexical ranking uses the proposal as its query. Recency tries the most recent turn first, then the lexical ranking. Newest works backward in time. `fits_full` and `selected_full` are proposal counts. `messages` and `tokens` are sums over proposals, so a reused message counts once on each decision where it is shown. [Interpretation](EVIDENCE.md)

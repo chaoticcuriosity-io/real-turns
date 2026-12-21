@@ -33,6 +33,7 @@ Run `python verify_public.py` with Python 3.12 or later for the offline checks o
 * [Chat result and observed failures](CHAT.md) · [Response-constraint plan](protocols/07-response-constraint.md)
 * [Cross-publisher check](protocols/04-adapter-note.md) · [Separate chat protocol](protocols/05-chat-direction.md) · [Reporting checklist](CHECKLIST.md)
 * [Session and event audit](LINKAGE.md) · [Governing-turn protocol](protocols/10-governing-turn.md) · [Word-limit protocol](protocols/08-word-limits.md)
+* [Evidence selection under a token cap](EVIDENCE.md) · [Sensitivity plan](protocols/12-evidence-budgets.md)
 * [Pilot human review](REVIEW.md) · [disclosure and data boundaries](TRANSPARENCY.md)
 
 The repository contains no live traces, case annotations, credentials, compiled private viewer or model weights. No recorded action was executed. Please do not post transcript excerpts, personal information or private reviews in issues.

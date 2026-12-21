@@ -190,3 +190,7 @@ The original experiment performed some stages separately as their protocols were
 ## Data boundaries
 
 Never commit or share private/, node_modules/, .venv/ or review exports. The local bundle uses Base64 to keep data out of HTML markup. It is not encrypted. The private directory contains pinned file references and raw coding traces, including fields ignored by analysis. Do not display raw files or inference logs in a hosted session. Private models and case metadata are also excluded. Keep the package on an access-controlled workstation. Record-level links are recoverable locally through the source inventory, opaque session filename and original zero-based entry order. No actions from records are executed. No reviewer, intervention or time saving is presumed.
+
+## Evidence content budgets
+
+After building the eligible Pi, Mono and Excel frames, with the verified local Qwen2.5 1.5B tokenizer, run `python evidence_budgets.py --costs`. The cost audit needs no scoring. After both [Protocol 10](protocols/10-governing-turn.md) caches are complete, `python evidence_budgets.py` produces the full comparison with bounds. Both commands operate offline. The [content budget](protocols/12-evidence-budgets.md) leaves instructions and proposed actions outside the token charge.

@@ -46,3 +46,7 @@ Readers can inspect algorithmic criteria, exhaustive display sets, aggregate cou
 Aggregate tables and figures can be inspected without data access. Exact inference needs the published input revisions, supported local hardware, the pinned checkpoints and a local-only service as documented. Model outputs can differ with batching and software versions. Opaque manifest digests support local verification without creating a public index of users. Upstream licenses do not necessarily cover embedded material. We do not relicense or distribute third-party data. The viewer template contains no observations. Workstation-only private content must never be uploaded.
 
 For removal notices, follow the upstream publishers' procedures. If an aggregate needs correction, identify the table and column without sharing private evidence. Recheck source rights and removals before rerunning.
+
+## Evidence budget decisions
+
+The [intact-turn protocol](https://github.com/chaoticcuriosity-io/real-turns/commit/e805ada) at 17:48 UTC on 21 December 2026 precedes the token accounting and new governing-turn nominations. After inspecting that accounting, we added the [nonmonotonicity diagnostic](protocols/12b-nesting.md) because a larger budget had reduced latest-turn coverage in Excel. It is an exploratory analysis of known records. The reported arithmetic includes negative and zero changes.
