@@ -109,6 +109,7 @@ def offline():
     step("analysis03.py")
     step("constraint_analysis.py")
     step("string_analysis.py")
+    step("fidelity_analysis.py")
     step("govern_analysis.py")
     step("evidence_budgets.py")
     step("file_mentions.py")
@@ -167,9 +168,14 @@ if __name__=="__main__":
         step("string_analysis.py")
     elif flags==["--late"]:
         late_workstation()
+    elif flags==["--selections"]:
+        step("fidelity.py","--validate")
+        for model in ("q1","phi","q7","m7"):
+            step("fidelity.py",model)
+        step("fidelity_analysis.py")
     elif flags==["--records"]:
         records()
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --selections, --records or --offline.")

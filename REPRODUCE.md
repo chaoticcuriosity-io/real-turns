@@ -177,12 +177,13 @@ Equivalent steps are `linkage.py --compute`, `linkage_analysis.py`, `key_coverag
 
 ## Resume the whole study after Protocol 02
 
-The one-shot runner keeps detailed stage logs under the ignored private directory. Run one job at a time on each device. The first command uses the existing local Spark connection for Protocols 03, 07, 10 and 20. The second uses the workstation, fetches the independent sources if not present, then runs the two noncyclic sweeps and the combined numerical and instruction-reading pass. The independent records branch uses only local CPU and projected public fields, including the categorical replication audit. These processes can reuse saved local checkpoints. Before a fresh compute run recheck the current source and removal conditions above. After all three complete the last command reconstructs tables and tests from saved local results. It does not read human-review exports, make API calls or run inference.
+The one-shot runner keeps detailed stage logs under the ignored private directory. Run one job at a time on each device. The first command uses the existing local Spark connection for Protocols 03, 07, 10 and 20. The second uses the workstation, fetches the independent sources if not present, then runs the two noncyclic sweeps and the combined numerical and instruction-reading pass. The independent records branch uses only local CPU and projected public fields, including the categorical replication audit. These processes can reuse saved local checkpoints. Before a fresh compute run recheck the current source and removal conditions above. Once both larger-reader and workstation runs finish, the fourth command computes reader fidelity. After all stages complete the last command reconstructs tables and tests from saved local results. It does not read human-review exports, make API calls or run inference.
 
 ```powershell
 .\.venv\Scripts\python.exe program.py --larger
 .\.venv\Scripts\python.exe program.py --workstation
 .\.venv\Scripts\python.exe program.py --records
+.\.venv\Scripts\python.exe program.py --selections
 .\.venv\Scripts\python.exe program.py --offline
 ```
 
@@ -247,3 +248,7 @@ See [terms and intended use](protocols/21-trajector.md) and the [discrepancy in 
 ## A source-level result with the Python standard library
 
 [Protocol 21B](protocols/21b-role-windows.md) can be checked independently with `python -S role_windows.py --verify-source` after reviewing [the source conditions](protocols/21-trajector.md). The [role analysis](ROLES.md) gives the data volume and operations. A separate `python role_windows.py --compute` caches the anonymous pooled counters for use by the full offline analysis. Without flags it rebuilds the four aggregate CSVs. This scan is part of `program.py --records`.
+
+## Fidelity to a full-history reading
+
+The [two-message study](protocols/22-reader-fidelity.md) uses the clean Protocol 10 frames. Run `python fidelity.py --design` to check the fixed baseline views and chronology before new nominations are available. After both nomination caches are complete use `python fidelity.py --validate`. All task strings except the intact message subsets must be identical within a pair. Run `python program.py --selections` on the unoccupied workstation to validate the inputs, score four readers one at a time and generate the summaries. The equivalent reader calls are `python fidelity.py q1`, followed by `phi`, `q7` and `m7`. Run `python fidelity_analysis.py` offline. The source-coverage and action-evidence analyses use different denominators. No full-history decision is a reference label.

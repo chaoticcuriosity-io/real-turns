@@ -122,6 +122,7 @@ def collect():
             add(task+"_rule",m,[BASE/"rule_reading"/f"{task}_{m}_{i}.json"
                                  for i in range(n)] if present else [])
     for m in (*SMALL,"q7","m7"):
+        add("fidelity",m,[BASE/"fidelity"/f"{m}_{j}.json" for j in range(17)])
         add("prior_proposal",m,[BASE/"earlier"/f"{m}_{j}.json" for j in range(17)])
     assert len(set((r["study"],r["model"]) for r in rows))==len(rows)
     return rows

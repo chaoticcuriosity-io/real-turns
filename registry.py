@@ -25,6 +25,7 @@ GROUPS=[
         ("10","3c21f2c","10-governing-turn","govern_analysis","GOVERNING","govern_agreement","Model nominations on known actions","Which earlier instructions do the readers cite?"),
         ("12","e805ada","12-evidence-budgets","evidence_budgets","EVIDENCE","evidence_costs","Existing actions, new budget rule","What fits under a fixed token limit?"),
         ("12B","5598cac","12b-nesting","nesting","EVIDENCE","nest_doubling","Follow-up to a coverage drop","Can a larger budget omit a message that previously fit?"),
+        ("22","765a822","22-reader-fidelity","fidelity_analysis","FIDELITY","fidelity_primary","Benchmark against the same reader on full history","Which two messages preserve a full-history reading?"),
         ("18","751d8b1","18-file-mentions","file_mentions","TARGETS","mentions_inventory","Literal check on observed file proposals","Who named the file, if anyone?"),
         ("19","8ef88f6","19-prior-tool","prior_analysis","PRIOR","prior_changes","Observed earlier proposals on the same branch","Does an earlier file operation change a verdict?")
     ]),
