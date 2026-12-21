@@ -129,11 +129,15 @@ def export_stream(files,flow):
         return
     del data
     flow["files"]=1
-    if len(sessions)!=73:
+    if len(sessions)!=79:
         raise ValueError("Review number of sessions")
     ids=[uid(x["id"]) if x.get("id") else None for x in sessions]
     tally=Counter(ids)
+    if (None in tally or len(tally)!=70 or sum(n>1 for n in tally.values())!=5
+            or len({uid(r["messages"]) for r in sessions})!=79):
+        raise ValueError("Check ambiguous session identities")
     count=0
+    retained=0
     for sid,r in zip(ids,sessions,strict=True):
         messages=r["messages"]
         assert isinstance(messages,list) and all(isinstance(m,dict) for m in messages)
@@ -147,6 +151,7 @@ def export_stream(files,flow):
             flow["duplicate_streams"]+=1
             continue
         seen.add(digest)
+        retained+=len(messages)
         yield uid("codex_export",sid),messages
-    if count!=22528:
+    if (count,retained)!=(22876,17520) or flow["conflict_id"]!=14:
         raise ValueError("Review number of messages")

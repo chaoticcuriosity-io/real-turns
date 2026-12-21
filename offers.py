@@ -372,7 +372,7 @@ def fresh(frame,files,prefixes,older):
     assert stats["human_candidates"]==len(decisions)+sum(stats[k] for k in
         "repeats prior_prefix prior_similar initial ineligible excluded_chain".split())
     if frame=="export":
-        assert (stats["entries"]==22528 or stats["invalid_files"]==1 and stats["entries"]==0)
+        assert (stats["entries"]==22876 or stats["invalid_files"]==1 and stats["entries"]==0)
         assert not any(r["tool"] for r in decisions)
     return decisions,stats,new_prefixes,new_grams
 
