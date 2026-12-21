@@ -23,7 +23,8 @@ REPO="publicai-dev/Trajector-SWE-20K-sample"
 REV="474da07147b2ae1782a86838ce3eef11552dc7b2"
 MAIN="a27856d4f49af6326b807ddd0c6a40234b01a6a8"
 URL="https://huggingface.co/"
-DOCS={"README.md":"f8acffd4dcec9d44960c0a6b497b3744a45dc7395ac3e810c4fc3fe99d5b4023",
+DOCS={"STATS.json":"57bd87ff122925ff798a84344eb9f6f67108d2342f3eadf18c713e9cefcfbea2",
+      "README.md":"f8acffd4dcec9d44960c0a6b497b3744a45dc7395ac3e810c4fc3fe99d5b4023",
       "CHECKS.md":"d0f6462d76f4becbb31618c31e2ce3c95ec564bc0d3380dd8de4d2ca5a8598b0",
       "MANIFEST.txt":"6b232181ed2afa8dbc30dee94691dafbccde29b7e70d3d22b417f419ee941de0"}
 NOTICE="90fd16de8574caa73237ec7551b4bbe53aff015a9b01f5c7e460ba5df5ccde07"
@@ -31,7 +32,8 @@ OUTPUT=WORK/"trajector.json"
 TIERS=("plain","wrapped","suffix","suffix_wrapped")
 DETAILS=("detail","operation")
 CELLS=tuple((t,d) for t in TIERS for d in DETAILS)
-TOTALS=(2000,78053,78273)
+CARD_TOTALS=(2000,78053,78273)
+TOTALS=(2000,77979,78274)  # STATS.json, documented discrepancy in Protocol 21A
 META=("parentId","parent_id","parentUuid","isSidechain","is_branch","branch_id","isMeta","isSynthetic")
 CUE=re.compile(r"\b(?:you|can|please|this|now|that|the|to|what|then|how|it|why|my|we|would|did|with|"
                r"do|yes|but|no|make|let|i|okay|go|run|just|add|change|need|keep|must|only|stop|use|"
@@ -77,6 +79,8 @@ def inventory():
     docs={f:get(base+f) for f in DOCS}
     if any(sha256(docs[f]).hexdigest()!=key for f,key in DOCS.items()):
         raise ValueError("Recheck publisher documentation")
+    expected=json.loads(docs["STATS.json"])
+    assert tuple(expected[k] for k in ("sessions","assistant_turns","tool_calls"))==TOTALS
     entries=docs["MANIFEST.txt"].decode().splitlines()
     assert entries[0].split()==["file","bytes","sha256"] and len(entries)==5
     pin={x["rfilename"]:x for x in sample["siblings"] if x["rfilename"].endswith(".gz")}

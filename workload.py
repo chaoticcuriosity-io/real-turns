@@ -84,6 +84,9 @@ def collect():
             "fp32",layout="single",expected=328)
         add("outside_extremes",m,[PHASE/f"openhands_exploratory_{s}_{m}_single.json"
                                  for s in ("continuous","older_gap")],"fp32",layout="single",expected=58)
+        cells=[PHASE/f"trajector_{tier}_operation_{m}_single.json"
+               for tier in ("wrapped","suffix","suffix_wrapped")]
+        add("trajector_operations",m,cells,"fp32",layout="single",expected=18)
         quota = [f for s in ("mono","excel") for f in sorted(PHASE.glob(f"{s}_{m}_quota_0_????.json"))]
         assert len(quota)==6 and all(f.stem[-4:] in ORDERS for f in quota)
         add("transfer_quota",m,quota)

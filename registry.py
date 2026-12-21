@@ -41,6 +41,7 @@ GROUPS=[
         ("09C","d78e2f2","09c-alternate-key","alternate_link","LINKAGE","linkage_alternative","Same event partitions, alternate field","Would a second field recover more results?"),
         ("13","3769332","13-observability","observability","OBSERVABILITY","observability_bounds","Secondary analysis of published labels","How often could resolution after user pushback be assessed?"),
         ("14","df8bf91","14-denial-signals","denial_audit","DENIALS","denial_signals","New classification after broad error counts","Did denial language indicate a human decision?"),
+        ("21","d1476d8","21-trajector","trajector_panel","TRAJECTOR","trajector_sample","New open sample, card totals corrected","Can a user role distinguish people from tool results?"),
         ("16","520346e","16-outside-operator","operator_frame","OPERATOR","operator_flow","New publisher, syntax failure disclosed","Could eight more sessions yield a comparison?")
     ]),
     ("chat","Separate chat measurements",[

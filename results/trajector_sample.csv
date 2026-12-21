@@ -1,0 +1,9 @@
+tier,proposal,frame,n,sessions,components,largest,full,latest,scope,bm1,bm3,union,zero,tied,keyword,one_result,A,B,C,D,inapplicable
+plain,detail,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+plain,operation,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+wrapped,detail,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+wrapped,operation,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1
+suffix,detail,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+suffix,operation,5,5,4,4,2,5,5,3,5,5,5,5,5,3,5,0,0,0,0,5
+suffix_wrapped,detail,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+suffix_wrapped,operation,3,3,2,2,2,3,3,2,3,3,3,3,3,2,3,0,0,0,0,3

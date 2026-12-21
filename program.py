@@ -83,6 +83,11 @@ def late_workstation():
                 pass
         if not complete:
             step("prior_tool.py",model)
+    if not (P/"phase2"/"trajector.json").exists():
+        step("trajector.py","--intake")
+    step("trajector.py","--check")
+    for model in ("q1","phi"):
+        step("trajector_panel.py",model)
     print("Workstation scoring finished. Run the offline summaries after the separate local larger-reader run.")
 
 
@@ -113,6 +118,8 @@ def offline():
     step("tie_analysis.py")
     step("outside.py")
     step("operator_frame.py","--analyze")
+    step("trajector.py","--check")
+    step("trajector_panel.py","--analyze")
     step("outside_panel.py","--build")
     step("outside_panel.py","--analyze")
     step("direction_analysis.py")
