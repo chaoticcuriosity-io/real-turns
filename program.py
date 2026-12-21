@@ -160,6 +160,7 @@ def offline():
     step("menu_analysis.py")
     step("interface_effects.py")
     step("orthogonal.py")
+    step("adjacent.py")
     step("review_sets.py")
     step("node","audit.test.cjs","--lists")
     step("test_review_sets.py")
