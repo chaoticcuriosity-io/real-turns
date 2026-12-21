@@ -1,0 +1,17 @@
+task,excluded,reader,baseline,n,groups,shards,extracted,comparator,gains,losses,net,lower95,upper95,criterion,small_cell
+direction,0,q1,direct,22,20,10,13,0,13,0,13,0.4,0.8,fail,0
+direction,0,q1,length,22,20,10,13,17,3,7,-4,-0.45,0.1,fail,0
+direction,0,phi,direct,22,20,10,22,1,21,0,21,0.85,1.0,pass,0
+direction,0,phi,length,22,20,10,22,17,5,0,5,0.05,0.4167,pass,0
+direction,0,q7,direct,22,20,10,21,0,21,0,21,0.85,1.0,pass,0
+direction,0,q7,length,22,20,10,21,17,5,1,4,0.0,0.4,pass,0
+direction,0,m7,direct,22,20,10,20,2,19,1,18,0.5833,1.0,fail,0
+direction,0,m7,length,22,20,10,20,17,3,0,3,0.0,0.3,fail,0
+limit,0,q1,direct,1,1,1,,,,,,,,,1
+limit,0,q1,length,1,1,1,,,,,,,,,1
+limit,0,phi,direct,1,1,1,,,,,,,,,1
+limit,0,phi,length,1,1,1,,,,,,,,,1
+limit,0,q7,direct,1,1,1,,,,,,,,,1
+limit,0,q7,length,1,1,1,,,,,,,,,1
+limit,0,m7,direct,1,1,1,,,,,,,,,1
+limit,0,m7,length,1,1,1,,,,,,,,,1

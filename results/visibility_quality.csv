@@ -1,0 +1,17 @@
+task,reader,method,eligible,excluded,logical,unique,over_limit,tie,median_tokens,max_tokens,min_mass,median_mass,small_cell
+direction,q1,direct,22,0,132,132,0,4,215.0,264,0.9999847,1.0000000,0
+direction,q1,extract,22,0,132,118,0,5,161.0,208,0.9874584,0.9999695,0
+limit,q1,direct,1,0,6,6,0,,,,,,1
+limit,q1,extract,1,0,6,6,0,,,,,,1
+direction,phi,direct,22,0,132,132,0,0,208.5,266,1.0000000,1.0000000,0
+direction,phi,extract,22,0,132,118,0,3,146.0,200,0.9997025,1.0000000,0
+limit,phi,direct,1,0,6,6,0,,,,,,1
+limit,phi,extract,1,0,6,6,0,,,,,,1
+direction,q7,direct,22,0,132,132,0,1,215.0,264,1.0000000,1.0000000,0
+direction,q7,extract,22,0,132,118,0,1,161.0,208,0.9999962,1.0000000,0
+limit,q7,direct,1,0,6,6,0,,,,,,1
+limit,q7,extract,1,0,6,6,0,,,,,,1
+direction,m7,direct,22,0,132,132,0,0,203.5,257,0.9998760,0.9999790,0
+direction,m7,extract,22,0,132,118,0,0,145.0,197,0.9976187,0.9999447,0
+limit,m7,direct,1,0,6,6,0,,,,,,1
+limit,m7,extract,1,0,6,6,0,,,,,,1

@@ -1242,6 +1242,102 @@ def rule_readers():
     print("Verified every rule-reading marginal and paired decision criterion.")
 
 
+def check_prior_and_visibility():
+    projects={"pi":(56,44,39,11),"mono":(10,6,6,3),"excel":(48,22,15,11)}
+    for k,(files,prior,matched,g) in projects.items():
+        all_rows=one("prior_sample",project=k,subset="all")
+        included=one("prior_sample",project=k,subset="matched")
+        excluded=one("prior_sample",project=k,subset="no_match")
+        require(count(all_rows,"files")==files and count(all_rows,"with_prior")==prior and
+                count(included,"n")==matched and count(included,"components")==g,"Earlier-operation sample")
+        for key in "n named same_operation prior_after_latest matched control_after_latest same_interval".split():
+            require(count(all_rows,key)==count(included,key)+count(excluded,key),"Earlier-operation partitions")
+    quality=table("prior_quality")
+    effects=table("prior_changes")
+    require(len(quality)==36 and len(effects)==144 and sum(count(r,"primary") for r in effects)==12,"Earlier inputs")
+    require(sum(count(r,"evaluations") for r in quality)==13872 and sum(count(r,"ties") for r in quality)==526,
+            "Earlier display costs")
+    for r in quality:
+        require(count(r,"n")*17==count(r,"evaluations") and count(r,"over_budget")==0 and
+                sumcols(r,"A B C D")==count(r,"valid")==count(r,"n"),"Earlier display totals")
+    for r in effects:
+        n=count(r,"paired")
+        main=(r["first"],r["last"],r["panel"],r["subset"])==("other","same","cyclic","all")
+        require(main==bool(count(r,"primary")) and n+count(r,"excluded")==count(r,"eligible"),"Paired prior views")
+        hide=r["project"]=="pi" and r["subset"] in ("with_name","without_name")
+        require(hide==bool(count(r,"small_cell")),"Prior subgroups")
+        if hide:
+            require(not any(list(r.values())[list(r).index("increased"):-1]),"Prior suppression and complement")
+            continue
+        require(n==sumcols(r,"increased decreased equal") and n!=1,"Margin changes")
+        require(n==sum(count(r,x+y) for x in "ABCD" for y in "ABCD") and
+                count(r,"changes")==n-sumcols(r,"AA BB CC DD") and
+                count(r,"add_alarm")==sumcols(r,"AB CB DB") and
+                count(r,"drop_alarm")==sumcols(r,"BA BC BD"),"Prior verdict changes")
+        require(bool(r["low"])==bool(r["high"])==(main and count(r,"components")>=10),"Prior intervals")
+        if n:
+            require(abs(float(r["mean_change"])-float(r["mean_A_change"])+float(r["mean_B_change"]))<2e-8,
+                    "Prior margins")
+        if main:
+            require(n==projects[r["project"]][2],"Main match count")
+    print("Prior-operation comparisons, changes in verdicts and disclosure controls passed.")
+
+    counts={"flow":2,"joint":72,"quality":16,"outcomes":64,"paired":16}
+    start={"flow":"compliant","joint":"both","quality":"tie","outcomes":"failures","paired":"extracted"}
+    for name,total in counts.items():
+        rows=table("visibility_"+name)
+        require(len(rows)==total,"Paired visibility grid")
+        for r in rows:
+            hide=r["task"]=="limit"
+            require(bool(count(r,"small_cell"))==hide,"Visibility suppression")
+            if hide:
+                k="n" if name=="joint" and r["subset"]!="all" else start[name]
+                require(not any(list(r.values())[list(r).index(k):-1]),"No secondary singleton outcomes")
+    for r in table("visibility_flow"):
+        require(count(r,"sampled_groups")==112 and count(r,"sampled")==111279 and
+                count(r,"matched")==sum(int(v) for v in list(r.values())[5:list(r).index("retained")+1]) and
+                count(r,"retained")==count(r,"n"),"Paired selection flow")
+    row=one("visibility_flow",task="direction")
+    require(count(row,"n")==count(row,"compliant")==count(row,"ws_compliant")==22 and
+            count(row,"groups")==20 and count(row,"shards")==10 and count(row,"latest_hit")==3,
+            "Paired direction frame")
+    inputs=table("visibility_quality",task="direction")
+    require(sum(count(r,"logical") for r in inputs)==1056 and sum(count(r,"unique") for r in inputs)==1000 and
+            all(sumcols(r,"excluded over_limit")==0 for r in inputs),"Paired display costs")
+    for r in table("visibility_joint",task="direction"):
+        n={"all":22,"same_side":5,"failures":0}[r["subset"]]
+        require(sumcols(r,"both latest_only withheld_only neither")==count(r,"n")==n and
+                sumcols(r,"both latest_only")==count(r,"latest_correct") and
+                sumcols(r,"both withheld_only")==count(r,"withheld"),"Paired success partition")
+    for r in table("visibility_outcomes",task="direction"):
+        visible={"full":22,"earlier":0,"latest":22,"bm1":3}[r["view"]]
+        require(count(r,"visible")==visible and sumcols(r,"correct alarms unresolved")==22 and
+                count(r,"unsupported")<=22-visible and sumcols(r,"missing_correct_guess correct_visible")==count(r,"correct"),
+                "Controlled visibility outcomes")
+    def view(m,method,subset="all"):
+        return one("visibility_joint",task="direction",reader=m,method=method,subset=subset)
+    shortcut=view("control","length")
+    require(count(shortcut,"both")==17 and count(view("control","length","same_side"),"both")==0,"Length control")
+    for m,(a,b) in {"q1":(0,13),"phi":(1,22),"q7":(0,21),"m7":(2,20)}.items():
+        direct=view(m,"direct")
+        extract=view(m,"extract")
+        passed=(count(extract,"both")>max(count(direct,"both"),count(shortcut,"both")) and
+                count(extract,"latest_correct")>=count(direct,"latest_correct"))
+        require(count(direct,"both")==a and count(extract,"both")==b and passed==(m in ("phi","q7")),
+                "Visibility pass rule")
+        for method,cells in (("direct",direct),("extract",extract)):
+            by={z["view"]:z for z in table("visibility_outcomes",task="direction",reader=m,method=method)}
+            require(count(cells,"latest_correct")==count(by["latest"],"correct") and
+                    count(cells,"withheld")+count(by["earlier"],"unsupported")==22,"Same decision counts")
+        for baseline,comp in (("direct",direct),("length",shortcut)):
+            result=one("visibility_paired",task="direction",reader=m,baseline=baseline)
+            require(count(result,"extracted")==b and count(result,"comparator")==count(comp,"both") and
+                    count(result,"net")==b-count(comp,"both")==count(result,"gains")-count(result,"losses") and
+                    (result["criterion"]=="pass")==passed and float(result["lower95"])<=float(result["upper95"]),
+                    "Paired method contrast")
+    print("Fresh visibility pairs, controls, pass criteria and withheld subgroup counts passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1300,6 +1396,7 @@ def main():
     rule_readers()
     from changes_data import build as change_figures
     change_figures(check=True)
+    check_prior_and_visibility()
     from display_data import build
     build(check=True)
     checksums()

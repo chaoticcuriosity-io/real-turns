@@ -1,0 +1,3 @@
+task,sampled_groups,sampled,multiple_turns,matched,missing_next,irregular,excluded,tiny,direction_overlap,target_only,double,prior_cue,pilot_duplicate,direction_duplicate,limit_duplicate,within_duplicate,near_duplicate,retained,n,groups,shards,compliant,failures,ws_compliant,ws_changed,latest_hit,zero_tie,other_tie,small_cell
+direction,112,111279,44302,88,0,0,50,0,0,0,0,15,1,0,0,0,0,22,22,20,10,22,0,22,0,3,3,0,0
+limit,112,111279,44302,17,0,0,13,0,1,2,0,0,0,0,0,0,0,1,1,1,1,,,,,,,,1
