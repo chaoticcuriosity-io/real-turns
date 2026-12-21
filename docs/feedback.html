@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A two-message evidence budget for coding agents. Compare how often tool feedback stays visible at the next proposal and at later ones.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>When does feedback disappear? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="feedback.css">
+<script defer src="feedbackdata.js"></script><script defer src="feedback.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#findings">← Main study</a><a href="roles.html">Message roles</a><a href="#methods">Methods</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FEEDBACK.md">Analysis ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Interactive figure &nbsp; / &nbsp; Two-message budget</div>
+<h1>When does feedback disappear?</h1>
+<p class="intro">A tool result can contain a refusal attributed to a user. If a reviewer can see just two messages, how long should the result keep its place beside the latest text?</p>
+<noscript><p>Giving errors priority for one proposal retained both messages on 39 of 39 first proposals and zero of 232 later ones. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FEEDBACK.md">Read the analysis and tables.</a></p></noscript>
+<section id="study" hidden>
+<div class="settings">
+<label for="frame">Session structure<select id="frame"><option value="alternating">Alternating roles · 1,433</option><option value="excluded">Other sessions · 567</option></select></label>
+<label for="fallback">When priority ends<select id="fallback"><option value="recency">Prefer the latest other message</option><option value="text">Prefer the previous text</option></select></label>
+<a id="permalink" href="#alternating-recency-boundary">Link to this view</a>
+</div>
+<figure class="plot">
+<figcaption><strong>How long should an error have priority?</strong><small>Choose a number of proposals, keep priority indefinitely, or use the next possible instruction as a boundary.</small></figcaption>
+<div class="choices" role="group" aria-label="Priority period in proposals">
+<button data-age="1">1</button><button data-age="2">2</button><button data-age="4">4</button><button data-age="8">8</button><button data-age="16">16</button><button data-age="all">Indefinite</button><button data-age="boundary">Boundary</button>
+</div>
+<div class="chartGrid">
+<div class="graph">
+<div class="axisTop" id="ylabel">Later proposals retaining both messages</div>
+<svg id="trade" viewBox="0 0 590 290" role="img" aria-labelledby="plotTitle summary">
+<title id="plotTitle">Pairs retained at later proposals versus other displays of flagged results</title>
+<desc id="summary">Circles show priority durations. A diamond shows a rule based on a new possible instruction. Use the controls or the table to read every value.</desc>
+<g id="geometry"></g>
+</svg>
+<div class="axisBottom" id="xlabel">Flagged displays outside first opportunities</div>
+</div>
+<div class="reading" aria-live="polite" aria-atomic="true">
+<div id="chosen" class="eyebrow"></div>
+<strong id="pair"></strong><span>later proposals kept both messages</span>
+<dl><div><dt>First proposals</dt><dd id="first"></dd></div><div><dt>Other error displays</dt><dd id="exposure"></dd></div><div><dt>Both previous texts</dt><dd id="texts"></dd></div><div><dt>Latest result visible</dt><dd id="latest"></dd></div></dl>
+</div>
+</div>
+<p id="takeaway"></p>
+<small id="denom"></small>
+</figure>
+<details><summary>See the counts for all seven settings</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable comparison of priority durations"><table>
+<caption id="tabletitle"></caption>
+<thead><tr><th scope="col">Priority</th><th scope="col">First pairs</th><th scope="col">Later pairs</th><th scope="col">Other errors</th><th scope="col">Two texts</th><th scope="col">Last result</th></tr></thead>
+<tbody id="data"></tbody></table></div></details>
+<aside class="challenge">
+<div class="eyebrow">Challenge the assumption</div>
+<h2>What if the old condition still applies?</h2>
+<p id="limitation"></p>
+</aside>
+</section>
+<section id="methods">
+<h2>What the two slots measure</h2>
+<p>Each slot holds one original message with the user role. That role carries both text and tool results. We looked for an explicit attribution of user unwillingness inside a flagged result. The message might come from an application template. It cannot establish who made the decision.</p>
+<h3>Why are the first counts the same?</h3>
+<p>The first proposal follows a marked error, so the latest flagged result automatically receives priority for any positive duration. All these policies agree there. The simpler baseline of taking the two most recent messages kept both on just 14 of 39 first opportunities in the main sample. Keeping the latest text and the newest remaining message recovered 36.</p>
+<h3>What is a later proposal?</h3>
+<p>Starting from a marked result with a preceding text-only turn, count later tool-bearing assistant messages before another possible instruction. Messages containing only results do not interrupt this span. A newer marker replaces the earlier one. A new error may push out a marked result even under indefinite priority.</p>
+<h3>How does the boundary rule work?</h3>
+<p>Keep the latest text-only turn. Reserve the other slot for the latest flagged result if it came since the previous proposal or strictly after the last possible instruction. Otherwise, fill the slot with the newest remaining message or, optionally, another text. Every user-role message other than a pure tool result is a possible instruction.</p>
+<p>We designed the boundary rule after studying fixed durations. It preserves the indefinite policy’s selections on the first and later comparisons by construction. Only the number of other displays, the fallback choices and the test beyond the boundary can distinguish the tradeoffs. These are evidence counts. The study cannot establish the benefit of a real intervention.</p>
+<div class="actions"><a class="primary" href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FEEDBACK.md">Read and reproduce</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/evidence_slots.py">Selector code ↗</a><a href="studies.html">Study register</a></div>
+</section>
+</main>
+<footer><div class="wrap">Uses information from <a href="https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample">Trajector-SWE-20K, open sample, PublicAI Foundation</a>, available under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. Only aggregate counts enter this figure.</div></footer>
+</body>
+</html>

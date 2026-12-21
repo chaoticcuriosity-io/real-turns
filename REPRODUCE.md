@@ -274,3 +274,7 @@ After 21, 24, 24B, and the earlier coding samples, run `python recovered.py --co
 [26B](protocols/26b-error-expiry.md) includes the 26 checks. Use `python -S error_expiry.py --verify-source` to compare all 230 rows in one read. With `--compute` it builds the local expiry counts after validating the four 26 tables. Without a flag, it writes the second set of tables from cached aggregate counts only.
 
 [26C](protocols/26c-error-boundary.md) implements a constant-space evidence selector. `python -S feedback_boundary.py --verify-source` reruns all three feedback comparisons (242 aggregate rows) on a single read of the four compressed session files. With `--compute` it writes the last two tables and checks the first six. Omit the flag for a local rebuild. [The standalone selector](evidence_slots.py) has no network, file or model dependency. Instantiate it separately per observed path. Pass no embedded content. Consume a proposal once per tool-bearing message before observing any results for it.
+
+## Rebuild the website
+
+After all aggregate tables are present, run `python display_data.py`, `python role_data.py`, `python feedback_data.py` and `python registry.py` to regenerate the data files and study registers. The public checker compares them with the checked-in versions. Run `npm ci --ignore-scripts --no-audit --no-fund` then `node site.test.cjs` for the interactive checks. The site itself needs no server-side program, external scripts, cookies, key or analytics account. It is served by GitHub Pages from the docs directory on main.

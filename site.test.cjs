@@ -260,3 +260,45 @@ dom.window.close();
   console.log("Role windows passed for",data.length,"selections with three weighting curves and excluded histories.");
   page.window.close();
 }
+
+{
+  const page=new JSDOM(read("docs/feedback.html"),{runScripts:"outside-only",url:"https://example.invalid/feedback.html#excluded-text-2"});
+  const win=page.window,doc=win.document,el=id=>doc.getElementById(id);
+  for(const scr of doc.querySelectorAll("script")){
+    const src=scr.getAttribute("src");assert.match(src,/^[a-z]+\.js$/);win.eval(read("docs/"+src));
+  }
+  assert.equal(el("permalink").hash,"#excluded-text-2");
+  const horizons=csv("expiry_cost"),later=csv("expiry_later"),bound=csv("boundary_cost"),
+        challenge=csv("boundary_challenge");
+  const fmt=n=>(+n).toLocaleString("en-US"), pair=(a,b)=>fmt(a)+" / "+fmt(b);
+  let n=0;
+  for(const b of bound) {
+    const relevant=r=>b.frame===r.frame && b.fallback===r.fallback;
+    const tests=challenge.filter(relevant),configured=horizons.filter(relevant);
+    const total=configured.find(r=>r.horizon==="all");
+    for(const k of ["frame","fallback"]){el(k).value=b[k];el(k).dispatchEvent(new win.Event("change"));}
+    for(const a of [...configured,b]){
+      const h=a.horizon||"boundary",control=doc.querySelector('[data-age="'+h+'"]');
+      control.click();
+      const kept=h==="boundary"?a.later_preserved:later.find(r=>relevant(r)&&r.horizon===h&&r.age==="later").both;
+      const outside=h==="boundary"?a.after_firsts:a.outside;
+      assert.equal(el("pair").textContent,pair(kept,b.later_pairs));
+      assert.equal(el("first").textContent,pair(b.pure_preserved,b.pure_first));
+      assert.equal(el("exposure").textContent,pair(outside,total.no_target));
+      assert.equal(el("texts").textContent,pair(a.both_text,total.two_available));
+      assert.equal(el("latest").textContent,pair(a.latest_result,a.n));
+      assert.equal(el("permalink").hash,"#"+[b.frame,b.fallback,h].join("-"));
+      assert.equal(doc.querySelectorAll('button[aria-pressed="true"]').length,1);
+      assert.equal(control.getAttribute("aria-pressed"),"true");
+      assert.equal(doc.querySelectorAll("#geometry .spot").length,7);
+      assert.equal(doc.querySelectorAll("#data tr").length,7);
+      const row=[...doc.querySelectorAll("#data tr.active td")].map(z=>z.textContent);
+      assert.deepEqual(row,[b.pure_preserved,kept,outside,a.both_text,a.latest_result].map(fmt));
+      for(const field of ["n","lost"])assert.ok(el("limitation").textContent.includes(fmt(tests.reduce((s,d)=>s+Number(d[field]),0))));
+      n++;
+    }
+  }
+  assert.equal(n,28);
+  console.log("Feedback figure passed all",n,"frame, fallback and priority settings.");
+  page.window.close();
+}

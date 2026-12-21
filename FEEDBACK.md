@@ -1,5 +1,7 @@
 # When feedback lives in a tool result
 
+[Interactive comparison of expiry rules and evidence tradeoffs →](https://chaoticcuriosity-io.github.io/real-turns/feedback.html)
+
 **Two recent user-role messages contained both a text-only turn and a marked result at 14 of 39 first proposals.** Keeping the latest text-only turn and filling the other slot by recency recovered 36. Keeping the latest text-only turn and the latest error message recovered 39, but it selected errors at 20,435 other proposal points with no new marker. The last three gains were small and depended on what the endpoint rewarded.
 
 This is a result about **visibility at the first subsequent tool proposal**. The 39 observations are from 20 sessions. They are not 39 verified denials. These two messages might be redundant, superseded, irrelevant or incomplete. No monitor, reviewer or executing agent was given these selections.

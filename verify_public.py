@@ -893,6 +893,8 @@ def main():
     feedback()
     expiry()
     boundary()
+    from feedback_data import build as feedback_chart, DEST as feedback_asset
+    require(feedback_asset.read_text(encoding="utf-8-sig")==feedback_chart(),"Regenerate the visibility figure")
     from display_data import build
     build(check=True)
     checksums()
