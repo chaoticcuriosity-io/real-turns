@@ -164,8 +164,15 @@ def sensitivity(rows,values):
     if len(projects)>=3 and min(map(len,projects.values()))>=2:
         loo=[np.mean([v for r,v in zip(rows,values) if r["project"]!=p]) for p in projects]
         lo,hi=min(loo),max(loo)
-    return dict(average=number(np.mean(values)),equal_session=number(np.mean([np.mean(s) for s in sessions.values()])),
-         equal_project=number(np.mean([np.mean(s) for s in projects.values()])),leave_low=number(lo),leave_high=number(hi))
+    def safe_mean(groups):
+        # If exactly one group has size one and every other group has the
+        # same size, two different weightings would solve for that outcome.
+        sizes=list(map(len,groups.values()))
+        if sizes.count(1)==1 and len(set(sizes))==2:
+            return None
+        return number(np.mean([np.mean(s) for s in groups.values()]))
+    return dict(average=number(np.mean(values)),equal_session=safe_mean(sessions),
+         equal_project=safe_mean(projects),leave_low=number(lo),leave_high=number(hi))
 
 
 def summarize_frame(t,frame,reader,rows,arrays,winner):

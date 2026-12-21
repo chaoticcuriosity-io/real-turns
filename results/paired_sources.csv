@@ -1,0 +1,8 @@
+project,source_jsonl,converted_or_empty,other_harness,ambiguous_graph,duplicate_session,reordered_sessions,files,entries,user,user_eligible,assistant,tool,result,compaction,fork_points,missing_result,duplicate_prefix,earlier_prefix,earlier_similar,partial,clean,first_text,first_tool,followups,duplicate_pair,included
+mcp,5,0,0,0,0,0,5,475,22,9,180,236,236,1,0,0,0,0,0,5,0,0,0,5,0,0
+auto,1,0,0,0,0,0,1,19,1,1,5,6,6,0,0,0,0,0,0,0,0,0,0,0,0,0
+computer,6,0,0,0,0,0,6,62,6,0,22,16,16,0,0,0,0,0,0,0,0,0,0,0,0,0
+nes,12,0,0,0,0,0,12,951,63,52,430,412,411,0,0,1,0,0,0,30,8,2,5,38,0,5
+queue,4,0,0,0,0,0,4,1363,26,20,520,597,597,4,1,0,0,0,0,10,1,0,1,11,0,1
+hud,10,0,0,0,0,0,10,2127,53,42,812,975,974,1,1,1,0,0,2,10,14,3,5,26,0,5
+symphony,7,0,0,0,0,0,7,140,7,1,52,58,58,0,0,0,0,0,0,0,0,0,0,0,0,0

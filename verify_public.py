@@ -1926,6 +1926,75 @@ def check_labels():
     print("Single-judge contribution changes and common-case decomposition passed.")
 
 
+def check_paired_design():
+    import counterbalance as cb
+    choices=table("paired_fit")
+    require(len(choices)==len(cb.orders())==576,"Fitted schedule inventory")
+    for j,(r,order) in enumerate(zip(choices,cb.orders(),strict=True)):
+        require(int(r["index"])==j and cb.latin(order) and
+                tuple(r["order"+str(k+1)] for k in range(4))==order,"Check from order definitions")
+        require(abs(2*float(r["average"])-float(r["q1"])-float(r["phi"]))<3e-12,"Joint pilot criterion")
+    sel=one("paired_fit",selected=1)
+    require(sel==min(choices,key=lambda r:float(r["average"])) and
+            int(sel["index"])==154,"Frozen pilot optimum")
+    require([cb.printed(a,o) for a,o in zip(cb.CYCLIC,cb.orders()[154])]==
+            ["BACD","DABC","CDBA","CBAD"],"Fitted conflict mapping")
+    for prefix in ("paired_","paired_new_"):
+        if prefix=="paired_new_" and not (TABLES/(prefix+"samples.csv")).exists():
+            continue
+        panels=table(prefix+"samples")
+        require(len(panels)==(6 if prefix=="paired_" else 2),"All display panels")
+        for s in panels:
+            keys={k:s[k] for k in ("frame","reader")}
+            n=int(s["n"])
+            require(n>=2 and int(s["groups"])<=int(s["sessions"])<=n,"Coverage of display check")
+            for unit in ("proposal","frame"):
+                for name in ("single","random_four","balanced"):
+                    m=one(prefix+"moments",**keys,unit=unit,design=name)
+                    require(sumcols(m,"better same worse")== (n if unit=="proposal" else 1),
+                            "Paired schedule effects")
+                    a,b,d=[float(m[k]) for k in ("paired","independent","saved")]
+                    require(abs(b-a-d)<3e-12 and abs(2*float(m["covariance"])-d)<3e-12,
+                            "Matching and covariance identity")
+                    require(abs(b-sum(float(m[k]) for k in ("var_full","var_bm1","bias_sq")))<3e-12,
+                            "Variance plus squared bias")
+                    require(abs(float(m["root_paired"])**2-a)<3e-12 and
+                            abs(float(m["root_independent"])**2-b)<3e-12,"Point-scale errors")
+                    if name=="single":
+                        single=m
+                    if name=="random_four":
+                        for k in ("var_full","var_bm1","covariance"):
+                            require(abs(float(m[k])-(92/380)*float(single[k]))<2e-12,"Finite sampling factor")
+            fit=one(prefix+"fixed",**keys,schedule="pilot")
+            require(fit["index"]==sel["index"],"No retuning")
+            if keys["frame"]=="pilot":
+                require(fit["mse"]==sel[keys["reader"]],"Pilot score agrees with selection criterion")
+            bal=one(prefix+"moments",**keys,unit="proposal",design="balanced")
+            for name in ("pairing","selection","budget","balancing","vs_canonical","vs_first"):
+                e=one(prefix+"effects",**keys,contrast=name)
+                require(sumcols(e,"better same worse")==n,"Complete paired comparisons")
+                require(bool(e["low975"])==bool(e["high975"])==
+                        (name in ("pairing","selection") and int(s["groups"])>=10),"Interval groups")
+                if name in ("pairing","selection"):
+                    want=float(bal["saved"]) if name=="pairing" else float(bal["paired"])-float(fit["mse"])
+                    require(abs(float(e["average"])-want)<3e-12,"Paired improvement")
+            for name,size in (("single",96),("balanced",576)):
+                for match in (0,1):
+                    r=one(prefix+"signs",**keys,matched=match,design=name)
+                    require(n==int(r["frame_n"]) and int(r["schedules"])==size**(2-match),
+                            "Matched or crossed sign counts")
+                    if int(r["n"])<2 or int(r["n"])==n-1:
+                        require(r["withheld"]=="1" and not any(r[k] for k in ("correct","tie","opposite")),
+                                "No singleton sign comparisons")
+                    else:
+                        require(sumcols(r,"correct tie opposite")==int(r["n"])*int(r["schedules"]),
+                                "Every reference sign classified")
+            d=one(prefix+"budget",**keys)
+            require(sumcols(d,"better same worse")==int(d["comparisons"])==576*96*n,
+                    "Every balanced schedule versus every single draw")
+    print("Paired error, covariance, pilot choice, sign counts and cost controls checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1996,6 +2065,7 @@ def main():
     check_evidence_targets()
     check_completed_mass()
     check_labels()
+    check_paired_design()
     from display_data import build
     build(check=True)
     checksums()

@@ -371,3 +371,13 @@ After the [governing choices](GOVERNING.md), run `python label_effects.py` to re
 ## Position controls on the citation question
 
 [Protocol 39](protocols/39-message-codes.md) follows the original citation and word studies. With the private pilot and transfer frames and the original Protocol 10 caches in place, use `python binding.py --plan` to reconstruct and compare the requests without inference. The owner-operated Spark run uses `python program.py --binding` after earlier service work has finished. This runs both readers serially and calls `python binding_analysis.py`. Request hashes must match for resumption. The optional `python binding.py --smoke` uses six real planned Qwen requests, one for each question and service mode. It changes their order on a fresh execution. The full run uses the randomized order directly. This is an additional command alongside `--larger`. Cost and offline summaries require the finished caches. No service call occurs in the analysis or verifier.
+
+## Matched evidence comparisons
+
+The [first panels](MATCHING.md) require the existing 576 displays on each proposal. Use `python paired_schedule.py --previous` followed by `python check_pairing.py --previous`. The latter explicitly crosses every pair of schedules and checks the squared-error formulas separately. The public verifier can recover the selected schedule without model access.
+
+Follow [the seven-project access conditions](protocols/40b-seven-projects.md) before undertaking the transfer.
+
+1. `python small_sources.py --metadata` checks the cards and notices. `python small_sources.py --build` rechecks versions, retrieves 45 raw files in memory, checks integrity, reconstructs the eligible decision records and compares them with local pilot and transfer keys. `python small_sources.py --check` verifies the private input lock locally. Confirm that the digest stored locally in `private/seven/frozen.json` matches [the pre-inference digest](MATCHING.md). Preserve any discrepancy and stop for review.
+2. Use `python small_transfer.py q1` and `python small_transfer.py phi` sequentially after earlier local GPU work has finished. Only verified weights and cases pass. A completed display is resumable.
+3. Run `python small_transfer.py --analyze` and `python check_pairing.py --new`. These commands require the frozen cohort and weights metadata locally and never invoke the Spark or replay recorded proposals. The pilot optimum must remain schedule 154.
