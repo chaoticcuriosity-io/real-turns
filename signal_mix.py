@@ -13,11 +13,11 @@ import sys
 import first_signal as g
 import forecast
 from flag_composition import previous
+from error_expiry import verify_data
 from marker_origins import REVERSE
 from outside_panel import save_csv
 from role_windows import project
 from sources import P, get, load, save, valid
-from tie_ranges import value
 from trajector import inventory
 
 DEST=P/"phase2"/"signal_mix.json"
