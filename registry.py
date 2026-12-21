@@ -37,6 +37,7 @@ GROUPS=[
     ("review","What gets reviewed",[
         ("03A","40bf0af","03-larger-readers","transfer_audit","AUDIT","transfer_audit","Blind packet only, no human ratings","What would a random review cover?"),
         ("04","58f2f32","04-balanced-review","balance","BUDGET","balance_contrast","Reference includes tested subsets","Can four calls approximate a 96-display list?"),
+        ("29","c01cdc5","29-orthogonal","orthogonal","ORTHOGONAL","square_effects","New summaries on the ongoing factorial run","Does balancing every answer, letter and position improve the list?"),
         ("06A","4c46621","06-unseen-assignments","menu_analysis","DISJOINT","menu_contrast","Same actions, disjoint displays","Does the four-call comparison hold on unused assignments?"),
         ("17","980984a","17-review-differences","review_sets","REVIEW_SETS","review_joint","Bounds without human judgments","Which proposals could change the winner at a fixed quota?")
     ]),
