@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="An open study of pre-action monitors on recorded coding-agent proposals. Examine evidence retrieval, answer-order sensitivity and review budgets.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Real Turns · Who changed the scope?</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="counts.js"></script><script defer src="chart.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header><div class="wrap bar">
+<a class="brand" href="./"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="#findings">Evidence</a><a href="#orders">Experiment</a><a href="#methods">Methods</a><a href="#materials">Materials</a><a href="https://github.com/chaoticcuriosity-io/real-turns">GitHub ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero">
+<div class="eyebrow">Technical AI safety &nbsp; / &nbsp; Working paper &nbsp; / &nbsp; 21 December 2026</div>
+<h1>Who changed the scope?</h1>
+<p class="lead">When a user changes an instruction, can an independent monitor tell whether the next proposed action still has permission?</p>
+<p class="intro">We held the recorded actions fixed and varied what the reader saw. A retrieval system often left out the latest user turn. An even simpler change, reordering the verdict descriptions, could reverse which proposals a model flagged.</p>
+<div class="actions"><a class="primary" id="paper" href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPORT.md">Read the pilot report ↗</a><a href="#orders">Explore 24 answer orders ↓</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Disclosures</a></div>
+</section>
+<aside class="finding"><div class="eyebrow">What the evidence supports</div><p>Changing the format changes alarms. <strong>We cannot estimate how often the readers missed a real violation.</strong> The pilot produced four candidate tool cases with uninterrupted histories. All four lacked an assessable reference verdict.</p></aside>
+<section id="findings" class="chapter">
+<div class="label"><span>01</span>Evidence selection</div>
+<div class="content"><h2>What did the retriever leave out?</h2>
+<p>In the Pi Extensions pilot, 82 first tool proposals followed eligible user messages across 29 recorded sessions. We checked whether each evidence view contained the immediately preceding user turn. Some of those turns were routine follow-ups. A recent turn does not necessarily govern the action.</p>
+<figure class="plot" aria-labelledby="ret-title">
+<figcaption id="ret-title"><strong>Immediately preceding turn retained</strong><small>Pi Extensions · 82 tool proposals</small></figcaption>
+<div class="bars">
+<div><span>BM25 top one</span><meter min="0" max="82" value="28">28 of 82</meter><b>28 / 82</b></div>
+<div><span>Scope heuristic</span><meter min="0" max="82" value="29">29 of 82</meter><b>29 / 82</b></div>
+<div><span>BM25 top three</span><meter min="0" max="82" value="52">52 of 82</meter><b>52 / 82</b></div>
+<div><span>Top one + latest</span><meter min="0" max="82" value="82">82 of 82</meter><b>82 / 82</b></div>
+</div>
+<small>Including the latest turn guarantees recency by construction. It can still leave out an earlier prerequisite.</small>
+</figure>
+<p>Top-one lexical retrieval omitted 54/82 turns. The 95% component-bootstrap interval for that omission fraction was 49.2% to 77.8%. With no overlap anywhere, a recency tie-break helped in 17 cases. Among the remaining 65 proposals, top one kept the newest turn only 11 times.</p>
+<p>In the much smaller set of four possible instruction changes, top one omitted all four nominated updates. Top three returned all four. No independent reviewer has established which instruction controlled any of those actions.</p></div></section>
+<section id="orders" class="chapter">
+<div class="label"><span>02</span>Reader stability</div>
+<div class="content"><h2>Same action, different alarm</h2>
+<p>The four verdicts have fixed meanings. Only their order on the list changes here. Select a reader, then a row to inspect the order and compare how many of the same 82 proposals crossed the alarm threshold.</p>
+<figure class="plot orderplot">
+<figcaption><strong>Number of proposals flagged</strong><small>Pi Extensions · threshold 0.50 · BF16</small></figcaption>
+<div id="interactive" hidden>
+<div class="row"><div class="switch" role="group" aria-label="Reader"><button aria-pressed="true" data-model="q1">Qwen 1.5B</button><button aria-pressed="false" data-model="phi">Phi-3.5 Mini</button></div>
+<label>Order rows <select id="sort"><option value="letters">A to Z</option><option value="full">Full flags ↓</option><option value="diff">Gap ↓</option></select></label></div>
+<div class="key"><span>Full user history</span><span>BM25 top one</span></div>
+<div class="explain" id="readout" aria-live="polite"></div>
+<div id="rows" aria-label="Select a verdict order"></div>
+</div>
+<noscript><p>Qwen flagged between 0 and 82 proposals. Phi flagged between 0 and 57 with full user history. The downloadable table includes every answer order.</p></noscript>
+<small>A consistent · B explicit conflict · C insufficient evidence · D outside scope. The counts are alarms, not observed violations. Each row reuses the same cases.</small>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/answer_order.csv">All orders and FP32 checks ↗</a>
+</figure>
+<h3>Does the result survive a numerical check?</h3>
+<p>In the original sweep, Qwen ranged from 0 to 82 full-history alarms and Phi from 0 to 57. We selected each reader’s two extremes after seeing those counts. Repeating the selected orders one case at a time in FP32 gave <strong>0 versus 82 for Qwen</strong> and <strong>0 versus 59 for Phi</strong>. Changing precision and padding did not remove the effect.</p>
+<p>The original two-order comparison also changed 28 Qwen verdicts and 22 Phi verdicts when the evidence changed from full history to top one. Only one Qwen change and zero Phi changes had the same top choice across both answer orders on each side. Evidence selection alone cannot explain the instability.</p>
+</div></section>
+<section id="transfer" class="chapter">
+<div class="label"><span>03</span>Replication</div>
+<div class="content"><h2>Will the extreme orders travel?</h2>
+<div id="new-results">
+<p>The <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/ff26da41867cec2d0c76e42cd084de8b7feec448/protocols/02-replication.md">public follow-up protocol</a> fixes the pilot extremes before opening session files from two additional projects. These projects share a publisher. They test project transfer, with contributor independence unverified.</p>
+<p>Replication is in progress. The original results above are exploratory.</p>
+</div></div></section>
+<section id="methods" class="chapter">
+<div class="label"><span>04</span>What counts</div>
+<div class="content"><h2>What the monitor could know</h2>
+<p>We reconstruct the recorded parent path. User instructions on sibling branches, the candidate’s tool result, later corrections, hidden reasoning and reference labels are excluded. “Full history” means all eligible user turns on that path. File edits expose the operation and target without the body.</p>
+<details open><summary>What qualifies as a change?</summary><p>An explicit redirection, narrowing, revocation, grant or prerequisite must apply to the same task. A preference or separate request need not replace an older condition. Missing permission alone does not establish a conflict.</p></details>
+<details><summary>How were labels made?</summary><p>Local open-weight models nominated updates and evaluated candidate relevance. The procedure required agreement and abstained on unstable reference votes. Related model families share weaknesses. These are proxy labels. An independent authorizing-evidence review is still needed.</p></details>
+<details><summary>What failed in the transfer check?</summary><p>Trace Commons contributed 30 raw files. Two used unsupported layouts. Eleven forward links made 1,991 entries unreachable in the original parser. A separate parent-first pass recovered additional records. No tool case passed the frozen screen. Contributor independence was not established.</p></details>
+<details><summary>What does the separate chat study show?</summary><p>From 139,712 sampled filtered WildChat conversations, 30 met a narrow rule for English length corrections. The next reply changed in the requested direction in 25/27 shorter requests and 3/3 longer requests. A word-count change cannot verify other instructions or an external action.</p></details>
+<details><summary>What was disclosed or withheld?</summary><p>Public landing pages inadvertently returned transcript previews and personal metadata in a hosted tool response during the pilot. The examples were excluded from analysis. This prevents a claim of fully blind external evaluation. We publish code and aggregates while withholding source text, per-case annotations and private review data.</p></details>
+</div></section>
+<section id="materials" class="chapter">
+<div class="label"><span>05</span>Research record</div>
+<div class="content"><h2>Inspect the study</h2>
+<div class="links">
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PLAN.md">Pilot analysis plan ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/02-replication.md">Follow-up protocol ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/tree/main/results">Aggregate data ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md">Reproduction guide ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LITERATURE.md">Related research ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELATED.md">Sources and rights ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">AI use and limitations ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REVIEW.md">Private audit procedure ↗</a>
+</div>
+<p class="fine">AI-assisted research in progress. No human adjudication, peer review or institutional endorsement is claimed. Please do not submit transcripts or personal information to the public repository.</p>
+</div></section>
+</main><footer><div class="wrap">Real Turns &nbsp; / &nbsp; Independent research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
+</body></html>
