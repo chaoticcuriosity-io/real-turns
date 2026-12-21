@@ -145,3 +145,7 @@ The unit is one **previously extracted episode** from an external study. The [ke
 ## 29 · Four-call schedules
 
 [Design](results/square_design.csv) gives the 24 assignment groups, eligibility and counts of allowed schedules. [Lists](results/square_lists.csv) give totals, tie ranges holding the reference fixed, policy counts, threshold changes and mean squared score error by group. [Effects](results/square_effects.csv) give equally weighted differences in fractions of review positions replaced, relative to the named baseline. Negative differences favor the named design. The [decomposition](results/square_decomposition.csv) reports shares of within-proposal score variation. The last four numeric shares subdivide `residual_share` on the same denominator. [Interpretation](ORTHOGONAL.md)
+
+## 31 · Neighboring order changes
+
+[Edges](results/adjacent_edges.csv) cover 576 starts and three swaps per model and project. `row` is the one-based first row of the two exchanged. `moves` refers to the conflict verdict. `before`, `after` and `top` are alarm counts under full evidence at the start and end, and under retrieval at the start. `both_alarms` is the intersection of the two full-evidence alarm sets. `both_changed` counts points where both edits flipped the starting alarm. [Effects](results/adjacent_effects.csv) repeat the matched evidence change for each outgoing edge. `point` and `start` compare the two disagreement fractions by proposal or display, respectively. `distance` uses absolute changes in normalized scores. [Interpretation](ADJACENT.md)

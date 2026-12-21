@@ -297,3 +297,7 @@ Run `python -S first_check.py` to reproduce the rankings in [28](FIRST.md) from 
 ## Orthogonal layouts
 
 [29](protocols/29-orthogonal.md) uses the completed 576-display scoring panel. Run `python -S counterbalance.py` with no dependencies or inputs to produce the first four-call schedule and verify all admissible sets by independent enumeration. Use `python orthogonal.py --design` to check the array indices and projection blocks with NumPy installed. After `menu_analysis.py`, run `python orthogonal.py` offline to compare the four-call designs. This is included in the full offline sequence.
+
+## Neighboring displays
+
+[31](protocols/31-adjacent.md) reuses the same completed scoring panel. Run `python adjacent.py` after `menu_analysis.py` to compute all neighboring comparisons, including the cluster intervals. It is included in the offline sequence. In a public checkout, `python -S verify_public.py` checks the aggregated swaps, inverse operations, evidence matches, table counts and arithmetic without local scores.

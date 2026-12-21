@@ -1079,6 +1079,64 @@ def orthogonal():
     print("Four-call layouts, 732 group comparisons and residual projection shares checked.")
 
 
+def neighboring():
+    """Permutations, paired margins, reverse edges and aggregates, without private caches."""
+    from collections import Counter
+    key=lambda r:(r["project"],r["reader"],r["assignment"],r["meanings"])
+    base={key(r):r for r in table("menu_changes")}
+    pairs=table("adjacent_edges")
+    edge={(*key(r),int(r["row"])):r for r in pairs}
+    require(len(base)==3456 and len(edge)==len(pairs)==10368,"Adjacent design cardinality")
+    for (project,reader,assignment,order,k),r in edge.items():
+        alt=order[:k-1]+order[k]+order[k-1]+order[k+1:]
+        reverse=edge[project,reader,assignment,alt,k]
+        require(alt==r["neighbor"] and order==reverse["neighbor"] and
+                int(r["moves"])==int(order.index("B")!=alt.index("B")),"One adjacent exchange")
+        b=base[key(r)]
+        require(int(r["before"])==sumcols(b,"full_only both")==sumcols(r,"both_alarms lost") and
+                r["after"]==reverse["before"] and r["gained"]==reverse["lost"] and
+                r["both_alarms"]==reverse["both_alarms"],"Reverse alarm counts")
+        require(int(r["top"])==sumcols(b,"top_only both") and b["full_only"]==r["evidence_lost"]
+                and b["top_only"]==r["evidence_gained"],"Same evidence pair")
+        left=sumcols(r,"gained lost")
+        right=sumcols(r,"evidence_gained evidence_lost")
+        require(max(0,left+right-int(r["n"]))<=int(r["both_changed"])<=min(left,right),"Joint change")
+    summaries=table("adjacent_effects")
+    require(len(summaries)==108 and sum(int(r["primary"]) for r in summaries)==4,"Adjacent panels")
+    unique=set()
+    for r in summaries:
+        tag=(r["project"],r["reader"],r["family"],r["part"])
+        unique.add(tag)
+        bids=Counter()
+        t=u=both=0
+        for (p,m,a,o,k),e in edge.items():
+            if (p,m)!=tag[:2] or (tag[2]=="new" and a in ("ABCD","BCDA","CDAB","DABC")):
+                continue
+            if tag[2]=="canonical" and (a!="ABCD" or o!="ABCD"):
+                continue
+            if tag[3] not in ("any",("upper","middle","lower")[k-1],"moves" if int(e["moves"]) else "stays"):
+                continue
+            s=sumcols(e,"gained lost")
+            v=sumcols(e,"evidence_gained evidence_lost")
+            bids[a,o]+=s-v
+            t+=s
+            u+=v
+            both+=int(e["both_changed"])
+        n=int(r["comparisons"])
+        require(n==int(r["n"])*int(r["edits"])==sumcols(r,"swap_only both evidence_only neither")
+                and t==int(r["swap_changes"])==sumcols(r,"both swap_only") and
+                u==int(r["evidence_changes"])==sumcols(r,"both evidence_only") and
+                both==int(r["both"]),"Aggregate neighbor counts")
+        require(len(bids)==int(r["starts"]) and sumcols(r,"point_higher point_same point_lower")==int(r["n"])
+                and [sum(f(x) for x in bids.values()) for f in (lambda x:x>0,lambda x:x==0,lambda x:x<0)]
+                ==[int(r["start_"+s]) for s in ("higher","same","lower")],"Neighbor sign by display")
+        for field,value in [("difference",(t-u)/n),("swap_fraction",t/n),("evidence_fraction",u/n),
+                            ("distance_difference",float(r["swap_distance"])-float(r["evidence_distance"]))]:
+            require(abs(float(r[field])-value)<2e-9,"Neighbor effect arithmetic")
+    require(len(unique)==108,"Duplicate neighbor panel")
+    print("Verified all 10,368 directed swaps and matched evidence counts in 108 panels.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1131,6 +1189,7 @@ def main():
     variation()
     list_contrasts()
     orthogonal()
+    neighboring()
     from display_data import build
     build(check=True)
     checksums()

@@ -17,7 +17,7 @@ First record opens the first public version. Plan includes subsequent amendments
 | 07 | Does constraining the answer change the verdict? | New responses on known cases | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/9329867/protocols/07-response-constraint.md) · [Plan](protocols/07-response-constraint.md) · [Code](constraint_analysis.py) · [Report](CONSTRAINT.md) · [Data](results/constraint_paired.csv) |
 | 20 | Does a generic JSON string change the verdict? | Prompt and service controls on known actions · Results pending | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/976e2ff/protocols/20-json-strings.md) · [Plan](protocols/20-json-strings.md) · [Code](string_analysis.py) |
 | 11 | Which change matters more, display or evidence? | Analysis specified during the pilot sweep | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/08b665b/protocols/11-interface-vs-evidence.md) · [Plan](protocols/11-interface-vs-evidence.md) · [Code](interface_effects.py) · [Report](INTERFACE.md) · [Data](results/variation_fractions.csv) |
-| 31 | Does a single neighboring swap still matter more than retrieval? | Sensitivity after full-panel results · Results pending | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/a2776c3/protocols/31-adjacent.md) · [Plan](protocols/31-adjacent.md) · [Code](adjacent.py) |
+| 31 | Does a single neighboring swap still matter more than retrieval? | Sensitivity after full-panel results | [First record](https://github.com/chaoticcuriosity-io/real-turns/blob/a2776c3/protocols/31-adjacent.md) · [Plan](protocols/31-adjacent.md) · [Code](adjacent.py) · [Report](ADJACENT.md) · [Data](results/adjacent_effects.csv) |
 
 ## Evidence and attribution
 
