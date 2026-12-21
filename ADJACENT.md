@@ -2,7 +2,7 @@
 
 **Swapping two adjacent verdicts changed more alarms on average than the retrieval step in four of four transfers. Only two of four intervals exclude zero.** For Phi on Excel, the gap was 0.32 percentage points. With its standard starting display or either of the bottom two swaps, the direction reversed. A claim that presentation always matters more would go beyond the data.
 
-[Secondary plan](protocols/31-adjacent.md) · [Analysis](adjacent.py) · [All counts by swap](results/adjacent_edges.csv) · [Effects](results/adjacent_effects.csv) · [Original comparison](INTERFACE.md)
+[Interactive comparison](https://chaoticcuriosity-io.github.io/real-turns/changes.html#new-any) · [Secondary plan](protocols/31-adjacent.md) · [Analysis](adjacent.py) · [All counts by swap](results/adjacent_edges.csv) · [Effects](results/adjacent_effects.csv) · [Original comparison](INTERFACE.md)
 
 ## One step from each starting display
 
@@ -34,6 +34,8 @@ On Phi in Excel there were 194,400 proposal-by-direction comparisons. In 15,143 
 The last two rows reweight the same starting displays. A verdict on the edge can move in one adjacent swap. A verdict in the middle can move in two. Hence the matched evidence denominators have different compositions. Each row is a separate comparison.
 
 ## A particular prompt may give the other answer
+
+For an illustration selected after examining the results, open [Qwen on Excel](https://chaoticcuriosity-io.github.io/real-turns/explorer.html#excel-q1-other-ABDC-ABCD) and exchange rows 2 and 3. Holding the history and the meaning of each symbol fixed, six alarms become 134. No existing alarm disappears. By contrast, swapping the first two rows takes the same six to zero. These are individual examples of display changes. The average above includes every start.
 
 The [standard arrangement](https://chaoticcuriosity-io.github.io/real-turns/explorer.html#excel-phi-early-ABCD-ABCD) uses the letters A, B, C and D in that order. Starting there on Excel, Phi disagreed with its neighbors in 12.84% of comparisons and with the retrieved view in 16.30%. For Qwen those numbers were 32.84% and 31.85%. Across the 480 other starting prompts in Excel, 215 favored larger evidence disagreement on Phi and 132 on Qwen. In the pilot, the overall Phi mean also went the other way, 8.47% versus 8.86%.
 

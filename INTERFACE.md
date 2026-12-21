@@ -2,7 +2,7 @@
 
 **The presentation change flipped more alarms on average in all four comparisons.** With the full user history fixed, changing the answer display flipped the alarm in 41–43% of Qwen comparisons and 17% of Phi comparisons in the two transfer projects. Holding the display fixed and replacing the history with a single retrieved turn flipped the alarm in 9–16% of comparisons. These fractions describe whether an alarm changed state, including changes in either direction. They do not measure the frequency of an error.
 
-[Analysis commitment](https://github.com/chaoticcuriosity-io/real-turns/commit/08b665b) · [Detailed design](protocols/11-interface-vs-evidence.md) · [Computation](interface_effects.py) · [All results](results/variation_fractions.csv) · [Explore individual display counts](https://chaoticcuriosity-io.github.io/real-turns/explorer.html#excel-q1-other-ABDC-ABCD)
+[Compare the edits interactively](https://chaoticcuriosity-io.github.io/real-turns/changes.html#new-wide) · [Analysis commitment](https://github.com/chaoticcuriosity-io/real-turns/commit/08b665b) · [Detailed design](protocols/11-interface-vs-evidence.md) · [Computation](interface_effects.py) · [All results](results/variation_fractions.csv) · [Explore individual display counts](https://chaoticcuriosity-io.github.io/real-turns/explorer.html#excel-q1-other-ABDC-ABCD)
 
 ## One proposal, two comparisons
 

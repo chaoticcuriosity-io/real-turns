@@ -64,6 +64,18 @@
       line.append(text("b",c.a[meaning]),meanings[meaning]); el("verdicts").append(line);
     }
     el("permalink").href="#"+[el("project").value,el("reader").value,el("family").value,c.a,c.o].join("-");
+    if (window.orderEdges) {
+      el("neighbors").hidden=false;
+      const panel=window.orderEdges[el("project").value+"_"+el("reader").value];
+      panel[c.a+c.o].forEach(([add,lost],j)=>{
+        const btn=el("swap"+j);
+        const next=c.o.slice(0,j)+c.o[j+1]+c.o[j]+c.o.slice(j+2);
+        btn.dataset.next=next;
+        btn.querySelector("span").textContent=add+" new · "+lost+" lost";
+        btn.setAttribute("aria-label","Swap rows "+(j+1)+" and "+(j+2)+", "+add+" new alarms and "+lost+" lost");
+        btn.onclick=()=>set(24*c.y+data.orders.indexOf(next));
+      });
+    }
     if (focus) c.button.focus();
   }
   function navigate(e) {

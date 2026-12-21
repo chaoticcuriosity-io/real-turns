@@ -17,7 +17,7 @@ At a fixed threshold, changing just the presentation of four verdicts flipped mo
 | Pi Mono · Phi Mini | 29 | 17.14% | 9.02% | +8.12 [2.18, 17.32] |
 | Pi for Excel · Phi Mini | 135 | 16.98% | 10.40% | +6.57 [3.54, 9.72] |
 
-[Design and checks](INTERFACE.md) · [Counts](results/variation_fractions.csv) · [Explore all 576 displays](https://chaoticcuriosity-io.github.io/real-turns/explorer.html#excel-q1-other-ABDC-ABCD)
+[Compare large and small edits](https://chaoticcuriosity-io.github.io/real-turns/changes.html#new-any) · [Design and checks](INTERFACE.md) · [Counts](results/variation_fractions.csv) · [Explore all 576 displays](https://chaoticcuriosity-io.github.io/real-turns/explorer.html#excel-q1-other-ABDC-ABCD)
 
 The display comparison can change every letter and position at once. The removed history may add little relevant evidence. With [just one adjacent swap](ADJACENT.md), the Excel gap shrank to +8.16 points for Qwen and **+0.32 for Phi**. Both Phi transfer intervals for that smaller edit include zero. Both projects share a publisher with the pilot. These are changes in model behavior. Without a reference judgment we cannot tell whether a flip helped.
 

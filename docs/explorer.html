@@ -9,7 +9,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Does the evidence comparison flip? · Real Turns</title>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="explorer.css">
-<script defer src="matrix.js"></script><script defer src="explorer.js"></script>
+<script defer src="matrix.js"></script><script defer src="orderlinks.js"></script><script defer src="explorer.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to figure</a>
@@ -51,7 +51,17 @@
 <h2>What the reader saw</h2>
 <ol id="verdicts"></ol>
 <p class="fine">Verdict wording is shortened here. The conflict option is highlighted.</p>
-<p class="fine"><a href="#figure" id="permalink">Link to this display</a></p>
+<p class="fine" id="displayLink"><a href="#figure" id="permalink">Link to this display ↗</a></p>
+</div>
+<div id="neighbors" hidden>
+<h2>Swap two verdicts</h2>
+<p>Keep the full history. How many alarms appear or disappear? Pick a swap to move to that display.</p>
+<div id="swapLines">
+<button type="button" id="swap0"><b>1 ↔ 2</b><span></span></button>
+<button type="button" id="swap1"><b>2 ↔ 3</b><span></span></button>
+<button type="button" id="swap2"><b>3 ↔ 4</b><span></span></button>
+</div>
+<a href="changes.html#new-any">Compare across displays →</a>
 </div>
 </aside>
 </div>

@@ -131,6 +131,8 @@ dom.window.close();
   const key=r=>[r.project||"pilot",r.reader,code(r),r.meanings].join("/");
   const scores=new Map(csv(data.source).map(r=>[key(r)+"/"+r.view,+(r.alarms||r.flags)]));
   const pair=new Map(csv(complete?"menu_changes":"transfer_paired").map(r=>[key(r),r]));
+  const edges=new Map(csv("adjacent_edges").map(e=>[key(e)+"/"+e.row,e]));
+  assert.equal(edges.size,10368);
   const unique=new Set();
   let tests=0;
   for (const k of options("project")) for (const m of options("reader")) for (const f of options("family")) {
@@ -155,6 +157,19 @@ dom.window.close();
         assert.equal(Number($("gap").textContent.replace("−","-")),top-full);
         assert.ok($("changes").textContent.includes((added+lost)+" of "+r.n+" proposals"));
         assert.equal(b.getAttribute("aria-pressed"),"true");
+        for (let j=0;j<3;j++) {
+          const btn=$("swap"+j), e=edges.get(id+"/"+(j+1));
+          assert.equal(btn.dataset.next,e.neighbor);
+          assert.equal(btn.lastChild.textContent,e.gained+" new · "+e.lost+" lost");
+          if (o==="ABCD") {
+            btn.click();
+            assert.equal($("order").value,e.neighbor);
+            assert.equal($("full").textContent,e.after);
+            btn.click();
+            assert.equal($("order").value,o);
+            assert.equal($("assignment").value,a);
+          }
+        }
         const items=[...$("verdicts").children];
         assert.equal(items.map(t=>t.firstChild.textContent).join(""),[...o].map(l=>a["ABCD".indexOf(l)]).join(""));
         assert.ok(items[o.indexOf("B")].classList.contains("conflict"));
@@ -349,4 +364,52 @@ dom.window.close();
   assert.equal(tests,51);
   console.log("Rankings and first signals passed",tests,"settings across the two panels.");
   page.window.close();
+}
+
+{
+  const doc=new JSDOM(read("docs/changes.html"),{url:"https://example.invalid/changes.html#all-moves",runScripts:"outside-only"});
+  const win=doc.window, d=win.document, get=id=>d.getElementById(id);
+  for(const script of d.querySelectorAll("script")){
+    const name=script.getAttribute("src");
+    assert.match(name,/^[a-z]+\.js$/); win.eval(read("docs/"+name));
+  }
+  assert.equal(get("experiment").hidden,false);
+  assert.equal(get("edit").value,"moves");
+  assert.equal(get("start").value,"all");
+  const choose=(id,v)=>{get(id).value=v;get(id).dispatchEvent(new win.Event("change"));};
+  const expected=new Map();
+  for (const r of csv("variation_fractions").filter(r=>r.view==="full").concat(csv("adjacent_effects"))) {
+    const tag=[r.family,r.part||"wide",r.project+"_"+r.reader].join("/");
+    expected.set(tag,r);
+  }
+  let matches=0;
+  for(const t of ["new","all","canonical"]){
+    choose("start",t);
+    for(const el of get("edit").options){
+      if (el.disabled) { assert.equal(t+"-"+el.value,"canonical-wide"); continue; }
+      const p=el.value; choose("edit",p);
+      assert.equal(get("permalink").getAttribute("href"),"#"+t+"-"+p);
+      for(const row of d.querySelectorAll(".comparison")){
+        const r=expected.get(t+"/"+p+"/"+row.dataset.panel);
+        const vals=[+(r.display_fraction||r.swap_fraction),+r.evidence_fraction];
+        const gaps=[...row.querySelectorAll(".activeBar")];
+        assert.equal(gaps.length,2);
+        for (let j=0;j<2;j++){
+          assert.ok(Math.abs(+gaps[j].getAttribute("width")-400*vals[j])<1e-6);
+          assert.equal(row.querySelectorAll(".band b")[j].textContent,(100*vals[j]).toFixed(2)+"%");
+        }
+        assert.equal(row.querySelectorAll(".interval").length,r.lower9875?1:0);
+        const delta=Number(row.querySelector(".difference b").textContent.replace("−","-").replace(" pp",""));
+        assert.ok(Math.abs(delta-100*r.difference)<=.005001);
+        assert.ok(Math.abs(+row.querySelector(".estimate").getAttribute("x1")-(150+300*r.difference))<1e-6);
+        matches++;
+      }
+    }
+  }
+  assert.equal(matches,120);
+  choose("start","new");choose("edit","wide");choose("start","canonical");
+  assert.equal(get("edit").value,"any");
+  assert.equal(get("permalink").getAttribute("href"),"#canonical-any");
+  doc.window.close();
+  console.log("Evidence and presentation figure passed 120 combinations and 10,368 paired row swaps.");
 }

@@ -1286,6 +1286,8 @@ def main():
     outcome_flags()
     count_limits()
     rule_readers()
+    from changes_data import build as change_figures
+    change_figures(check=True)
     from display_data import build
     build(check=True)
     checksums()

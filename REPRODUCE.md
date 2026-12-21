@@ -305,3 +305,5 @@ Run `python -S first_check.py` to reproduce the rankings in [28](FIRST.md) from 
 ## Recording and first-signal sensitivity
 
 Run `python -S flags_check.py` to reconstruct the 54 four-category rankings, fixed-reader gains and losses, and six missingness bounds in [30](FLAGS.md). To reproduce the source joins, fits and group resampling, first check [data access conditions](protocols/21-trajector.md), then run `python -S flag_composition.py --verify-source`. This checks against both preceding studies' tables. `--compute` writes pooled results and a run without arguments uses those local pooled counts. The complete records and offline drivers include these commands.
+
+Run `python -S changes_data.py` to generate the [presentation comparison](https://chaoticcuriosity-io.github.io/real-turns/changes.html) and all the paired swaps in the [display explorer](https://chaoticcuriosity-io.github.io/real-turns/explorer.html). Each input contains only pooled alarm counts and study metadata. The public verifier reconstructs both assets. The JavaScript tests cover all 120 comparisons and all 10,368 neighboring swaps.

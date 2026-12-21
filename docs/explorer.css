@@ -71,3 +71,13 @@ aside .fine{font-size:13px;margin:10px 0 0}
 @media(max-width:370px){.layout,.legend{padding:10px}.strip.selected{gap:3px}.cell{gap:1px;font-size:14px}.controls{grid-template-columns:1fr}.moveto button{font-size:11px}}
 @media(forced-colors:active){.cell{border:1px solid ButtonText}.cell[aria-pressed=true]{outline:3px solid Highlight}}
 @media print{#figure .controls,.legend,.strip{break-inside:avoid}.moveto{display:none}.layout{display:block}.cell{print-color-adjust:exact}.strip{display:grid}.strip>span{display:block}.narrow{display:none}}
+
+#neighbors{margin-top:19px;font-size:13px;line-height:1.52}
+#neighbors p{margin:0 0 9px;color:var(--muted)}
+#swapLines{display:grid;gap:5px;margin:8px 0 12px}
+#swapLines button{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:40px;font-size:13px;font-variant-numeric:tabular-nums}
+#swapLines button:hover{background:var(--soft);border-color:var(--accent)}
+#swapLines b{color:var(--accent);font-family:var(--mono);font-size:15px}
+@media(max-width:1120px){#displayLink{grid-column:1;grid-row:3}#neighbors h2{border-top:1px solid var(--line);padding-top:15px}}
+@media(min-width:760px) and (max-width:1120px){#swapLines{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){#swapLines button{min-height:44px}}

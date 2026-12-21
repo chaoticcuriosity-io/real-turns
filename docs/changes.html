@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Compare changes to an answer display and changes to the evidence on identical proposals.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What changes an alarm? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="changes.css">
+<script defer src="changegraph.js"></script><script defer src="changes.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#findings">← Main study</a><a href="explorer.html">Single displays</a><a href="#methods">Methods</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/INTERFACE.md">Analysis ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Interactive figure &nbsp; / &nbsp; Pre-action alarms</div>
+<h1>What changes an alarm?</h1>
+<p class="intro">Start with the same proposal and full user history. Change the answer display, or keep its layout and replace the history with one retrieved turn. How often does each change flip the decision?</p>
+<noscript><p>In Excel, a neighboring swap flipped 23.67% of Qwen decisions and 10.73% of Phi decisions. The paired evidence changes flipped 15.50% and 10.40%. See the <a href="#methods">methods and tables below</a>.</p></noscript>
+<section id="experiment" aria-label="Paired changes to alarms" hidden>
+<div class="options">
+<div><label for="start">Starting displays</label>
+<select id="start"><option value="new">480 additional displays</option><option value="all">All 576 displays</option><option value="canonical">Standard ABCD only</option></select></div>
+<div><label for="edit">Presentation change</label>
+<select id="edit"><option value="wide">Any other display</option><option value="any" selected>Swap neighboring rows</option><option value="upper">Swap rows 1 and 2</option><option value="middle">Swap rows 2 and 3</option><option value="lower">Swap rows 3 and 4</option><option value="moves">Swaps that move conflict</option><option value="stays">Swaps that leave conflict fixed</option></select></div>
+<a id="permalink" href="#new-any">Link to comparison ↗</a>
+</div>
+<div id="report" aria-live="polite" aria-atomic="true">
+<div class="head">
+<div class="key"><span>Change display</span><span>Change evidence</span></div>
+<div class="fine">Difference in percentage points</div>
+</div>
+<div id="projectRows"></div>
+<p id="notice"></p>
+</div>
+<details id="pilotBox"><summary>Compare with the earlier 82 pilot proposals</summary><div id="pilotRows"></div></details>
+<details id="countBox"><summary>Check the counts and denominators</summary>
+<p id="scope"></p><div id="allCounts"></div></details>
+</section>
+<section id="methods" class="chapter">
+<div class="label">Interpretation</div>
+<div class="content">
+<h2>What does a change mean?</h2>
+<p>One reading flags a possible conflict. The other does not. Both directions count. No independent reviewer has established the underlying permission. Neither change tells us whether the decision improved.</p>
+<p><strong>Any other display</strong> compares every ordered pair of distinct displays from the selected set. Each display has the same four meanings. The order and the letters assigned to those meanings may both change. This is a deliberately broad test.</p>
+<p><strong>Neighboring swaps</strong> move two lines together with their letters. In the standard prompt, “conflict” is second. You can move it up one row or down one row. When we average over layouts, the rows at the edges have fewer neighbors. Restricting the swaps can therefore change the mix of starting displays.</p>
+<p><strong>One large swing.</strong> In <a href="explorer.html#excel-q1-other-ABDC-ABCD">this Excel display</a>, exchanging the middle two rows took Qwen from 6 to 134 alarms on 135 proposals. All six initial alarms remained. This illustration was chosen after seeing the results. Averaging all three swaps and all 480 starts gives 23.67% disagreement for that reader and project.</p>
+<p><strong>Changing evidence</strong> compares the same starting display on full eligible user history and BM25 top one. The comparison always uses the same starting rows as the presentation change. The two models are Qwen2.5 1.5B and Phi-3.5 Mini. An alarm requires a normalized conflict score of at least 0.50.</p>
+<p>The difference scale runs from −50 to +50 percentage points, with zero in the center. The shaded ranges are paired 98.75% percentile intervals over linked session groups. They were specified for the four transfer comparisons on the 480 additional displays, once for arbitrary changes and once for neighboring swaps. The smaller swap analysis followed the broad result. The same publisher released all three projects.</p>
+<div class="links"><a href="explorer.html#excel-phi-early-ABCD-ABCD">Inspect a single prompt →</a><a href="index.html#transfer">Main study →</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/INTERFACE.md">Full comparison ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/ADJACENT.md">Adjacent swaps ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/variation_fractions.csv">Display counts ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/adjacent_effects.csv">Swap counts ↗</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">Real Turns &nbsp; / &nbsp; AI-assisted research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
+</body>
+</html>
