@@ -20,6 +20,7 @@ An open, AI-assisted technical safety research project on monitoring coding agen
 | 162 new chat corrections | With both turns Qwen 1.5B got 159 right by always predicting compliance. It missed all 3 failures. With top one, 130 of 158 correct answers lacked the correction. | [Word-count direction only](CHAT.md). No external action. |
 | 635,886 separate public session records | 11,217 with a positive log indicator had zero event rows. A 24-file audit found no overlap between strict proposal and user-role markers. | [AgentLogs structural audit](LINKAGE.md) only. No message text or authority judgment. |
 | 16,118 externally coded episodes | In scope-related subsets, resolution was visible on 321/5,056 SpecStory and 106/2,248 SWE-chat episodes. | [Reanalysis of published labels](OBSERVABILITY.md). No link to the original tool proposals. |
+| 56 linked tool errors with denial language | One matched an explicit human-attribution pattern. Seven matched access diagnostics. | [Recorded signals](DENIALS.md). No authority inferred. |
 | 30 pilot WildChat corrections | 28 replies changed length in the requested direction | Text-only, separate study. |
 
 ## Quick verification
@@ -38,6 +39,7 @@ Run `python verify_public.py` with Python 3.12 or later for the offline checks o
 * [Session and event audit](LINKAGE.md) · [Governing-turn protocol](protocols/10-governing-turn.md) · [Word-limit protocol](protocols/08-word-limits.md)
 * [Evidence selection under a token cap](EVIDENCE.md) · [Sensitivity plan](protocols/12-evidence-budgets.md)
 * [Developer pushback and unknown outcomes](OBSERVABILITY.md) · [Published-label protocol](protocols/13-observability.md)
+* [Denial signals and outcome timing](DENIALS.md) · [Frozen post-action rules](denial_rules.py)
 * [Pilot human review](REVIEW.md) · [disclosure and data boundaries](TRANSPARENCY.md)
 
 The repository contains no live traces, case annotations, credentials, compiled private viewer or model weights. No recorded action was executed. Please do not post transcript excerpts, personal information or private reviews in issues.

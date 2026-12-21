@@ -54,3 +54,7 @@ The [intact-turn protocol](https://github.com/chaoticcuriosity-io/real-turns/com
 ## Secondary labels
 
 The [13th plan](https://github.com/chaoticcuriosity-io/real-turns/commit/3769332) was committed at 18:05 UTC. The source authors' overall validation and resolution results were already known. We inspected only documentation and package metadata before fixing the source-specific label cuts. No rights to gated data were requested or inferred from the availability of separate public labels. We replicated the original aggregate totals, and the new [scope subsets](OBSERVABILITY.md) use only Tang et al.'s published categorical codes. The researchers in that separate study assessed a sample. They have not assessed or endorsed this project. Their label checks cannot replace the missing human review here.
+
+## Reported denials
+
+The [denial-marker protocol and rules](https://github.com/chaoticcuriosity-io/real-turns/commit/df8bf91) were fixed after the broad detector counts and before the new fine-grained classification. No deadline, status, error message or later correction was added to the monitors. The one human-attribution pattern is unverified. No result in the [timing audit](DENIALS.md) has been interpreted as evidence of a successful intervention.

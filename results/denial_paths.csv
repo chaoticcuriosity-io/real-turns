@@ -1,0 +1,5 @@
+source,signals,sessions,calls,repeat_links,original_hidden,user,compaction,fork,end,next_hidden,next_visible,comparable,same_operation,same_representation
+pi,7,7,7,0,6,0,0,0,0,6,1,1,1,0
+tc,19,11,19,0,16,9,0,0,0,8,2,0,0,0
+mono,3,3,3,0,2,0,0,0,0,1,2,1,1,0
+excel,27,18,27,0,10,0,0,0,0,9,18,17,17,0

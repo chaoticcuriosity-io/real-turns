@@ -1,0 +1,5 @@
+source,signals,sessions,calls,repeat_links,source_order,overlap,verified,unverified,actor_only,access_only,both,neither,denied,rejected,approval,user_refusal,blocked
+pi,7,7,7,0,7,0,7,0,0,1,0,6,1,6,0,0,0
+tc,19,11,19,0,19,0,19,0,1,4,0,14,6,13,0,0,0
+mono,3,3,3,0,3,0,3,0,0,0,0,3,1,2,0,0,0
+excel,27,18,27,0,27,0,27,0,0,2,0,25,2,25,0,0,0

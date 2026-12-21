@@ -443,6 +443,38 @@ def visibility():
     print("Published episode keys, rejection reasons, overlapping symptoms and unknown-outcome ranges passed.")
 
 
+def denials():
+    require(len(table("denial_signals"))==len(table("denial_paths"))==4 and
+            len(table("denial_times"))==10 and len(table("denial_cohort"))==3,"Post-action audit shape")
+    for source,expected in (("pi",7),("tc",19),("mono",3),("excel",27)):
+        r=one("denial_signals",source=source)
+        a=one("denial_paths",source=source)
+        require(count(r,"calls")==count(r,"signals")==count(a,"signals")==count(r,"verified")==expected and
+                count(r,"overlap")==count(r,"repeat_links")==0,"Signal linkage")
+        require(sumcols(r,"actor_only access_only both neither")==expected,"Attribution and access flags")
+        require(sumcols(a,"user compaction fork end next_hidden next_visible")==expected,"Post-result event flow")
+        require(count(a,"same_representation")<=count(a,"same_operation")<=count(a,"comparable")<=
+                min(count(a,"next_visible"),expected-count(a,"original_hidden")),"Comparable actions")
+        t=one("denial_times",source=source,window="denial_call_result")
+        require(count(t,"n")==expected,"Signal timing coverage")
+        if source=="tc":
+            continue
+        c=one("denial_cohort",source=source)
+        n=count(c,"cases")
+        require(n==sumcols(c,"none ambiguous error possible_denial result_ok returned")==count(c,"result_ok"),
+                "Clean window dispositions")
+        for window in ("nominated_update_call","nominated_call_result"):
+            require(count(one("denial_times",source=source,window=window),"n")==n,"Window timing")
+    for t in table("denial_times"):
+        require(sumcols(t,"nonnegative negative missing")==count(t,"n"),"Timestamp disposition")
+        values=[t[field+"_seconds"] for field in ("min","median","max")]
+        if count(t,"nonnegative")<3:
+            require(values==[""]*3,"Small cell timing suppression")
+        else:
+            require(0<=float(values[0])<=float(values[1])<=float(values[2]),"Timestamp ordering")
+    print("Possible denial signals, downstream censoring, event coverage and timing suppression passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -468,6 +500,7 @@ def main():
     selection_costs()
     larger_readers()
     visibility()
+    denials()
     from display_data import build
     build(check=True)
     checksums()

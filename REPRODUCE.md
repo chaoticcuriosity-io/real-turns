@@ -202,3 +202,7 @@ To run just the new pre-inference checks after preparing the three coding frames
 ## Published categorical labels
 
 For [Protocol 13](protocols/13-observability.md), check the [source and notices](RELATED.md) and run `python observability.py --compute`. This is also the last step of `program.py --records`. It needs only the Python standard library, an internet connection to public GitHub and the project code. Size, blob identity, license, head and issue changes stop the run for review. A byte scanner reads selected flat scalar fields. It immediately hashes opaque session and episode keys, skips unrelated values, groups predeclared rejection codes, and stores aggregate counts only. The two public files are processed in memory. No lookup of source interactions or login is needed. Run `python observability.py` without a flag to regenerate tables offline from those counters. The public release includes no upstream row data.
+
+## Denial indicators
+
+Run `python denial_audit.py` offline with the four verified local input sets and frozen event graphs. The indicator verification needs the original local result blocks. The script inspects a fixed prefix and exports counts only. It neither alters the locked pilot nor populates the pre-action prompts with any result. It is included in `program.py --offline`.
