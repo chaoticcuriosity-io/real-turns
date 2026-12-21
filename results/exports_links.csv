@@ -1,0 +1,5 @@
+source,format,category,rows,messages,no_key,branch,empty,bad_step,user,user_echo,assistant,ordinary,assistant_echo,system,toolresult,unknown,proposals,bad_proposal,repeated_call,missing_argument_field,results,no_result_id,repeated_result,no_prior_call,orphan,forward,unreturned,raw,collapsed,collapsed_users,batch,bad_structure,bad_key,duplicate,repeated_users,repeated_key,strict,strict_users,strict_proposals,strict_raw,strict_collapsed,strict_batches,strict_sessions
+vt,json,vt_messages,44,266,44,0,6,0,72,3,147,55,0,31,16,0,92,0,76,0,16,0,0,0,0,0,0,11,11,69,0,16,0,9,10,0,24,41,6,3,3,0,3
+vt,json,vt_steps,12,85,0,0,2,0,0,0,69,45,0,16,0,0,24,0,17,0,24,0,17,0,0,0,0,0,0,0,0,5,0,3,0,0,6,0,4,0,0,0,0
+codex,jsonl,codex,73,22528,0,0,0,0,1627,668,13462,6015,2997,0,7439,0,7447,0,0,0,7439,0,0,0,0,0,8,490,490,959,0,0,12,2,2,9,60,660,5810,329,329,0,45
+codex,jsonl,other,6,348,0,0,0,0,27,0,171,171,0,0,150,0,0,0,0,0,150,150,0,0,0,0,0,0,0,27,0,5,0,0,0,0,0,0,0,0,0,0,0
