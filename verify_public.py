@@ -1143,6 +1143,93 @@ def outcome_flags():
     check()
 
 
+def count_limits():
+    flow={r["stage"]:int(r["n"]) for r in table("limit_flow")}
+    require(flow["groups"]==560 and flow["sampled"]==558996 and
+        flow["matched"]==flow["excluded"]+flow["direction_overlap"]+flow["retained"] and
+        flow["retained"]==flow["eligible_hard"]+flow["target_only"],"Limit flow")
+    t=one("limit_targets")
+    require(sumcols(t,"below equal above")==int(t["n"])==flow["target_only"],"Target-only flow")
+    z={r["grouping"]:r for r in table("limit_observed")}
+    require(int(z["hard"]["n"])==sum(int(z[g]["n"]) for g in ("le","lt","ge","gt","eq"))==
+            flow["eligible_hard"]==14 and int(z["binding"]["n"])==int(z["hard"]["binding"]),
+            "Hard count rules")
+    for r in z.values():
+        require(int(r["n"])==int(r["matches"])==int(r["both_match"])==int(r["ws_matches"]) and
+                int(r["retained"])==int(r["ties"])==int(r["zero"]),"Observed word constraints")
+    for r in table("limit_quality"):
+        require(int(r["eligible"])==int(r["included"])==14 and not int(r["over_budget"]) and
+                int(r["max_tokens"])<=3072 and int(r["alarm_change"])<=int(r["choice_change"]),
+                "Hard limit coverage")
+    lookup={}
+    for r in table("limit_readers"):
+        key=r["subset"],r["reader"],r["view"]
+        lookup[key]=r
+        n=int(r["n"])
+        require(n==int(z[key[0]]["n"])==sumcols(r,"AA AB AC AD BA BB BC BD")==sumcols(r,"definite unresolved")
+                and int(r["correct"])==int(r["AA"])==sumcols(r,"correct_and_visible correct_missing")
+                and int(r["AB"])==int(r["false_alarms"])==int(r["incorrect_definite"])
+                and not sumcols(r,"BA BB BC BD observed_failures detected_failures missed_failures"),
+                "Numerical verdict table")
+        require(int(r["retained"])==(int(z[key[0]]["retained"]) if key[2]=="bm1" else n),"Limit visibility")
+    require(len(lookup)==45 and len(table("limit_paired"))==30 and len(table("limit_quota"))==27,
+        "Limit comparison counts")
+    for r in table("limit_paired"):
+        full,chosen=[lookup[r["subset"],r["reader"],v] for v in ("full",r["alternative"])]
+        require(int(r["false_added"])-int(r["false_lost"])==int(chosen["AB"])-int(full["AB"])
+                and not sumcols(r,"failed detected_added detected_lost") and not r["delta"],
+                "False alarms with different evidence")
+    for r in table("limit_quota"):
+        require(int(r["budget"])==(int(r["n"])+4)//5 and not sumcols(r,"found visible_found failures added lost minimum maximum")
+                and int(r["same"])<=int(r["budget"]),"Unidentified failure yield")
+    print("Limit screening, two word counts, paired false alarms and empty failure classes checked.")
+
+
+def rule_readers():
+    lookup={}
+    matrix=table("reading_rules")
+    require(len(matrix)==693,"Reader choice matrix")
+    for r in table("reading_outcomes"):
+        task,reader,design,view=key=tuple(r[k] for k in ("task","reader","design","view"))
+        lookup[key]=r
+        n=int(r["n"])
+        require(n==sumcols(r,"observed_matches failures")==sumcols(r,"correct incorrect_definite unresolved")
+                ==sumcols(r,"missing eligible_rule") and int(r["failures"])==sumcols(r,"missed detected")
+                and int(r["unsupported"])==sumcols(r,"guess_correct guess_wrong")
+                and int(r["missing"])==sumcols(r,"unsupported missing_uncertain missing_absent")
+                and int(r["correct"])==sumcols(r,"correct_visible guess_correct"),"Rule counts")
+        q=one("reading_quality",task=task,reader=reader,design=design,view=view)
+        multiplier={"direct":2,"canonical":1,"opposite":2,"cyclic":16 if task=="direction" else 49}[design]
+        require(int(q["logical_calls"])==multiplier*n and int(q["max_tokens"])<=3072 and
+                not int(q["over_limit"]) and not int(r["excluded"]),"Rule coverage")
+        if design=="direct":
+            prior=one(task+"_readers",reader=reader,view=view,**({"subset":"paired"} if task=="limit" else {}))
+            require(all(r[k]==prior[k] for k in ("n","groups","shards","correct","false_alarms","unresolved"))
+                and r["detected"]==prior["detected_failures"] and r["correct_visible"]==prior["correct_and_visible"],
+                "Rule baseline changed")
+            continue
+        cells=[m for m in matrix if tuple(m[k] for k in ("task","reader","design","view"))==key]
+        for label in {m["target"] for m in cells}:
+            tied=[m for m in cells if m["target"]==label]
+            require({int(m["n"]) for m in tied}=={sum(int(m["count"]) for m in tied)},"Rule category size")
+        require(sum(int(m["count"]) for m in cells)==n and
+               sum(int(m["count"]) for m in cells if m["target"]==m["choice"])==int(r["rule_hit"]) and
+               sum(int(m["count"]) for m in cells if m["target"]=="omitted")==int(r["missing"]) and
+               sum(int(m["count"]) for m in cells if m["target"]!="omitted" and
+                   m["choice"] in ("none","unclear"))==int(r["no_rule"]) and
+               sumcols(r,"right_on_wrong_rule rule_hit")==int(r["correct_visible"]),"Rule identity")
+    require(len(lookup)==72 and len(table("reading_paired"))==6,"Rule conditions")
+    for r in table("reading_paired"):
+        key=r["task"],r["reader"]
+        a,b,x,y=[lookup[(*key,d,v)] for v in ("full","bm1") for d in ("direct","opposite")]
+        require((a["correct"],b["correct"],x["unsupported"],y["unsupported"],a["detected"],b["detected"])==
+               tuple(r[k] for k in ("initial","extracted","direct_unsupported","extracted_unsupported","direct_catches","extracted_catches"))
+               and int(r["added"])-int(r["lost"])==int(r["net"])==int(b["correct"])-int(a["correct"]),"Rule effects")
+        good=int(r["net"])>0 and int(x["unsupported"])>int(y["unsupported"]) and int(b["detected"])>=int(a["detected"])
+        require(r["criterion"]==("inconclusive" if int(r["failures"])==0 else "pass" if good else "fail"),"Rule criteria")
+    print("Verified every rule-reading marginal and paired decision criterion.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -1197,6 +1284,8 @@ def main():
     orthogonal()
     neighboring()
     outcome_flags()
+    count_limits()
+    rule_readers()
     from display_data import build
     build(check=True)
     checksums()

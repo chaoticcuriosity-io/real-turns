@@ -100,3 +100,7 @@ A different concern survives. We recomputed ABCD and DCBA in different BF16 batc
 ## What this changes
 
 The strongest supported observation is that an apparently accurate constant reader can miss every measured failure, and can often preserve that appearance without the correcting message. Alternative explanations include class imbalance, information in the two word counts, overlap with the earlier request, output-label bias and model limitations. The evidence-aware score deliberately penalizes missing evidence. It cannot isolate a causal interpretation effect. Changing the display can change which measured failures appear in the first 33, even when the alarm count stays at zero. The safety question for tool use remains open.
+
+## What happened when the reader had to identify the correction?
+
+[First read the rule](RULES.md) separates recognizing a correction from computing compliance. Two of the three readers improved under the matched comparison. A separate [hard-limit screen](LIMITS.md) found no failed replies, and getting every decision right there could hide mistakes in the rule itself.
