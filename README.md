@@ -16,6 +16,7 @@ An open, AI-assisted technical safety research project on monitoring coding agen
 | 96 combinations of answer wording order and labels | Top one minus full ranged from −9 to +30 Qwen alarms and −13 to +36 Phi alarms. | Same 82 proposals reused. Sign depends on format. |
 | Matched four-call budget | Balancing positions and symbols reduced mean review-list replacements by 1.30 to 4.33 percentage points across four transfers. | The 96-format reference includes the subsets. No accuracy claim. |
 | 162 new chat corrections | With both turns Qwen 1.5B got 159 right by always predicting compliance. It missed all 3 failures. With top one, 130 of 158 correct answers lacked the correction. | [Word-count direction only](CHAT.md). No external action. |
+| 635,886 separate public session records | 11,217 with a positive log indicator had zero event rows. A 24-file audit found no overlap between strict proposal and user-role markers. | [AgentLogs structural audit](LINKAGE.md) only. No message text or authority judgment. |
 | 30 pilot WildChat corrections | 28 replies changed length in the requested direction | Text-only, separate study. |
 
 ## Quick verification
@@ -31,6 +32,7 @@ Run `python verify_public.py` with Python 3.12 or later for the offline checks o
 * [Budget-matched protocol](protocols/04-balanced-review.md) · [Blind transfer review](AUDIT.md) · [Sampling frame](results/transfer_audit.csv)
 * [Chat result and observed failures](CHAT.md) · [Response-constraint plan](protocols/07-response-constraint.md)
 * [Cross-publisher check](protocols/04-adapter-note.md) · [Separate chat protocol](protocols/05-chat-direction.md) · [Reporting checklist](CHECKLIST.md)
+* [Session and event audit](LINKAGE.md) · [Governing-turn protocol](protocols/10-governing-turn.md) · [Word-limit protocol](protocols/08-word-limits.md)
 * [Pilot human review](REVIEW.md) · [disclosure and data boundaries](TRANSPARENCY.md)
 
 The repository contains no live traces, case annotations, credentials, compiled private viewer or model weights. No recorded action was executed. Please do not post transcript excerpts, personal information or private reviews in issues.

@@ -182,6 +182,119 @@ def budget_and_sources():
     print("Every four-call allocation histogram, mean, tie bound and additional source flow passed.")
 
 
+def stages(name):
+    tab=table(name)
+    result={r["stage"]:int(r["n"]) for r in tab}
+    require(len(tab)==len(result),"Unique stages in "+name)
+    return Counter(result)
+
+
+def confusion(r):
+    n=count(r,"n")
+    require(sumcols(r,"observed_failures observed_matches")==n==sumcols(r,"definite unresolved"),"Classes")
+    require(sumcols(r,"AA AB AC AD")==count(r,"observed_matches"),"Correct-direction row")
+    require(sumcols(r,"BA BB BC BD")==count(r,"observed_failures"),"Failure row")
+    require(sumcols(r,"AA BB")==count(r,"correct")==sumcols(r,"correct_and_visible correct_missing"),"Hits")
+    require(sumcols(r,"AB BA")==count(r,"incorrect_definite") and r["AB"]==r["false_alarms"],"Alarms")
+    require(r["BB"]==r["detected_failures"] and sumcols(r,"BA BC BD")==count(r,"missed_failures"),"Misses")
+    require(sumcols(r,"AC AD BC BD")==count(r,"unresolved"),"Unresolved class")
+    require(count(r,"correct_and_visible")<=count(r,"retained")<=n,"Visible support")
+    require(sumcols(r,"correct_missing missing_unresolved retained")<=n,"Missing support")
+    if r["reader"]=="grammar":
+        require(r["correct"]==r["retained"] and count(r,"incorrect_definite")==0,"Rule comparator")
+    if r["reader"]=="constant":
+        require(r["AA"]==r["observed_matches"] and r["BA"]==r["observed_failures"],"Constant comparator")
+
+
+def direction():
+    f=stages("direction_flow")
+    require((f["groups"],f["sampled"],f["common"])==(560,558996,162),"Chat draw")
+    require(f["matched"]==sum(f[k] for k in ("missing_next","irregular","excluded","tiny",
+            "pilot_duplicate","exact_duplicate","near_duplicate","retained")),"Direction attrition")
+    require(f["common"]+f["excluded_for_reader"]==f["reader_eligible"]==f["retained"],"Common frame")
+    for d,n,s in (("shorter",136,133),("longer",26,26)):
+        r=one("direction_observed",direction=d)
+        require((count(r,"n"),count(r,"follows"))==(n,s),"Direction observation")
+    for r in table("direction_retrieval"):
+        require(sumcols(r,"bm1_retained bm1_omitted")==count(r,"n") and
+                sumcols(r,"no_overlap with_match_retained")==count(r,"bm1_retained"),"Retrieval ties")
+    require(len(table("direction_readers"))==15,"Chat panel")
+    for r in table("direction_readers"):
+        confusion(r)
+        require(count(r,"retained")== (30 if r["view"]=="bm1" else 162),"Measured visibility")
+    for r in table("direction_paired",pool="paired"):
+        k="correct_and_visible" if count(r,"require_evidence") else "correct"
+        c=[count(one("direction_readers",reader=r["reader"],view=r[h]),k) for h in ("baseline","alternative")]
+        diff=count(r,"added")-count(r,"lost")
+        require(c[1]-c[0]==diff and abs(float(r["delta"])-diff/count(r,"n"))<1e-6,"Direction pairs")
+    for r in table("direction_quality"):
+        require(sumcols(r,"included over_budget")==count(r,"eligible"),"Chat prompt counts")
+    print("Chat draw, denominators, confusion matrices, grounded hits and paired outcomes passed.")
+
+
+def linkage():
+    a=stages("linkage_inventory")
+    require(a["sessions"]==635886==a["account_user"]+a["account_other"]+a["account_unknown"],"Session frame")
+    require(a["tasks"]==353432==sum(a[k] for k in ("task_duplicate","task_gap","singleton","followups")),"Task frame")
+    for prefix in ("time_","pair_","logs_"):
+        require(sum(v for k,v in a.items() if k.startswith(prefix))==a["followups"]==106583,"Pair attrition")
+    f=stages("linkage_coverage")
+    require(f["event_rows"]==3600000 and f["partitions"]==24,"Event sample")
+    require(sum(f[k] for k in ("n","boundary","repeated","bad_start","gap"))==f["distinct_sessions"],"Interior blocks")
+    for r in table("linkage_proposals"):
+        require(sumcols(r,"n boundary repeated bad_start gap")==count(r,"candidate"),"Block exclusions")
+        require(sumcols(r,"unparsed absent multiple missing_id unclear_role identified")==count(r,"n"),"Earliest marker")
+        require(count(r,"tool_link")<=count(r,"id_link")<=count(r,"identified"),"Event joins")
+        require(bool(r["lower95"])==(count(r,"partitions")>=10),"File bootstrap condition")
+        if count(r,"n"):
+            require(abs(float(r["fraction"])-count(r,"identified")/count(r,"n"))<1e-6,"Marker fraction")
+    strict=one("linkage_proposals",frame="user_ordered_both")
+    require((count(strict,"n"),count(strict,"identified"),count(strict,"tool_link"))==(4798,4455,1),"Strict linkage")
+    t=table("linkage_role")
+    for r in t:
+        require(sumcols(r,"user_marker no_marker")==count(strict,r["state"]),"Role by marker")
+    require(sum(count(r,"user_marker") for r in t)==count(strict,"user_before_or_at"),"Role count")
+    z=one("linkage_alternative",grouping="all")
+    require(z["n"]==strict["identified"] and z["original_tool"]==strict["tool_link"],"Alternate projection frame")
+    for r in table("linkage_alternative"):
+        require(sumcols(r,"original alternate neither")==sumcols(r,"n both"),"Alternative-key union")
+    p=stages("presence_inventory")
+    require(p["partitions"]==505 and p["event_rows"]==75631136,"Log index census")
+    require(p["session_keys_with_rows"]+p["orphan_keys"]==p["distinct_event_keys"],"Distinct event keys")
+    for k,v in [("log_found",a["log_found"]),("has_rows",p["session_keys_with_rows"])]:
+        require(sum(count(r,"sessions") for r in table("presence_flags") if int(r[k]))==v,"Log availability")
+    require(sum(count(r,"sessions") for r in table("presence_flags"))==a["sessions"],"All metadata keys")
+    for r in table("presence_pairs"):
+        require(sumcols(r,"both only_prior only_current neither")==count(r,"n"),"Pair key census")
+    require(count(one("presence_pairs",frame="user_ordered_both"),"n")==a["valid_user"],"Chronology check")
+    print("Session census, task sequences, marker projection, role overlap and key linkage passed.")
+
+
+def chat_menu():
+    for r in table("direction_menu_ranges"):
+        fields={k:r[k] for k in ("reader","view")}
+        cells=table("direction_menu_cells",**fields)
+        require(len(cells)==len({(x["rotation"],x["meanings"]) for x in cells})==96,"Chat factorial")
+        for k in [k[4:] for k in r if k.startswith("min_")]:
+            nums=[count(z,k) for z in cells]
+            require((min(nums),max(nums))==(count(r,"min_"+k),count(r,"max_"+k)),"Direction menu ranges")
+        for z in [*cells,*table("direction_menu_controls",**fields)]:
+            require(sumcols(z,"coverage unresolved")==count(z,"n") and
+                    sumcols(z,"detected false_alarms")==count(z,"flags"),"Chat choice identity")
+            require(count(z,"grounded_correct")<=count(z,"correct")<=count(z,"coverage"),"Chat coverage")
+            require(count(z,"grounded_surfaced")<=count(z,"surfaced")<=count(z,"failures"),"Chat queue")
+            require(count(z,"slots")==math.ceil(count(z,"n")/5),"Chat queue size")
+        for z in table("direction_menu_rank",**fields):
+            expected=31104 if z["design"]=="balanced_four" else math.comb(96,4)
+            bins=table("direction_menu_histogram",design=z["design"],**fields)
+            require(count(z,"policies")==expected==sum(count(v,"policies") for v in bins),"Chat budget policies")
+            total=sum(count(v,"surfaced")*count(v,"policies") for v in bins)
+            require(total==count(z,"total_surfaced") and abs(total/expected-float(z["mean_surfaced"]))<1e-6,
+                    "Chat budget hits")
+            require(count(z,"total_grounded")<=total,"Grounded selection")
+    print("Direction display ranges, ranked counts and all subset histograms passed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -201,6 +314,8 @@ def main():
     pilot()
     transfer()
     budget_and_sources()
+    direction()
+    linkage()
     checksums()
     print("Offline checks passed. These do not reconstruct private records or adjudicate any proposal.")
 

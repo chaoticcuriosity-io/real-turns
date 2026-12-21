@@ -1,0 +1,14 @@
+stage,n
+distinct_event_keys,624668
+duplicate_session_keys,0
+event_projection_bytes,222156048
+event_rows,75631136
+flag_true,635885
+null_event_keys,0
+orphan_keys,0
+partitions,505
+reported_sessions_with_logs,624668
+session_keys_with_rows,624668
+session_projection_bytes,37083390
+sessions,635886
+split_keys,501
