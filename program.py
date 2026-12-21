@@ -59,9 +59,11 @@ def offline():
     step("study.py","--offline")
     step("analysis02.py")
     step("analysis03.py")
+    step("constraint_analysis.py")
     step("transfer_audit.py")
     step("node","audit.test.cjs")
     step("balance.py")
+    step("tie_analysis.py")
     step("outside.py")
     step("outside_panel.py","--build")
     step("outside_panel.py","--analyze")
@@ -83,6 +85,8 @@ if __name__=="__main__":
     elif flags==["--larger"]:
         step("larger.py")
         step("analysis03.py")
+        step("constraint.py")
+        step("constraint_analysis.py")
     elif flags==["--offline"]:
         offline()
     else:
