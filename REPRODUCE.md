@@ -412,6 +412,7 @@ The first three commands send only the study's minimized prompts to the owner-co
 .\.venv\Scripts\python.exe correction_words.py --verify-source
 .\.venv\Scripts\python.exe program.py --correction-words
 .\.venv\Scripts\python.exe program.py --position-codes
+.\.venv\Scripts\python.exe program.py --missing-turns
 .\.venv\Scripts\python.exe next_request.py --acquire
 .\.venv\Scripts\python.exe program.py --review-readers
 .\.venv\Scripts\python.exe program.py --positions
@@ -845,6 +846,16 @@ The [report](ADJUSTMENT.md) gives the units. In the list tables, `total_single` 
 ## Explicit position labels
 
 After [39](BINDING.md), use `python position_codes.py --plan` and `python position_code_analysis.py --earlier` to check all 9,840 planned requests and the old position counts without inference. Per reader the program checks each of 1,122 common original-layout prompts against 39, and 246 original governing requests against 10. Some of these checks concern the same original prompt. The [plan](protocols/60-position-labels.md) requires new responses even for old requests. Use `python program.py --position-codes` for the complete model and analysis pass. The same local Spark setup as 39 is needed, with no other inference on that service. Run `python position_code_analysis.py` on complete caches to rebuild the four outputs without a network. A changed or inadmissible payload stops the run.
+
+## Recognizing that a message is missing
+
+Use the same protected records and completed [position-label study](POSITION_LABELS.md) on the pinned readers. Read the [missing-message plan](protocols/78-missing-turns.md) before looking at the results. The prompts are in [missing_turns.py](missing_turns.py).
+
+1. `python missing_turns.py --plan` reconstructs 4,488 requests per reader. It checks the original user strings, proposed action, prior scores’ input keys, indices before selection, target codes under both assignments and identical choices across orientations. `python missing_analysis.py --check-inputs` checks the two full cross-products by proposal, membership in linked groups and the structural absence rule without opening the new answers.
+2. With exclusive use of the same Spark service, `python program.py --missing-turns` repeats both checks, collects missing responses only, checks the source state again and analyzes the complete set. A valid earlier response in this experiment can be resumed. No answer from the positive controls in study 60 substitutes for a new one.
+3. After all requests finish, run `python missing_analysis.py` to reproduce the three summaries offline. It validates inputs against all outputs, retains false citations, correct citations, unclear and invalid attempts separately in the protected analysis and accounts for work. The public files carry no individual answers or identified groups. `python -S missing_release.py` checks the three released files without a model or private data once those results are available.
+
+The disclosure check links Full, One, Two and joint success for each reader and project. It checks intersection and union counts, both directions of change, their sum, and the corresponding One and Two counts for always reporting absence. This conservative extension of the singleton guard was specified in code before inference. Conditional diagnostics use a separate shared release decision across the two retrieved views, both orientations and both target-presence conditions. Rates round outwards after taking ratios. These limits restrict the detail released in these columns. Exact success margins can still constrain other quantities. For example, on a one-message display the always-absent rule determines how many proposals have any target in view. These safeguards do not imply anonymity or differential privacy.
 
 ## Citation figure
 

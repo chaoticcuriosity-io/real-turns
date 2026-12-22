@@ -71,6 +71,7 @@ def reconcile(entries, pending=False):
     if not pending:
         declare("monitor_states", SMALL, "fp32", 82+29+135, 2*82+16*(29+135))
         declare("position_codes", SERVICE, "q4_k_m", 1, 20*(82+29+135))
+        declare("missing_turns", SERVICE, "q4_k_m", 1, 24*(65+19+103))
         declare("proposal_screen", SERVICE, "q4_k_m", 1, 3*2*2*(82+29+135))
         declare("cue_visibility", SERVICE, "q4_k_m", 1, 2*3*2*2*(74+22+26))
         declare("shared_screen", LATER, "bf16", 147, 147*609)
@@ -142,6 +143,7 @@ def reconcile(entries, pending=False):
     if not pending:
         for model in SERVICE:
             match("position_codes", model, "index_work", "n prompt output")
+            match("missing_turns", model, "missing_work", "attempts input_tokens output")
             match("proposal_screen", model, "proposal_work", "calls prompt_tokens output_tokens")
             match("cue_visibility", model, "cue_work", "calls prompt_tokens output_tokens")
         for model in SMALL:

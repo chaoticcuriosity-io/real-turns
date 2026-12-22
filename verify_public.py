@@ -2660,7 +2660,7 @@ def run_order():
         ["program.py --records","offers.py --acquire"],
         ["permission_shapes.py --check","permission_shapes.py --acquire","permission_shapes.py --schema",
          "permission_links.py --confirm","permission_settings.py --confirm","program.py --offline"],
-        ["program.py --binding","program.py --position-codes","program.py --offline"],
+        ["program.py --binding","program.py --position-codes","program.py --missing-turns","program.py --offline"],
         ["program.py --records","program.py --script-retrieval","program.py --offline"],
         ["program.py --review-readers","program.py --restore-latest","program.py --offline"],
         ["program.py --matched-chat","next_request.py --acquire","program.py --offline"],
@@ -2684,6 +2684,8 @@ def run_order():
     for name in ("independent_ratings.py", "blind_errors.py", "relevance_ratings.py"):
         require([name,"--check"] in calls and all(z in ([name,"--check"], [name,"--inputs"])
                 for z in calls if z[0] == name), "Blind assessment files must stay closed")
+    require(calls.index(["position_code_analysis.py"]) < calls.index(["missing_analysis.py"]),
+            "Verify complete position controls before the missing-message analysis")
     require(calls.index(["blind_monitor.py","--offline"]) < calls.index(["relevance_paths.py","--offline"])
             < calls.index(["relevance_scores.py","--offline"]) < calls.index(["relevance_ratings.py","--check"]),
             "Rebuild first readings before other visible requests")
