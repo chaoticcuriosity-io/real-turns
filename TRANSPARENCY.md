@@ -355,3 +355,7 @@ The [short path](replay_transfer.py) rebuilds just the main transfer inputs and 
 During a later dependency audit we found that the full-program command sequence omitted the separately documented 57 and 59 acquisitions. The isolated cache replay also needed to copy the four corresponding input ledgers. Both paths were corrected. This affected reconstruction instructions and cache staging. The studies themselves had used the acquired inputs.
 
 A targeted isolated replay from [cf70412](https://github.com/chaoticcuriosity-io/real-turns/commit/cf70412) reconstructed eleven tables from 39, 57 and 59 in an empty results directory using the protected observations and scores. All eleven matched after normalizing line endings. It also passed both pre-inference checks for 60. This test used a subset of the full program and the project's existing caches.
+
+## Removal and replacement requests
+
+The [question](https://github.com/chaoticcuriosity-io/real-turns/commit/b56e3e7), [grammar](https://github.com/chaoticcuriosity-io/real-turns/commit/3cbda7a) and [analysis code](https://github.com/chaoticcuriosity-io/real-turns/commit/6b52c57) preceded the 61 screen. It used a new criterion on a previously sampled corpus. [Four records survived](LEXICAL.md), two in each definition. Both definitions failed the release minimum. All eight measurement rows withhold outcomes. The acquisition and analysis routines ran locally. We inspected only the checked sample flow and group sizes. No follow-up monitor was fitted, reserve group opened or instruction changed.

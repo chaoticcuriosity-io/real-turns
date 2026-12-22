@@ -263,7 +263,7 @@ The pilot schedule must be fitted before the seven-project scoring. The first re
 
 ### 4. Further inference and measurement
 
-The first three commands send only the study's minimized prompts to the owner-controlled Spark. The single-word screen reuses the original chat draw. The matched-display stage reopens verified chat offsets, computes the two workstation grids and records only measurements and prompt references. The following correction-format test needs those references for both readers and uses the dedicated Spark. The position-label test also uses the Spark, after matching the 39 controls. The adjacent-slot count uses only the CPU and the earlier sampling plans. The large grids and list-reader calls use the workstation and must run separately. The list scan can run on CPU after the single-word search. No preliminary result from a partial grid belongs in the comparison.
+The first three commands send only the study's minimized prompts to the owner-controlled Spark. The single-word screen reuses the original chat draw. The matched-display stage reopens verified chat offsets, computes the two workstation grids and records only measurements and prompt references. The following correction-format test needs those references for both readers and uses the dedicated Spark. The position-label test also uses the Spark, after matching the 39 controls. The adjacent-slot count uses only the CPU and the earlier sampling plans. The large grids and list-reader calls use the workstation and must run separately. The list scan can run on CPU after the single-word search. The lexical scan needs both earlier searches. No preliminary result from a partial grid belongs in the comparison.
 
 ```powershell
 .\.venv\Scripts\python.exe program.py --binding
@@ -278,6 +278,7 @@ The first three commands send only the study's minimized prompts to the owner-co
 .\.venv\Scripts\python.exe program.py --review-readers
 .\.venv\Scripts\python.exe program.py --positions
 .\.venv\Scripts\python.exe program.py --list-scan
+.\.venv\Scripts\python.exe lexical_change.py --acquire
 .\.venv\Scripts\python.exe program.py --list-readers
 ```
 
@@ -682,3 +683,9 @@ After [39](BINDING.md), use `python position_codes.py --plan` and `python positi
 ## Citation figure
 
 Run `python -S citation_data.py --check` to compare the six constrained position panels and the combined records with [the citation figure](https://chaoticcuriosity-io.github.io/real-turns/citations.html). Omit `--check` to regenerate the public counts. For the previous-turn control, correct twice equals valid pairs minus changes minus stable errors. Every attempt in the displayed conditions was valid. The builder stops if a required count is withheld. The website test checks every numerator, plot width, reader and project in counts and percentages.
+
+## Removing or replacing wording
+
+After `program.py --list-scan`, use `python lexical_change.py --acquire` for a fresh CPU pass over the same 560 locked row groups. The metadata and existing observations must still pass the earlier checks. The three new private inputs are the categorical observations, sample flow and their integrity digest. There are no saved terms or generated answers. The command rejects differences on rerun. `python lexical_change.py --check` revalidates local data, and `python lexical_analysis.py` reconstructs the five masked tables offline.
+
+[Study 61](LEXICAL.md) uses the two tokenization checks in [lexical_change.py](lexical_change.py) and an independent sum over document terms for the BM25 query. Selection uses the whole prefix through the request. Only outcome and diagnostic retrieval measurements see the immediately following slot. Public checks in [verify_public.py](verify_public.py) test the split thresholds, reported counts, bounds and pairing without opening messages.

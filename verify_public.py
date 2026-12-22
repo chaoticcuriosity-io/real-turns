@@ -3667,6 +3667,66 @@ def check_binding():
     print("39 • Verified 11,220 requests, mapped changes, complete-case effects, bounds and disclosure masks.")
 
 
+def lexical_changes():
+    flow=one("lexical_flow")
+    require((int(flow["groups"]),int(flow["rows"]))==(560,558996),"lexical chat sample")
+    exits="irregular length excluded short_reply old_missing new_present older_study duplicate near eligible"
+    require(int(flow["rows"])>=int(flow["long_enough"])>=int(flow["matches"])==sumcols(flow,exits),
+            "lexical first-request exclusions")
+    require(sum(int(r["n"]) for r in table("lexical_frames"))==int(flow["eligible"]),"lexical count")
+    stems=("frames","replacement","selection","contrast")
+    for stem in stems:
+        require([z["frame"] for z in table("lexical_"+stem)]==["literal","bare"],"lexical frames")
+    for f in ("literal","bare"):
+        a,b,c,d=(one("lexical_"+s,frame=f) for s in stems)
+        n=int(a["n"])
+        for row in (a,b,c,d):
+            require(int(row["n"])==n and row["withheld"] in ("0","1"),"lexical denominator")
+            if row["withheld"]=="1":
+                keep={"n","frame","withheld"}|({"groups"} if row is a else set())
+                require(all(not row[k] for k in set(row)-keep),"lexical disclosure")
+            else:
+                require(n>=10 and int(a["groups"])>=5,"lexical release threshold")
+        if a["withheld"]=="1":
+            continue
+        g,h,u=map(int,(a["disappeared"],a["recurred"],a["unknown"]))
+        require(g+h+u==n and min(g,h,u)>=0 and int(a["majority"])==int(g>n/2),"lexical outcomes")
+        require(abs(float(a["worst"])-g/n)<1e-9 and abs(float(a["best"])-(n-h)/n)<1e-9,
+                "lexical bounds")
+        if u==1:
+            require(not any(a[k] for k in ("missing","unreadable","disagreement")),"lexical single")
+        else:
+            require(sumcols(a,"missing unreadable disagreement")==u,"lexical unknowns")
+        if 1 in (g,h,u):
+            require(all(x["withheld"]=="1" for x in (b,c,d)),"lexical restricted breakdowns")
+        if b["withheld"]=="0":
+            v=int(b["replace"])
+            require(10<=v<=n and int(b["groups"])>=5 and n-v!=1 and
+                    (n==v or n-v>=10) and (f!="bare" or v==n),"lexical replacements")
+            require(sumcols(b,"added absent new_disagreement")==int(b["observed"])<=v and
+                    sumcols(b,"both incomplete unknown")==v and int(b["both"])<=min(g,int(b["added"])),
+                    "lexical joint change")
+        if c["withheld"]=="0":
+            m=int(c["observed"])
+            require(m>=10 and int(c["groups"])>=5 and n-m!=1 and
+                    m==g+h+int(a["disagreement"]),"lexical observed")
+            for q in ("current","prior"):
+                top,three,unique,tied,zero=(int(c[q+"_"+k]) for k in ("top","three","unique","tied","zero"))
+                require(0<=unique<=top<=three<=m and 0<=zero<=top-unique<=tied<=m-unique,
+                        "lexical query ranks")
+            s,t,x,y=(int(c[k]) for k in ("current_top","prior_top","gained","lost"))
+            require(0<=s-x==t-y and s+y<=m and min(x,y)>=0,"lexical paired retention")
+        if d["withheld"]=="0":
+            require(c["withheld"]=="0" and min(g,h)>=10 and int(a["disagreement"])!=1,"lexical contrast")
+            x,y=int(d["gone_top"]),int(d["recurring_top"])
+            require(0<=x<=g and 0<=y<=h and 0<=int(c["current_top"])-x-y<=int(a["disagreement"])
+                    and abs(float(d["difference"])-(x/g-y/h))<1e-9,"lexical difference")
+        for row in (a,d):
+            require((not row["lower"] and not row["upper"]) or
+                    (min(g,h)>=10 and int(a["groups"])>=10 and
+                     -1<=float(row["lower"])<=float(row["upper"])<=1),"lexical interval")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3780,6 +3840,7 @@ def main():
     check_binding()
     from citation_data import build as citation_figure
     citation_figure(check=True)
+    lexical_changes()
     from display_data import build
     build(check=True)
     checksums()

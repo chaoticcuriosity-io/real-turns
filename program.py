@@ -169,6 +169,7 @@ def offline():
     step("form_analysis.py")
     step("one_word.py","--offline")
     step("list_counts.py")
+    step("lexical_analysis.py")
     step("list_markers.py","--offline")
     step("list_readers.py")
     step("request_analysis.py")
