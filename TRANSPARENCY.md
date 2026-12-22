@@ -233,3 +233,7 @@ The [single-word search](ONE_WORD.md) retained only one conversation. We learned
 ### A smaller prospective transfer and a reversal
 
 The [seven-release plan](https://github.com/chaoticcuriosity-io/real-turns/commit/c806faa), [pilot choice](https://github.com/chaoticcuriosity-io/real-turns/commit/939dc0d), [locked sample and disclosure decision](https://github.com/chaoticcuriosity-io/real-turns/commit/58334e5) and [rank diagnostic](https://github.com/chaoticcuriosity-io/real-turns/commit/9703f07) preceded the new scores. We included all 11 eligible proposals. They missed the replication minimum. The [small transfer](MATCHING.md#what-happened-on-the-new-proposals) showed lower mean squared error with matching on both readers. We noticed after scoring that the fixed pilot choice reversed the direction of the mean change on Phi. We report that observation explicitly. No schedule was refitted.
+
+### All original single-message alternatives
+
+We fixed [48](https://github.com/chaoticcuriosity-io/real-turns/commit/2eba18b) and [48B](https://github.com/chaoticcuriosity-io/real-turns/commit/2883630) after seeing earlier evidence and interface findings. The 187 proposals and 1,247 eligible positions are known. Before new inference, the plans committed to the full position set, policy comparisons and exact list arithmetic. The hash check verified the 8,789 overlapping inputs per reader. Structural checks used the old scores only, with no results on individual records displayed. A new reference average does not turn these reused projects into a new holdout.

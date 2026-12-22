@@ -37,6 +37,8 @@ GROUPS=[
         ("12","e805ada","12-evidence-budgets","evidence_budgets","EVIDENCE","evidence_costs","Existing actions, new budget rule","What fits under a fixed token limit?"),
         ("12B","5598cac","12b-nesting","nesting","EVIDENCE","nest_doubling","Follow-up to a coverage drop","Can a larger budget omit a message that previously fit?"),
         ("22","765a822","22-reader-fidelity","fidelity_analysis","FIDELITY","fidelity_primary","Benchmark against the same reader on full history","Which two messages preserve a full-history reading?"),
+        ("48","2eba18b","48-one-turn-control","position_analysis","POSITIONS","positions_pairs","All original turns, reused decisions","Does a selector beat the average single turn?"),
+        ("48B","2883630","48b-positions-and-review","position_ranks","POSITIONS","positions_lists","Exact counts across all single-turn selections","Do selected messages preserve the review list?"),
         ("26","f3d0ab8","26-feedback-slots","feedback_slots","FEEDBACK","feedback_joint","Out-of-source check on known message layouts","Can two slots preserve text and a refusal marker?"),
         ("26B","0de9a85","26b-error-expiry","error_expiry","FEEDBACK","expiry_cost","Post hoc policy on the same opportunities","What does an expiry horizon save and lose?"),
         ("26C","f1d179b","26c-error-boundary","feedback_boundary","FEEDBACK","boundary_challenge","Derived rule and challenge on previously seen records","What if the feedback still matters after a new message?"),

@@ -150,6 +150,8 @@ def offline():
     step("constraint_analysis.py")
     step("string_analysis.py")
     step("fidelity_analysis.py")
+    step("position_analysis.py")
+    step("position_ranks.py")
     step("govern_analysis.py")
     step("label_effects.py")
     step("binding_analysis.py")
@@ -302,6 +304,13 @@ if __name__=="__main__":
         step("check_coupling.py")
     elif flags==["--completed"]:
         completed_verdicts()
+    elif flags==["--positions"]:
+        step("all_positions.py","--plan")
+        step("position_ranks.py","--earlier")
+        for model in ("q1","phi","q7","m7"):
+            step("all_positions.py",model)
+        step("position_analysis.py")
+        step("position_ranks.py")
     elif flags==["--selections"]:
         step("fidelity.py","--validate")
         for model in ("q1","phi","q7","m7"):
@@ -312,4 +321,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --one-word, --correction-words, --completed, --seven, --matched-chat, --review-readers, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --one-word, --correction-words, --completed, --seven, --matched-chat, --review-readers, --positions, --selections, --records or --offline.")
