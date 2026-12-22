@@ -18,7 +18,7 @@ FAMILIES=[
     ("Filtered public chat", "wc", "01 05 06B 08 15 23 35 35B 41 46 47 55 55B 59 61 64 65 67"),
     ("Transfer projects", "mono excel", "02 03 03A 07 20 20B 50 50B 56 65"),
     ("Three Pi projects, including design or threshold fitting", "pi mono excel",
-     "02B 04 06A 10 11 12 12B 14 17 18 19 22 29 31 36 37 38 39 40 40C 42 43 43B 44 45 48 48B 49 51 52 53 54B 56B 58 60 63 68"),
+     "02B 04 06A 10 11 12 12B 14 17 18 19 22 29 31 36 37 38 39 40 40C 42 43 43B 44 45 48 48B 49 51 52 53 54B 56B 58 60 63 68 69"),
     ("Seven smaller Pi releases", "mcp auto computer nes queue hud symphony", "40B 40C 52"),
     ("Alarm transition projects", "kobold slides tui glass pinet", "52 54"),
     ("Outside coding releases", "julien openhands", "04A"),
@@ -127,6 +127,9 @@ def audit():
     require({k for k,v in used.items() if len(v)>1}=={"wisp","codex","q32"},"Undeclared adapter reuse")
     require(tuple(rows[k][1] for k in literal("review_readers","READERS"))==
             literal("review_readers","REVISIONS"),"Reader replication pins disagree")
+    repeat_pins=literal("restore_latest","PINS")
+    require(tuple(rows[k][1] for k in literal("factorial","CHECKPOINTS"))==repeat_pins,
+            "Restore latest pins changed")
     # Full Git object names in the documentation converter refer to this repository.
     # They are not Hugging Face dataset or model revisions.
     published={"bb51a19719bfbb6f446c6c926102a0ed0a55d798"}
@@ -142,6 +145,7 @@ def audit():
             s=n.value
             if s in pins:
                 ok=name in used[pins[s]] or (name=="review_readers" and pins[s] in ("m7","q7"))
+                ok|=name=="restore_latest" and s in repeat_pins
                 require(ok,"Unlisted constant for "+pins[s]+" in "+name)
             if re.fullmatch(r"[0-9a-f]{40}",s) or any(t in s for t in
                     ("huggingface.co/api/datasets/","raw.githubusercontent.com/")):
@@ -149,6 +153,7 @@ def audit():
                 local_table=(name=="reader_bundle" and s==
                              "https://raw.githubusercontent.com/chaoticcuriosity-io/real-turns/main/")
                 require(name in owners or name=="review_readers" or local_table or
+                        (name=="restore_latest" and s in repeat_pins) or
                         (name=="evaluation_export" and s in published),
                         "Unknown pin or adapter in "+name)
     linked=defaultdict(set)

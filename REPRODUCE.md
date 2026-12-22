@@ -321,6 +321,7 @@ Only after both device queues, the CPU stages and all input checks have complete
 
 ```powershell
 .\.venv\Scripts\python.exe program.py --script-retrieval
+.\.venv\Scripts\python.exe program.py --restore-latest
 .\.venv\Scripts\python.exe program.py --offline
 ```
 
@@ -786,3 +787,9 @@ The second command reads the allowed columns twice for retained groups and compa
 [Study 68](IDENTICAL.md) reuses the full and top-one displays. In the protected workspace after [11](INTERFACE.md), run `python -B identical_inputs.py --earlier`. Only after completion and original checks of both 7B readers, run `python -B identical_inputs.py --additional`. The commands are part of the offline rebuild. They use the observed scores and the source-derived prompt templates. No network or model inference is needed. For the older pair, rebuilding `interface_effects.py` first supplies the parent alarm totals. For the newer pair this dependency is `reader_transfer.py`. Keep logs in `private/`.
 
 The public verifier joins to the earlier alarm totals, checks nesting, score decomposition, the controls and the small-cell rule. The exact input partitions and every comparison against the scoring keys require the private reconstruction.
+
+## Putting the newest message back
+
+[Protocol 69](protocols/69-restore-latest.md) reuses the protected proposals from 22 and verifies the earlier readings. Check eligibility without running a model using `python -B restore_latest.py --inputs`. Before opening the new grids, `python -B restore_latest.py --earlier` and `python -B restore_analysis.py --earlier` compare only previously available prompts and aggregate alarm totals on the two smaller readers.
+
+After both 7B grids in 44 and their aggregate checks are complete, run `python -B program.py --restore-latest` in the private checkout on the workstation. This first revalidates all matching inputs, then re-evaluates each of the four readers on a new, separate set of caches. It does not overwrite the earlier display scores. Run no concurrent inference on that accelerator. Each model checks the local checkpoint files and resumes only when the input hash matches. The five 96-display blocks use the same order as the reader-transfer study. Responses and logs stay local. The analysis runs only on complete grids. The offline stage `python -B restore_analysis.py` re-reads them after the original reader-transfer analysis. No additional downloads, labels or hosted services are required.

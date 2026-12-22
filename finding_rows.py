@@ -837,4 +837,9 @@ ENTRIES = {
         "one:minimum",
         "193",
     ],
+    "69": [
+        "pending",
+        "We test restoring a missing newest turn against adding the second lexical match on 104 original proposals.",
+        "Excel contributes 50 cases to the primary comparison. Reproducing a full-history answer cannot validate it.",
+    ],
 }

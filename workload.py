@@ -145,6 +145,9 @@ def collect():
         add("structure",m,[BASE/"structure"/f"structure_{m}_cache.json"])
         add("fidelity",m,[BASE/"fidelity"/f"{m}_{j}.json" for j in range(17)])
         add("all_positions",m,[BASE/"all_positions"/f"{m}_{j}.json" for j in range(17)],expected=19601)
+        for project,distinct in (("pilot",146),("mono",23),("excel",162)):
+            files=[BASE/"restore_latest"/f"{project}_{m}_{a}_{o}.json" for a in EXTRA for o in ORDERS]
+            add(project+"_restore_latest",m,files,expected=480*distinct)
         add("prior_proposal",m,[BASE/"earlier"/f"{m}_{j}.json" for j in range(17)])
     recovered=load(BASE/"recordings"/"recovered.json")["records"]
     cells=Counter((r["tier"],r["detail"]) for r in recovered)

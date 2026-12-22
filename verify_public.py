@@ -2597,6 +2597,7 @@ def run_order():
          "permission_links.py --confirm","permission_settings.py --confirm","program.py --offline"],
         ["program.py --binding","program.py --position-codes","program.py --offline"],
         ["program.py --records","program.py --script-retrieval","program.py --offline"],
+        ["program.py --review-readers","program.py --restore-latest","program.py --offline"],
         ["program.py --matched-chat","next_request.py --acquire","program.py --offline"],
         ["program.py --one-word","program.py --list-scan","program.py --list-readers"],
         ["program.py --workstation","program.py --completed"]]:

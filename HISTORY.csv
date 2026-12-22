@@ -501,3 +501,4 @@ study,role,file,sequence,commit,utc,action,blob
 68,plan,protocols/68-identical-inputs.md,335,6455120d984d2ef0d784336eb5c2af3bbf151dd3,2026-12-22T09:21:16Z,A,7ca7ca97a1644085bb1650b56cdbac26a499c7e7
 68,table,results/identical_alarms.csv,337,93ec57323244d2a4ebf243e5c05ac542fa4d081b,2026-12-22T09:27:16Z,A,ce57b896356f158019fcdfa1dbbfafbe8a8d8d21
 68,table,results/identical_scores.csv,337,93ec57323244d2a4ebf243e5c05ac542fa4d081b,2026-12-22T09:27:16Z,A,774624c6a68751dba1271ef41e819475f62c21d2
+69,plan,protocols/69-restore-latest.md,338,74f5173ba8fa085b01dd214e521290ad8b50b376,2026-12-22T09:30:00Z,A,a15f38da1b20abbe8324619df533e39c5daf4e91
