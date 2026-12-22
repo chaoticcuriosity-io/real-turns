@@ -131,6 +131,7 @@ def records():
     step("export_links.py","--compute")
     step("repeat_after.py","--compute")
     step("marker_origins.py","--compute")
+    step("edit_scope.py","--compute")
     step("signal_mix.py","--compute")
     step("mix_controls.py")
 
@@ -213,6 +214,7 @@ def offline():
     step("export_panel.py","--analyze")
     step("repeat_after.py")
     step("marker_origins.py")
+    step("edit_scope.py","--analyze")
     step("signal_mix.py")
     step("mix_controls.py")
     step("outside_panel.py","--build")

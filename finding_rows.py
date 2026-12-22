@@ -810,4 +810,9 @@ ENTRIES = {
         "sum:exceeds_tenth",
         "2",
     ],
+    "66": [
+        "pending",
+        "The screen checks which user follow-ups are recoverable and searches for explicit restraints on editing.",
+        "Script is an unreliable language label. Neither a user role nor a tool name establishes a person’s authority.",
+    ],
 }

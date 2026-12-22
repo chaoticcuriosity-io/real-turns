@@ -75,6 +75,7 @@ RULES="""
 28 - first_*
 62 - cutoff_*
 62B - rotation_*
+66 - scope_edits_*
 29 - square_*
 30 - flags_*
 31 - adjacent_*
