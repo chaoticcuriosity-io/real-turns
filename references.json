@@ -2353,5 +2353,37 @@
     "version": "2612.25063v1",
     "submitted": "2026-12-15",
     "updated": "2026-12-15"
+  },
+  {
+    "kind": "conference",
+    "title": "Attribute or Abstain: Large Language Models as Long Document Assistants",
+    "authors": [
+      "Jan Buchmann",
+      "Xiao Liu",
+      "Iryna Gurevych"
+    ],
+    "year": 2024,
+    "url": "https://aclanthology.org/2024.emnlp-main.463/",
+    "doi": "10.18653/v1/2024.emnlp-main.463",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing",
+    "pages": "8113-8140"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Sufficient Context: A New Lens on Retrieval Augmented Generation Systems",
+    "authors": [
+      "Hailey Joren",
+      "Jianyi Zhang",
+      "Chun-Sung Ferng",
+      "Da-Cheng Juan",
+      "Ankur Taly",
+      "Cyrus Rashtchian"
+    ],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2411.06037v3",
+    "version": "2411.06037v3",
+    "submitted": "2024-11-09",
+    "updated": "2025-04-23"
   }
 ]

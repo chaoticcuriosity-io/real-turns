@@ -2,18 +2,19 @@
 
 [Download BibTeX](REFERENCES.bib) · [Bibliographic records](references.json) · [Literature review](LITERATURE.md) · [Source permissions](RELATED.md) · [Study register](STUDIES.md)
 
-The export groups 133 records into **128 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
+The export groups 135 records into **130 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
 
 Scope is the linked research papers and DOI records in public Markdown reports and protocols. The [source register](SOURCE_REGISTER.md) tracks data releases and model revisions. Web reports, research agendas, licenses, product manuals and software are linked in the documents that use them. This is a project bibliography, with no claim of systematic coverage.
 
 The arXiv revisions reflect the metadata available on 22 December 2026. A later revision can differ from the version consulted in a protocol. An archive listing indicates the edition cited here. It does not rule out a separate publication. For the research context and the specific claims see the [literature review](LITERATURE.md).
 
-## Conference proceedings (26)
+## Conference proceedings (27)
 
 | Work | Source | Cited in |
 |---|---|---|
 | [Evaluation of Attribution Bias in Generator-Aware Retrieval-Augmented Large Language Models](https://aclanthology.org/2025.findings-acl.1087/)<br>Amin Abolghasemi et al. (2025) | Findings of the Association for Computational Linguistics: ACL 2025 | [39-message-codes](protocols/39-message-codes.md) |
 | [How does information access affect LLM monitors’ ability to detect sabotage?](https://proceedings.mlr.press/v306/arike26a.html)<br>Rauno Arike et al. (2026) | International Conference on Machine Learning | [LITERATURE](LITERATURE.md) |
+| [Attribute or Abstain: Large Language Models as Long Document Assistants](https://aclanthology.org/2024.emnlp-main.463/)<br>Jan Buchmann et al. (2024) | Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing | [LITERATURE](LITERATURE.md) |
 | [AI Control: Improving Safety Despite Intentional Subversion](https://proceedings.mlr.press/v235/greenblatt24a.html)<br>Ryan Greenblatt et al. (2024) | International Conference on Machine Learning<br>[arXiv 2312.06942v5](https://arxiv.org/abs/2312.06942v5) | [LITERATURE](LITERATURE.md) · [RELATED](RELATED.md) · [43-review-capacity](protocols/43-review-capacity.md) |
 | [Monitoring Monitorability](https://proceedings.mlr.press/v306/guan26h.html)<br>Melody Y. Guan et al. (2026) | International Conference on Machine Learning | [LITERATURE](LITERATURE.md) |
 | [An Adversarial Example for Direct Logit Attribution: Memory Management in GELU-4L](https://aclanthology.org/2024.blackboxnlp-1.15/)<br>Jett Janiak et al. (2024) | Proceedings of the 7th BlackboxNLP Workshop: Analyzing and Interpreting Neural Networks for NLP | [LITERATURE](LITERATURE.md) |
@@ -59,7 +60,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 |---|---|---|
 | [Algebraic Statistics and Contingency Table Problems: Log-Linear Models, Likelihood Estimation, and Disclosure Limitation](https://doi.org/10.1007/978-0-387-09686-5_3)<br>Adrian Dobra et al. (2009) | Emerging Applications of Algebraic Geometry | [MARGINS](MARGINS.md) |
 
-## Archive editions (91)
+## Archive editions (92)
 
 | Work | Source | Cited in |
 |---|---|---|
@@ -88,6 +89,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Telling FIBS: Probes Effectively Detect Sabotage and Catch Unverbalized Deception](https://arxiv.org/abs/2610.12445v4)<br>Oskar J. Hollinsworth et al. (2026) | [arXiv 2610.12445v4](https://arxiv.org/abs/2610.12445v4) | [LITERATURE](LITERATURE.md) |
 | [Self-Certification of Representation Adequacy: Sequential Certification at Minimum Task Loss](https://arxiv.org/abs/2608.02267v2)<br>Zijie Huang (2026) | [arXiv 2608.02267v2](https://arxiv.org/abs/2608.02267v2) | [68-identical-inputs](protocols/68-identical-inputs.md) |
 | [Assessing Generalization of SGD via Disagreement](https://arxiv.org/abs/2106.13799v2)<br>Yiding Jiang et al. (2022) | [arXiv 2106.13799v2](https://arxiv.org/abs/2106.13799v2) | [65-alarm-error](protocols/65-alarm-error.md) |
+| [Sufficient Context: A New Lens on Retrieval Augmented Generation Systems](https://arxiv.org/abs/2411.06037v3)<br>Hailey Joren et al. (2025) | [arXiv 2411.06037v3](https://arxiv.org/abs/2411.06037v3) | [LITERATURE](LITERATURE.md) |
 | [Anchoring Bias in LLM-as-a-Judge Systems: Prior Scores Compromise Evaluation Independence](https://arxiv.org/abs/2608.25869v1)<br>Ante Kapetanovic et al. (2026) | [arXiv 2608.25869v1](https://arxiv.org/abs/2608.25869v1) | [LITERATURE](LITERATURE.md) |
 | [Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives](https://arxiv.org/abs/2607.14166v3)<br>Sajjad Khan (2026) | [arXiv 2607.14166v3](https://arxiv.org/abs/2607.14166v3) | [LITERATURE](LITERATURE.md) |
 | [A Note on "Assessing Generalization of SGD via Disagreement"](https://arxiv.org/abs/2202.01851v2)<br>Andreas Kirsch et al. (2022) | [arXiv 2202.01851v2](https://arxiv.org/abs/2202.01851v2) | [65-alarm-error](protocols/65-alarm-error.md) |
