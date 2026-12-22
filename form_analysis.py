@@ -6,7 +6,7 @@ from pathlib import Path
 
 from design import ci
 from freeze import verify
-from release_cells import hide,omit
+from release_cells import omit
 import response_shapes as exp
 from supplement import structural
 from transfer import PROJECTS
@@ -67,12 +67,10 @@ def pair(tags,obs,a,b):
              into_C=sum(x!="C" and y=="C" for x,y in valid),
              from_C=sum(x=="C" and y!="C" for x,y in valid),delta_C=frac(c1-c0,p),
              C_min=frac(lo,n),C_max=frac(hi,n),withheld=0)
-    if single(n,p) or any(single(n,sum(x[i]=="?" for x in values)) for i in (0,1)):
+    # 20C. One valid answer dropping out on either side is a protected split.
+    if (single(n,p) or any(single(n,sum(x[i]=="?" for x in values)) for i in (0,1))
+            or 1 in (gains,lost) or single(p,row["changed"])):
         omit(row,"changed")
-    elif single(p,row["changed"]):
-        hide(row,"into_C from_C")
-        if tags["contrast"]=="earlier":
-            omit(row,"first_C")
     return row
 
 
@@ -126,12 +124,13 @@ def guard(t):
             else:
                 p=int(r["paired"])
                 assert sum(int(r[k]) for k in ("paired","both_invalid","gain_valid","lose_valid"))==n
-                if any(single(n,q) for q in (p,p+int(r["gain_valid"]),p+int(r["lose_valid"]))):
+                if int(r["withheld"]):
                     empty(list(r)[list(r).index("changed"):-1])
-                elif single(p,int(r["changed"])):
-                    empty(("into_C","from_C"))
-                    if r["contrast"]=="earlier":
-                        empty(list(r)[list(r).index("first_C"):-1])
+                else:
+                    gain,loss=int(r["gain_valid"]),int(r["lose_valid"])
+                    assert 1 not in (gain,loss)
+                    assert not any(single(n,q) for q in (p,p+gain,p+loss))
+                    assert not single(p,int(r["changed"]))
 
 
 def main():
