@@ -16,7 +16,7 @@ FAMILIES=[
     ("Pilot and substudies", "pi", "01 01A 02 02A 40B"),
     ("Other pilot screens", "tc", "01 14 49 51 52 54B 56B"),
     ("Filtered public chat", "wc", "01 05 06B 08 15 23 35 35B 41 46 47 55 55B 59 61 64 65 67 76"),
-    ("Independent source reconstruction, including the original exclusions", "pi tc mono excel", "71 74 77"),
+    ("Independent source reconstruction, including the original exclusions", "pi tc mono excel", "71 74 74A 77"),
     ("Transfer projects", "mono excel", "02 03 03A 07 20 20B 50 50B 56 65"),
     ("Three Pi projects, including design or threshold fitting", "pi mono excel",
      "02B 04 06A 10 11 12 12B 14 17 18 19 22 29 31 36 37 38 39 40 40C 42 43 43B 44 45 48 48B 49 51 52 53 54B 56B 58 60 63 68 69 72 73 75 78"),

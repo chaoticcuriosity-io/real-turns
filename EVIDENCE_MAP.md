@@ -1,6 +1,6 @@
 # Which studies share evidence?
 
-The 106 questions in this project share sources, choices and measurements. Counting favorable findings would give repeated analyses of the same records extra weight. Use this guide to trace a claim back to the observations and the decision that produced it.
+The 107 questions in this project share sources, choices and measurements. Counting favorable findings would give repeated analyses of the same records extra weight. Use this guide to trace a claim back to the observations and the decision that produced it.
 
 [Filter by source or contribution](https://chaoticcuriosity-io.github.io/real-turns/studies.html) · [Data for all links](EVIDENCE_MAP.csv) · [Findings](FINDINGS.csv) · [Source revisions](SOURCE_REGISTER.md) · [Corrections](TRANSPARENCY.md)
 
@@ -12,7 +12,7 @@ The 106 questions in this project share sources, choices and measurements. Count
 
 ## How to read a link
 
-An AI assistant selected 183 direct links retrospectively from public methods and reports. Each question gets one label for its main contribution. A study can do more than that. For example, 74 also includes model measurements. An early commitment to a new reader on familiar observations is different from a prospective collection of new observations.
+An AI assistant selected 186 direct links retrospectively from public methods and reports. Each question gets one label for its main contribution. A study can do more than that. For example, 74 also includes model measurements. An early commitment to a new reader on familiar observations is different from a prospective collection of new observations.
 
 * **Records** connects an analysis to a source screen, earlier groups, cases or review packet. Some linked samples deliberately exclude one another’s eligible cases.
 * **Measurements** indicates shared scores, nominations, selections, rankings or other measured inputs. Two analyses can specify uses of the same measurements while those measurements are still being made.
@@ -29,7 +29,7 @@ The links are selected dependencies, with the closest one shown where possible. 
 | New record screen | 15 | A new measurement, screen or extension using material from previously accessed sources or groups. |
 | New model readings | 29 | Additional model inputs, decoding or state measurements on earlier observations. |
 | Further analysis | 35 | A different estimand, calculation, policy or fitted rule using existing data. |
-| Reconstruction check | 6 | Another pass over an earlier source, parser or grouping rule. |
+| Reconstruction check | 7 | Another pass over an earlier source, parser or grouping rule. |
 | Review procedure | 7 | A review instrument or assessment of its coverage, including related supporting calculations. |
 
 These are counts of questions. They carry no assessment of quality, favorable direction, statistical significance, human agreement or independence.
@@ -143,6 +143,7 @@ The first column opens the finding. The second opens its plan. Follow a numbered
 | [72](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-72) | [Further analysis](protocols/72-citation-selection.md) | Measurements [10](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-10) [48](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-48) | Earlier citations choose among the measured single-message inputs. |
 | [73](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-73) | [New model readings](protocols/73-monitor-states.md) | Records [01](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-01) [02](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-02)<br>Design [02B](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-02B) | The main forms were replayed and new crossed forms were read with internal states saved locally. |
 | [74](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-74) | [Review procedure](protocols/74-first-relevant.md) | Records [71](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-71)<br>Design [49](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-49) | The same follow-ups are examined along a longer sequence. Additional model readings reuse the first decisions. |
+| [74A](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-74A) | [Reconstruction check](protocols/74a-request-displays.md) | Records [74](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-74)<br>Design [49](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-49) [68](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-68) | A second decoder compares displayed content, raw occurrence order and field coverage on the existing reviewer paths. |
 | [75](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-75) | [New model readings](protocols/75-proposal-screen.md) | Records [10](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-10)<br>Design [63](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-63) | The change question is asked again with the proposed request shown or hidden. |
 | [76](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-76) | [New model readings](protocols/76-cue-visibility.md) | Records [41](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-41)<br>Measurements [47](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-47)<br>Design [75](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-75) | New correction questions reuse the three chat frames. The filter uses previously measured verdicts. |
 | [77](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-77) | [New model readings](protocols/77-same-history.md) | Records [74](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-74)<br>Design [31](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-31) [44](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-44) | New full-history readings compare different recorded proposals within one window. No retrieval outputs are used. |

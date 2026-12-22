@@ -102,6 +102,7 @@ study,addition,source_keys,records,measurements,context,note,protocol
 72,analysis,pi mono excel,,10 48,,Earlier citations choose among the measured single-message inputs.,protocols/72-citation-selection.md
 73,inference,pi mono excel,01 02,,02B,The main forms were replayed and new crossed forms were read with internal states saved locally.,protocols/73-monitor-states.md
 74,review,pi mono excel tc,71,,49,The same follow-ups are examined along a longer sequence. Additional model readings reuse the first decisions.,protocols/74-first-relevant.md
+74A,audit,pi mono excel tc,74,,49 68,"A second decoder compares displayed content, raw occurrence order and field coverage on the existing reviewer paths.",protocols/74a-request-displays.md
 75,inference,pi mono excel,10,,63,The change question is asked again with the proposed request shown or hidden.,protocols/75-proposal-screen.md
 76,inference,wc,41,47,75,New correction questions reuse the three chat frames. The filter uses previously measured verdicts.,protocols/76-cue-visibility.md
 77,inference,pi mono excel tc,74,,31 44,New full-history readings compare different recorded proposals within one window. No retrieval outputs are used.,protocols/77-same-history.md

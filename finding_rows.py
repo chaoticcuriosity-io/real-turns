@@ -50,6 +50,11 @@ ENTRIES = {
         "one:variable",
         "50",
     ],
+    "74A": [
+        "pending",
+        "Reconstruct the first applicable proposal instrument from source offsets. Count repeated displays and missing argument fields.",
+        "No additional argument values are inspected. Repetition does not establish a retry or a change of intent.",
+    ],
     "75": [
         "pending",
         "Two readers classify the same user turn with the tool request hidden or shown in two positions.",

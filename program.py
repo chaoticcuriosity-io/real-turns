@@ -277,6 +277,7 @@ def offline():
     step("blind_monitor.py","--offline")
     step("blind_errors.py","--check")
     step("relevance_paths.py","--offline")
+    step("occurrence_audit.py","--offline")
     step("node","relevance.test.cjs")
     step("relevance_ratings.py","--inputs")
     step("relevance_scores.py","--offline")
