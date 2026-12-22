@@ -549,3 +549,7 @@ python transition_ratings.py --check
 ```
 
 The [chronology audit](CENSUS.md) produces one public aggregate table. The first viewer is a structural control. Use only `private/chronology_tool.html` for any real assessment. Do not copy these files out of the protected workspace. The offline analysis checks the two packets and joins but never reads a human export. Only after a genuine review, place the unmodified export in `private/` and run `python transition_ratings.py private-chronology-tool.json`. An independent second filename may be added in the same directory. Both are leaf names. The local summary contains sensitive small cells and must remain private. A previous differing summary will not be overwritten.
+
+### A lower cutoff for detecting omitted corrections
+
+On the complete 41 cache, `python absence_scores.py` runs [41B](protocols/41b-absence-scores.md) with no network or model calls. Use the exact saved token counts. The test frames each keep all observations. The fit removes two development records sharing storage groups with the structural comparison. Draw group frequencies with NumPy’s default generator and seed 2106 in fit, other, structure order. For a bootstrap sample of size n, select the (floor(n / 10) + 1)th largest development value with multiplicities. Keep ties at the cutoff. Do not export the individual order statistic. The code compares direct expansion with the weighted calculation on seven selected refits.
