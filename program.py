@@ -258,6 +258,7 @@ def offline():
     step("completed_analysis.py")
     step("structure_analysis.py")
     step("matched_chat_analysis.py")
+    step("next_request.py")
     step("check_coupling.py")
     step("absence_scores.py")
     step("check_absence.py")

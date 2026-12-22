@@ -3487,6 +3487,37 @@ def adjustment():
     print("Verified",checked,"list comparisons, full moments, projected estimates and paired differences.")
 
 
+def check_followup():
+    flow=table("next_request_flow")
+    out=table("next_request_outcomes")
+    before=table("direction_observed")
+    extra=table("visibility_paired",task="direction",excluded=0)
+    require([r["panel"] for r in flow]==["strong","remaining","other"] and
+            sum(count(r,"n") for r in before)==sum(count(r,"n") for r in flow[:2])==162 and
+            sum(count(r,"strict20") for r in before)==count(flow[0],"n")==151 and
+            {(r["n"],r["groups"]) for r in extra}=={(flow[2]["n"],flow[2]["groups"])}=={("22","20")},
+            "59 • original prefix frames")
+    for r in flow:
+        require(r["masked"]=="0" and count(r,"n")>=10 and count(r,"groups")>=5 and
+                count(r,"available")!=1 and sumcols(r,"ended unreadable available")==count(r,"n") and
+                sumcols(r,"same opposite nonmatch")==count(r,"available") and
+                sumcols(r,"same unreadable")==count(r,"upper")<=count(r,"n")-count(r,"ended") and
+                count(r,"robust_groups")<=count(r,"same_groups")<=count(r,"same") and
+                count(r,"robust_groups")<=count(r,"robust_changed")<=count(r,"same"),
+                "59 • continuation flow and censoring")
+    require([count(flow[0],k) for k in "ended unreadable available same same_groups robust_changed robust_groups upper".split()]
+            ==[47,9,95,7,7,3,3,16] and len(out)==4,"59 • repeat counts")
+    released={"frame","request","opportunities","missing","screened","n","groups","masked"}
+    for name,rows in (("direction",flow[:2]),("other",flow[2:])):
+        for label in ("same","opposite"):
+            x=one("next_request_outcomes",frame=name,request=label)
+            require(sum(count(r,label) for r in rows)==count(x,"opportunities")==sumcols(x,"missing screened n") and
+                    count(x,"groups")<=count(x,"n")<10 and x["masked"]=="1" and
+                    not any(v for k,v in x.items() if k not in released),
+                    "59 • no small-panel outcomes")
+    print("59 • Reconstructed both follow-up frames, bounds and all four secondary suppressions.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3596,6 +3627,7 @@ def main():
     adjustment()
     from paired_data import build as paired_figure
     paired_figure(check=True)
+    check_followup()
     from display_data import build
     build(check=True)
     checksums()

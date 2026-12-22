@@ -104,3 +104,7 @@ The strongest supported observation is that an apparently accurate constant read
 ## What happened when the reader had to identify the correction?
 
 [First read the rule](RULES.md) separates recognizing a correction from computing compliance. Two of the three readers improved under the matched comparison. A separate [hard-limit screen](LIMITS.md) found no failed replies, and getting every decision right there could hide mistakes in the rule itself.
+
+## What happened next
+
+A [separate follow-up](AFTER.md) reproduced all 162 original measurements before looking at the next slot. Seven of the 151 replies that met the 20% criterion were followed immediately by a request in the same direction. A favorable count need not be the last change the user requests.

@@ -118,6 +118,7 @@ RULES="""
 55 - list_change_*
 55 list_markers list_marker_*
 55B - list_reader_*
+59 - next_request_*
 56 - yield_*
 56B - complete_audit_*
 57 - permission_*
