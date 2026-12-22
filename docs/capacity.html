@@ -20,12 +20,12 @@
 <main id="main" class="wrap">
 <div class="eyebrow">Interactive figure &nbsp; / &nbsp; Human oversight</div>
 <h1>Who gets reviewed?</h1>
-<p class="intro">At a fixed cutoff, swapping two neighboring verdicts changed more alarms than replacing the user history with one retrieved message. With a fixed 20% review budget, retrieval changed more of the shortlist in all four transfer comparisons.</p>
-<noscript><p>Explore these results in the <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CAPACITY.md">study with static tables</a>.</p></noscript>
+<p class="intro">At a fixed 20% review budget, retrieval changed more of the shortlist than a neighboring swap in all eight transfer comparisons. At a 0.50 cutoff, the swap changed more alarms in six. Qwen 7B went the other way on both projects.</p>
+<noscript><p>Explore these results in the <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CAPACITY.md">initial study</a> and <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/READERS.md">7B extension</a>.</p></noscript>
 <div id="live" hidden>
 <div id="choices">
 <label>Project<select id="sample"><option value="pilot">Pi Extensions · pilot</option><option value="mono">Pi Mono</option><option value="excel" selected>Pi for Excel</option></select></label>
-<label>Reader<select id="reader"><option value="q1">Qwen 1.5B</option><option value="phi" selected>Phi Mini</option></select></label>
+<label>Reader<select id="reader"><option value="q1">Qwen 1.5B</option><option value="phi" selected>Phi Mini</option><option value="q7">Qwen 7B</option><option value="m7">Mistral 7B</option></select></label>
 <label>Answer presentation<select id="edit"><option value="neighbor">Swap neighboring rows</option><option value="presentation">Change the full display</option></select></label>
 <a id="share" href="#excel-phi-neighbor-27">Link to this view ↗</a>
 </div>
@@ -95,8 +95,11 @@
 <a href="changes.html#new-any">Inspect cutoff sensitivity →</a>
 <a href="matching.html#excel-phi-154">Compare four-call schedules →</a>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CAPACITY.md">Read the capacity study ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/capacity_curve.csv">All budgets and counts ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/reproduce_capacity.py">Check the arithmetic ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/capacity_curve.csv">Smaller readers · budget table ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/reproduce_capacity.py">Smaller readers · check the arithmetic ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/READERS.md">7B replication ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/readers_curve.csv">7B readers · budget table ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/reproduce_readers.py">7B readers · check the arithmetic ↗</a>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Timing and disclosures ↗</a>
 </div>
 </div></section></main>

@@ -526,18 +526,25 @@ dom.window.close();
   assert.equal(get("listEvidence").textContent,"45.90%");
   assert.equal(get("listDisplay").textContent,"27.48%");
   assert.equal(get("alarmDisplay").textContent,"10.73%");
-  const scores=csv("capacity_curve").filter(r=>r.family==="noncyclic");
+  const alarms=csv("readers_alarms");
+  const scores=csv("capacity_curve").concat(csv("readers_curve")).filter(r=>r.family==="noncyclic");
   const fmt=f=>(100*f).toFixed(2)+"%";
   let tests=0;
   for(const sample of ["mono","pilot","excel"]){
     change("sample",sample);
     assert.equal(get("advance").hidden,sample==="pilot");
-    for(const reader of ["q1","phi"]){
+    for(const reader of ["q1","phi","q7","m7"]){
       change("reader",reader);
       const rows=scores.filter(r=>r.reader===reader&&r.frame===sample);
       assert.equal(+get("slots").max,rows.length);
       for(const edit of ["neighbor","presentation"]){
         change("edit",edit);
+        const fixed=alarms.find(r=>r.reader===reader&&r.frame===sample);
+        if(fixed){
+          const expected=edit==="neighbor"?+fixed.adjacent/1440:+fixed.wide/(480*479);
+          assert.equal(get("alarmDisplay").textContent,fmt(expected/+fixed.n));
+          assert.equal(get("alarmEvidence").textContent,fmt(+fixed.evidence/480/+fixed.n));
+        }
         for(const r of rows) {
           change("slots",r.slots,"input");
           const a=+r.evidence/480/+r.slots, b=+r[edit]/(edit==="neighbor"?1440:480*479)/+r.slots;
@@ -557,7 +564,7 @@ dom.window.close();
       }
     }
   }
-  assert.equal(tests,972);
+  assert.equal(tests,1944);
   assert.equal(q.querySelectorAll("script:not([src]),iframe,object,embed,style,[style]").length,0);
   console.log("All",tests,"display, evidence and quota states checked.");
   win.close();

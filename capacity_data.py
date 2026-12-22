@@ -9,12 +9,13 @@ HERE=Path(__file__).resolve().parent
 
 
 def payload():
-    table={k:read("capacity_"+k) for k in ("curve","load","deletion","limits")}
+    table={k:read("capacity_"+k)+read("readers_"+k) for k in ("curve","load","deletion","limits")}
     change=read("variation_fractions")
     small=read("adjacent_effects")
+    added=read("readers_alarms")
     index={}
     for frame,count in (("pilot",82),("mono",29),("excel",135)):
-        for reader in ("q1","phi"):
+        for reader in ("q1","phi","q7","m7"):
             def take(table,**options):
                 return [r for r in table if r.get("project",r.get("frame"))==frame and r["reader"]==reader
                         and all(r[k]==v for k,v in options.items())]
@@ -24,10 +25,14 @@ def payload():
             picks="presentation neighbor evidence full_ties retrieved_ties positive_mass".split()
             row=dict(n=count,groups=int(curve[0]["groups"]),
                      ranks=[[int(r[k]) if r[k] else None for k in picks] for r in curve])
-            wide,=take(change,view="full",family="new")
-            adj,=take(small,family="new",part="any")
-            assert int(wide["evidence_changes"])*3==int(adj["evidence_changes"])
-            row["flags"]=[int(wide["display_changes"]),int(adj["swap_changes"]),int(wide["evidence_changes"])]
+            if reader in ("q1","phi"):
+                wide,=take(change,view="full",family="new")
+                adj,=take(small,family="new",part="any")
+                assert int(wide["evidence_changes"])*3==int(adj["evidence_changes"])
+                row["flags"]=[int(wide["display_changes"]),int(adj["swap_changes"]),int(wide["evidence_changes"])]
+            else:
+                alarm,=take(added)
+                row["flags"]=[int(alarm[k]) for k in ("wide","adjacent","evidence")]
             row["sensitivity"]={}
             for edit in ("presentation","neighbor"):
                 lim,=take(table["limits"],family="noncyclic",edit=edit)
@@ -51,7 +56,7 @@ def build(check=False):
             raise ValueError("Regenerate the review-capacity figure")
     else:
         path.write_text(s,encoding="utf8",newline="\n")
-    print("Quota explorer checked against all 486 single-display budget rows.")
+    print("Quota explorer checked against all 972 single-display budget rows.")
 
 
 if __name__=="__main__":

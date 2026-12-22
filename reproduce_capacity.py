@@ -49,7 +49,8 @@ def quota_check(t,frame,reader,family):
         size,display,ev,ta,tb,m=numbers(row,"slots presentation evidence full_ties retrieved_ties active")
         limit=min(size,n-size)
         require(0<=display<=d*(d-1)*limit and display%2==0 and 0<=ev<=d*limit,"Replacement counts")
-        require(0<=ta<=d and 0<=tb<=d and 0<=m<=n and m!=1,"Selection accounting")
+        require(0<=ta<=d and 0<=tb<=d and 0<=m<=n and m!=1 and
+                row["withheld"] in ("0","1") and (m!=2 or row["withheld"]=="1"),"Selection accounting")
         if family=="balanced":
             require(row["neighbor"]=="","No single swap for a schedule")
         else:
@@ -94,7 +95,7 @@ def quota_check(t,frame,reader,family):
         require(sum(numbers(delete,"positive same negative"))==g and
                 0<int(delete["min_slots"])<=int(delete["max_slots"])<=k and
                 -1<=float(delete["minimum"])<=float(delete["maximum"])<=1,"Deletion counts")
-        if family=="noncyclic" and frame!="pilot":
+        if family=="noncyclic" and frame!="pilot" and reader in MODELS:
             direction=1 if edit=="presentation" and reader=="q1" else -1
             require(direction*change>0 and all(direction*float(row[field])>0 for row,field in
                     ((lim,"lower_gap"),(lim,"upper_gap"),(delete,"minimum"),(delete,"maximum"))),

@@ -53,7 +53,7 @@
       " With the original tie rule, removing one linked group at a time gives "+signed(left)+" to "+signed(right)+" points.");
     el("advance").hidden=!d.load;
     if(d.load) {
-      set("advanceNote","For "+panel+", the intended budget is "+k+" positions (20%, rounded up). We tried a separate cutoff for each display using the 17th-ranked score on 82 pilot actions. No conflict labels were used. This retrospective analysis followed the ranking comparison.");
+      set("advanceNote","For "+panel+", the intended budget is "+k+" positions (20%, rounded up). We tried a separate cutoff for each display using the 17th-ranked score on 82 pilot actions. No conflict labels were used. " + (["q7","m7"].includes(value("reader"))?"This check was specified before running these additional displays.":"This retrospective analysis followed the ranking comparison."));
       const body=el("burden");body.replaceChildren();
       d.load.forEach(([error,over,minimum,maximum],i)=>{
         const tr=document.createElement("tr");
@@ -65,8 +65,9 @@
         }
         body.append(tr);
       });
-      set("loadResult","The pilot rule produced "+(d.load[1][4]/480).toFixed(2)+" flags on average. The average distance from the intended number of slots fell, and the number of over-budget displays "+
-        (d.load[1][1]>d.load[0][1]?"rose":"fell")+" from "+d.load[0][1]+" to "+d.load[1][1]+".");
+      const movement=(a,b)=>a===b?"stayed the same":b>a?"rose":"fell";
+      set("loadResult","The pilot rule produced "+(d.load[1][4]/480).toFixed(2)+" flags on average. The average distance from the intended number of slots "+
+        movement(d.load[0][0],d.load[1][0])+". Over-budget displays "+movement(d.load[0][1],d.load[1][1])+" ("+d.load[0][1]+" vs "+d.load[1][1]+").");
     }
     update();
   }
@@ -96,7 +97,7 @@
     }
   }
   function decode() {
-    const m=/^#(mono|pilot|excel)-(q1|phi)-(presentation|neighbor)-([0-9]{1,3})$/.exec(location.hash);
+    const m=/^#(mono|pilot|excel)-(q1|phi|q7|m7)-(presentation|neighbor)-([0-9]{1,3})$/.exec(location.hash);
     if(m){
       el("sample").value=m[1];el("reader").value=m[2];el("edit").value=m[3];
       jump(Number(m[4]));

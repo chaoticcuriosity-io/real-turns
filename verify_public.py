@@ -2202,6 +2202,8 @@ def check_offers():
 def check_capacity():
     import reproduce_capacity
     reproduce_capacity.run()
+    import reproduce_readers
+    reproduce_readers.run()
     import capacity_data
     capacity_data.build(check=True)
 

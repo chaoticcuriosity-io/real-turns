@@ -614,9 +614,13 @@ ENTRIES = {
         "423",
     ],
     "44": [
-        "pending",
-        "The larger review-list comparison uses two 7B models on the original proposals.",
-        "The assessment waits for both readers and all 480 noncyclic displays.",
+        "missed",
+        "Swapping neighbors changed more alarms than retrieval at 0.50 in @ of four 7B comparisons. Retrieval displaced more slots at 20% in all four.",
+        "Mistral and Qwen differed at the cutoff. We reused the same unadjudicated proposals on both projects.",
+        "readers_alarms",
+        "frame=mono,excel",
+        "positive:adjacent_gap",
+        "2",
     ],
     "45": [
         "mixed",
