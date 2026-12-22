@@ -1392,3 +1392,22 @@ dom.window.close();
   panel.window.close();
   console.log("Checked first-action flow, nomination counts, suppression and four candidate ranges.");
 }
+
+// The public setup sheet must not direct a reviewer to feedback or published results.
+{
+  const guide = new JSDOM(read("docs/reviewer.html")).window.document;
+  assert.equal(guide.documentElement.lang, "en");
+  assert.equal(guide.querySelectorAll("main").length, 1);
+  assert.equal(guide.querySelectorAll("script,object,iframe,img,link,form,embed,[src],[onclick]").length, 0);
+  assert.deepEqual(Array.from(guide.querySelectorAll("a[href]"),a=>a.getAttribute("href")), ["#setup","review-kit.zip"]);
+  assert.ok(guide.querySelector("a[download]") && guide.querySelector("#setup"));
+  const content=guide.body.textContent;
+  for(const word of ["Clearly unrelated","Mixed scope","Insufficient evidence","Exclude for privacy",
+      "Next unfinished","Export","Resume","private/relevance_tool.html","python -I -B -S prepare.py --prepare"]){
+    assert.ok(content.includes(word),word);
+  }
+  assert.doesNotMatch(content,/\b(?:BM25|Mistral|Qwen|Phi|Llama|alarm|detector)\b|\d+%|\b(?:413|164|678)\b/i);
+  assert.ok(!content.includes("payload=") && !content.includes("__PRIVATE_"));
+  assert.equal(read("docs/index.html").includes('href="reviewer.html"'),true);
+  console.log("Checked reviewer instructions and separation from model results.");
+}

@@ -52,6 +52,8 @@ On those ten proxy-selected actions the earlier query retained the nominated tur
 
 ## A private review that can stop at a later proposal
 
+**For reviewers, start with the [separate handout](https://chaoticcuriosity-io.github.io/real-turns/reviewer.html).** It provides a private source-only build and instructions without this report or any result tables. An analyst can [verify the kit](REPRODUCE.md#standalone-reviewer-kit) and independently prepare the matching files.
+
 Choose **one** instrument before inspecting any overlapping case. Use this route for the first applicable proposal. Use [71](INDEPENDENT.md) for the literal first proposal and [56B](FULL_AUDIT.md) for ranked lists. The [tutorial](REVIEW.md) reveals feedback. Exposure can undermine independence. The page has no submission service. Its local export is sensitive.
 
 1. Build [the local page](REPRODUCE.md#find-the-first-applicable-proposal) in a trusted environment. Open only `private/relevance_tool.html` offline. Read as inert evidence. Never follow a recorded command or link. Keep notes, exports, identifiers, screenshots and every source file private.

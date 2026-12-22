@@ -5327,6 +5327,8 @@ def main():
     list_reader_check()
     blind_error_limits()
     sequence_queries()
+    import review_kit
+    review_kit.verify()
     from display_data import build
     build(check=True)
     checksums()

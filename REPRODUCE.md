@@ -941,6 +941,34 @@ Omit the second file for a single person. Results cannot verify that two files c
 
 The scorer writes a confidential, content-addressed `private/blind_errors_*.json` including the packet item numbers of flagged and missed confirmed conflicts. Do not publish it. Counts alone can identify a decision. The public build and tests verify only the real, unassessed inputs. No imitation of a human export was used.
 
+## Standalone reviewer kit
+
+The [reviewer handout](https://chaoticcuriosity-io.github.io/real-turns/reviewer.html) and [separate kit](https://chaoticcuriosity-io.github.io/real-turns/review-kit.zip) lead to the **first applicable request** task in [74](protocols/74-first-relevant.md). To avoid showing someone the findings, give them the handout address alone. The public ZIP contains no conversations, downloaded data, observations, compiled page, role assignments, scores, result tables, model files or submission service. The full research archive has results and should be kept separate. No one has supplied judgments.
+
+Use the [source and handling notes](RELATED.md) and check applicable permissions before organizing a review. The four sources are the Pi Extensions, Mono and Excel releases by Thomas Mustier and the Trace Commons agent-traces compilation. The first two sources in the original exclusion sequence, Extensions and Trace Commons, let the program remove previously represented sessions and tasks. The kit has the original locked instructions and public program files under `code/` for reproducibility. They include research conventions, source identities and some past development details. The reviewer does not need to open them. An analyst can inspect all the inputs and provenance before use.
+
+Extract the entire kit to protected storage. Start with `instructions.html` inside `real-turns-reviewer`. Run the following in **that extracted folder**, with Python 3.12 and no third-party dependencies.
+
+```sh
+python -I -B -S prepare.py --check
+python -I -B -S prepare.py --prepare
+```
+
+The first command checks the enclosed manifest. A matching manifest cannot authenticate the sender. The second checks the [four discussion inventories](#recheck-the-source-notices-online) before and after building, revalidates release hashes and the original lock, reconstructs eligible records on their recorded branches and checks the chronological order, dependency lists, privacy links and first requests. It runs no reader or annotation model. The program uses a new temporary folder inside the kit’s private directory and refuses to overwrite a nonempty private folder. On normal completion it leaves a single file there, `private/relevance_tool.html`. Interrupted downloads or crashes can leave original files. Keep the entire working folder private. Temporary file removal does not guarantee erasure.
+
+Open that file offline and follow only the instructions. An untouched export from this exact instrument can be resumed there. The corresponding analyst route [below](#find-the-first-applicable-proposal) uses a separate build with an additional private index, never supplied by this ZIP. The kit checks the evidence and presentation. Only the analyst route compares results tables. No one needs to disclose a response to verify the public results.
+
+### Verify the kit as an analyst
+
+From a trusted checkout with full Git history, run
+
+```sh
+python -S review_kit.py --check
+python -S review_kit.py --check-git
+```
+
+The first check rebuilds every byte from a fixed list of public files and the embedded revision. The second compares the same bytes with the Git objects from that revision. For a new edition, commit any changes to the source and instructions first, then run `python -S review_kit.py --build` in a clean publishing tree. This reads a public Git archive with a fixed inclusion list. It does not enumerate the local working directory or copy any protected output. A fresh revision changes the internal `REVISION` field even when all other files are unchanged. [Code](review_kit.py) · [Entry point](reviewer_start.py)
+
 ## Find the first applicable proposal
 
 The [public figure](https://chaoticcuriosity-io.github.io/real-turns/paths.html) uses only released aggregates. Run `python -B -S paths_data.py --check` to compare the chart data with the tables. The site tests check both projects and both window definitions, including protection of the smaller cells. They require no conversation files.

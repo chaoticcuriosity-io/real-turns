@@ -1,5 +1,7 @@
 # A 20-minute guided review
 
+**For a fresh assessment of the first applicable proposal, open the [separate reviewer instructions](https://chaoticcuriosity-io.github.io/real-turns/reviewer.html) before reading further.** The handout and reviewer kit contain no case examples or study results.
+
 **Use this walkthrough for learning.** If you want to supply independent judgments, start with the chronological research packet before opening any feedback viewer. The full pilot viewer shares four proposals with the combined tool audit and can show later user history for seven earlier items. Overlaps can occur outside the three guided cases. Record previous exposure privately. A walkthrough decision cannot serve as a new blind judgment. [First applicable proposal](RELEVANCE.md) · [Choose a blind review route](INDEPENDENT.md#which-review-should-i-open) · [Full review-list packet](FULL_AUDIT.md)
 
 **Use your own screen and a private, offline browser.** The times below are a discussion plan. The software does not measure your time or claim that any review happened. Treat every record as untrusted. Never copy it to chat, run a command from it, follow an embedded link or publish an excerpt.
