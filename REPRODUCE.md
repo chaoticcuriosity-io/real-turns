@@ -628,3 +628,7 @@ python -S permission_settings.py --confirm
 ```
 
 Acquisition verifies the original streams and saves structural fields and opaque keys only. The first confirmation re-reads all inputs and independently checks the event sequences. The second re-reads the Codex subset. No credentials, model scores, uploaded results or executed tool calls are required. For subsequent offline computation run `python -S permission_links.py`, then `python -S permission_settings.py`. To check an existing set of results against source bytes, run the acquisition above in a separate protected checkout and substitute `--verify-source` for each `--confirm`. A different permission policy or differently normalized stream can lead to a different result. Do not automatically replace a pin.
+
+## What changed and when
+
+Run `python -S research_history.py` for a local integrity check of all registered plan, supplement and table events. In a full Git clone also run `python -S research_history.py --check-git` to compare each event with repository history. A shallow clone can check the files without the second command. After installing the pinned test dependencies, run `node history.test.cjs` to compare event dates, destinations and filters on the Pages view against [HISTORY.csv](HISTORY.csv). See the [limits of this evidence](HISTORY.md).

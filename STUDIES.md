@@ -2,7 +2,7 @@
 
 The first pilot had a local analysis lock. Later commitments have dated public Git history. Some comparisons preceded new records. Others used known outcomes or changed the parser. The disclosure log explains the distinctions. Each row identifies one question, and several rows reuse the same decisions.
 
-First record opens the first public version. Changes are linked with each plan. Data opens one key table. See the [decision log](TRANSPARENCY.md), [searchable table index](https://chaoticcuriosity-io.github.io/real-turns/tables.html), [field guide](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md).
+First record opens the first public version. Changes are linked with each plan. Data opens one key table. See the [decision log](TRANSPARENCY.md), [commit history](HISTORY.md), [searchable table index](https://chaoticcuriosity-io.github.io/real-turns/tables.html), [field guide](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md).
 
 ## The decision and the alarm
 

@@ -159,7 +159,7 @@ def contents():
     page=[pre.rstrip(),'<meta name="description" content="Audit the experimental sequence in Real Turns, from the pilot to the follow-up checks.">',meta.rstrip(),"""<title>Study register · Real Turns</title>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studies.css">
 </head>""",header.rstrip(),f"""<nav aria-label="Research"><a href="index.html">← Main study</a>
-<a href="{MAIN}TRANSPARENCY.md">Disclosure log ↗</a><a href="tables.html">Find a table</a>
+<a href="history.html">Version history</a><a href="{MAIN}TRANSPARENCY.md">Disclosures ↗</a><a href="tables.html">Find a table</a>
 <a href="{MAIN}REPRODUCE.md">Reproduce ↗</a></nav></div></header>
 <main id="main" class="wrap">
 <div class="eyebrow">Research record &nbsp; / &nbsp; Methods and results</div>
@@ -167,7 +167,7 @@ def contents():
 <p class="fine">First record opens the earliest public version. Changes are linked with each plan. Data opens a key table. See <a href="{MAIN}SOURCE_REGISTER.md">source reuse and model revisions</a> before comparing studies.</p>"""]
     page.append('<nav id="topics" aria-label="Sections">'+"".join(f'<a href="#{tag}">{title}</a>' for tag,title,_ in GROUPS)+'</nav>')
     md=["# Study register","",INTRO,"",
-        "First record opens the first public version. Changes are linked with each plan. Data opens one key table. See the [decision log](TRANSPARENCY.md), [searchable table index](https://chaoticcuriosity-io.github.io/real-turns/tables.html), [field guide](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md)."]
+        "First record opens the first public version. Changes are linked with each plan. Data opens one key table. See the [decision log](TRANSPARENCY.md), [commit history](HISTORY.md), [searchable table index](https://chaoticcuriosity-io.github.io/real-turns/tables.html), [field guide](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md)."]
     seen=set()
     for tag,title,items in GROUPS:
         page.append(f'<section id="{tag}"><h2>{title}</h2>')

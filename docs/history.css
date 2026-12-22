@@ -1,0 +1,77 @@
+main{padding:52px 0 22px}
+h1{font-size:clamp(43px,5.1vw,72px);margin:15px 0 19px;letter-spacing:-.048em;max-width:21ch}
+.intro{font:clamp(20px,1.8vw,23px)/1.46 Georgia,serif;color:var(--ink);max-width:68ch}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0 20px;border-block:1px solid var(--line);padding:22px 0}
+.totals div{display:flex;flex-direction:column-reverse;padding:0 22px;border-left:1px solid var(--line);justify-content:end}
+.totals div:first-child{padding-left:0;border:0}
+.totals dd{font:45px/1.1 Georgia,serif;color:var(--accent);margin:0 0 5px;font-variant-numeric:lining-nums tabular-nums}
+.totals dt{font-size:16px;line-height:1.35;font-weight:550}
+.caution{font-size:15px;line-height:1.65;max-width:98ch;color:var(--muted);margin:0 0 30px}
+.caution strong{color:var(--ink)}
+.caution p{margin-bottom:.5em}
+.caution a{white-space:nowrap;font-weight:600}
+[hidden]{display:none!important}
+#filters{display:flex;flex-wrap:wrap;align-items:end;gap:14px;background:var(--soft);padding:18px 22px}
+#filters label{display:block;font-weight:620;font-size:14px;flex:1 1 225px;min-width:0}
+#filters label:first-child{flex:2 1 285px}
+#filters input,#filters select,#clear{display:block;font:16px system-ui,sans-serif;height:44px;margin-top:5px;padding:0 12px;background:white;border:1px solid #82938c;border-radius:3px;width:100%;color:var(--ink)}
+#clear{background:var(--accent);color:white;border:1px solid var(--accent);font-weight:600;width:auto;cursor:pointer;padding-inline:22px}
+#clear:hover{background:#104e48}
+#query:focus-visible{outline:3px solid #cd7f21;outline-offset:4px}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 15px;font-size:14px;color:var(--muted);margin:16px 0}
+.sub p{margin:0}
+#matches{font-weight:660;color:var(--ink)}
+article{border-top:1px solid var(--line);padding:24px 0 21px}
+article:target{box-shadow:-4px 0 var(--accent);padding-inline:14px;background:#f1f5f0}
+.heading{display:grid;grid-template-columns:48px minmax(0,1fr) 215px;gap:10px;align-items:baseline}
+.study{font:600 16px/1.5 var(--mono);color:var(--warm);text-decoration:none}
+.study:hover{text-decoration:underline}
+h2{font:650 18px/1.43 system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.014em}
+h2 a{color:var(--ink);text-decoration:none}
+h2 a:hover{text-decoration:underline}
+.context,.help{font-size:14px;color:var(--muted);line-height:1.48;margin:0}
+.group{font-size:14px;line-height:1.45;font-weight:640;color:var(--accent);text-align:right}
+.group span{display:block;color:var(--warm);font-weight:560;margin-top:2px}
+.entry{margin-left:58px}
+.reason{font-size:15px;line-height:1.6;margin:8px 0 6px;max-width:85ch}
+.dates{display:flex;gap:3px 27px;flex-wrap:wrap;margin:12px 0 8px;color:var(--muted);font-size:14px}
+.dates a,.stamp{font:14px/1.5 var(--mono)}
+.dates a{margin-left:6px;white-space:nowrap}
+summary{font-size:14px;font-weight:620;color:var(--accent);cursor:pointer;padding:7px 0;max-width:fit-content}
+summary:hover{text-decoration:underline;text-underline-offset:4px}
+details ol{margin:4px 0 12px;padding:0;background:#f1f3ee}
+details li{list-style:none;display:grid;grid-template-columns:232px 190px minmax(0,1fr);gap:3px 14px;font-size:14px;padding:11px 14px;line-height:1.5}
+details li+li{border-top:1px solid var(--line)}
+.stamp{color:var(--muted)}
+.stamp code{color:var(--ink);font:13px var(--mono);margin-inline-start:6px}
+details li a{overflow-wrap:anywhere}
+details li time{white-space:nowrap}
+main footer{font-size:14px;line-height:1.5;padding:23px 0}
+@media(max-width:790px){
+ main{padding-top:35px}
+ .heading{grid-template-columns:41px minmax(0,1fr)}
+ .entry{margin-left:51px}
+ .group{display:flex;gap:2px 12px;flex-wrap:wrap;text-align:left;grid-column:2}
+ .group span{margin:0}
+ details li{grid-template-columns:minmax(0,1fr);padding:12px}
+ .stamp{font-size:13px}
+ .totals div{padding:0 12px}
+ .totals dt{font-size:14px}
+ .totals dd{font-size:38px}
+}
+@media(max-width:500px){
+ .totals{align-items:start;margin:23px 0 17px;padding:15px 0}
+ .totals div{padding:0 7px}
+ .totals div:last-child{padding-right:0}
+ .totals dt{font-size:13px}
+ .totals dd{font-size:33px}
+ .heading{grid-template-columns:33px minmax(0,1fr);gap:5px}
+ .study{font-size:14px}
+ h2{font-size:17px}
+ .entry{margin-left:0}
+ .group{margin-top:5px}
+ #clear{width:100%}
+ #filters{padding:16px}
+ .stamp code{margin:0}
+ article:target{padding-inline:9px}
+}

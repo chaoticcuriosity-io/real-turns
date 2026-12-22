@@ -1,5 +1,7 @@
 # Research transparency
 
+[Explore dates and corrections](https://chaoticcuriosity-io.github.io/real-turns/history.html) · [Reproduce the Git history check](HISTORY.md) · [Download event metadata](HISTORY.csv)
+
 ## Who did what
 
 The project owner supplied the research question, constraints and prior fictional pilot context, and authorized this public release. An AI coding assistant performed the implementation, study design details, source checks, data processing, proxy classification, experiments, analysis, debugging, writing and release preparation. Additional AI research assistance reviewed related literature. The readers and model annotators are named in [the reproduction notes](REPRODUCE.md). No personal authorship, human grading, peer review, organizational affiliation or endorsement is asserted. Any subsequent human contribution should be recorded with its date and scope.

@@ -45,3 +45,6 @@ __pycache__/
 !/data/real-turns-*/*/
 !/data/real-turns-*/*/*/
 !/data/real-turns-*/*/*/*.json
+
+!/HISTORY.csv
+!/history.test.cjs
