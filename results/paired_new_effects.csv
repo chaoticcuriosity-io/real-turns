@@ -1,0 +1,13 @@
+frame,reader,n,contrast,average,equal_session,equal_project,leave_low,leave_high,low975,high975,positive,better,same,worse
+seven,q1,11,pairing,0.021399628933,0.022786559746,,,,,,1,11,0,0
+seven,q1,11,selection,0.002770138604,0.002566919120,,,,,,1,11,0,0
+seven,q1,11,budget,0.018827074491,0.017995059513,,,,,,1,11,0,0
+seven,q1,11,balancing,0.001705243133,0.001545725943,,,,,,1,11,0,0
+seven,q1,11,vs_canonical,0.023783560665,0.020619455353,,,,,,1,11,0,0
+seven,q1,11,vs_first,0.001346420568,0.000699601476,,,,,,1,8,0,3
+seven,phi,11,pairing,0.009008935130,0.008079969412,,,,,,1,11,0,0
+seven,phi,11,selection,0.001973086711,0.002611326004,,,,,,1,10,0,1
+seven,phi,11,budget,0.023814418109,0.024793126313,,,,,,1,11,0,0
+seven,phi,11,balancing,0.002044437277,0.002280482019,,,,,,1,10,0,1
+seven,phi,11,vs_canonical,0.025261326241,0.026880851824,,,,,,1,7,0,4
+seven,phi,11,vs_first,0.003031615823,0.003028950820,,,,,,1,5,0,6

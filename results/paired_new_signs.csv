@@ -1,0 +1,9 @@
+frame,reader,design,matched,frame_n,n,schedules,correct,tie,opposite,withheld
+seven,q1,single,0,11,10,9216,,,,1
+seven,q1,single,1,11,10,96,,,,1
+seven,q1,balanced,0,11,10,331776,,,,1
+seven,q1,balanced,1,11,10,576,,,,1
+seven,phi,single,0,11,4,9216,24999,7,11858,0
+seven,phi,single,1,11,4,96,329,1,54,0
+seven,phi,balanced,0,11,4,331776,1035012,0,292092,0
+seven,phi,balanced,1,11,4,576,2122,0,182,0

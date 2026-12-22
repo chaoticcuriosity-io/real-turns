@@ -2393,6 +2393,41 @@ def check_one_word():
     print("Short-answer task separation, counts and exclusions checked.")
 
 
+def check_small_frame():
+    f=table("paired_sources")
+    require(len(f)==7 and sorted(int(r["included"]) for r in f)==[0,0,0,0,1,5,5],"Small project sizes")
+    cols="source_jsonl entries user tool user_eligible followups partial earlier_similar clean first_tool first_text included"
+    require([sum(int(r[c]) for r in f) for c in cols.split()]==[45,5137,178,2300,125,80,55,2,23,11,5,11],
+            "Small seven-release eligibility flow")
+    for r in f:
+        require(sumcols(r,"partial clean earlier_similar earlier_prefix")==int(r["followups"]) and
+                sumcols(r,"duplicate_pair included")==int(r["first_tool"]),"Screen accounting by release")
+    for m in ("q1","phi"):
+        s=one("paired_new_samples",reader=m,frame="seven")
+        require(tuple(int(s[c]) for c in "n groups sessions projects largest threshold".split())==
+                (11,6,6,3,5,0),"Floor missed, descriptive only")
+        w=one("paired_new_cost",reader=m)
+        require(int(w["n"])==int(w["frame"])==11 and sumcols(w,"incomplete invalid withheld")==0 and
+                int(w["prompts"])==int(w["presentations"])==11*576*2 and
+                0<int(w["shortest"])<=int(w["longest"])<=3072,"New proposal displays and coverage")
+        chosen=one("paired_new_fixed",reader=m,schedule="pilot")
+        ref=one("paired_new_moments",reader=m,unit="proposal",design="balanced")
+        require(0<float(chosen["mse"])<float(ref["paired"])<float(ref["independent"]),
+                "Short-evaluation descriptive estimates")
+        require(0<float(chosen["target"])==float(ref["target"]) and
+                (float(chosen["change"])<0)==(m=="phi"),"Reversal of the Phi mean")
+        require(abs((float(chosen["target"])-float(chosen["change"]))**2-float(chosen["frame_mse"]))<2e-12,
+                "Frame error and direction")
+        for z in table("paired_new_effects",reader=m):
+            require(not any(z[k] for k in ("equal_project","leave_low","leave_high","low975","high975")) and
+                    z["equal_session"]!="","No inversion of single-project results or small-group intervals")
+        for z in table("paired_new_signs",reader=m):
+            if int(z["n"]) in (0,1,10):
+                require(z["withheld"]=="1" and not any(z[k] for k in ("correct","tie","opposite")),
+                        "Sign subset and complement protection")
+    print("Seven additional sources, six linked groups and eleven proposals checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2474,6 +2509,7 @@ def main():
     check_strings()
     check_completed_verdicts()
     check_one_word()
+    check_small_frame()
     from display_data import build
     build(check=True)
     checksums()

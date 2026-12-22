@@ -29,6 +29,8 @@ A cutoff set by the 17th pilot score reduced the average error in review counts 
 
 For comparisons of the **score change**, using the same four displays in both evidence conditions reduced mean squared error by 62–89% against a disjoint 480-display reference, relative to choosing the four-display schedules independently. This measures reproducibility. [Inspect all four-call schedules](https://chaoticcuriosity-io.github.io/real-turns/matching.html#excel-phi-154) · [The schedule and direct check](MATCHING.md) · [What did the readers actually answer?](DECODE.md)
 
+The [prospective small transfer](MATCHING.md#what-happened-on-the-new-proposals) supplied only 11 proposals in six groups, below the planned minimum. Sharing displays reduced error on both readers. The pilot-fitted schedule still reversed the mean effect on Phi, from +3.06 reference points to −0.89. [Compare all schedules on this sample](https://chaoticcuriosity-io.github.io/real-turns/matching.html#seven-phi-154)
+
 ## Where to challenge the result
 
 | Question | Finding | Inspect |

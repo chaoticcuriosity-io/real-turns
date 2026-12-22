@@ -24,7 +24,7 @@ GROUPS=[
         ("45","83af32b","45-wording-and-retrieval","word_analysis","WORDING","wording_effect","Known observations and baseline, new paired repetitions","Can a request hide an effect of evidence selection?"),
         ("39","5b85082","39-message-codes","binding_analysis","BINDING","binding_primary","Known-position controls on prior histories","Can a reader return a code when the position is known?"),
         ("40","c806faa","40-matched-design","paired_schedule","MATCHING","paired_moments","Prior panels used to fit a common schedule","Should the two views use the same display?"),
-        ("40B","c806faa","40b-seven-projects","small_transfer","MATCHING","paired_sources","Prospective small frame below the replication floor","Does the chosen schedule transfer to other projects?"),
+        ("40B","c806faa","40b-seven-projects","small_transfer","MATCHING","paired_new_effects","Eleven proposals, below the prospective transfer minimum","Does the chosen schedule transfer to other projects?"),
         ("40C","9703f07","40c-schedule-selection","schedule_rank","MATCHING","paired_ranks","After seeing earlier transfer averages","Does a good pilot schedule stay near the top?"),
         ("11","08b665b","11-interface-vs-evidence","interface_effects","INTERFACE","variation_fractions","Analysis specified during the pilot sweep","Which change matters more, display or evidence?"),
         ("31","a2776c3","31-adjacent","adjacent","ADJACENT","adjacent_effects","Sensitivity after full-panel results","Does a single neighboring swap still matter more than retrieval?")

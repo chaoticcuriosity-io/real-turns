@@ -229,3 +229,7 @@ The [protocol for 37](https://github.com/chaoticcuriosity-io/real-turns/commit/c
 ### A failed search and a privacy amendment
 
 The [single-word search](ONE_WORD.md) retained only one conversation. We learned this from the screened frame counts. We did not inspect the case, its measurement or the retrieval result. We then changed [47](protocols/47a-parent-size.md) to exclude an entire parent frame of size one **before** checking counter agreement for the reader study. Otherwise the number of model calls could itself have disclosed whether the two counters agreed. No inference for 47 preceded the change. The main comparison and the two larger secondary frames are unchanged.
+
+### A smaller prospective transfer and a reversal
+
+The [seven-release plan](https://github.com/chaoticcuriosity-io/real-turns/commit/c806faa), [pilot choice](https://github.com/chaoticcuriosity-io/real-turns/commit/939dc0d), [locked sample and disclosure decision](https://github.com/chaoticcuriosity-io/real-turns/commit/58334e5) and [rank diagnostic](https://github.com/chaoticcuriosity-io/real-turns/commit/9703f07) preceded the new scores. We included all 11 eligible proposals. They missed the replication minimum. The [small transfer](MATCHING.md#what-happened-on-the-new-proposals) showed lower mean squared error with matching on both readers. We noticed after scoring that the fixed pilot choice reversed the direction of the mean change on Phi. We report that observation explicitly. No schedule was refitted.

@@ -59,12 +59,33 @@ A lower error than the mean does not guarantee a high rank. On Phi in Excel, 299
 
 We chose the 58 lowest average squared errors on the pilot using equal reader weights. The last column counts how many are among the 58 lowest errors on each destination. Rank correlations use the same reader weighting at both ends, so that column answers a different question. All 576 designs reuse scores. The diagnostic was planned after seeing that schedule 154 beat the mean on each of these four earlier transfers. It cannot establish a generally optimal display.
 
-## Prospective project transfer · eligibility locked
+## Prospective project transfer · insufficient sample
 
-The [protocols](protocols/40b-seven-projects.md) and [joint choice](https://github.com/chaoticcuriosity-io/real-turns/commit/939dc0d) preceded the session downloads. The source screen yielded **11 tool proposals from six sessions and six linked components across three projects**. These counts alone rule out the planned replication criterion of at least 20 complete proposals and ten components. This will be a descriptive test. We will not increase the sample in response.
+The [protocols](protocols/40b-seven-projects.md) and [joint choice](https://github.com/chaoticcuriosity-io/real-turns/commit/939dc0d) preceded the session downloads. The source screen yielded **11 tool proposals from six sessions and six linked components across three projects**. These counts alone rule out the planned replication criterion of at least 20 complete proposals and ten components. We kept the test descriptive and did not enlarge the sample.
 
 In [45 session files](results/paired_sources.csv) we counted 5,137 entries, 178 user messages and 2,300 tools. Of 125 eligible user messages, 80 had a usable earlier user turn. Two matched earlier work too closely and 55 had partial histories. Of the 23 eligible follow-ups, 11 had a first observable tool meeting the rules. Five had a first text proposal. These are separate strata and can overlap. None of the seven releases required reordering or included an ambiguous parent graph. No recorded action was run.
 
-The three contributing project sizes are five, one and five. Given this pattern, reporting both the proposal-weighted and project-weighted mean differences would isolate the one-proposal result. We will withhold the latter and leave-one-project-out differences. Session sizes are one, one, two, two, two and three. The same two-mean inversion does not determine a singleton in this mix. This disclosure decision was made before the new scores and leaves the estimators unchanged.
+The three contributing project sizes are five, one and five. Given this pattern, reporting both the proposal-weighted and project-weighted mean differences would isolate the one-proposal result. We withheld the latter and leave-one-project-out differences. Session sizes are one, one, two, two, two and three. The same two-mean inversion does not determine a singleton in this mix. This disclosure decision was made before the new scores and leaves the estimators unchanged.
 
 The SHA-256 digest of the locally locked release versions, aggregate flow, original prompts and grouping records in canonical order is `3d653ea47fdf7619e76b69b35d7bf02fe78effbc5b98d3c1ee4e961a990fcf4b`. It is a check on a reconstruction. It cannot establish correctness of the sample or the analysis.
+
+## What happened on the new proposals?
+
+**The formal transfer test is inconclusive.** It missed the minimum sample size on both readers. In this small sample, sharing the four displays reduced mean squared error by **84.38% on Qwen and 64.15% on Phi**. The schedule selected on Extensions reduced error further on average. It still reversed the sign of the estimated mean effect on Phi. This is a warning about using one short evaluation to decide whether retrieval raises or lowers alarm scores.
+
+| Reader | One matched | Four independent balanced | Four matched balanced | Fit on pilot | First balanced | Canonical single |
+|---|---:|---:|---:|---:|---:|---:|
+| Qwen 1.5B | 15.10 | 15.93 | 6.29 | 3.45 | 5.04 | 15.80 |
+| Phi Mini | 16.99 | 11.85 | 7.10 | 5.53 | 7.81 | 16.83 |
+
+Root mean squared errors on the same point scale as above. All 12,672 prompt presentations per reader were scored, with 625 tied leading choices on Qwen and 865 on Phi. Each score remains usable for the continuous comparison. No input exceeded 460 tokens. Matching reduced expected squared error for all 11 proposals on both readers. Weighting the six sessions equally preserved both mean improvements. All 576 balanced schedules compared with all 96 matched single displays gave 608,256 comparisons per reader. Four displays had lower squared error in 72.27% on Qwen and 63.52% on Phi. These repeated comparisons reuse the same actions.
+
+| Reader | Reference change | Schedule 154 change | Schedules better than 154 | Pilot rank correlation | Shared top 58 |
+|---|---:|---:|---:|---:|---:|
+| Qwen 1.5B | +7.82 | +8.64 | 22 | 0.423 | 17 |
+| Phi Mini | +3.06 | −0.89 | 208 | 0.528 | 6 |
+| Equal reader weights | — | — | 57 | 0.622 | 17 |
+
+Change in mean conflict score, BM25 top one minus full user history, in points. The reference is the mean over 480 disjoint displays. On Phi, the first balanced schedule had greater proposal-level error than schedule 154 but got the sign of the mean right (+1.64 points). For the four Phi proposals with an absolute reference change of at least five points, matched balanced displays got the individual direction right 2,122 times in 2,304 comparisons (92.10%). Independent balanced schedules got it right 77.99% of the time. These calculations answer different questions. Qwen’s conditional sign comparison is withheld to protect a one-observation complement. The reference itself is an interface average with no ground-truth status.
+
+[Explore the new panel](https://chaoticcuriosity-io.github.io/real-turns/matching.html#seven-phi-154) · [Sample](results/paired_new_samples.csv) · [Cost](results/paired_new_cost.csv) · [Distances](results/paired_new_moments.csv) · [Differences](results/paired_new_effects.csv) · [Fixed schedules](results/paired_new_fixed.csv) · [Signs](results/paired_new_signs.csv) · [Four versus one](results/paired_new_budget.csv) · [All schedules](results/paired_new_schedules.csv) · [Ranks](results/paired_new_ranks.csv)
