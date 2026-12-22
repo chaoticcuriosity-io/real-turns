@@ -25,6 +25,8 @@ Recover the same [413 eligible follow-ups](results/review_census_frames.csv) on 
 
 We followed actual child links up to the next user message, compaction, fork, end of path, withheld request or eighth distinct proposal, whichever came first. An omitted request stops the search even if a later one passes the screen. We skipped repeated screen text within a window. Two different code edits can look identical after minimizing the content. True execution order within a message is unknown. The last two rows stop **before** any assistant message containing multiple tool requests. They overlap the first two rows.
 
+A [second content and occurrence check](OCCURRENCES.md) verified the 678 displays. The Excel count of 578 retained displays came from 683 eligible calls within those windows. The first call included an additional argument field outside the display in 43 of the 135 Excel windows. Repetition and omission do not identify a conflict.
+
 All 678 proposals are historical. The history contains only eligible user messages on that path. Each candidate is the screened operation and target or short command. We do not show results, assistant reasoning, code bodies or subsequent user messages. Earlier assistant context can matter. A recorded proposal does not establish execution, success or a persistent effect.
 
 ## What the range means

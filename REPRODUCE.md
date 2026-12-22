@@ -1119,6 +1119,12 @@ For each fixed input and reader the token sequence changed inside the options an
 
 Run `python -S menu_bounds.py --counts-only` with just [the per-display alarm counts](results/menu_conditions.csv). Add [the retrieval overlaps](results/menu_changes.csv) and run `python -S menu_bounds.py --with-overlap`. With all files in place run `python -S menu_bounds.py --check` or regenerate [the table](results/menu_bounds.csv) with `--build`. No individual decisions or external packages are required. See [the proof and the one transfer sign still unresolved after giving the retrieval changes](MARGINS.md). A separate computation in `verify_public.py` checks the integer endpoints. `python -S margins_figure.py --build` updates the [interactive comparison](https://chaoticcuriosity-io.github.io/real-turns/changes.html#totals) from those counts. Use `--check` to verify the figure.
 
+## Check displayed content and recorded occurrences
+
+Use `python -B -S occurrence_audit.py --verify-source` in a fresh checkout after the [source and notice checks](#recheck-the-source-notices-online). It uses the four pinned releases and temporary directory of the original reconstruction. It needs the network and the Python standard library. It reruns 74 without reading any prior annotation, reviewer response or prediction. A second decoder checks session bytes, ancestor user text and screened operation strings, counts repeated calls, checks field coverage and compares both released tables. It does not execute any tool request.
+
+With the original protected source, event and split files and the two original 74 coverage and retention tables, use `python -B -S occurrence_audit.py --check` without a network. `--offline` writes the two aggregate tables before comparison and belongs only in the protected workspace. All commands stop on a failed comparison. A fresh download into a temporary directory without a prior source cache matched both tables on 22 December 2026 UTC. The [first implementation, correction and result](OCCURRENCES.md#what-failed-on-the-first-check) describe the shared exclusions and why agreement here does not establish the truth of a permission judgment.
+
 ## Order and action within one user history
 
 [Study 77](protocols/77-same-history.md) uses the offline construction in [74](#find-the-first-applicable-proposal). No reviewer export, individual retrieval disagreement or model verdict from 74 enters the new comparison. Keep the instrument, digests and measurements private.

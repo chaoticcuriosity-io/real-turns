@@ -5633,6 +5633,37 @@ def sequence_alarms():
     print("74 • Verified the protected alarm limits and 2,012 additional inputs across 678 candidates.")
 
 
+def occurrence_displays():
+    """74A. Compare the published counts with the original frame and disclosure rules."""
+    require(len(table("occurrence_windows"))==4 and len(table("occurrence_totals"))==2,
+            "Occurrence table shapes")
+    for project,counts,calls in [("mono",(7,7),""),("excel",(32,43),"683")]:
+        frame=one("review_census_frames",frame=project)
+        paths=one("sequence_coverage",project=project,frame="all")
+        extra=one("occurrence_totals",project=project)
+        require(extra["calls"]==calls and extra["detail"]=="withheld" and all(
+            not extra[x] for x in ("first_recurs","any_omits","repeated_omits","cap_loss")),
+            "Occurrence secondary release")
+        for r in [extra,*table("occurrence_windows",project=project)]:
+            require(r["followups"]==frame["n"] and r["windows"]==paths["windows"]==frame["shown"] and
+                    r["groups"]==paths["groups"] and r["displays"]==paths["opportunities"],
+                    "Occurrence units")
+        n=int(paths["windows"])
+        require(n>=10 and int(paths["groups"])>=10,"Occurrence coverage")
+        for k,v in zip(("repeated","first_omits"),counts,strict=True):
+            r=one("occurrence_windows",project=project,measure=k)
+            require(r["detail"]=="exact" and r["low"]==r["high"]==str(v) and 5<=v<=n-5,
+                    "Occurrence screen")
+            a=float(r["fraction"])
+            require(a==round(v/n,8) and 0<=float(r["min_delete"])<=a<=float(r["max_delete"])<=1 and
+                    0<=float(r["equal_groups"])<=1 and 0<=float(r["low95"])<=float(r["high95"])<=1,
+                    "Occurrence summaries")
+        if calls:
+            require(int(calls)-int(paths["opportunities"])==105 and int(calls)>=counts[0]+int(paths["opportunities"]),
+                    "Extra eligible occurrences")
+    print("74A • Verified the two units, four counts, disclosure limits and display totals.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -5802,6 +5833,7 @@ def main():
     screen_forms()
     state_readouts()
     sequence_alarms()
+    occurrence_displays()
     from display_data import build
     build(check=True)
     checksums()

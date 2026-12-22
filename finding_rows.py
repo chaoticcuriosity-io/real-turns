@@ -51,9 +51,13 @@ ENTRIES = {
         "50",
     ],
     "74A": [
-        "pending",
-        "Reconstruct the first applicable proposal instrument from source offsets. Count repeated displays and missing argument fields.",
-        "No additional argument values are inspected. Repetition does not establish a retry or a change of intent.",
+        "audit",
+        "In Excel @ of 135 first requests had an extra argument field outside the display. There were 683 eligible calls and 578 distinct displays within windows.",
+        "The check does not compare missing values or identify retries. The first run stopped on a mismatch in the new path checker.",
+        "occurrence_windows",
+        "project=excel measure=first_omits",
+        "one:low",
+        "43",
     ],
     "75": [
         "pending",

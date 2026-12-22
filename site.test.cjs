@@ -1051,7 +1051,7 @@ dom.window.close();
   path.click();
   assert.ok(!get("study-01A").hidden);
   assert.equal(visible().length,items.length);
-  assert.equal(linked,183);
+  assert.equal(linked,186);
   console.log("Checked",linked,"study links and",sources.length*additions.length,"source and contribution filters.");
   win.close();
   console.log("Checked",items.length,"questions, aggregate links, filter combinations and direct navigation.");
@@ -1492,8 +1492,28 @@ dom.window.close();
       assert.ok(contents("alarm-note").includes(Number(change.lower)?"at least "+change.lower+" windows":"no strictly positive lower bound"));
     }
   }
+  assert.equal(d.querySelectorAll("#display-audit .op-row").length,4);
+  assert.equal(by("op-window").checked,true);
+  for(const node of d.querySelectorAll(".op-row")){
+    const {project,measure}=node.dataset;
+    const entry=get("occurrence_windows",{project,measure});
+    assert.equal(entry.detail,"exact");
+    const pct=f=>(+entry[f]*100).toFixed(1)+"%";
+    assert.equal(node.querySelector(".op-name .op-win").textContent,entry.low+" of "+entry.windows+" windows");
+    assert.equal(node.querySelector(".op-name .op-grp").textContent,entry.groups+" linked groups");
+    assert.equal(node.querySelector(".op-win.op-value b").textContent,pct("fraction"));
+    assert.equal(node.querySelector(".op-win.op-value span").textContent,pct("low95")+"–"+pct("high95"));
+    assert.equal(node.querySelector(".op-grp.op-value b").textContent,pct("equal_groups"));
+    for(const [k,tag,attr,move] of [["fraction","circle","cx",0],["low95","line","x1",0],
+            ["high95","line","x2",0],["equal_groups","rect","x",8]]){
+      const position=Number(node.querySelector("svg "+tag).getAttribute(attr))+move;
+      assert.ok(Math.abs(position-(20+720*entry[k]))<0.0001);
+    }
+  }
+  const xt=get("occurrence_totals",{project:"excel"});
+  assert.ok(contents("display-audit").includes(xt.calls+" eligible calls became "+xt.displays+" distinct displays"));
   panel.window.close();
-  console.log("Checked first-action flow, nomination counts, suppression and four candidate ranges.");
+  console.log("Checked first-action flow, nomination counts, suppression, four candidate ranges and display recurrence.");
 }
 
 // The public setup sheet must not direct a reviewer to feedback or published results.
