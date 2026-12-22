@@ -64,6 +64,7 @@ GROUPS=[
         ("43","f2bb7bb","43-review-capacity","capacity","CAPACITY","capacity_summary","Known cutoffs, new fixed review comparisons","Does changing evidence replace more of the review list?"),
         ("50","e0b1f03","50-representatives","representatives","REPRESENTATIVES","representatives_lists","Earlier displays, new dependence check","Does the reversal survive one proposal per linked group?"),
         ("50B","29fa3cf","50b-three-or-four","mono_slots","REPRESENTATIVES","mono_slots_cells","After a reversal on Mono","Did the number of slots or the change of grouping matter?"),
+        ("53","e7dd866","53-votes-and-ranks","consensus","CONSENSUS","consensus_summary","Known smaller readers, new 7B grids","Which fixed review list overlaps the most individual displays?"),
         ("43B","212d54a","43b-counts-and-ranks","capacity_policy","VOLUME","capacity_rules","Post hoc response to four ranking reversals","What if review numbers come from the pilot?"),
         ("17","980984a","17-review-differences","review_sets","REVIEW_SETS","review_joint","Bounds without human judgments","Which proposals could change the winner at a fixed quota?")
     ]),
@@ -106,6 +107,7 @@ NOTE=("A public commit records a research decision. It provides neither independ
 
 
 ADDITIONS={
+    "53":(("Edge suppression","53a-capacity-edges"),),
     "04A":(("Field mapping","04-openhands-mapping"),("Parser correction","04-adapter-note")),
     "21":(("Source totals","21a-source-totals"),),
     "24":(("Adjacency rule","24a-indexed-and-linked"),),

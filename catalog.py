@@ -111,6 +111,7 @@ RULES="""
 50B - mono_slots_*
 51 - trigram_*
 52 - transitions_*
+53 - consensus_*
 All workload compute_ledger
 """.strip()
 

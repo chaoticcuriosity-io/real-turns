@@ -221,6 +221,8 @@ def offline():
     step("representatives.py","--additional")
     step("mono_slots.py","--earlier")
     step("mono_slots.py","--additional")
+    step("consensus.py","--earlier")
+    step("consensus.py","--additional")
     step("review_sets.py")
     step("node","audit.test.cjs","--lists")
     step("test_review_sets.py")
