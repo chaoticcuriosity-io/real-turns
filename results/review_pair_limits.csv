@@ -1,0 +1,3 @@
+project,n,sessions,groups,presentations,inputs,tokens,mean_choice_mass,release,both,full_only,bm1_only,neither,changes_low,changes_high,miss_low,miss_high,false_low,false_high
+mono,29,16,16,116,116,29656,0.9999582,band,,,,,5,9,-9,9,-9,9
+excel,135,44,42,540,528,136878,0.9999512,band,,,,,55,59,-59,59,-59,59

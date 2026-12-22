@@ -5088,6 +5088,29 @@ def list_reader_check():
     print("Direct readers with a raw loss and with any estimate out of four",sum(direction),len(direction))
 
 
+def blind_error_limits():
+    rows=table("review_pair_limits")
+    require(len(rows)==2,"71A visibility")
+    for project,n,s,g,expected,lo,hi in (("mono",29,16,16,116,5,9),("excel",135,44,42,528,55,59)):
+        z=one("review_pair_limits",project=project)
+        require([int(z[k]) for k in ("n","sessions","groups","inputs","presentations")]==
+                [n,s,g,expected,4*n],"71A proposal support")
+        a=one("review_census_frames",frame=project)
+        b=one("transfer_primary",project=project,reader="q1")
+        require(int(a["shown"])==int(b["n"])==n and int(b["components"])==g,"71A transfer link")
+        require(expected<=4*n and 0<int(z["tokens"])<=expected*3072 and
+                0<=float(z["mean_choice_mass"])<=1.0001,"71A accounting")
+        require(z["release"]=="band" and all(z[k]=="" for k in "both full_only bm1_only neither".split()),
+                "71A protected joint counts")
+        require((int(z["changes_low"]),int(z["changes_high"]))==(lo,hi) and lo%5==0 and
+                4<=hi-lo<=8 and hi<=n,"71A public block")
+        require([int(z[k]) for k in ("miss_low","miss_high","false_low","false_high")]==[-hi,hi,-hi,hi],
+                "71A outward limits")
+    require(sum(int(r["inputs"]) for r in rows)==644 and sum(int(r["presentations"]) for r in rows)==656,
+            "71A distinct and repeated requests")
+    print("71A • Verified paired opportunities, coarse release and outer limits. No labels assumed.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -5235,6 +5258,7 @@ def main():
     selection_positions()
     routed_positions()
     list_reader_check()
+    blind_error_limits()
     from display_data import build
     build(check=True)
     checksums()

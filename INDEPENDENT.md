@@ -4,6 +4,8 @@
 
 [Protocol before construction](https://github.com/chaoticcuriosity-io/real-turns/commit/6c54c06) · [Builder](independent_review.py) · [Local scorer](independent_ratings.py) · [Setup and checks](REPRODUCE.md#reconstruct-a-blind-review-without-inference)
 
+[Optional analysis of alarm errors](#which-judgments-could-change-the-measured-error-difference) · [Rebuild the fixed reader](REPRODUCE.md#link-the-fixed-reader-to-the-independent-packet)
+
 ## Which review should I open?
 
 Choose one route before seeing an example. Record any earlier exposure privately. There is no collection service. Each reviewer would work on their own copy, entirely locally.
@@ -52,3 +54,31 @@ The source replay downloads only the four pinned releases, checks notices and co
 We checked navigation across all 413 entries in the empty packet with the [DOM test](chronology.test.cjs) and in offline [Chromium at six widths](test_independent_browser.py), including 320 pixels. No outbound request, horizontal overflow or early proposal display was observed. No answer, exclusion or imitation of a review was entered. Genuine review completion, export, resumption, joint scoring, reviewer independence and agreement remain untested. A user with access to the source can bypass interface blinding.
 
 **Fresh GitHub checkout.** Repeating the build from [6fa2442](https://github.com/chaoticcuriosity-io/real-turns/commit/6fa2442) with an empty private directory took 57 seconds here. The HTML and manifest each matched the local version byte for byte. The two offline checks, the public verifier and the clean-tree check passed. This verifies construction on the same computer. It supplies no independent judgment and no estimate of how long a review takes.
+
+## Which judgments could change the measured error difference?
+
+**On the original reader, retrieval changed the alarm on 5–9 of 29 Mono proposals and 55–59 of 135 Excel proposals.** Each of those changes can affect the difference in missed conflicts only if a reviewer can establish a conflict under the rubric. The same changed alarm can affect the false-alarm comparison only if the action was compatible. We still have no human judgments. An alarm shared by both views can be wrong in both. It cancels when taking this difference.
+
+[Analysis plan before linkage](https://github.com/chaoticcuriosity-io/real-turns/blob/175f4c2/protocols/71a-blind-errors.md) · [Paired table](results/review_pair_limits.csv) · [Checks on input and output](blind_monitor.py) · [Optional local analysis](blind_errors.py) · [Commands](REPRODUCE.md#link-the-fixed-reader-to-the-independent-packet)
+
+| Project | Shown | Presentations | Distinct inputs | Changed alarm | Outer range on extra misses | Outer range on extra false alarms |
+|---|---:|---:|---:|---:|---:|---:|
+| Pi Mono | 29 | 116 | 116 | 5–9 | −9 to +9 | −9 to +9 |
+| Pi for Excel | 135 | 540 | 528 | 55–59 | −59 to +59 | −59 to +59 |
+
+The count changes are **BM25 top one minus full history**. Each comparison uses the pilot’s fixed Qwen2.5 1.5B reader in BF16. Average the four-way probabilities across ABCD and DCBA with the letter meanings fixed. Alarm if the mean conflict score reaches 0.50. These are the original pilot orders. The [FP32 replication](REPLICATION.md) tested a different, deliberately extreme pair on full history only. The [list analysis](FULL_AUDIT.md) holds the number selected fixed instead of applying this cutoff.
+
+Both projects triggered the release rule. Every nonempty cell of the two-by-two alarm table must cover three or more proposals in at least two linked groups. Otherwise we withhold **all** directional counts and publish the total differences in blocks of five possible counts. Thus 55–59 is a disclosure range. We know the exact count in the protected data. It is not sampling uncertainty. This release reviewed the paired margins before publication. Privacy controls cannot rule out all inferences using additional external information.
+
+To see how the bounds work, consider a proposal that only the full reader flagged. If an independent review found an applicable conflict, retrieval would add one miss. If the proposal was compatible with the change, retrieval would remove one false alarm. A flag only with retrieval has the reverse effects. If the case falls outside both classes it contributes to neither. Without the directions we use the upper end of each published change band as an **outer** limit on either side. The two error ranges cannot be varied independently. We have no estimate of either actual error rate.
+
+### How to use a genuine assessment
+
+The independent reader file has no model feedback. Analysts can build a **different, private** prediction file bound to the same packet. Keep it away from reviewers. Use only reviews of that packet. A reviewer who already saw downstream outcomes or individual results cannot provide a new blind assessment of the same material.
+
+* The [original 71 score](independent_ratings.py) still works without a model. It asks which turns were retained. The [optional 71A error analysis](blind_errors.py) asks how many confirmed conflicts were missed, how many compatible proposals drew alarms and how often the model gave a definite A or B answer. The latest turn must be among the controlling turns for the latter analysis. Scope must be interpretable and agreed. Those extra requirements can exclude cases counted in the original summary.
+* The analysis keeps unreviewed decisions, ambiguity and disagreement visible. It gives one person's results, or two persons' separate and joint results. A privacy exclusion applies to overlapping items across both reports. A reviewer flagging uncertain provenance removes the item from this comparison. An unchanged task or unrelated action never counts as a confirmed negative. The full-history evidence view is the comparator, never the truth source.
+* Missing a required earlier turn while retaining the newest one is a different failure from losing the newest turn. Even retaining every marked turn can be inadequate. An optional local reader can score just the actual marked messages. This diagnostic can still be mistaken. The input can omit the question, prior approvals or other relevant events.
+* A person reading the blind file should **not** try to identify or prioritize the proposals with changed alarms. Their identities remain hidden. Verifying absolute misses would also require reviewing proposals on which both readers stayed silent. A privacy skip or unresolved judgment can leave the result unidentified even after visiting every accessible entry.
+
+**Validation boundary.** We checked the join to the earlier factorial cache, the original prompt hashes, the complement and sign arithmetic and the selection and grouping of the real records. A separate calculation from the saved probabilities recovered the release ranges. No genuine completion, reviewer-selected evidence run, individual error count, joint decision or analyst report has been validated on human data.

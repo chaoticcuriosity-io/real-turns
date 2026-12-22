@@ -132,6 +132,7 @@ NOTE=("A public commit records a research decision. It provides neither independ
 
 
 ADDITIONS={
+    "71":(("Original reader and blind errors","71a-blind-errors"),),
     "66":(("Primary suppression","66a-primary-masking"),),
     "20B":(("Paired disclosure","20c-pairing"),),
     "63":(("Disclosure before scoring","63a-screen-counts"),),

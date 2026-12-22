@@ -877,3 +877,30 @@ Run `python -S turns_data.py --check` to compare the [interactive single-message
 On an available workstation GPU, run `python -B program.py --monitor-states`. This repeats the preliminary checks, extracts both models in sequence and verifies the saved data before producing any tables. It uses the local model itself, with read-only hooks on the embedding and four decoder blocks. No next token is sampled. Each completed proposal is stored in one private array archive with hashes of the prompt set, input tokens and saved arrays. A run resumes by validating those archives and skipping completed proposals. Allow 1 GB of local disk space for this stage. As elsewhere, use a trusted local environment. Checksums detect unintended changes. They cannot certify the provenance of an arbitrary archive.
 
 Only `python -B state_analysis.py` belongs in the offline rebuild. It uses the verified saved states, rechecks the paired FP32 output summaries and compares the four transfer panels. It needs no weights or external service. The additional ledger entries count only these new forward passes. Applying a model’s output head to the final saved copy is an integrity check within that pass. The public register links to the plan and aggregate analysis. States, directions, per-prompt outputs, input hashes and identifiers must remain private.
+
+## Link the fixed reader to the independent packet
+
+Use this **analyst-side** route for a paired comparison of alarm errors on the 164 transfer proposals. The [stand-alone packet](#reconstruct-a-blind-review-without-inference) remains sufficient for assessing omissions with no model. [Study 71A](INDEPENDENT.md#which-judgments-could-change-the-measured-error-difference) adds a distinct, private monitor file. No response file is needed to reproduce its public table.
+
+In a protected checkout with the [pinned environment](requirements.txt), a free BF16 CUDA device and the same source permissions as the FP32 replay, run
+
+```text
+python -B blind_monitor.py --build
+python -B -S blind_monitor.py --check
+python -B -S blind_errors.py --check
+```
+
+The first command verifies the four public releases and pinned model. To reuse existing local weights append `--weights DIRECTORY`, pointing at a folder with a `q1` subdirectory. The model metadata is checked online in either case. The program stages only the verified model files in a temporary directory, using the pinned standard loader. The original reader scores two displays for both views on each project, using its original batched BF16 settings. It reconstructs the same 413-entry packet and checks every public field before accepting a replay. Different hardware or library versions could change the scores. Stop on failure. Do not replace a previously saved file. The other two commands are offline checks using standard Python.
+
+For the full protected pipeline `python -B -S blind_monitor.py --offline` uses the earlier study’s factorial grid after the [71](protocols/71-independent-review.md) packet has been created. It reads four existing batch files, never an export. The original calls are already included in the cyclic reader totals. The separate replay is a reproduction check and contributes no new evidence units. `program.py --offline` also calls the label-free checker. It never calls the scorer.
+
+Keep the prediction file, model checksums, review manifest, completed exports and all analyst outputs in the ignored `private/` directory, separate from a reviewer’s device and screen. A reviewer should use their own independent build. Anyone doubling as a reviewer and analyst should finish their own blind assessment before inspecting model outputs. Only after obtaining actual unaltered exports for the matching packet, use one or two file names in `private/` without the directory prefix.
+
+```text
+python -B -S independent_ratings.py FILE_ONE.json FILE_TWO.json
+python -B -S blind_errors.py --score FILE_ONE.json FILE_TWO.json
+```
+
+Omit the second file for a single person. Results cannot verify that two files come from independent people. For the separate marked-turn diagnostic use `python -B blind_errors.py --score FILE_ONE.json FILE_TWO.json --marked Q1_FOLDER` on an available GPU. Here `Q1_FOLDER` is the actual directory containing the local Qwen 1.5B files. This option requires the digest manifest saved by a successful `blind_monitor.py --build`. No download occurs in the scoring path. Selected messages stay in chronological order. The model sees no review verdict, response ID or reason. Inputs identical to the full or top-one view reuse the existing scores. A different set of review files can change batch composition for new presentations.
+
+The scorer writes a confidential, content-addressed `private/blind_errors_*.json` including the packet item numbers of flagged and missed confirmed conflicts. Do not publish it. Counts alone can identify a decision. The public build and tests verify only the real, unassessed inputs. No imitation of a human export was used.

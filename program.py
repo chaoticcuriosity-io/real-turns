@@ -268,6 +268,8 @@ def offline():
     step("independent_review.py","--offline")
     step("node","chronology.test.cjs","--independent")
     step("independent_ratings.py","--check")
+    step("blind_monitor.py","--offline")
+    step("blind_errors.py","--check")
     step("limit_analysis.py")
     step("rule_analysis.py")
     step("prior_analysis.py")

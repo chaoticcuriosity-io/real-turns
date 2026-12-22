@@ -137,7 +137,7 @@ RULES="""
 61 - lexical_*
 56 - yield_*
 56B - complete_audit_*
-71 - review_census_*
+71 - review_census_* review_pair_*
 57 - permission_*
 58 - adjustment_*
 All workload compute_ledger
