@@ -2136,6 +2136,139 @@ def check_capacity():
     capacity_data.build(check=True)
 
 
+def check_strings():
+    from itertools import product
+    from release_cells import check_visible
+    for suffix,nrows in (("returns",64),("paired",88),("paths",8),("interaction",4)):
+        name="strings_"+suffix
+        t=table(name)
+        require(len(t)==nrows,"Factorial service conditions")
+        check_visible(name,t)
+    from release_cells import check_linked_strings
+    check_linked_strings({k:table("strings_"+k) for k in ("returns","paired","paths")})
+    ret=table("strings_returns")
+    require(sum(int(r["n"]) for r in ret)==5248,"Number of generation attempts")
+    for f,m in product(("mono","excel"),("q32","ll70")):
+        tags=dict(project=f,reader=m)
+        n={"mono":29,"excel":135}[f]
+        inputs={}
+        modes=("free","string","enum","reverse")
+        requests=("original","explicit")
+        for w,k,i in product(requests,modes,(0,1)):
+            r=one("strings_returns",**tags,request=w,mode=k,repeat=i)
+            require(sumcols(r,"plain json unparsed")==int(r["n"])==n,"Request count")
+            require(int(r["json_valid"])<=int(r["json"]) and
+                    max(int(r[h]) for h in ("unparsed","length_invalid","incomplete"))<=int(r["invalid"]),
+                    "Syntax exceptions")
+            if r["A"]:
+                require(sumcols(r,"A B C D invalid")==n,"Response totals")
+            inputs[w,k,i]=r
+
+        def compare(a,b,kind,fixed,x,y):
+            r=one("strings_paired",**tags,contrast=kind,fixed=fixed,first=x,second=y)
+            cnt=int(r["paired"])
+            require(sumcols(r,"paired invalid")==n and max(int(a["invalid"]),int(b["invalid"]))<=
+                    n-cnt<=int(a["invalid"])+int(b["invalid"]),"Common valid subset")
+            if not r["changes"]:
+                require(r["withheld"]=="1","Unexpected missing contrast")
+                return
+            codes="ABCD"
+            if kind=="repeat" and r["changes"]=="1":
+                require(b["withheld"]=="1" and not r["delta"],"Repeat direction")
+            if r["AA"]:
+                require(sum(int(r[x+y]) for x in codes for y in codes)==cnt and
+                        sum(int(r[x+y]) for x in codes for y in codes if x!=y)==int(r["changes"]),
+                        "Service transition totals")
+                for x in codes:
+                    require(sum(int(r[x+y]) for y in codes)<=int(a[x]) and
+                            sum(int(r[y+x]) for y in codes)<=int(b[x]),"Service transition margins")
+                require(sumcols(r,"AC BC DC")==int(r["enter_C"]) and sumcols(r,"CA CB CD")==int(r["leave_C"]),
+                        "Service C transitions")
+                for i,stage in enumerate(("first","second")):
+                    for target in ("C","AB"):
+                        require(sum(int(r[x+y]) for x in codes for y in codes if (x+y)[i] in target)
+                                ==int(r[stage+"_"+target]),"Service decision classes")
+            if r["enter_C"]:
+                require(int(r["enter_C"])-int(r["leave_C"])==int(r["second_C"])-int(r["first_C"]),
+                        "Paired C counts")
+            if r["delta"]:
+                require(cnt and abs(float(r["delta"])-(int(r["second_C"])-int(r["first_C"]))/cnt)<1e-6,
+                        "Paired response effect")
+            if r["bound_low"]:
+                lo=(int(b["C"])-sumcols(a,"C invalid"))/n
+                hi=(sumcols(b,"C invalid")-int(a["C"]))/n
+                require(abs(float(r["bound_low"])-lo)<1e-6 and abs(float(r["bound_high"])-hi)<1e-6,
+                        "Service bounds")
+
+        for w in requests:
+            for k in modes:
+                compare(inputs[w,k,0],inputs[w,k,1],"repeat",w,k,k)
+            for a,b in (("free","string"),("string","enum"),("free","enum"),("enum","reverse")):
+                compare(inputs[w,a,0],inputs[w,b,0],"format",w,a,b)
+            r=one("strings_paths",**tags,request=w)
+            require(sumcols(r,"complete invalid")==n,"Triple coverage")
+            if r["switch"]:
+                require(sumcols(r,"stable_endpoints switch")==int(r["complete"]),"Triple partition")
+                if r["third"]:
+                    require(sumcols(r,"matches_free matches_enum third")==int(r["switch"]),"Switch categories")
+                if int(r["complete"])==n and r["C_string"]:
+                    require(all(r["C_"+k]==inputs[w,k,0]["C"] for k in ("free","string","enum")),"Triple margins")
+        for k in modes:
+            compare(inputs["original",k,0],inputs["explicit",k,0],"request",k,*requests)
+        for k in ("free","enum"):
+            old=one("constraint_returns",**tags,interface="word",mode=k,repeat=0)
+            compare(old,inputs["original",k,0],"earlier",k,"study07","study20")
+        z=one("strings_interaction",**tags)
+        require(sumcols(z,"complete invalid")==n,"Interaction eligibility")
+        if z["delta"]:
+            d=sumcols(z,"orig_free explicit_enum")-sumcols(z,"orig_enum explicit_free")
+            require(abs(d/int(z["complete"])-float(z["delta"]))<1e-6,"Request by enforcement")
+            lo=hi=0
+            for w,k in product(requests,("free","enum")):
+                a=inputs[w,k,0]
+                sign=1 if (w=="original")== (k=="free") else -1
+                lo+=sign*int(a["C"])+min(sign,0)*int(a["invalid"])
+                hi+=sign*int(a["C"])+max(sign,0)*int(a["invalid"])
+            require(abs(lo/n-float(z["bound_low"]))<1e-6 and abs(hi/n-float(z["bound_high"]))<1e-6,
+                    "Interaction bounds")
+    for m in ("ll70","q32"):
+        for f,n in (("excel",135),("mono",29)):
+            meta=dict(project=f,reader=m)
+            def first(w,k):
+                return one("strings_returns",**meta,request=w,mode=k,repeat=0)
+            def cmp(w,a,b):
+                return one("strings_paired",**meta,contrast="format",fixed=w,first=a,second=b)
+            for a,b in (("free","string"),("string","enum"),("enum","reverse")):
+                row=cmp("explicit",a,b)
+                require(int(row["paired"])==n and int(row["changes"])==0,"Explicit JSON first calls")
+            require(cmp("original","enum","reverse")["changes"]=="0","Reversing enum")
+            if m=="q32":
+                require(int(first("original","enum")["C"])==n and int(first("original","string")["invalid"])==n
+                        and int(first("original","free")["C"])=={"mono":11,"excel":44}[f] and
+                        int(first("explicit","enum")["C"])=={"mono":6,"excel":18}[f],"Qwen service contrast")
+            else:
+                require(all(r["C"] in ("","0") for r in table("strings_returns",**meta)),"Released Llama C counts")
+    for reader,orig_free,explicit,totals in [
+            ("q32",(44,14,55,51),(37,10,24,93),(1148,2,8)),
+            ("ll70",(139,2,0,23),(144,2,0,18),(1177,0,3))]:
+        for w,mode,want in [("original","free",orig_free),("explicit","free",explicit)]:
+            rr=table("strings_returns",reader=reader,request=w,mode=mode,repeat=0)
+            require(tuple(sum(int(row[k]) for row in rr) for k in "ABCD")==want,"Pooled first response")
+        repeat=[r for r in table("strings_paired",reader=reader,contrast="repeat") if r["changes"]]
+        previous=table("strings_paired",reader=reader,contrast="earlier")
+        require((sum(int(row["paired"]) for row in repeat),sum(int(row["changes"]) for row in repeat),
+                 sum(int(row["changes"]) for row in previous))==totals,"Repeats and previous runs")
+    require(sum(int(r["invalid"]) for r in table("strings_returns",reader="q32",request="original",mode="string"))==
+            sum(int(r["unparsed"]) for r in ret)==328,"Unusable word responses")
+    require(all(r["json_valid"]==r["n"] for r in ret if r["request"]=="explicit" and r["repeat"]=="0"),
+            "Explicit JSON syntax")
+    require(all(r["changes"]=="0" for r in table("strings_paired",contrast="format",first="enum",second="reverse")),
+            "No measured enum reversal changes")
+    require([sum(r["withheld"]=="1" for r in table("strings_"+k)) for k in (
+        "returns","paired","paths","interaction")]==[4,46,1,0],"20 disclosure mask coverage")
+    print("Response requests, release controls, visible paired margins, paths and missingness bounds checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2214,6 +2347,7 @@ def main():
     check_fidelity()
     check_offers()
     check_capacity()
+    check_strings()
     from display_data import build
     build(check=True)
     checksums()

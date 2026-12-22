@@ -248,7 +248,7 @@ After `analysis02.py`, run `python transfer_sensitivity.py`. This [supplement](T
 
 ## Format request and value restriction
 
-[Protocol 20](protocols/20-json-strings.md) reuses the word prompts from 03 and the strict parser and local inference code from 07. From the prepared workstation checkout run `python string_modes.py --check` to compare all 5,248 planned payloads against the original prompts and four choices. No inference is needed for the check. Once the existing Spark job has stopped, run `python string_modes.py --compute` for inference and `python string_analysis.py` offline using both 07 and 20 responses. This computation is included at the end of the larger-reader runner. The prompt and service constraint can be varied independently. No choice ordering in the service changes the interpretation of an output word.
+[Protocol 20](protocols/20-json-strings.md) reuses the word prompts from 03 and the strict parser and local inference code from 07. From the prepared workstation checkout run `python string_modes.py --check` to compare all 5,248 planned payloads against the original prompts and four choices. No inference is needed for the check. Run `python string_modes.py --compute` for inference and `python string_analysis.py` offline using both 07 and 20 responses. This computation is included at the end of the larger-reader runner. The prompt and service constraint can be varied independently. No choice ordering in the service changes the interpretation of an output word. [Results and masks](STRINGS.md) distinguish an invalid output from an insufficient-evidence choice. The public verifier also checks suppression across linked tables.
 
 ## Trajector open sample
 

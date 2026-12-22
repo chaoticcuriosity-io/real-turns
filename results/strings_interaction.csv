@@ -1,0 +1,5 @@
+project,reader,n,complete,invalid,components,orig_free,orig_enum,explicit_free,explicit_enum,delta,lower_95,upper_95,bound_low,bound_high,withheld
+mono,q32,29,29,0,16,11,29,6,6,-0.6206897,-0.7692,-0.3913,-0.6206897,-0.6206897,0
+excel,q32,135,135,0,42,44,135,18,18,-0.6740741,-0.7656,-0.5693,-0.6740741,-0.6740741,0
+mono,ll70,29,29,0,16,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0
+excel,ll70,135,135,0,42,0,0,0,0,0.0,0.0,0.0,0.0,0.0,0

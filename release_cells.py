@@ -186,6 +186,43 @@ def strings(t):
             hide(item,"A B C D")
         elif single or singleton_margin(r):
             hide(r,"first_AB second_AB "+matrix)
+    # A path-level blank can be defeated by other cells. In a panel with
+    # just one free-to-enum switch (or stable endpoint), hide the generic
+    # string choices and every comparison that would expose its middle step.
+    for r in t["paths"]:
+        if 1 not in (r["switch"],r["stable_endpoints"]):
+            continue
+        hide(r,"C_string")
+        for s in t["returns"]:
+            if same_middle(r,s) and s["mode"]=="string" and s["request"]==r["request"]:
+                hide(s,"A B C D")
+        for s in t["paired"]:
+            if linked_middle(r,s):
+                omit(s,"changes")
+
+
+def same_middle(path,r):
+    return (r["project"],r["reader"])==(path["project"],path["reader"])
+
+
+def linked_middle(path,r):
+    return same_middle(path,r) and (
+        r["contrast"]=="request" and r["fixed"]=="string" or
+        r["fixed"]==path["request"] and "string" in (r["first"],r["second"]))
+
+
+def check_linked_strings(tables):
+    for r in tables["paths"]:
+        if "1" not in (r["switch"],r["stable_endpoints"]):
+            continue
+        a=[s for s in tables["returns"] if same_middle(r,s) and s["mode"]=="string"
+           and s["request"]==r["request"]]
+        b=[s for s in tables["paired"] if linked_middle(r,s)]
+        if r["C_string"] or len(a)!=2 or len(b)!=4 or any(s["withheld"]!="1" for s in a+b):
+            raise ValueError("Review intermediate margins")
+        if any(s[k] for s in a for k in "ABCD") or any(s[k] for s in b
+                for k in list(s)[list(s).index("changes"):] if k!="withheld"):
+            raise ValueError("Review comparisons associated with the middle step")
 
 
 POLICIES={"strings":strings,"govern":govern,"evidence":evidence,"mentions":mentions,"fidelity":fidelity}
@@ -247,7 +284,7 @@ def check_visible(name, rows):
             if "1" in (r[key],r["invalid"]):
                 blank(r,{"strings_paired":"changes","strings_paths":"stable_endpoints","strings_interaction":"orig_free"}[name])
             if name=="strings_paths" and "1" in (r["switch"],r["stable_endpoints"]):
-                if r["withheld"]!="1" or any(r[k] for k in ("middle_changes_only","matches_enum","matches_free","third")):
+                if r["withheld"]!="1" or any(r[k] for k in ("middle_changes_only","matches_enum","matches_free","third","C_string")):
                     raise ValueError("Intermediate choice disclosure")
         if name=="mentions_nominations" and r["project"]=="pi" and r["mentions"]=="neither":
             blank(r,"specific")

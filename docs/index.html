@@ -138,6 +138,8 @@
 <p>With the same full-history prompt and a constrained choice among four words, Qwen 32B answered “insufficient evidence” on <strong>164 of 164</strong> proposals in the standard order. Llama 70B gave that answer on <strong>none</strong>. Across six orders the Qwen word choice never changed. A reader can look perfectly stable by always abstaining. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LARGER_READERS.md">See the letter, word and identical-input tests ↗</a></p>
 <h3>What if the prompt stays the same?</h3>
 <p>Removing JSON enforcement changed Qwen’s word choice on <strong>109 of 164</strong> proposals. Of those, 40 became “consistent”, 16 “conflict” and 53 “outside scope”. Llama’s word choice changed twice. Every response was readable in both modes. Repeating the free request also changed nine Qwen answers. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CONSTRAINT.md">Compare formats and repeat runs ↗</a></p>
+<h3>What if we explicitly ask for JSON?</h3>
+<p>With the same four answers allowed, Qwen 32B went from <strong>164 to 24</strong> “insufficient” answers when the question asked for a quoted JSON string. With that wording, all four service settings gave the same first verdict on every proposal within each reader. With the earlier wording, requiring a generic string produced <strong>zero usable Qwen verdicts</strong>. We cannot tell which judgments were right. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/STRINGS.md">Check the wording and all 5,248 requests ↗</a></p>
 </div></div></section>
 <section id="chat" class="chapter">
 <div class="label"><span>04</span>Separate chat study</div>

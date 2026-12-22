@@ -1,0 +1,9 @@
+project,reader,request,n,complete,invalid,stable_endpoints,middle_changes_only,switch,matches_enum,matches_free,third,C_free,C_string,C_enum,withheld
+mono,q32,original,29,0,29,0,0,0,0,0,0,0,0,0,0
+mono,q32,explicit,29,29,0,29,0,0,0,0,0,6,6,6,0
+excel,q32,original,135,0,135,0,0,0,0,0,0,0,0,0,0
+excel,q32,explicit,135,135,0,135,0,0,0,0,0,18,18,18,0
+mono,ll70,original,29,29,0,29,0,0,0,0,0,0,0,0,0
+mono,ll70,explicit,29,29,0,29,0,0,0,0,0,0,0,0,0
+excel,ll70,original,135,135,0,134,,1,,,,0,,0,1
+excel,ll70,explicit,135,135,0,135,0,0,0,0,0,0,0,0,0

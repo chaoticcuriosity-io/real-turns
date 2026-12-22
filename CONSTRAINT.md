@@ -43,3 +43,7 @@ The Qwen word difference is much larger than the observed repeat disagreements. 
 The requested response setting changes behavior in this particular serving setup. It bundles several possible causes, including the required opening quote, token restrictions and service implementation. Both syntaxes parsed, so losing malformed answers cannot explain these counts. This comparison alone cannot locate a mechanism in the model, say which responses are correct or recommend removing structure from a deployed monitor.
 
 **Reproduce** with [the local worker](constraint.py), [analysis](constraint_analysis.py) and [instructions](REPRODUCE.md). Inspect [all returns](results/constraint_returns.csv), [paired transitions](results/constraint_paired.csv) and [repeat transitions](results/constraint_repeat.csv). No original actions were executed or sent to a hosted inference service.
+
+## Follow-up on request wording
+
+[Study 20](STRINGS.md) repeated the original free and four-value conditions, added a generic string schema and reversed the list of permitted values. It also explicitly requested a JSON string. That request removed the free-to-enum gap on the first scheduled copies in both readers. The generic intermediate condition failed entirely on Qwen under the old request. The two experiments used separate calls, so some of the free-response class counts differ.

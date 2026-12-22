@@ -54,3 +54,7 @@ Each comparison starts at the canonical ABCD full-history request. The first com
 All 5,248 calls were valid. Each reader made 16 requests on each proposal, including two canonical top-one calls and two canonical full-history repeats. The longest reported prompt was 756 tokens against 4,096 context tokens. All used fresh, local, single-message chats, the pinned Q4_K_M checkpoints, temperature zero and seed 2106. [Reproduction guide](REPRODUCE.md) · [Request construction](larger.py) · [Paired analysis](analysis03.py)
 
 The 32B reader participated in the earlier reference procedure. We never use its own agreement with those proxy labels to estimate accuracy. The difference between a single repeated abstention and varied confident answers may reflect genuine ambiguity, model training, answer labels, the chat template or the constrained decoder. The [next comparison](protocols/07-response-constraint.md) holds the prompt constant and removes the response schema. It was proposed after seeing Qwen's constant answer, before seeing Llama's distribution.
+
+## What changed with different request wording
+
+The [later crossed study](STRINGS.md) rules out a general claim that this 32B model always abstains with a four-word restriction. Keeping the restriction and explicitly requesting a quoted JSON string produced 24 insufficient choices out of 164 on the first scheduled copies. This is a dependency on the evaluation procedure. No model is known to have chosen the correct conflict label here.
