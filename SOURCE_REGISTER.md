@@ -1,6 +1,6 @@
 # Source register
 
-**89 registered questions draw on 29 source releases or annotation packages.** Fourteen repositories share one Pi publisher. Several others produced no eligible proposals. Some analyses only inspect schema, aggregate labels or structural fields. A new study number, publication platform, repository or revision does not establish independent users, sessions, decisions or evidence of safety.
+**90 registered questions draw on 29 source releases or annotation packages.** Fourteen repositories share one Pi publisher. Several others produced no eligible proposals. Some analyses only inspect schema, aggregate labels or structural fields. A new study number, publication platform, repository or revision does not establish independent users, sessions, decisions or evidence of safety.
 
 Study numbers show the source family, including screens, development, comparisons with earlier decisions and pilot fitting where relevant. A family may supply no observations to a specific endpoint. Use the individual [study plans and reports](STUDIES.md) for exact denominators, and [source notes](RELATED.md) for attribution, access restrictions and exclusions. All names below identify public repositories. Individual records remain local.
 
@@ -19,7 +19,7 @@ Study numbers show the source family, including screens, development, comparison
 | AgentLogs linkage only | agentlogs | 09, 09B, 09C |
 | Published annotation package | annotations | 13 |
 | Wisp sessions | wisp | 16, 42 |
-| PublicAI open sample | sample | 21, 21B, 26, 26B, 26C, 27, 28, 30, 33, 33B, 34, 34B, 62 |
+| PublicAI open sample | sample | 21, 21B, 26, 26B, 26C, 27, 28, 30, 33, 33B, 34, 34B, 62, 62B |
 | Recording structures and recovery | tracebench, echo | 24, 24B, 25 |
 | Session exports | vt, codex | 32, 32B, 32C |
 | Codex tag correction | codex | 42 |

@@ -2,6 +2,8 @@
 
 **A monitor caught every first refusal marker by flagging every proposal.** Its cutoff was set on full-history features. Applying the same weights and cutoff to just the latest two messages added 994 flags and captured zero additional markers on 15,682 test proposals. Resetting the cutoff on a separate calibration sample for those shorter windows still produced more flags than full history, and missed two markers. The primary test failed.
 
+**[Follow-up across 44 development splits](ROTATIONS.md).** Only this original split flagged every proposal with Recent. In 38 of 44, Recent increased the flag count at the shared cutoff. The new 99% criterion failed. The test proposals are the same throughout.
+
 This is a study of a signal in records, **without independent denial or conflict labels**. An error message can contain a refusal pattern for many reasons. Flags count proposed reviews under an offline rule. No one was asked to conduct them. No action was executed or prevented.
 
 [Plan](https://github.com/chaoticcuriosity-io/real-turns/blob/0d7e3c0/protocols/62-proposal-threshold.md) · [Code before new fits](https://github.com/chaoticcuriosity-io/real-turns/blob/747100c/proposal_threshold.py) · [Test and calibration counts](results/cutoff_operating.csv) · [Paired changes](results/cutoff_paired.csv) · [Code to check the result](REPRODUCE.md#a-threshold-at-proposal-time)

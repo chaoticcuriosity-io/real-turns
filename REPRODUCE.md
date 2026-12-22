@@ -693,3 +693,7 @@ After `program.py --list-scan`, use `python lexical_change.py --acquire` for a f
 ## A threshold at proposal time
 
 [Study 62](CUTOFF.md) runs independently with the standard library in Python 3.12. After reviewing [source terms and removal safeguards](protocols/21-trajector.md), run `python -S proposal_threshold.py --verify-source` in a clean checkout with network access. This checks the pinned files and original 28 split and fit statistics, then reproduces all five cutoff tables. No weights, credentials, review, private cache or model service are needed. The full-program `--records` stage uses `python proposal_threshold.py --compute` to store only the aggregate checks and results. For that path use `python proposal_threshold.py` locally to rebuild the tables offline. The earlier sample and analysis choices are documented [in the protocol](protocols/62-proposal-threshold.md).
+
+## Rotating the calibration groups
+
+[Study 62B](ROTATIONS.md) uses the same files as [62](CUTOFF.md). After reviewing the source notices and terms, `python -S development_rotation.py --verify-source` checks all five tables in a clean Python 3.12 checkout. It recomputes the original split and fits as a prerequisite. Rotation zero must reproduce all six original test counts, before proceeding with the other 43 rotations. The full `program.py --records` path uses `python development_rotation.py --compute` to create a local aggregate cache, then `python development_rotation.py` writes the CSVs offline. No network or score cache is required for `python -S verify_public.py`.

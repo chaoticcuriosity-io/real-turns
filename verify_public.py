@@ -3858,6 +3858,88 @@ def response_forms():
     print("20B • Verified 2,460 response forms, strict validity, paired choices, masks and bounds.")
 
 
+def calibration_rotation():
+    require([len(table("rotation_"+t)) for t in ("design","policy","pairs","support","blocks")]==[1,6,5,4,24],
+            "rotation inventory")
+    z=one("rotation_design")
+    require(int(z["runs"])==44 and int(z["affected_visits"])==29 and
+            int(z["other_28"])+int(z["other_29"])==688 and
+            28*int(z["other_28"])+29*int(z["other_29"])==453*44 and
+            0<=float(z["max_gradient_billionths"])<1000,"rotation fit checks")
+    train=one("cutoff_split",frame="train")
+    for key,col in (("markers","positive"),("training","points")):
+        require(0<int(z[key+"_min"])<=int(train[col])<=int(z[key+"_max"]),"rotation original fit")
+        require(int(z[key+"_min"])<=float(z[key+"_median"])<=int(z[key+"_max"]),"rotation fit median")
+    def order(row,key,original):
+        x,y,z=(float(row[key+"_"+k]) for k in ("min","median","max"))
+        require(x<=y<=z and x<=original<=z,"rotation range includes offset zero")
+    for r in table("cutoff_operating",frame="test"):
+        p=one("rotation_policy",view=r["view"],cut=r["cut"])
+        require((p["runs"],p["marked"],p["n"])==("44","40","15682"),"rotation fixed denominator")
+        order(p,"flags",int(r["flags"]))
+        order(p,"hits",int(r["captured"]))
+        v,w,u=(int(p[k]) for k in ("always","sometimes","never"))
+        require(v+w+u==15682 and 0<=v<=int(p["flags_min"])<=int(p["flags_max"])<=15682-u,
+                "rotation fixed membership")
+        require(0<=int(p["complete"])<=int(p["target"])<=44 and
+                0<=int(p["all_points"])<=int(p["ninety_nine"])<=44,"rotation fractions")
+        for name,n,k,label in (("flags",15682,15682,"all_points"),("flags",15682,15526,"ninety_nine"),
+                               ("hits",40,40,"complete"),("hits",40,36,"target")):
+            a,b=int(p[name+"_min"]),int(p[name+"_max"])
+            require(0<=a<=b<=n and (a>=k)==(int(p[label])==44) and
+                    (b<k)==(int(p[label])==0),"rotation tail checks")
+        labels=("always_marked","sometimes_marked","never_marked")
+        if p["withheld"]=="1":
+            require(all(not p[k] for k in labels),"rotation membership mask")
+        else:
+            x,y,z=(int(p[k]) for k in labels)
+            require(1 not in (v,w,u,15682-v,15682-w,15682-u) and x+y+z==40 and
+                    0<=x<=min(v,int(p["hits_min"])) and 0<=y<=w and
+                    0<=z<=min(u,40-int(p["hits_max"])),"rotation marker partition")
+    for r in table("cutoff_paired"):
+        p=one("rotation_pairs",**{k:r[k] for k in ("baseline","view","cut")})
+        op=one("cutoff_operating",frame="test",cut=r["cut"],view=r["view"])
+        flag=int(op["flags"])
+        order(p,"flags",int(r["flag_change"]))
+        order(p,"hits",int(r["hit_change"]))
+        for kind in ("flags","hits"):
+            require(sum(int(p[kind+"_"+c]) for c in ("less","same","more"))==44,
+                    "rotation change partition")
+        require(int(p["criterion"])-int(p["later_criterion"])==int(r["criterion"]) and
+                int(p["high_more"])-int(p["later_high_more"])==int(100*flag>=99*15682 and
+                int(r["flag_change"])>0),"rotation omission of primary split")
+        require(int(p["reduction"])<=min(int(p["flags_less"]),44-int(p["hits_less"])) and
+                int(p["high_more"])<=int(p["flags_more"]) and
+                int(p["criterion"])<=44-max(int(p["flags_more"]),int(p["hits_less"])),
+                "rotation conditions")
+        q=one("rotation_policy",view=r["view"],cut=r["cut"])
+        require(int(p["later_everything"])+int(flag==15682)==int(q["all_points"]),
+                "rotation universal flagging")
+    for f in ("all","omitted"):
+        for v in ("recent","error"):
+            row=one("rotation_support",panel=f,view=v)
+            b=table("rotation_blocks",panel=f,view=v)
+            require([r["block"] for r in b]==["kinds","latest","multiple","text","error","total"]
+                    and all(r["withheld"]==row["withheld"] for r in b),"rotation feature partition")
+            if int(row["withheld"]):
+                require(all(not r["mean"] and not r["different"] for r in b) and
+                        not row["identical"],"rotation support mask")
+                continue
+            n=int(row["n"])
+            require(n==(15682 if f=="all" else int(one("cutoff_operating",frame="test",view="full",
+                    cut="full")["bypassed"])) and int(row["groups"])>=10,"rotation panel")
+            i,a,c,x,o=(int(row[k]) for k in ("identical","full_seen","window_seen","both","neither"))
+            require(0<=x<=min(a,c) and 0<=i<=x+o and a+c-x+o==n and i+int(b[-1]["different"])==n,
+                    "rotation support")
+            for e in b:
+                require(int(e["n"])==n==sumcols(e,"up down zero") and sumcols(e,"up down")<=int(e["different"])<=n
+                        and abs(float(e["mean"]))<=float(e["mean_absolute"])+1e-9,"rotation contribution")
+            require(abs(sum(float(e["mean"]) for e in b[:-1])-float(b[-1]["mean"]))<1e-8 and
+                    sum(float(e["mean_absolute"]) for e in b[:-1])+1e-8>=float(b[-1]["mean_absolute"]),
+                    "rotation block identities")
+    print("62B • Checked rotation coverage, fixed denominators, original split, memberships and feature contributions.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3974,6 +4056,7 @@ def main():
     lexical_changes()
     proposal_cutoff()
     response_forms()
+    calibration_rotation()
     from display_data import build
     build(check=True)
     checksums()

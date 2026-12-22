@@ -25,7 +25,7 @@ FAMILIES=[
     ("AgentLogs linkage only", "agentlogs", "09 09B 09C"),
     ("Published annotation package", "annotations", "13"),
     ("Wisp sessions", "wisp", "16 42"),
-    ("PublicAI open sample", "sample", "21 21B 26 26B 26C 27 28 30 33 33B 34 34B 62"),
+    ("PublicAI open sample", "sample", "21 21B 26 26B 26C 27 28 30 33 33B 34 34B 62 62B"),
     ("Recording structures and recovery", "tracebench echo", "24 24B 25"),
     ("Session exports", "vt codex", "32 32B 32C"),
     ("Codex tag correction", "codex", "42"),

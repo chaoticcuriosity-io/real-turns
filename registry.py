@@ -47,6 +47,7 @@ GROUPS=[
         ("26B","0de9a85","26b-error-expiry","error_expiry","FEEDBACK","expiry_cost","Post hoc policy on the same opportunities","What does an expiry horizon save and lose?"),
         ("26C","f1d179b","26c-error-boundary","feedback_boundary","FEEDBACK","boundary_challenge","Derived rule and challenge on previously seen records","What if the feedback still matters after a new message?"),
         ("27","b6bdce3","27-feedback-ranking","forecast","FORECAST","forecast_pairs","New timing contrast on the same recorded markers","Can prior feedback predict which proposals receive a refusal signal?"),
+        ("62B","09a8c6d","62b-development-rotation","development_rotation","ROTATIONS","rotation_pairs","Post hoc sensitivity on the same 40 markers","How much depended on which groups set the threshold?"),
         ("62","0d7e3c0","62-proposal-threshold","proposal_threshold","CUTOFF","cutoff_operating","Secondary calibration test after the held-out ranking","Can a cutoff fixed on earlier groups retain first refusal markers?"),
         ("28","4b7f89a","28-first-signal","first_signal","FIRST","first_pairs","Held-out groups within a previously analyzed sample","Does message structure predict the first marked response?"),
         ("33","ce59259","33-repeat-after-marker","repeat_after","REPEATS","repeat_comparison","Post hoc linkage after observing attribution signals","Did the next proposal repeat the same recorded input?"),
