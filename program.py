@@ -143,8 +143,9 @@ def completed_verdicts():
 def offline():
     """Rebuild from the local-only observations and scores. Never fetch, infer or open reviews."""
     step("study.py","--offline")
-    step("replay_branches.py","--offline")
     step("analysis02.py")
+    step("replay_branches.py","--offline")
+    step("trigram_audit.py")
     step("transfer_sensitivity.py")
     step("threshold_deposit.py")
     step("analysis03.py")

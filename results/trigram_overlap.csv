@@ -1,0 +1,5 @@
+source,population,n,prefix,prior_update,prior_user,history,component,groups,removed_groups,remaining_groups,remaining
+mono,clean,83,0,0,0,0,0,32,0,32,83
+mono,tools,29,0,0,0,0,0,16,0,16,29
+excel,clean,330,0,0,0,0,0,68,0,68,330
+excel,tools,135,0,0,0,0,0,42,0,42,135

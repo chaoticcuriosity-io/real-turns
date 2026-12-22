@@ -2554,6 +2554,94 @@ def linked_quota():
     print("Checked every crossed Mono grouping and budget against the main study.")
 
 
+def run_order():
+    import ast
+    guide=(ROOT/"REPRODUCE.md").read_text(encoding="utf-8-sig")
+    guide=guide.split("## Resume the whole study after Protocol 02\n",1)[1].split(
+        "## Rebuilding with no existing tables\n",1)[0]
+    commands=[s.split("python.exe ",1)[1].removeprefix("-S ") for s in guide.splitlines()
+              if s.startswith(".\\.venv\\Scripts\\python.exe ")]
+    require(len(commands)==len(set(commands)) and len(commands)>25,"Check the full command sequence")
+    for cmd in commands:
+        name=cmd.split()[0]
+        require((ROOT/name).is_file() and name.endswith(".py"),"Missing reproduction program")
+    p=(ROOT/"program.py").read_text(encoding="utf8")
+    actions={x.split()[1] for x in commands if x.startswith("program.py ")}
+    require(actions|{"--late"}==set(re.findall(r'\bflags==\["(--[a-z-]+)"\]',p)),
+            "Unlisted reconstruction stage")
+    def before(a,b):
+        require(commands.index(a)<commands.index(b),"Out-of-order reconstruction commands")
+    for seq in [
+        ["study.py --compute","run_phase2.py --compute","analysis02.py","replay_branches.py --verify-source"],
+        ["program.py --records","program.py --workstation","program.py --one-word",
+         "program.py --matched-chat","correction_words.py --verify-source","program.py --correction-words"],
+        ["program.py --larger","program.py --selections","program.py --positions"],
+        ["program.py --workstation","menu_analysis.py","paired_schedule.py --previous",
+         "small_sources.py --build","program.py --seven"],
+        ["program.py --workstation","interface_effects.py","adjacent.py","capacity.py",
+         "alarm_volume.py --write","capacity_policy.py","program.py --review-readers"],
+        ["program.py --larger","program.py --binding","program.py --forms","program.py --word-evidence"],
+        ["program.py --records","offers.py --acquire"],
+        ["program.py --workstation","program.py --completed"]]:
+        for a,b in zip(seq,seq[1:]):
+            before(a,b)
+    require(commands[-1]=="program.py --offline","Run the summaries last")
+    tree=ast.parse(p)
+    stages,=[f for f in tree.body if isinstance(f,ast.FunctionDef) and f.name=="offline"]
+    calls=[[ast.literal_eval(a) for a in x.value.args] for x in stages.body if isinstance(x,ast.Expr) and
+           isinstance(x.value,ast.Call) and isinstance(x.value.func,ast.Name) and x.value.func.id=="step"]
+    require(len(calls)>=80 and all((ROOT/z[1 if z[0]=="node" else 0]).is_file() for z in calls),
+            "Offline files referenced by the runner")
+    require(not any(arg in ("--acquire","--compute","--verify-source","--fetch","--intake") for args in calls
+                    for arg in args),"Unexpected acquisition stage in offline path")
+    require(calls.index(["analysis02.py"])<calls.index(["replay_branches.py","--offline"]),
+            "Reconstruct the transfer table before its branch bounds")
+    print("Reproduction guide names all",len(actions),"entry points and",len(calls),"offline steps.")
+
+
+def five_trigrams():
+    graphs=table("trigram_graph")
+    require(len(graphs)==4 and len(table("trigram_frames"))==20 and len(table("trigram_overlap"))==
+            len(table("trigram_bounds"))==4,"Complete five-trigram audit")
+    require(sum(int(r["eligible"]) for r in graphs)==2309 and
+            sum(int(r["omitted"]) for r in graphs)==148,"Threshold search universe")
+    for key in ("pi","tc","mono","excel"):
+        r=one("trigram_graph",source=key)
+        require(0<=int(r["omitted"])<=int(r["five"])<=int(r["eligible"])<=int(r["users"]),
+                "Turns passing five distinct trigrams")
+        require(int(r["new_links"])-int(r["old_links"])==int(r["added"])==int(r["extra_edges"])==
+                int(r["merged"])==int(r["affected"])==0 and r["new_groups"]==r["old_groups"] and
+                r["new_largest"]==r["old_largest"],"Additional turns made no new session links")
+        parts=("dev","test") if key=="pi" else ("external",) if key=="tc" else ("transfer",)
+        for fold in parts:
+            previous=int(r["users"])
+            for stage in ("assigned","unique","clean","tools"):
+                t=one("trigram_frames",source=key,partition=fold,population=stage)
+                require(0<=int(t["old_groups"])==int(t["new_groups"])<=int(t["sessions"])<=int(t["n"])<=
+                        previous and int(t["affected"])==0,"Nested grouping frames")
+                previous=int(t["n"])
+                if key=="pi":
+                    require(t["n"]==t["same_unmixed"] and sumcols(t,"mixed_groups mixed_rows reassigned")==0,
+                            "Unchanged pilot disposition")
+                else:
+                    require(not any(t[z] for z in ("mixed_groups","mixed_rows","reassigned","same_unmixed")),
+                            "No invented development split")
+                if fold=="transfer" and stage in ("clean","tools"):
+                    o=one("trigram_overlap",source=key,population=stage)
+                    require(sumcols(o,"prefix prior_update prior_user history component removed_groups")==0 and
+                            t["n"]==o["n"]==o["remaining"] and t["old_groups"]==o["groups"]==o["remaining_groups"],
+                            "Conservative transfer linkage")
+                    if stage=="tools":
+                        for m in ("q1","phi"):
+                            q=one("transfer_primary",project=key,reader=m)
+                            a=one("trigram_bounds",project=key,reader=m)
+                            require(a["withheld"]=="0" and a["removed"]=="0" and a["positive"]=="1" and
+                                q["n"]==a["n"]==a["remaining"]==o["n"] and
+                                int(q["added"])-int(q["lost"])==int(a["lower"])==int(a["upper"]),
+                                "Bounds return original aggregate")
+    print("Checked the five-trigram discrepancy and broader overlap counts.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2643,6 +2731,8 @@ def main():
     check_branch_replay()
     representative_results()
     linked_quota()
+    run_order()
+    five_trigrams()
     from display_data import build
     build(check=True)
     checksums()

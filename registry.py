@@ -16,6 +16,7 @@ GROUPS=[
         ("02","ff26da4","02-replication","analysis02","REPLICATION","transfer_primary","New projects, same publisher","Do the pilot extremes transfer to two projects?"),
         ("02A","ff26da4","02-replication","factorial","FORMAT","transfer_factorial","Additional displays on the pilot","Can the choice of display reverse the retrieval comparison?"),
         ("49","e70abf5","49-raw-branches","replay_branches","BRANCHES","branch_paths","Independent forward traversal on the original sources","Did a different branch or a batch of tools make the first proposal ambiguous?"),
+        ("51","1be8892","51-trigram-links","trigram_audit","TRIGRAMS","trigram_graph","Code discrepancy discovered after the original tests","Did a five-versus-six trigram filter change who was held out?"),
         ("02B","fa6fa47","02b-transfer-sensitivity","transfer_sensitivity","THRESHOLDS","threshold_integral","Post hoc check of original scores","Could a threshold or repeated work explain the effect?"),
         ("03","40bf0af","03-larger-readers","analysis03","LARGER_READERS","larger_conditions","New readers on known cases","Do two larger models make stable decisions?"),
         ("07","9329867","07-response-constraint","constraint_analysis","CONSTRAINT","constraint_paired","New responses on known cases","Does constraining the answer change the verdict?"),
