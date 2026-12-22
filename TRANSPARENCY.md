@@ -255,3 +255,5 @@ The [table inventory](CATALOG.csv) records exact schemas and byte digests for th
 ### Clean-checkout structural replay
 
 The [forward traversal plan](https://github.com/chaoticcuriosity-io/real-turns/commit/e70abf5) and [initial script](https://github.com/chaoticcuriosity-io/real-turns/commit/ce0479d) preceded the check. The first clean-checkout invocation stopped while importing the transfer code. Its subdirectory required the parent directory in the isolated workspace. We fixed the initialization order before any raw files were copied or traversed. The input inventories, traversal and comparison criteria did not change.
+
+The first initialization fix also dropped a needed local import. The second invocation stopped at the lock read, still before the data pass. Restoring that import resolved the missing name.

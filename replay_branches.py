@@ -92,7 +92,7 @@ def check_files(cache,source,facts):
 
 
 def reconstruct(cache):
-    from sources import P
+    from sources import P,load
     # Imported modules can create their own subdirectory at import time.
     P.mkdir(exist_ok=True)
     import events
