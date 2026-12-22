@@ -1861,5 +1861,58 @@
     "url": "https://proceedings.neurips.cc/paper/2004/hash/92f54963fc39a9d87c2253186808ea61-Abstract.html",
     "volume": "17",
     "venue": "Advances in Neural Information Processing Systems"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Understanding and Mitigating Language Confusion in LLMs",
+    "authors": [
+      "Kelly Marchisio",
+      "Wei-Yin Ko",
+      "Alexandre Bérard",
+      "Théo Dehaze",
+      "Sebastian Ruder"
+    ],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2406.20052v3",
+    "version": "2406.20052v3",
+    "submitted": "2024-06-28",
+    "updated": "2025-04-03"
+  },
+  {
+    "kind": "conference",
+    "title": "Query-Following vs Context-Anchoring: How LLMs Handle Cross-Turn Language Switching",
+    "authors": [
+      "Kyuhee Kim",
+      "Chengheng Li Chen",
+      "Anna Sotnikova"
+    ],
+    "year": 2026,
+    "url": "https://aclanthology.org/2026.mme-main.13/",
+    "venue": "Proceedings of the First Workshop on Multilingual Multicultural Evaluation",
+    "publisher": "Association for Computational Linguistics",
+    "doi": "10.18653/v1/2026.mme-main.13",
+    "pages": "196-203"
+  },
+  {
+    "kind": "journal",
+    "title": "MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages",
+    "authors": [
+      "Xinyu Zhang",
+      "Nandan Thakur",
+      "Odunayo Ogundepo",
+      "Ehsan Kamalloo",
+      "David Alfonso-Hermelo",
+      "Xiaoguang Li",
+      "Qun Liu",
+      "Mehdi Rezagholizadeh",
+      "Jimmy Lin"
+    ],
+    "year": 2023,
+    "url": "https://aclanthology.org/2023.tacl-1.63/",
+    "venue": "Transactions of the Association for Computational Linguistics",
+    "volume": "11",
+    "publisher": "MIT Press",
+    "doi": "10.1162/tacl_a_00595",
+    "pages": "1114-1131"
   }
 ]

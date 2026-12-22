@@ -2,13 +2,13 @@
 
 [Download BibTeX](REFERENCES.bib) · [Bibliographic records](references.json) · [Literature review](LITERATURE.md) · [Source permissions](RELATED.md) · [Study register](STUDIES.md)
 
-The export groups 103 records into **98 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
+The export groups 106 records into **101 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
 
 Scope is the linked research papers and DOI records in public Markdown reports and protocols. The [source register](SOURCE_REGISTER.md) tracks data releases and model revisions. Web reports, research agendas, licenses, product manuals and software are linked in the documents that use them. This is a project bibliography, with no claim of systematic coverage.
 
 The arXiv revisions reflect the metadata available on 22 December 2026. A later revision can differ from the version consulted in a protocol. An archive listing indicates the edition cited here. It does not rule out a separate publication. For the research context and the specific claims see the [literature review](LITERATURE.md).
 
-## Conference proceedings (18)
+## Conference proceedings (19)
 
 | Work | Source | Cited in |
 |---|---|---|
@@ -17,6 +17,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [AI Control: Improving Safety Despite Intentional Subversion](https://proceedings.mlr.press/v235/greenblatt24a.html)<br>Ryan Greenblatt et al. (2024) | International Conference on Machine Learning<br>[arXiv 2312.06942v5](https://arxiv.org/abs/2312.06942v5) | [LITERATURE](LITERATURE.md) · [RELATED](RELATED.md) · [43-review-capacity](protocols/43-review-capacity.md) |
 | [Monitoring Monitorability](https://proceedings.mlr.press/v306/guan26h.html)<br>Melody Y. Guan et al. (2026) | International Conference on Machine Learning | [LITERATURE](LITERATURE.md) |
 | [Correlated Errors in Large Language Models](https://proceedings.mlr.press/v267/kim25e.html)<br>Elliot Myunghoon Kim et al. (2025) | International Conference on Machine Learning | [LITERATURE](LITERATURE.md) · [63-shared-screen](protocols/63-shared-screen.md) |
+| [Query-Following vs Context-Anchoring: How LLMs Handle Cross-Turn Language Switching](https://aclanthology.org/2026.mme-main.13/)<br>Kyuhee Kim et al. (2026) | Proceedings of the First Workshop on Multilingual Multicultural Evaluation | [67-script-retrieval](protocols/67-script-retrieval.md) |
 | [The Format Tax: Separating the Cost of Requesting Structure from the Cost of Enforcing It](https://doi.org/10.52202/087202-0695)<br>Ivan Lee et al. (2026) | Third Annual Conference on Language Modeling (COLM 2026)<br>[arXiv 2604.03616v1](https://arxiv.org/abs/2604.03616v1) | [LITERATURE](LITERATURE.md) · [20-json-strings](protocols/20-json-strings.md) · [45-wording-and-retrieval](protocols/45-wording-and-retrieval.md) |
 | [CalibraEval: Calibrating Prediction Distribution to Mitigate Selection Bias in LLMs-as-Judges](https://aclanthology.org/2025.acl-long.808/)<br>Haitao Li et al. (2025) | Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) | [ADJUSTMENT](ADJUSTMENT.md) · [58-display-adjustment](protocols/58-display-adjustment.md) |
 | [User Feedback in Human-LLM Dialogues: A Lens to Understand Users But Noisy as a Learning Signal](https://aclanthology.org/2025.emnlp-main.133/)<br>Yuhan Liu et al. (2025) | Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing | [LITERATURE](LITERATURE.md) · [59-after-correction](protocols/59-after-correction.md) |
@@ -31,7 +32,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [What Did You Refer to? Evaluating Co-References in Dialogue](https://aclanthology.org/2021.findings-acl.450/)<br>Wei-Nan Zhang et al. (2021) | Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021 | [42-question-answer](protocols/42-question-answer.md) |
 | [WildChat: 1M ChatGPT Interaction Logs in the Wild](https://openreview.net/forum?id=Bl8u7ZRlbM)<br>Wenting Zhao et al. (2024) | The Twelfth International Conference on Learning Representations<br>[arXiv 2405.01470v1](https://arxiv.org/abs/2405.01470v1) | [AFTER](AFTER.md) · [CHAT](CHAT.md) · [COUPLING](COUPLING.md) · [EVALUATIONS](EVALUATIONS.md) · [LEXICAL](LEXICAL.md) · [LIMITS](LIMITS.md) · [LIST_CHANGES](LIST_CHANGES.md) · [ONE_WORD](ONE_WORD.md) · [RELATED](RELATED.md) · [REPORT](REPORT.md) · [RULES](RULES.md) · [STRUCTURE](STRUCTURE.md) · [UNSUPPORTED](UNSUPPORTED.md) · [VISIBILITY](VISIBILITY.md) · [05-chat-direction](protocols/05-chat-direction.md) · [23-paired-visibility](protocols/23-paired-visibility.md) · [35-structure](protocols/35-structure.md) · [41-matched-visibility](protocols/41-matched-visibility.md) · [41b-absence-scores](protocols/41b-absence-scores.md) · [46-one-word](protocols/46-one-word.md) · [47-request-and-visibility](protocols/47-request-and-visibility.md) · [55-list-changes](protocols/55-list-changes.md) · [55b-list-readers](protocols/55b-list-readers.md) · [55c-list-markers](protocols/55c-list-markers.md) · [59-after-correction](protocols/59-after-correction.md) · [61-lexical-change](protocols/61-lexical-change.md) |
 
-## Journal articles (6)
+## Journal articles (7)
 
 | Work | Source | Cited in |
 |---|---|---|
@@ -41,8 +42,9 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Utilitarian welfare and representation guarantees of approval-based multiwinner rules](https://doi.org/10.1016/j.artint.2020.103366)<br>Martin Lackner et al. (2020) | Artificial Intelligence | [CONSENSUS](CONSENSUS.md) · [53-votes-and-ranks](protocols/53-votes-and-ranks.md) |
 | [Neyman-Pearson classification algorithms and NP receiver operating characteristics](https://doi.org/10.1126/sciadv.aao1659)<br>Xin Tong et al. (2018) | Science Advances | [CUTOFF](CUTOFF.md) · [LITERATURE](LITERATURE.md) · [62-proposal-threshold](protocols/62-proposal-threshold.md) |
 | [Marginal Analyses of Clustered Data When Cluster Size Is Informative](https://doi.org/10.1111/1541-0420.00005)<br>John M. Williamson et al. (2003) | Biometrics | [REPRESENTATIVES](REPRESENTATIVES.md) · [50-representatives](protocols/50-representatives.md) |
+| [MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages](https://aclanthology.org/2023.tacl-1.63/)<br>Xinyu Zhang et al. (2023) | Transactions of the Association for Computational Linguistics | [67-script-retrieval](protocols/67-script-retrieval.md) |
 
-## Archive editions (73)
+## Archive editions (74)
 
 | Work | Source | Cited in |
 |---|---|---|
@@ -77,6 +79,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172v3)<br>Nelson F. Liu et al. (2023) | [arXiv 2307.03172v3](https://arxiv.org/abs/2307.03172v3) | [LITERATURE](LITERATURE.md) · [RELATED](RELATED.md) · [39-message-codes](protocols/39-message-codes.md) |
 | [Evaluating Permission Control in LLM Agents: Definitions, Benchmarks, Measurement Validity, and Metrics](https://arxiv.org/abs/2612.08592v1)<br>Yang Luo et al. (2026) | [arXiv 2612.08592v1](https://arxiv.org/abs/2612.08592v1) | [LITERATURE](LITERATURE.md) · [42-question-answer](protocols/42-question-answer.md) |
 | [Quantifying Variance in Evaluation Benchmarks](https://arxiv.org/abs/2406.10229v1)<br>Lovish Madaan et al. (2024) | [arXiv 2406.10229v1](https://arxiv.org/abs/2406.10229v1) | [40-matched-design](protocols/40-matched-design.md) |
+| [Understanding and Mitigating Language Confusion in LLMs](https://arxiv.org/abs/2406.20052v3)<br>Kelly Marchisio et al. (2025) | [arXiv 2406.20052v3](https://arxiv.org/abs/2406.20052v3) | [67-script-retrieval](protocols/67-script-retrieval.md) |
 | [How Agents Ask for Permission: User Permissions for AI Agents, from Interfaces to Enforcement](https://arxiv.org/abs/2607.13718v3)<br>Alexandra E. Michael et al. (2026) | [arXiv 2607.13718v3](https://arxiv.org/abs/2607.13718v3) | [LITERATURE](LITERATURE.md) |
 | [Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations](https://arxiv.org/abs/2411.00640v1)<br>Evan Miller (2024) | [arXiv 2411.00640v1](https://arxiv.org/abs/2411.00640v1) | [LITERATURE](LITERATURE.md) · [40-matched-design](protocols/40-matched-design.md) · [41-matched-visibility](protocols/41-matched-visibility.md) |
 | [TraceDance: An Automated System for Building Agent Behavior Benchmarks from Real-World Agent Deployment Traces](https://arxiv.org/abs/2609.33295v2)<br>Dehai Min et al. (2026) | [arXiv 2609.33295v2](https://arxiv.org/abs/2609.33295v2) | [LITERATURE](LITERATURE.md) |
