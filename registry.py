@@ -53,6 +53,8 @@ GROUPS=[
         ("04","58f2f32","04-balanced-review","balance","BUDGET","balance_contrast","Reference includes tested subsets","Can four calls approximate a 96-display list?"),
         ("29","c01cdc5","29-orthogonal","orthogonal","ORTHOGONAL","square_effects","New summaries on the ongoing factorial run","Does balancing every answer, letter and position improve the list?"),
         ("06A","4c46621","06-unseen-assignments","menu_analysis","DISJOINT","menu_contrast","Same actions, disjoint displays","Does the four-call comparison hold on unused assignments?"),
+        ("43","f2bb7bb","43-review-capacity","capacity","CAPACITY","capacity_summary","Known cutoffs, new fixed review comparisons","Does changing evidence replace more of the review list?"),
+        ("43B","212d54a","43b-counts-and-ranks","capacity_policy","VOLUME","capacity_rules","Post hoc response to four ranking reversals","What if review numbers come from the pilot?"),
         ("17","980984a","17-review-differences","review_sets","REVIEW_SETS","review_joint","Bounds without human judgments","Which proposals could change the winner at a fixed quota?")
     ]),
     ("records","Record quality and external checks",[

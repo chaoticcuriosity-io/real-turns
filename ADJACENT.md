@@ -42,3 +42,7 @@ The [standard arrangement](https://chaoticcuriosity-io.github.io/real-turns/expl
 On the complete 576 displays all four transfer differences remained positive. For the 480, the mean absolute difference in normalized conflict scores under the swap exceeded the corresponding evidence distance by 0.112 and 0.067 for Qwen in Mono and Excel, 0.024 and 0.010 for Phi. This also gives the area between the two disagreement curves **with sign** when the common threshold ranges uniformly from zero to one. It does not require a model probability to be calibrated.
 
 The practical test is specific to a reader and display. Check small changes around the prompt you intend to use. Report counts of newly flagged and newly unflagged proposals even when their total is stable. These checks reveal sensitivity, while the [review comparison](REVIEW_SETS.md) still needs independent judgments.
+
+## Follow-up at a fixed review count
+
+Each of these point directions reversed at a fixed 20% review budget. The [matched list study](CAPACITY.md) gives tie and deletion bounds and the [count decomposition](VOLUME.md) separates the number of alarms from movements in both directions. Those tests followed this result on the same panels.

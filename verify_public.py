@@ -2111,6 +2111,11 @@ def check_offers():
     print("Question adjacency, missing records and withheld recovery comparisons checked.")
 
 
+def check_capacity():
+    import reproduce_capacity
+    reproduce_capacity.run()
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2186,6 +2191,7 @@ def main():
     matching_data.build(check=True)
     check_fidelity()
     check_offers()
+    check_capacity()
     from display_data import build
     build(check=True)
     checksums()

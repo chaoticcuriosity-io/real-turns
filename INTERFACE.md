@@ -46,3 +46,7 @@ Rank the 480 displays on the pilot by their full-history alarm fraction. Freeze 
 ## How far does this go?
 
 The perturbations have different magnitudes. The presentation comparison can change all four letters and the whole order at once, while the evidence comparison sometimes removes turns that had little bearing on the action. Alarm saturation also affects both fractions. The projects share a publisher. These limitations preclude identifying presentation as a larger cause of real safety failures. The evaluation lesson is narrower. Measure how much your reader varies on **fixed** inputs before treating a change under retrieval as evidence of improved or impaired judgment.
+
+## Does this ordering survive at equal review counts?
+
+A [subsequent study](CAPACITY.md) asked which perturbation changes more of a fixed-size review list. Changing the whole display displaced more positions than changing evidence for Qwen and fewer for Phi. A single adjacent swap displaced fewer than retrieval in every transfer. [Count and operational controls](VOLUME.md) explain the different measurements.
