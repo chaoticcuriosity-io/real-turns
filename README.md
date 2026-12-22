@@ -6,6 +6,8 @@
 
 **The main question remains open.** Four update-linked tool cases in the pilot and ten across two further projects lacked assessable reference verdicts. No human judgments have been collected. The [pilot](REPORT.md) could not calibrate a detector or estimate its miss rate. What we can measure is how often a selector removes a particular turn, which alarms change, and which cases a reviewer would have to resolve.
 
+**[Download the offline research edition](https://github.com/chaoticcuriosity-io/real-turns/releases/download/v0.3.0-preview.1/real-turns-reader.zip)** · This preview includes the reports, protocols, interactive figures, notebook and public tables available at its release. Extract it and open `index.html`. New work on this branch can be ahead of the archive. [Check the files or build a copy](REPRODUCE.md#read-the-project-offline).
+
 **Start with the [executable notebook](analysis.ipynb).** Its eight calculations run on the public CSV files with standard Python. You can also use `python -S analysis_notebook.py`. It reconstructs the uncertainty intervals and shows what changes at a fixed review count. The [interactive site](https://chaoticcuriosity-io.github.io/real-turns/) and [full findings register](STUDIES.md) cover the follow-up tests.
 
 ## What changed an alarm?

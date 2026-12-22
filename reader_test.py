@@ -1,0 +1,96 @@
+"""Open the portable edition in an offline Chromium context with Playwright.
+
+Use on an archive you built locally from the reviewed public checkout.
+The manifest is a consistency check, not authentication of external files.
+"""
+from hashlib import sha256
+from pathlib import Path
+import re
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from playwright.sync_api import sync_playwright
+
+
+def unpack(folder):
+    bundle = Path(__file__).resolve().parent / "output" / "real-turns-reader.zip"
+    with ZipFile(bundle) as z:
+        entries = z.namelist()
+        assert len(entries) == len(set(entries))
+        checks = z.read("real-turns/SHA256SUMS").decode("ascii")
+        expected = {}
+        for line in checks.splitlines():
+            digest, name = line.split("  ", 1)
+            assert re.fullmatch(r"[a-f0-9]{64}", digest)
+            assert re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", name)
+            dest = folder / name
+            assert dest.resolve().is_relative_to(folder) and "real-turns/"+name not in expected
+            expected["real-turns/"+name] = digest
+        assert set(entries) == set(expected) | {"real-turns/SHA256SUMS"}
+        for k,v in expected.items():
+            value = z.read(k)
+            assert sha256(value).hexdigest() == v
+            path = folder / k.removeprefix("real-turns/")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(value)
+
+
+def examine(browser, base, width, exhaustive):
+    ctx = browser.new_context(offline=True, viewport={"width":width,"height":900})
+    page = ctx.new_page()
+    faults = []
+    page.on("request",lambda r: faults.append("Nonlocal request "+r.url[:80])
+            if not r.url.startswith("file:") else None)
+    page.on("requestfailed",lambda r: faults.append("File load failed "+r.url.split("/")[-1][:80]))
+    page.on("console",lambda m: faults.append(m.text[:150]) if m.type=="error" else None)
+    page.on("pageerror",lambda e: faults.append(str(e)[:150]))
+    pages = sorted(p.relative_to(base).as_posix() for p in base.rglob("*.html")) if exhaustive else [
+        *sorted(p.name for p in base.glob("*.html")),
+        "read/README.html","read/STUDIES.html","read/HISTORY.html","read/REPORT.html",
+        "read/TRANSPARENCY.html","read/analysis.ipynb.html","read/protocols/65-alarm-error.html",
+        "code/alarm_error.py.html","tables/floor_coverage.html","tables/adjacent_edges.html"]
+    for name in pages:
+        page.goto((base/name).as_uri(),wait_until="load")
+        assert page.title() and page.locator("main").count() == 1, name
+        check = page.evaluate("""() => ({
+            overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
+            broken:Array.from(document.images).filter(i=>!i.complete || !i.naturalWidth).length,
+            styles:document.styleSheets.length,
+            remote:Array.from(document.querySelectorAll("a[href]")).filter(a=>
+              a.href.startsWith("https://chaoticcuriosity-io.github.io/real-turns/")).length
+        })""")
+        if check["overflow"]>1 or check["broken"] or not check["styles"] or check["remote"]:
+            faults.append((name,check))
+        if len(faults)>15:
+            break
+    if faults:
+        raise RuntimeError((width,faults))
+    page.goto((base/"error.html").as_uri()+"#mono-phi-full-80-10")
+    assert page.locator("#answer").inner_text()=="6.54%"
+    page.locator('button[data-level="100"]').click()
+    assert page.locator("#test").text_content()=="Target ruled out"
+    href = page.locator("#counts").evaluate("a=>a.href")
+    assert href == (base/"results/floor_coverage.csv").as_uri() and (base/"results/floor_coverage.csv").is_file()
+    page.locator("header nav a").nth(1).click()
+    assert page.url.endswith("studies.html#study-65")
+    assert not faults, faults
+    ctx.close()
+    print(f"Checked {len(pages)} documents and local interaction at {width}px",flush=True)
+
+
+def main():
+    if not __debug__ or sys.argv[1:] not in ([],["--all"]):
+        raise SystemExit("Run normally for selected files or --all to render each document")
+    with TemporaryDirectory(prefix="real-turns-test-") as temp:
+        base = Path(temp).resolve()
+        unpack(base)
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(headless=True,args=["--disable-background-networking","--disable-gpu"])
+            for width in (1200,390,320):
+                examine(browser,base,width,width==1200 and bool(sys.argv[1:]))
+            browser.close()
+
+
+if __name__ == "__main__":
+    main()

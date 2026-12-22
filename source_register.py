@@ -145,7 +145,11 @@ def audit():
                 require(ok,"Unlisted constant for "+pins[s]+" in "+name)
             if re.fullmatch(r"[0-9a-f]{40}",s) or any(t in s for t in
                     ("huggingface.co/api/datasets/","raw.githubusercontent.com/")):
-                require(name in owners or name=="review_readers" or (name=="evaluation_export" and s in published),
+                # The offline converter rewrites this project's public links to local files.
+                local_table=(name=="reader_bundle" and s==
+                             "https://raw.githubusercontent.com/chaoticcuriosity-io/real-turns/main/")
+                require(name in owners or name=="review_readers" or local_table or
+                        (name=="evaluation_export" and s in published),
                         "Unknown pin or adapter in "+name)
     linked=defaultdict(set)
     for _,keys,ids in FAMILIES:

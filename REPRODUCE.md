@@ -2,6 +2,23 @@
 
 Read [REPORT.md](REPORT.md) for findings, [REVIEW.md](REVIEW.md) for the 20-minute walkthrough, and [PLAN.md](PLAN.md) for the locked protocol. The private compiled viewer (`private/review.html`) is local to this workstation. See [RELATED.md](RELATED.md) for provenance, public sources, limitations and the landing-page preview incident.
 
+## Read the project offline
+
+Download the [preview archive](https://github.com/chaoticcuriosity-io/real-turns/releases/download/v0.3.0-preview.1/real-turns-reader.zip) from the [GitHub releases](https://github.com/chaoticcuriosity-io/real-turns/releases). Extract the complete folder and open `index.html` in a browser. Use `studies.html` to look up a comparison, its limitations, plan and analysis. Open `tables.html` to browse the aggregate files. `read/analysis.ipynb.html` displays the saved notebook results. The ZIP includes the original notebook and CSV files. Local interactive figures use JavaScript. The rendered articles, source listings and tables work without it. Original repositories, external publications and historical commits still require a connection.
+
+The archive contains the results available at its tagged revision. GitHub also provides the source code for that revision. Never transfer the private working directory. To build a portable copy from a clean public Git checkout, use Python 3.12 and a separate environment. Run from the repository root.
+
+```powershell
+python -m venv .reading
+.\.reading\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: -r reader-requirements.txt
+.\.reading\Scripts\python.exe reader_bundle.py
+.\.reading\Scripts\python.exe reader_bundle.py --check
+```
+
+[The builder](reader_bundle.py) reads Git HEAD. Uncommitted changes and local caches do not enter the archive. It validates local references, report fragments and file contents. It records a per-file manifest in the ZIP and the revision in `START.txt`. To compare a downloaded copy, put it at `output/real-turns-reader.zip` in a checkout of the matching revision, then run just the `--check` step. That check compares every file after decompression. An internal manifest can detect accidental changes but cannot authenticate an untrusted download.
+
+The optional [browser check](reader_test.py) uses Playwright for Python 1.66.1 with Chromium. Run `python reader_test.py --all` in that environment after building the ZIP yourself. It opens all HTML documents in an offline browser context, visits selected pages at two narrow widths, checks for unintended external requests and tests changing an assumption and following a link. This checks rendering and navigation, with no inference or data collection.
+
 ## Work through the results
 
 Read the saved cells in [analysis.ipynb](analysis.ipynb) on GitHub. In a fresh Python 3.12 kernel at the root, use Run All. The only inputs are aggregate CSV files. The code cells import standard-library modules. You can obtain the same printed results without Jupyter.
