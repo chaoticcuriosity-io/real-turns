@@ -802,8 +802,12 @@ ENTRIES = {
         "57.13",
     ],
     "65": [
-        "pending",
-        "The test asks which accuracy claims survive arbitrary unresolved cases and unknown answers.",
-        "A positive lower bound would require a fixed assessable fraction. The tool data provide no such fraction.",
+        "missed",
+        "At 80% assessability, the most favorable alarm error exceeded 10% in @ of four full-history comparisons on the two smaller readers. Both Phi minima stayed below 10%.",
+        "Actual assessability and accuracy remain unknown. Rates average evenly over 480 displays.",
+        "floor_coverage",
+        "coverage=80 view=full",
+        "sum:exceeds_tenth",
+        "2",
     ],
 }

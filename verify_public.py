@@ -4015,6 +4015,102 @@ def unsupported_agreement():
     print("64 • Checked the 99 cross-reader panels, fixed marginals, exact differences and persistent claims.")
 
 
+def alarm_error():
+    # The hidden sorted counts cannot be recovered from these coarse totals.
+    # Derive public inequalities from counts of ordered-pair disagreements.
+    families=(("floor_",("q1","phi")),)
+    for prefix,readers in families:
+        require([len(table(prefix+s)) for s in ("displays","coverage","shift")]==[8,48,16],
+                "Incomplete alarm coverage checks")
+        for project,n in (("mono",29),("excel",135)):
+            for reader in readers:
+                key=dict(project=project,reader=reader)
+                panels={v:one(prefix+"displays",view=v,**key) for v in ("full","bm1")}
+                changed=int(panels["full"]["changed"])
+                for v,r in panels.items():
+                    require(int(r["n"])==n and int(r["displays"])==480 and
+                            10<=int(r["groups"])<=n and int(r["changed"])==changed,
+                            "Incorrect alarm display totals")
+                    for t,pairs in (("wide",480*479),("adjacent",1440)):
+                        size=int(r["max_"+t])
+                        require(0<=size<=n and 2*size<=int(r[t])<=size*pairs and int(r[t])%2==0,
+                                "Inconsistent display diameter")
+                    require(int(r["max_adjacent"])<=int(r["max_wide"]),"Adjacent pair missing")
+                    if prefix=="floor_":
+                        ref=one("variation_fractions",family="new",view=v,**key)
+                        require(ref["display_changes"]==r["wide"] and ref["evidence_changes"]==r["changed"],
+                                "Earlier disagreement control")
+                        if v=="full":
+                            ref=one("adjacent_effects",family="new",part="any",**key)
+                            require(ref["swap_changes"]==r["adjacent"],"Earlier adjacent control")
+                    elif v=="full":
+                        ref=one("readers_alarms",frame=project,reader=reader)
+                        require(ref["wide"]==r["wide"] and ref["adjacent"]==r["adjacent"] and
+                                ref["evidence"]==r["changed"],"Additional alarm control")
+                previous={}
+                for level in (25,50,80,100):
+                    m=(n*level+99)//100
+                    keys=dict(**key,coverage=level)
+                    low={}
+                    for v in ("full","bm1","both"):
+                        r=one(prefix+"coverage",view=v,**keys)
+                        d=960 if v=="both" else 480
+                        den=m*d
+                        H=int(r["disagreements"])
+                        L=low[v]=int(r["minimum"])
+                        require((int(r["n"]),int(r["assessable"]),int(r["displays"]),int(r["total"]))==
+                                (n,m,d,den) and 2*L<=den and L+int(r["maximum"])==den and
+                                int(r["exceeds_tenth"])==int(10*L>den),"Inconsistent error envelope")
+                        if v in previous:
+                            old_num,old_den=previous[v]
+                            require(old_num*den<=L*old_den,"Minimum error must increase weakly")
+                        previous[v]=L,den
+                        S=max(0,H-(n-m)*d*d//2)
+                        z=int(r["lower_ppm"])
+                        require(H%2==0 and 0<=2*H<=n*d*d and S==int(r["residual"]) and
+                                2*L*(den-L)>=S*m and 0<=z<=500000 and z*den<=L*10**6,
+                                "Disagreement bound exceeds proposed sharp bound")
+                        def passes(ppm):
+                            return 2*ppm*(10**6-ppm)*m*d*d<=S*10**12
+                        require(passes(z) and (z==500000 or not passes(z+1)),"Check root rounding")
+                        if v!="both":
+                            a=panels[v]
+                            require(H==int(a["wide"]), "Wrong display frequency basis")
+                            for t in ("wide","adjacent"):
+                                h=int(a["max_"+t])
+                                require(int(r["worst_"+t])==(max(0,h-(n-m))+1)//2,
+                                        "Two-display certificate")
+                        else:
+                            require(not r["worst_wide"] and not r["worst_adjacent"],"Pooled diameter")
+                            sq2=H-2*sum(int(x["wide"]) for x in panels.values())
+                            require(sq2%2==0 and 0<=sq2<=2*480*changed,"Squared retrieval shifts")
+                    a=one(prefix+"shift",**keys)
+                    k=int(a["max_change"])
+                    require(int(a["assessable"])==m and int(a["total"])==m*480 and
+                            int(a["separate"])==low["full"]+low["bm1"] and
+                            int(a["shared"])==low["both"] and
+                            int(a["penalty"])==low["both"]-low["bm1"]-low["full"] and
+                            0<=int(a["penalty"])<=k<=int(a["max_flips"])<=min(changed,m*480) and
+                            2*k*k<=m*sq2,"Common support or sign bound")
+                    if level==100:
+                        require(changed==int(a["max_flips"]) and sq2<=960*k and
+                                (k-changed)%2==0,"All-proposal shift totals")
+    require(len(table("floor_chat"))==4,"Separate count control")
+    for reader in ("q1","phi"):
+        prior=one("coupling_frames",frame="structure",reader=reader)
+        for view in ("latest","full"):
+            r=one("floor_chat",project="structure",reader=reader,view=view)
+            require(r["n"]==prior["n"]=="26" and r["failures"]==prior["missed"]=="7" and
+                    r["groups"]==prior["groups"]=="25" and r["displays"]=="480",
+                    "Count criterion changed")
+            e=sumcols(r,"misses false_alarms")
+            require(e==int(r["errors"]) and int(r["total"])==26*480 and
+                    0<=int(r["misses"])<=7*480 and 0<=int(r["false_alarms"])<=19*480 and
+                    0<=int(r["minimum"])<=int(r["known_count"])<=e<=26*480-int(r["minimum"]) and
+                    (e-int(r["known_count"]))%2==0,"Observed count error outside bounds")
+    print("65 • Checked conditional minima, coarse bounds, pair diameters and observed count errors.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -4141,6 +4237,7 @@ def main():
     response_forms()
     calibration_rotation()
     unsupported_agreement()
+    alarm_error()
     from display_data import build
     build(check=True)
     checksums()

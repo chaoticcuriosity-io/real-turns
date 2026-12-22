@@ -1,0 +1,5 @@
+project,reader,view,n,groups,displays,failures,minimum,known_count,errors,false_alarms,misses,total
+structure,q1,latest,26,25,480,7,1853,3443,3647,1071,2576,12480
+structure,q1,full,26,25,480,7,2497,3315,3815,1476,2339,12480
+structure,phi,latest,26,25,480,7,614,1842,1966,76,1890,12480
+structure,phi,full,26,25,480,7,557,2341,2389,31,2358,12480
