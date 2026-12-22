@@ -123,10 +123,10 @@ def contents():
 <main id="main" class="wrap">
 <div class="eyebrow">Research record &nbsp; / &nbsp; Methods and results</div>
 <h1>Study register</h1><p class="intro">{INTRO}</p>
-<p class="fine">First record opens the earliest public version. Plan includes later amendments. Data opens a key table. Use the table guide for all outputs.</p>"""]
+<p class="fine">First record opens the earliest public version. Plan includes later amendments. Data opens a key table. See <a href="{MAIN}SOURCE_REGISTER.md">source reuse and model revisions</a> before comparing studies.</p>"""]
     page.append('<nav id="topics" aria-label="Sections">'+"".join(f'<a href="#{tag}">{title}</a>' for tag,title,_ in GROUPS)+'</nav>')
     md=["# Study register","",INTRO,"",
-        "First record opens the first public version. Plan includes subsequent amendments. Data opens one key table. See the [decision log](TRANSPARENCY.md), [guide to every table](TABLES.md) and [replication commands](REPRODUCE.md)."]
+        "First record opens the first public version. Plan includes subsequent amendments. Data opens one key table. See the [decision log](TRANSPARENCY.md), [guide to every table](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md)."]
     seen=set()
     for tag,title,items in GROUPS:
         page.append(f'<section id="{tag}"><h2>{title}</h2>')

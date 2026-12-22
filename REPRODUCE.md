@@ -403,3 +403,7 @@ To regenerate the full [fixed-capacity comparison](CAPACITY.md) and [start-speci
 ## Seven-billion-parameter readers and review budgets
 
 [44](protocols/44-reader-transfer.md) reuses the original full and single-message prompts. From a verified earlier workstation reconstruction, run `python program.py --review-readers` when no GPU job is active. The program checks prior model files and all earlier noncyclic prompts. Before new scoring, `python reader_transfer.py --earlier` has to reproduce all eight noncyclic budget tables on Qwen 1.5B and Phi. Each subsequent `python review_readers.py q7 1` style step covers one reader on one 96-display block across the pilot and both transfers. The full command alternates q7 and m7 for blocks 1 through 5. Use it to resume. Only the completed grids can enter `python reader_transfer.py`. This yields 225,120 distinct requests per reader. Logs, cache keys, cutoffs and intermediate outcomes stay local.
+
+### Source reuse check
+
+Run `python -S source_register.py --check` for the offline [crosswalk](SOURCE_REGISTER.md). It reads only public project scripts. To check a candidate release against earlier work, use `python -S source_register.py --lookup RangaPrasath/coding-sessions` or supply another public repository name and an optional revision. Follow all separate access requirements. For a change in source use, review the declarations and study assignments before rebuilding with `python -S source_register.py`.

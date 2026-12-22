@@ -2,7 +2,7 @@
 
 The first pilot had a local analysis lock. Later commitments have dated public Git history. Some comparisons preceded new records. Others used known outcomes or changed the parser. The disclosure log explains the distinctions. Each row identifies one question, and several rows reuse the same decisions.
 
-First record opens the first public version. Plan includes subsequent amendments. Data opens one key table. See the [decision log](TRANSPARENCY.md), [guide to every table](TABLES.md) and [replication commands](REPRODUCE.md).
+First record opens the first public version. Plan includes subsequent amendments. Data opens one key table. See the [decision log](TRANSPARENCY.md), [guide to every table](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md).
 
 ## The decision and the alarm
 
