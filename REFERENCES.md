@@ -2,7 +2,7 @@
 
 [Download BibTeX](REFERENCES.bib) · [Bibliographic records](references.json) · [Literature review](LITERATURE.md) · [Source permissions](RELATED.md) · [Study register](STUDIES.md)
 
-The export groups 113 records into **108 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
+The export groups 116 records into **111 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
 
 Scope is the linked research papers and DOI records in public Markdown reports and protocols. The [source register](SOURCE_REGISTER.md) tracks data releases and model revisions. Web reports, research agendas, licenses, product manuals and software are linked in the documents that use them. This is a project bibliography, with no claim of systematic coverage.
 
@@ -44,7 +44,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Marginal Analyses of Clustered Data When Cluster Size Is Informative](https://doi.org/10.1111/1541-0420.00005)<br>John M. Williamson et al. (2003) | Biometrics | [REPRESENTATIVES](REPRESENTATIVES.md) · [50-representatives](protocols/50-representatives.md) |
 | [MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages](https://aclanthology.org/2023.tacl-1.63/)<br>Xinyu Zhang et al. (2023) | Transactions of the Association for Computational Linguistics | [67-script-retrieval](protocols/67-script-retrieval.md) |
 
-## Archive editions (81)
+## Archive editions (84)
 
 | Work | Source | Cited in |
 |---|---|---|
@@ -91,6 +91,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Constrained Decoding: Harmful or Beneficial? Revisiting Its Impact on LLM Performance](https://arxiv.org/abs/2610.35328v2)<br>Ngoc Trinh Hung Nguyen et al. (2026) | [arXiv 2610.35328v2](https://arxiv.org/abs/2610.35328v2) | [LITERATURE](LITERATURE.md) · [20-json-strings](protocols/20-json-strings.md) · [45-wording-and-retrieval](protocols/45-wording-and-retrieval.md) |
 | [One Bias Score, Two Factors: How Mitigations Affect Option Bias in Multiple-Choice Evaluation](https://arxiv.org/abs/2610.20993v1)<br>Hyunjong Ok et al. (2026) | [arXiv 2610.20993v1](https://arxiv.org/abs/2610.20993v1) | [LITERATURE](LITERATURE.md) |
 | [Hidden in Plain Sight: an Empirical Study about The Instruction Stacks of Coding Agents](https://arxiv.org/abs/2610.37332v1)<br>Felipe de Sant'Anna Paixão et al. (2026) | [arXiv 2610.37332v1](https://arxiv.org/abs/2610.37332v1) | [LITERATURE](LITERATURE.md) |
+| [Monitoring Web Agents Without Internal Signals: Observable Trajectories and Key-Step Supervision](https://arxiv.org/abs/2609.02057v1)<br>Sitong Pan et al. (2026) | [arXiv 2609.02057v1](https://arxiv.org/abs/2609.02057v1) | [LITERATURE](LITERATURE.md) · [70-alarm-timing](protocols/70-alarm-timing.md) |
 | [The Work Behind Delegation: A Framework for Supervising AI Coding Agents](https://arxiv.org/abs/2609.24234v1)<br>Yeon Su Park et al. (2026) | [arXiv 2609.24234v1](https://arxiv.org/abs/2609.24234v1) | [LITERATURE](LITERATURE.md) |
 | [Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study](https://arxiv.org/abs/2605.22534v1)<br>Sien Reeve O. Peralta et al. (2026) | [arXiv 2605.22534v1](https://arxiv.org/abs/2605.22534v1) | [LITERATURE](LITERATURE.md) |
 | [Beyond calibration: estimating the grouping loss of modern neural networks](https://arxiv.org/abs/2210.16315v3)<br>Alexandre Perez-Lebel et al. (2023) | [arXiv 2210.16315v3](https://arxiv.org/abs/2210.16315v3) | [68-identical-inputs](protocols/68-identical-inputs.md) |
@@ -101,9 +102,11 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [AgentLogs: A Dataset for Opening the Black Box of Cloud Agents on GitHub](https://arxiv.org/abs/2608.29204v2)<br>Jonan Richards et al. (2026) | [arXiv 2608.29204v2](https://arxiv.org/abs/2608.29204v2) | [LINKAGE](LINKAGE.md) · [09-record-linkage](protocols/09-record-linkage.md) |
 | [Let the Agent Do It? How Software Practitioners Understand and Make Permission Decisions in Agentic AI Assistants](https://arxiv.org/abs/2610.06047v1)<br>Larissa Salerno et al. (2026) | [arXiv 2610.06047v1](https://arxiv.org/abs/2610.06047v1) | [LITERATURE](LITERATURE.md) |
 | [Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting](https://arxiv.org/abs/2310.11324v2)<br>Melanie Sclar et al. (2024) | [arXiv 2310.11324v2](https://arxiv.org/abs/2310.11324v2) | [40-matched-design](protocols/40-matched-design.md) |
+| [Interactive Monitoring: Can Questioning Mitigate Misbehavior?](https://arxiv.org/abs/2611.40052v1)<br>Zhengyang Shan et al. (2026) | [arXiv 2611.40052v1](https://arxiv.org/abs/2611.40052v1) | [LITERATURE](LITERATURE.md) |
 | [Collaborative Gym: A Framework for Enabling and Evaluating Human-Agent Collaboration](https://arxiv.org/abs/2412.15701v6)<br>Yijia Shao et al. (2026) | [arXiv 2412.15701v6](https://arxiv.org/abs/2412.15701v6) | [RELATED](RELATED.md) |
 | [Hedwig: Dynamic Autonomy for Coding Agents Under Local Oversight](https://arxiv.org/abs/2605.11495v1)<br>Tanjal Shukla et al. (2026) | [arXiv 2605.11495v1](https://arxiv.org/abs/2605.11495v1) | [LITERATURE](LITERATURE.md) |
 | [Large-Scale Study of GitHub Copilot Trajectories](https://arxiv.org/abs/2610.32313v1)<br>Izah Sohail et al. (2026) | [arXiv 2610.32313v1](https://arxiv.org/abs/2610.32313v1) | [LITERATURE](LITERATURE.md) |
+| [PASTABench: Proactive Assessment of Sequential Trajectories for Agent Safety](https://arxiv.org/abs/2609.28197v1)<br>Jiapeng Sun et al. (2026) | [arXiv 2609.28197v1](https://arxiv.org/abs/2609.28197v1) | [LITERATURE](LITERATURE.md) · [70-alarm-timing](protocols/70-alarm-timing.md) |
 | [What Did the Agent Actually Do? Evidence-Grounded Oversight for Long-Horizon Agents](https://arxiv.org/abs/2610.06406v1)<br>Zhongxiang Sun et al. (2026) | [arXiv 2610.06406v1](https://arxiv.org/abs/2610.06406v1) | [LITERATURE](LITERATURE.md) |
 | [Programming by Chat: A Large-Scale Behavioral Analysis of 11,579 Real-World AI-Assisted IDE Sessions](https://arxiv.org/abs/2604.00436v2)<br>Ningzhi Tang et al. (2026) | [arXiv 2604.00436v2](https://arxiv.org/abs/2604.00436v2) | [LITERATURE](LITERATURE.md) |
 | [Roller: Agent Trajectory Collection Across Models and Harnesses](https://arxiv.org/abs/2611.40591v1)<br>Valen Team (2026) | [arXiv 2611.40591v1](https://arxiv.org/abs/2611.40591v1) | [LITERATURE](LITERATURE.md) |
