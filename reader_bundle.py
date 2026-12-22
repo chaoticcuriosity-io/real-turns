@@ -32,7 +32,7 @@ CONTENT = re.compile(
     r"|(?:protocols/)?[A-Za-z0-9_.-]+\.md"
     r"|[A-Za-z0-9_.-]+\.py|(?:results/)?[A-Za-z0-9_.-]+\.csv"
     r"|results/[a-z0-9_]+\.svg|analysis\.ipynb|CITATION\.(?:cff|bib)"
-    r"|REFERENCES\.bib|references\.json|lock\.json"
+    r"|REFERENCES\.bib|references\.json|lock\.json|croissant\.json"
     r"|data/real-turns-[a-z0-9_-]+/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.json)"
 )
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")

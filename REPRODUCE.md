@@ -34,6 +34,8 @@ The generator directly calls the analysis functions, checks the outputs and comp
 
 ## Verify public results without reconstructing conversations
 
+The [machine-readable table guide](METADATA.md) describes how to generate and check the Croissant 1.1 metadata. This is optional. For numeric analysis, preserve literal category names and empty cells when opening the CSVs.
+
 In an extracted release or a fresh repository clone, Python 3.12 or newer is sufficient for the aggregate checks. The command uses the standard library only. It verifies the public part of the original local lock, cell formats, paired identities, selection counts, audit samples and links. It cannot observe upstream traces or human judgments.
 
 ```powershell

@@ -4,6 +4,8 @@
 !/site.test.cjs
 !/paper-requirements.txt
 !/reader-requirements.txt
+!/metadata-requirements.txt
+!/croissant.json
 !/CITATION.bib
 !/SHA256SUMS
 !/*.py
