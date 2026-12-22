@@ -10,6 +10,8 @@
 
 **Start with the [executable notebook](analysis.ipynb).** Its eight calculations run on the public CSV files with standard Python. You can also use `python -S analysis_notebook.py`. It reconstructs the uncertainty intervals and shows what changes at a fixed review count. The [interactive site](https://chaoticcuriosity-io.github.io/real-turns/) and [full findings register](STUDIES.md) cover the follow-up tests.
 
+For a check starting from the source files, [rebuild the retrieval results](REPRODUCE.md#rebuild-retention-directly-from-public-sources) on a CPU. A [separate runner](REPRODUCE.md#reproduce-the-main-result-without-the-original-cache) repeats the main alarm comparison with local weights.
+
 ## What changed an alarm?
 
 At a fixed threshold, changing just the presentation of four verdicts flipped more alarms on average than replacing the user history with one retrieved turn. Here “presentation” compares two distinct displays drawn uniformly from 480. “Evidence” compares two views under the same display. Each row reuses the same actions. The intervals resample linked session groups.

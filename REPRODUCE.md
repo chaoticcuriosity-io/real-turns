@@ -49,6 +49,21 @@ npm.cmd ci --ignore-scripts --no-audit --no-fund
 node.exe site.test.cjs
 ```
 
+## Rebuild retention directly from public sources
+
+Use Python 3.12 in a fresh public checkout on a trusted local machine. Review the [source terms, redaction caveats and notices](RELATED.md) first. Choose **one** command. Each uses the network and the standard library. Neither needs a model, a GPU, a credential or any earlier cache.
+
+```powershell
+python -B -S replay_evidence.py --verify-pilot
+python -B -S replay_evidence.py --verify-source
+```
+
+The first command checks 48 Pi Extensions rows. The second includes those rows, the original Trace Commons transfer and both subsequent projects. It downloads about 545 MB of session files. It checks every field of the 72 [initial](results/recency.csv) and 24 [transfer](results/transfer_recency.csv) rows after [disclosure controls](public_counts.py). A verification failure produces a nonzero exit without printing the record or error payload. The run uses a temporary subdirectory under `private`. Keep it local, including any residue from a forced interruption.
+
+[This implementation](replay_evidence.py) shares the original intake, event parser, revision checks, keyword expression, stop list and resource vocabulary. It propagates state from parent to child, recomputes eligible suffixes and exact duplicates, constructs an inverted trigram index and takes connected components. It checks those assignments against the original splits. It consumes the first proposal slot even when that proposal is excluded. It scores BM25 and the resource rule separately and checks the actual selected indices against the original selector before comparing totals. The resampling code uses the original seed and cluster order. This preserves the implemented prefilter documented in the [overlap audit](TRIGRAMS.md).
+
+A match verifies the recorded newest-message comparison with the publication filter applied. It cannot establish that the newest message governs an action or validate the common event parser. For the alarm experiment use the separate model runner below.
+
 ## Reproduce the main result without the original cache
 
 For the four [registered alarm comparisons](REPLICATION.md), use a new local clone with Python 3.12 and an empty or absent `private` directory. [The short runner](replay_transfer.py) reconstructs the cohort from public files. It requires no earlier model scores, private key, API token, Spark, Ollama, WildChat, human judgment, JavaScript or earlier study run. Do this on a trusted local machine. The next command downloads about 545 MB of redacted session files over the network. Review the [source notes, removal requests and licenses](RELATED.md) before proceeding. Stop if terms or removals change.
