@@ -23,7 +23,7 @@ OUT=P/"alarm_transitions"
 OUT.mkdir(exist_ok=True)
 LOCK=OUT/"frozen.json"
 # Public input commitment set after structural screening and before scoring.
-EXPECTED=None
+EXPECTED="2b02803e588316592e4fcdfbb323a76018d47c19245d477469a671aeae397bae"
 # Repository, commit, README Git blob, number of nonmanifest JSONLs, converted Amp names.
 PROJECTS={
     "kobold":("moikapy/0xKobolds","50d5828c62757953a90a25328ad2450f646fc987","d994c8c4a4c1ef07c3f432e0a95e183e17247681",20,0),

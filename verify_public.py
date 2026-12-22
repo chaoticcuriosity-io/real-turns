@@ -2653,6 +2653,40 @@ def evaluation_json():
     print("Verified",n,"evaluation records and",m,"aggregates, CSV and reading guide.")
 
 
+def transition_sources():
+    from source_register import literal
+    projects=literal("transition_sources","PROJECTS")
+    require(literal("transition_sources","EXPECTED")=="2b02803e588316592e4fcdfbb323a76018d47c19245d477469a671aeae397bae","Transition cohort commitment")
+    inputs=table("transitions_sources")
+    require([r["project"] for r in inputs]==list(projects),"Project order")
+    require(sum(int(r["source_jsonl"]) for r in inputs)==180,"Metadata inventory")
+    for r in inputs:
+        label=r["project"]
+        require(("separate" if label=="kobold" else "pooled")==r["frame"] and int(r["source_jsonl"])==projects[label][3],
+                "Publisher or count changed")
+        require(int(r["source_jsonl"])==sumcols(r,"converted_or_empty duplicate_file other_harness ambiguous_graph duplicate_session files")
+                and int(r["converted_or_empty"])>=projects[label][4],"Transfer inventory and graphs")
+        require(int(r["user"])>=int(r["user_eligible"])>=int(r["followups"]) and
+                int(r["followups"])==sumcols(r,"duplicate_prefix earlier_prefix earlier_similar partial clean"),
+                "Five-project source flow")
+        require(int(r["first_tool"])==sumcols(r,"competing group_overlap duplicate_pair included")
+                and max(int(r["first_tool"]),int(r["first_text"]))<=int(r["clean"]),"Five-project proposal flow")
+    for frame,counts in (("separate",(11,6,5,1)),("pooled",(30,18,18,4))):
+        row=one("transitions_selection",frame=frame)
+        ns=[int(r["included"]) for r in inputs if r["frame"]==frame]
+        require(tuple(int(row[k]) for k in ("n","sessions","groups","projects"))==counts
+                and sum(ns)==counts[0] and len(ns)==counts[3] and max(ns)==int(row["largest"]),
+                "Transition denominators")
+        n=counts[0]
+        require(row["withheld"]=="0" and n>=5 and counts[2]>=3 and
+                0<=int(row["zero"])<=int(row["tied"])<=n and
+                int(row["zero"])<=int(row["latest"])<=int(row["three"])<=n and
+                0<=int(row["scope"])<=n,"Selector bounds")
+        for view in ("full","bm1"):
+            require(sum(int(row["rule_"+view+"_"+c]) for c in "ABC")==n,"Literal rule coverage")
+    print("Five new releases, paired inputs, prescore exclusions and lexical counts checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2745,6 +2779,7 @@ def main():
     run_order()
     five_trigrams()
     evaluation_json()
+    transition_sources()
     from display_data import build
     build(check=True)
     checksums()

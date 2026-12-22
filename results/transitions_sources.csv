@@ -1,0 +1,6 @@
+project,frame,source_jsonl,converted_or_empty,duplicate_file,other_harness,ambiguous_graph,duplicate_session,reordered_sessions,files,entries,user,user_eligible,assistant,tool,result,compaction,fork_points,missing_result,duplicate_prefix,earlier_prefix,earlier_similar,partial,clean,first_text,first_tool,competing,group_overlap,duplicate_pair,included,followups
+kobold,separate,20,0,0,0,0,0,0,20,4736,132,99,2236,2276,2276,8,0,1,8,0,0,30,17,14,11,0,0,0,11,55
+slides,pooled,11,0,0,0,0,0,0,11,2693,91,77,1294,1265,1263,5,1,2,0,0,0,44,15,3,6,0,0,0,6,59
+tui,pooled,10,0,0,0,0,0,0,10,1880,89,75,801,775,774,0,1,1,0,0,1,26,28,8,10,0,0,0,10,55
+glass,pooled,84,5,0,0,0,0,0,79,21192,440,347,8394,9645,9641,80,15,4,3,0,6,128,59,9,12,0,1,0,11,196
+pinet,pooled,55,1,0,0,0,0,0,54,9610,192,116,4122,4714,4699,12,1,16,12,0,1,18,45,2,4,0,1,0,3,76
