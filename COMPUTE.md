@@ -1,6 +1,6 @@
 # What did an evaluation cost?
 
-**The complete ledger is pending.** Four previously registered experiments and the later-proposal reader are still in progress. We looked at progress counts only for those jobs. Before their analysis, we checked the published work tables for completed runs against a separate count of the corresponding local caches.
+**The complete ledger is pending.** The ledger requires the full set of registered model runs including the [tool screen](protocols/75-proposal-screen.md) and [chat comparison](protocols/76-cue-visibility.md). Before their analysis, we checked the published work tables for completed runs against a separate count of the corresponding local caches.
 
 An evaluation here is a saved model reading. A person, an instruction change, a proposal, an evaluation and a review slot all have different denominators. The project used the owner's RTX 3090 Ti and the owner's configured DGX Spark. There were no paid model calls or rented accelerators for scoring. We did not measure electricity, elapsed human work, hardware depreciation or total research cost.
 

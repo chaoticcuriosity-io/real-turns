@@ -135,6 +135,8 @@ def collect():
         add("citation",m,[BASE/"governing"/f"codes_{m}.json"],"q4_k_m",expected=3783)
         add("binding",m,[BASE/"governing"/f"binding_{m}.json"],"q4_k_m",expected=5610)
         add("position_codes",m,[BASE/"governing"/f"position_codes_{m}.json"],"q4_k_m",expected=4920)
+        add("proposal_screen",m,[BASE/"proposal_screen"/f"{m}_calls.json"],"q4_k_m",expected=2952)
+        add("cue_visibility",m,[BASE/"cue_visibility"/f"{m}_calls.json"],"q4_k_m",expected=2928)
         add("word_evidence",m,[PHASE/f"word_evidence_{m}.json"],"q4_k_m",expected=5552)
         newer=BASE/"correction_words"
         add("correction_words",m,[newer/f"{m}_calls.json"],"q4_k_m",expected=len(load(newer/"records.json"))*12)
