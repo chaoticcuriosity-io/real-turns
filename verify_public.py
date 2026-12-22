@@ -2362,6 +2362,37 @@ def check_completed_verdicts():
     print("Replayed FP32 orders, score-to-answer changes, validity and coverage bounds checked.")
 
 
+def check_one_word():
+    a=one("one_flow")
+    require(int(a["rows"])==558996 and int(a["groups"])==560 and
+            sum(int(a[k]) for k in list(a)[4:])==int(a["candidate"]),"One-word flow")
+    require(sum(int(r["n"]) for r in table("one_tasks"))==int(a["eligible"]),"Short forms selected")
+    for task in ("word","binary"):
+        r=one("one_tasks",task=task)
+        n=int(r["n"])
+        if n==1:
+            require(int(r["withheld"]) and not any(r[k] for k in list(r)[3:-1]),"One-word singleton")
+            continue
+        known=sumcols(r,"met missed")
+        require(known+int(r["indeterminate"])==n and sumcols(r,"kept omitted")==n and
+                sumcols(r,"main_only alternate_only")==int(r["indeterminate"]),"Short-form measures")
+        require(int(r["zero"])<=int(r["kept"])<=n and int(r["zero"])<=int(r["tied"])<=n,
+                "Zero-overlap tie policy")
+        require(int(r["floor"])==int(min(int(r[k]) for k in ("met","missed","determinate_groups"))>=10),
+                "Short-form comparison floor")
+        if n:
+            require(abs(float(r["miss_min"])-int(r["missed"])/n)<1e-7 and
+                    abs(float(r["miss_max"])-(1-int(r["met"])/n))<1e-7,"Short-form uncertainty bounds")
+        if r["miss_rate"]:
+            require(abs(float(r["miss_rate"])-int(r["missed"])/known)<1e-7,"Fraction over determinate")
+        if r["missed_omitted"]:
+            require(min(int(r["missed"]),int(r["omitted"]))>=int(r["missed_omitted"])>=
+                    max(0,int(r["missed"])-int(r["kept"])),"Lexical retention")
+        if 1 in (known,n-known,int(r["missed"]),n-int(r["missed"]),int(r["kept"]),int(r["omitted"])):
+            require(r["withheld"]=="1" and not r["missed_omitted"],"Short-form conditional protection")
+    print("Short-answer task separation, counts and exclusions checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2442,6 +2473,7 @@ def main():
     check_capacity()
     check_strings()
     check_completed_verdicts()
+    check_one_word()
     from display_data import build
     build(check=True)
     checksums()

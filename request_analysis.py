@@ -203,7 +203,7 @@ def main():
     _,rows=exp.design()
     assert rows==load(exp.ROOT/"records.json")
     available=defaultdict(int)
-    for r in exp.short.selected():
+    for r in exp.short_pool():
         if r["met"] is not None:
             available[r["kind"]]+=1
     caches={m:exp.load_finished(m,rows) for m in larger.MODELS}

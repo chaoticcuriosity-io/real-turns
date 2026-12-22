@@ -40,8 +40,17 @@ def save_or_confirm(file,data):
         save(file,data)
 
 
+def short_pool():
+    # Protocol amendment 47A. Determine eligibility for inference on the
+    # size of the parent frame, before any split on the reference outcome.
+    # Otherwise even the issued call count would reveal rule agreement.
+    rows=short.selected()
+    sizes={task:sum(r["kind"]==task for r in rows) for task in short.TASKS}
+    return [r for r in rows if sizes[r["kind"]]>1]
+
+
 def pick_short():
-    pool=short.selected()
+    pool=short_pool()
     result={}
     for name in short.TASKS:
         obs=sorted([r for r in pool if r["kind"]==name and r["met"] is not None],key=lambda r:r["id"])

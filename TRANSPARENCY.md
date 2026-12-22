@@ -225,3 +225,7 @@ The [short-reply plan](https://github.com/chaoticcuriosity-io/real-turns/commit/
 ### Completed answers on the original interface
 
 The [protocol for 37](https://github.com/chaoticcuriosity-io/real-turns/commit/c80df35) and [code](https://github.com/chaoticcuriosity-io/real-turns/commit/267a8e9) follow earlier checks of score mass, format, pilot extremes and transfers. The [BF16 certificate](https://github.com/chaoticcuriosity-io/real-turns/commit/1bf9c2e) was public before FP32 decoding finished. We obtained a valid answer from all 23,616 presentations in the [new run](DECODE.md). We kept the original threshold results alongside completed answers. The four selected comparisons passed their registered minimum test. This is a measurement check on the existing cases, with no adjudicated reference.
+
+### A failed search and a privacy amendment
+
+The [single-word search](ONE_WORD.md) retained only one conversation. We learned this from the screened frame counts. We did not inspect the case, its measurement or the retrieval result. We then changed [47](protocols/47a-parent-size.md) to exclude an entire parent frame of size one **before** checking counter agreement for the reader study. Otherwise the number of model calls could itself have disclosed whether the two counters agreed. No inference for 47 preceded the change. The main comparison and the two larger secondary frames are unchanged.

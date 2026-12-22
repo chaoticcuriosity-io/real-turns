@@ -1,0 +1,3 @@
+task,n,groups,determinate_groups,met,missed,main_only,alternate_only,indeterminate,miss_rate,lower,upper,miss_min,miss_max,kept,omitted,zero,tied,missed_omitted,floor,withheld
+word,1,1,,,,,,,,,,,,,,,,,,1
+binary,0,0,0,0,0,0,0,0,,,,,,0,0,0,0,0,0,0
