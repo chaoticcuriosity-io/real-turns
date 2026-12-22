@@ -51,6 +51,26 @@ npm.cmd ci --ignore-scripts --no-audit --no-fund
 node.exe site.test.cjs
 ```
 
+## Recheck the source notices online
+
+On 22 December 2026 UTC we added a check of all [29 source releases](SOURCE_REGISTER.md). This late check is separate from the original source-specific intake checks. It needs Python 3.12, public network access and no account. From a trusted public checkout run
+
+```sh
+python -B -S notice_snapshot.py --all
+```
+
+Use `--review` to check just the four releases used to select the two-project review. The [code](notice_snapshot.py) requests public metadata, discussion summaries and details of open threads, without patches. For the GitHub annotation release the full command reuses [the original check](observability.py) of the repository, public issue summary, license and specification files. It does not request the data files. No call opens a conversation, a reviewer export or a model. The Hub check covers the 28 releases used in the studies. The separately listed gated parent supplied only metadata and is outside the check.
+
+| Verified group | Repositories | Discussions including pull requests | Open | Comments in open threads |
+|---|---:|---:|---:|---:|
+| Pilot, original transfer check and two transfer projects | 4 | 52 | 13 | 13 |
+| Other Hub sources | 24 | 17 | 13 | 15 |
+| Hub total | 28 | 69 | 26 | 28 |
+
+All 28 Hub heads matched. We verified public access and recorded a fingerprint per group covering the declared license tags, thread numbers, titles, statuses, pull request indicators, total comment counts and visible current comment text for open threads. The [Hub guide](https://huggingface.co/docs/huggingface_hub/en/guides/community) distinguishes thread listings from detailed discussion events. Hidden comments contribute a placeholder. The code does not print messages or include author fields in the fingerprint. The separate GitHub release passed its original checks. Its issue summary includes comment counts and issue bodies, without individual replies.
+
+If a comparison fails, stop before reconstructing records. Check the current revision, terms and any affected notices. A network failure does not establish a removal. A passing check cannot exclude an earlier omission, a private request, a change to a closed discussion's comment text, or an applicable notice elsewhere. Follow the [handling guidance](REUSE.md#original-records-and-corrections). Do not recover a withdrawn item from a cache or historical revision.
+
 ## Rebuild retention directly from public sources
 
 Use Python 3.12 in a fresh public checkout on a trusted local machine. Review the [source terms, redaction caveats and notices](RELATED.md) first. Choose **one** command. Each uses the network and the standard library. Neither needs a model, a GPU, a credential or any earlier cache.

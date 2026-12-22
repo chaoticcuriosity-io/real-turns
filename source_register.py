@@ -157,7 +157,10 @@ def audit():
                 # The offline converter rewrites this project's public links to local files.
                 local_table=(name=="reader_bundle" and s==
                              "https://raw.githubusercontent.com/chaoticcuriosity-io/real-turns/main/")
-                require(name in owners or name=="review_readers" or local_table or
+                local_table|=(name=="croissant_export" and s==
+                              "https://raw.githubusercontent.com/chaoticcuriosity-io/real-turns/")
+                notice_endpoint=(name=="notice_snapshot" and s=="https://huggingface.co/api/datasets/")
+                require(name in owners or name=="review_readers" or local_table or notice_endpoint or
                         (name=="restore_latest" and s in repeat_pins) or
                         (name=="monitor_states" and s in state_pins.values()) or
                         (name=="evaluation_export" and s in published),
