@@ -4053,6 +4053,8 @@ def main():
     check_binding()
     from citation_data import build as citation_figure
     citation_figure(check=True)
+    from cutoff_data import build as cutoff_figure
+    cutoff_figure(check=True)
     lexical_changes()
     proposal_cutoff()
     response_forms()

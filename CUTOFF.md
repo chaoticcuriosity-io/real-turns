@@ -6,7 +6,7 @@
 
 This is a study of a signal in records, **without independent denial or conflict labels**. An error message can contain a refusal pattern for many reasons. Flags count proposed reviews under an offline rule. No one was asked to conduct them. No action was executed or prevented.
 
-[Plan](https://github.com/chaoticcuriosity-io/real-turns/blob/0d7e3c0/protocols/62-proposal-threshold.md) · [Code before new fits](https://github.com/chaoticcuriosity-io/real-turns/blob/747100c/proposal_threshold.py) · [Test and calibration counts](results/cutoff_operating.csv) · [Paired changes](results/cutoff_paired.csv) · [Code to check the result](REPRODUCE.md#a-threshold-at-proposal-time)
+[Compare the three approaches interactively](https://chaoticcuriosity-io.github.io/real-turns/cutoffs.html#advance-shared) · [Plan](https://github.com/chaoticcuriosity-io/real-turns/blob/0d7e3c0/protocols/62-proposal-threshold.md) · [Code before new fits](https://github.com/chaoticcuriosity-io/real-turns/blob/747100c/proposal_threshold.py) · [Test and calibration counts](results/cutoff_operating.csv) · [Paired changes](results/cutoff_paired.csv) · [Code to check the result](REPRODUCE.md#a-threshold-at-proposal-time)
 
 ## Rankings and cutoffs answer different questions
 

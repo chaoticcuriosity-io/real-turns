@@ -810,3 +810,86 @@ dom.window.close();
   browser.window.close();
   console.log("Verified known-position, stable-error and governing comparisons in every view.");
 }
+
+// Study 62. Derive checks from published tables, including every control state.
+{
+  const browser=new JSDOM(read("docs/cutoffs.html"),{
+    url:"https://example.invalid/real-turns/cutoffs.html",runScripts:"outside-only"});
+  const win=browser.window;
+  const get=s=>win.document.getElementById(s);
+  for(const f of ["cutoffdata","firstcut"]) win.eval(read("docs/"+f+".js"));
+  const op=csv("cutoff_operating").filter(r=>r.frame==="test");
+  const frontier=csv("cutoff_frontier");
+  const rot=csv("rotation_policy");
+  const pairs=csv("rotation_pairs");
+  function n(x){return Number(x).toLocaleString("en-US",{maximumFractionDigits:1});}
+  function select(id,value){
+    get(id).value=value;
+    get(id).dispatchEvent(new win.Event("change"));
+  }
+  function check(mode,option){
+    const range=mode==="rotation",retro=mode==="hindsight";
+    assert.equal(get(mode).getAttribute("aria-pressed"),"true");
+    assert.equal(get("cutcontrols").hidden,retro);
+    assert.equal(get("targetcontrols").hidden,!retro);
+    assert.equal(get("explorer").hidden,false);
+    assert.equal(win.location.hash,"#"+mode+"-"+option);
+    assert.equal(get("viewlink").getAttribute("href"),win.location.hash);
+    assert.equal(win.document.querySelectorAll(".comparison").length,4);
+    for(const key of ["clock","full","recent","error"]){
+      const cut=key==="clock"||option==="own"?key:"full";
+      const stat=retro?frontier.find(r=>r.view===key&&r.target===option):
+        (range?rot:op).find(r=>r.view===key&&r.cut===cut);
+      assert.ok(stat);
+      const item=get("view-"+key);
+      for(const label of ["flags","markers"]){
+        const flag=label==="flags",k=flag?"flags":"hits",size=flag?15682:40;
+        const box=item.querySelector("."+label),val=box.querySelector(".val");
+        const text=val.firstChild.textContent;
+        const value=Number(stat[range?k+"_median":flag?"flags":"captured"]);
+        const expected=n(value)+(flag&&!range?" · "+(100*value/size).toFixed(2).replace(/\.00$/,"")+"%":"");
+        assert.equal(text,expected);
+        assert.ok(box.getAttribute("aria-label").includes(n(value)));
+        if(range){
+          const low=Number(stat[k+"_min"]),high=Number(stat[k+"_max"]);
+          assert.equal(val.querySelector("small").textContent,n(low)+"–"+n(high));
+          assert.equal(Number(box.querySelector(".line").getAttribute("x1")),1000*value/size);
+          assert.equal(Number(box.querySelector(".span").getAttribute("x")),1000*low/size);
+          assert.equal(Number(box.querySelector(".span").getAttribute("width")),1000*(high-low)/size);
+        }else{
+          assert.equal(val.querySelector("small").textContent,flag?n(stat.bypassed)+" left out":stat.missed+" missed");
+          assert.equal(Number(box.querySelector(".observed").getAttribute("width")),1000*value/size);
+        }
+      }
+    }
+    if(range){
+      for(const v of ["recent","error"]){
+        const c=option==="own"?v:"full";
+        const r=pairs.find(p=>p.view===v&&p.cut===c&&p.baseline==="full");
+        for(const [k,x] of Object.entries(win.thresholdFigure.differences[v+"_"+c]))assert.equal(Number(r[k]),x);
+      }
+    }
+    if(retro){
+      const data=frontier.filter(t=>t.target===option);
+      const count=x=>Number(data.find(t=>t.view===x).flags);
+      assert.ok(get("summary").textContent.includes(n(count("recent")-count("full"))+" more"));
+    }
+  }
+  for(const mode of ["advance","rotation"]){
+    get(mode).click();
+    for(const cut of ["shared","own"]){select("cut",cut);check(mode,cut);}
+  }
+  get("hindsight").click();
+  for(const g of ["20","32","36","38","39","40"]){select("goal",g);check("hindsight",g);}
+  for(const state of ["advance-own","rotation-shared","hindsight-39"]){
+    win.location.hash=state;
+    win.dispatchEvent(new win.Event("hashchange"));
+    check(...state.split("-"));
+  }
+  win.location.hash="#hindsight-41";
+  win.dispatchEvent(new win.Event("hashchange"));
+  assert.equal(get("advance").getAttribute("aria-pressed"),"true");
+  assert.equal(get("cut").value,"shared");
+  win.close();
+  console.log("Checked all 10 threshold views, ranges, plotted values, deep links and fallbacks.");
+}

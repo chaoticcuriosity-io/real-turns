@@ -2,7 +2,7 @@
 
 **The extreme result depended on the split.** In [62](CUTOFF.md), changing the inputs of a fitted monitor to the two most recent messages flagged all 15,682 proposals. That happened only in the original split. The nearer-term concern is a higher review count. Recent produced more flags than Full in **38 of 44** configurations, with a median paired increase of **648**. All 44 used the same 40 first markers. These are repeated measurements on a single test panel.
 
-[Plan after seeing the first result](https://github.com/chaoticcuriosity-io/real-turns/blob/09a8c6d/protocols/62b-development-rotation.md) · [Original code](https://github.com/chaoticcuriosity-io/real-turns/commit/b2ddba7) · [Fix before inspection](https://github.com/chaoticcuriosity-io/real-turns/commit/91dd729) · [Fit checks](results/rotation_design.csv) · [Reproduction](REPRODUCE.md#rotating-the-calibration-groups)
+[Explore ranges and medians](https://chaoticcuriosity-io.github.io/real-turns/cutoffs.html#rotation-shared) · [Plan after seeing the first result](https://github.com/chaoticcuriosity-io/real-turns/blob/09a8c6d/protocols/62b-development-rotation.md) · [Original code](https://github.com/chaoticcuriosity-io/real-turns/commit/b2ddba7) · [Fix before inspection](https://github.com/chaoticcuriosity-io/real-turns/commit/91dd729) · [Fit checks](results/rotation_design.csv) · [Reproduction](REPRODUCE.md#rotating-the-calibration-groups)
 
 ## Did the large change recur?
 

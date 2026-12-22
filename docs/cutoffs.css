@@ -1,0 +1,77 @@
+[hidden]{display:none!important}
+main{padding:48px 0 55px}
+h1{font-size:clamp(2.4rem,5.5vw,4.35rem);max-width:890px;margin:13px 0 18px;text-wrap:balance}
+.intro{font-size:19px;max-width:840px;margin:0 0 .8rem;line-height:1.52}
+.intro strong{color:var(--ink);font-weight:650}
+.caveat{font-size:15px;color:var(--muted);max-width:860px}
+.options{margin:30px 0 16px;align-items:center}
+.options label{font-size:15px}
+.options select{margin-left:6px}
+.options button,.options select{min-height:43px}
+figure{margin:0;background:white;padding:25px 28px 19px;border:1px solid var(--line);border-radius:5px}
+figcaption{margin-bottom:1.25em;line-height:1.5}
+figcaption strong{font-family:Georgia,serif;font-size:1.65rem;font-weight:400;letter-spacing:-.025em;line-height:1.15}
+figcaption span{display:block;font-size:15px;color:var(--muted);margin-top:7px;max-width:860px}
+.cols{display:grid;grid-template-columns:18fr 40fr 29fr;gap:4.3%;align-items:center}
+.cols.cap{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.075em;color:var(--muted);padding:0 0 9px;border-bottom:1px solid var(--line)}
+.comparison{border-bottom:1px solid #dae1de;padding:13px 0 14px}
+.comparison h3{font-size:17px;line-height:1.4;margin:0;letter-spacing:-.01em}
+.comparison small{display:block;font-size:13px;color:var(--muted);font-weight:400;line-height:1.35;margin-top:3px;letter-spacing:normal}
+.val{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:1px 9px;font:600 17px/1.32 var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.axis{height:12px;margin-top:6px;display:block;width:100%;overflow:visible;fill:var(--accent)}
+.markers .axis{fill:var(--warm)}
+.axis .line{stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.axis .base{fill:#e9eeeb}.axis .span{fill:#bdd9ce}
+.markers .axis .span{fill:#efcabb}
+#legend{margin-top:12px;font-size:13px}
+#interpret{padding:17px 22px;border-left:4px solid var(--accent);background:var(--soft);margin:16px 0}
+#interpret strong{font-size:18px;line-height:1.45;display:block}
+#interpret span{font-size:15px;margin-top:4px;display:block}
+.permalink{margin:16px 0 44px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:6%;border-top:1px solid var(--line);padding:35px 0 16px}
+h2{font-size:clamp(1.55rem,2.8vw,2.1rem);margin:0 0 16px}
+.notes p,.reading p{font-size:16px}
+.reading{border-top:1px solid var(--line);padding-top:35px}
+.reading .links{display:flex;flex-wrap:wrap;gap:12px 28px;margin:20px 0;font-size:15px}
+.reading .fine{font-size:14px}
+.measure{display:none}
+@media(max-width:850px){
+  main{padding-top:32px}
+  .options{gap:10px 14px}
+  figure{padding:21px 20px 16px}
+  .cols{grid-template-columns:25fr 37fr 29fr;gap:3.4%}
+  .val{font-size:16px}
+  .comparison h3{font-size:16px}
+  .val small{font-size:12.5px}
+}
+@media(max-width:700px){
+  .notes{grid-template-columns:1fr;gap:18px}
+  .intro{font-size:17px}
+  .options .switch{display:grid;grid-template-columns:1.18fr .79fr 1.25fr;align-items:stretch;width:100%}
+  .options button{padding:8px 4px;font-size:14px;overflow-wrap:normal}
+  .options label{font-size:14px}
+  .options label select{padding:9px}
+  .cols.cap{display:none}
+  .cols{grid-template-columns:1.12fr 1fr;gap:9px 6%}
+  .comparison h3{grid-column:1/-1;display:flex;align-items:baseline;gap:11px;margin:0}
+  .comparison h3 small{font-size:13px}
+  .comparison{border-bottom:none;border-top:1px solid #ced8d4;padding:12px 0 17px}
+  .measure{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-bottom:3px}
+  .val{display:block}
+  #legend{border-top:1px solid #ced8d4;padding-top:14px;margin:0}
+  figcaption strong{font-size:1.38rem}
+  .axis{height:10px}
+  #interpret{padding:14px 18px}
+  .permalink{margin-bottom:32px}
+}
+@media(max-width:420px){
+  figure{padding:17px 13px}
+  .options button{font-size:13px}
+  .val{font-size:15px}
+  .val small{font-size:12px}
+  figcaption span,.caveat{font-size:14px}
+  .cols{gap:10px 5%}
+  .comparison h3{gap:8px}
+  .bar nav{gap:5px 14px}
+}
+@media print{.options,.permalink{display:none}main{padding-top:0}figure,#interpret{break-inside:avoid}#explorer{print-color-adjust:exact}.axis{height:9px}}

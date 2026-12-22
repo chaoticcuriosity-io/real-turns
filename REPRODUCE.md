@@ -697,3 +697,5 @@ After `program.py --list-scan`, use `python lexical_change.py --acquire` for a f
 ## Rotating the calibration groups
 
 [Study 62B](ROTATIONS.md) uses the same files as [62](CUTOFF.md). After reviewing the source notices and terms, `python -S development_rotation.py --verify-source` checks all five tables in a clean Python 3.12 checkout. It recomputes the original split and fits as a prerequisite. Rotation zero must reproduce all six original test counts, before proceeding with the other 43 rotations. The full `program.py --records` path uses `python development_rotation.py --compute` to create a local aggregate cache, then `python development_rotation.py` writes the CSVs offline. No network or score cache is required for `python -S verify_public.py`.
+
+Run `python -S cutoff_data.py --check` to compare the generated values for the [threshold figure](https://chaoticcuriosity-io.github.io/real-turns/cutoffs.html) with the released tables for 62 and 62B. Omit `--check` to regenerate the data. `node site.test.cjs` exercises the shared and recalibrated settings, all six hindsight goals, chart geometry and URL controls offline.
