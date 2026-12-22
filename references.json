@@ -2126,5 +2126,97 @@
     "version": "2608.03091v1",
     "submitted": "2026-08-04",
     "updated": "2026-08-04"
+  },
+  {
+    "kind": "journal",
+    "title": "Probing Classifiers: Promises, Shortcomings, and Advances",
+    "authors": [
+      "Yonatan Belinkov"
+    ],
+    "year": 2022,
+    "url": "https://aclanthology.org/2022.cl-1.7/",
+    "doi": "10.1162/coli_a_00422",
+    "publisher": "MIT Press",
+    "venue": "Computational Linguistics",
+    "volume": "48",
+    "issue": "1",
+    "pages": "207-219"
+  },
+  {
+    "kind": "arxiv",
+    "title": "The Geometry of Truth: Emergent Linear Structure in Large Language Model Representations of True/False Datasets",
+    "authors": [
+      "Samuel Marks",
+      "Max Tegmark"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2310.06824v3",
+    "version": "2310.06824v3",
+    "submitted": "2023-10-10",
+    "updated": "2024-08-19"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Eliciting Latent Predictions from Transformers with the Tuned Lens",
+    "authors": [
+      "Nora Belrose",
+      "Igor Ostrovsky",
+      "Lev McKinney",
+      "Zach Furman",
+      "Logan Smith",
+      "Danny Halawi",
+      "Stella Biderman",
+      "Jacob Steinhardt"
+    ],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2303.08112v6",
+    "version": "2303.08112v6",
+    "submitted": "2023-03-14",
+    "updated": "2025-11-11"
+  },
+  {
+    "kind": "conference",
+    "title": "An Adversarial Example for Direct Logit Attribution: Memory Management in GELU-4L",
+    "authors": [
+      "Jett Janiak",
+      "Can Rager",
+      "James Dao",
+      "Yeu-Tong Lau"
+    ],
+    "year": 2024,
+    "url": "https://aclanthology.org/2024.blackboxnlp-1.15/",
+    "doi": "10.18653/v1/2024.blackboxnlp-1.15",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Proceedings of the 7th BlackboxNLP Workshop: Analyzing and Interpreting Neural Networks for NLP",
+    "pages": "232-237"
+  },
+  {
+    "kind": "conference",
+    "title": "When Models Decide and When They Bind: A Two-Stage Computation for Multiple-Choice Question Answering",
+    "authors": [
+      "Hugh Mee Wong",
+      "Rick Nouwen",
+      "Albert Gatt"
+    ],
+    "year": 2026,
+    "url": "https://aclanthology.org/2026.findings-acl.1144/",
+    "doi": "10.18653/v1/2026.findings-acl.1144",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Findings of the Association for Computational Linguistics: ACL 2026",
+    "pages": "22804-22821"
+  },
+  {
+    "kind": "conference",
+    "title": "Beyond Output-Level Correction: Tracing Positional Bias to Early-Layer Commitment in Transformer Multiple-Choice Evaluation",
+    "authors": [
+      "Soyeon Lee",
+      "Minhyeok Lee"
+    ],
+    "year": 2026,
+    "url": "https://aclanthology.org/2026.emnlp-main.1059/",
+    "doi": "10.18653/2026.emnlp-main.1059",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    "pages": "24307-24328"
   }
 ]
