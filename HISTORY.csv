@@ -607,3 +607,6 @@ study,role,file,sequence,commit,utc,action,blob
 74,table,results/sequence_coverage.csv,396,8bfd1b2b4114c6ad31e0813a51afc4f87ea3043b,2026-12-22T13:29:48Z,A,bceaf8585590758fad81c8d35030d6d374d5c753
 74,table,results/sequence_nominations.csv,396,8bfd1b2b4114c6ad31e0813a51afc4f87ea3043b,2026-12-22T13:29:48Z,A,d1a7cedd3f8b3c8f47d9c60ce019a77b7969e230
 74,table,results/sequence_retention.csv,396,8bfd1b2b4114c6ad31e0813a51afc4f87ea3043b,2026-12-22T13:29:48Z,A,0790f0000f3d15204e15747422c8435616a116c1
+02,table,results/frame_alarm_limits.csv,408,2a19358c88c4ecc882fca751062ffdc1661128d2,2026-12-22T14:32:07Z,A,c09c3ca85ed9efdba7a4b3b09c87d0dbc92481b5
+02,table,results/frame_grid_limits.csv,408,2a19358c88c4ecc882fca751062ffdc1661128d2,2026-12-22T14:32:07Z,A,4d6a531596b17c2dc0c5f1f14bbc6b40c826fbcf
+02,table,results/frame_latest_limits.csv,408,2a19358c88c4ecc882fca751062ffdc1661128d2,2026-12-22T14:32:07Z,A,c7bf8d8524129dae503a28dde5f1e4201e9dd792
