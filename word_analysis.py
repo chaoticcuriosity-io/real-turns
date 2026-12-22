@@ -120,7 +120,8 @@ def evidence(tags,quads):
         if limited(len(single),row["first_change"]):
             hide(row,"first_flags")
         if limited(len(valid),confirmed) or limited(len(stable),confirmed):
-            omit(row,"definite")
+            hide(row,"first_flags")
+            omit(row,"alarm_stable")
     return row
 
 
@@ -167,6 +168,8 @@ def contrast(tags,obs,quads,mode):
         assert new-base==r["improved"]-r["lowered"]
     if limited(n,count):
         omit(r,"least")
+    elif not interaction and (limited(count,base) or limited(count,new)):
+        hide(r,"improved lowered same")
     return r
 
 
@@ -243,6 +246,9 @@ def guard(data):
                     blank("A1 B1 C1 D1 alarm_change")
             if name=="effect" and limited(n,int(r["complete"])):
                 blank("least most original explicit improved lowered same delta minimum maximum lower upper")
+            if name=="effect" and r["mode"]!="interaction" and not limited(n,int(r["complete"])):
+                if any(limited(int(r["complete"]),int(r[k])) for k in ("original","explicit")):
+                    blank("improved lowered same")
             if name=="repeat":
                 if limited(n,int(r["valid"])):
                     blank("changed alarm_changed")
@@ -254,7 +260,7 @@ def guard(data):
                 else:
                     if limited(int(r["valid"]),int(r["confirmed"])) or limited(
                             int(r["valid"])-int(r["unstable"]),int(r["confirmed"])):
-                        blank("definite outside_unclear other gained lost")
+                        blank("first_flags alarm_stable definite outside_unclear other gained lost")
                     if limited(int(r["first_valid"]),int(r["first_change"])):
                         blank("first_flags")
 
