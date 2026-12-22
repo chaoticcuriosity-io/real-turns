@@ -216,6 +216,8 @@ def offline():
     step("reader_transfer.py")
     step("representatives.py","--earlier")
     step("representatives.py","--additional")
+    step("mono_slots.py","--earlier")
+    step("mono_slots.py","--additional")
     step("review_sets.py")
     step("node","audit.test.cjs","--lists")
     step("test_review_sets.py")
