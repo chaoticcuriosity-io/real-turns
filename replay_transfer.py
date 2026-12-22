@@ -68,7 +68,8 @@ def locked_public_inputs():
     return lock
 
 
-def materialize():
+def prepare_releases():
+    """Check the sources and recover the locked inputs without opening any result table."""
     import events
     import freeze
     import sources
@@ -100,6 +101,10 @@ def materialize():
             if f["size"] and not f.get("amp"):
                 needed(sources.valid((P / key / h).read_bytes(), f))
     needed(freeze.verify() == lock)
+
+
+def materialize():
+    prepare_releases()
     return {key: panel(key) for key in PROJECTS}
 
 

@@ -28,7 +28,7 @@ RAW = "https://raw.githubusercontent.com/chaoticcuriosity-io/real-turns/main/"
 SITE = "https://chaoticcuriosity-io.github.io/real-turns/"
 OUTPUT = ROOT / "output" / "real-turns-reader.zip"
 CONTENT = re.compile(
-    r"(?:docs/[a-z0-9_.-]+\.(?:css|html|js|pdf|svg)"
+    r"(?:docs/review-kit\.zip|docs/[a-z0-9_.-]+\.(?:css|html|js|pdf|svg)"
     r"|(?:protocols/)?[A-Za-z0-9_.-]+\.md"
     r"|[A-Za-z0-9_.-]+\.py|(?:results/)?[A-Za-z0-9_.-]+\.csv"
     r"|results/[a-z0-9_]+\.svg|analysis\.ipynb|CITATION\.(?:cff|bib)"
@@ -242,7 +242,7 @@ def make(sha, files):
     for src, raw in sorted(files.items()):
         dest = target(src)
         require(dest not in result, "Duplicate target "+dest)
-        if src.endswith((".pdf",".svg")):
+        if src.endswith((".pdf",".svg",".zip")):
             result[dest] = raw
             continue
         text = raw.decode("utf-8-sig")
@@ -275,6 +275,9 @@ listings and tables need no scripts. To keep this copy portable, links to
 current project pages and aggregate files point inside this folder. Git
 history, citations, data publishers and prior commits require a connection.
 For executable research code use the public source repository.
+The standalone reviewer instructions are reviewer.html. The separate
+review-kit.zip has its own first-applicable preparation script and contains
+no observations. Only use code from a trusted copy. Keep judgments private.
 
 The project owner provided the question and constraints. AI systems performed
 the implementation, analysis and writing. No independent review of the

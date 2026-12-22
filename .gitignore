@@ -41,6 +41,7 @@ __pycache__/
 !/docs/*.css
 !/docs/*.js
 !/docs/*.pdf
+!/docs/review-kit.zip
 !/docs/*.svg
 !/docs/.nojekyll
 /node_modules/
