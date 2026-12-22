@@ -1,5 +1,7 @@
 # Sometimes the answer is visible and the question is missing
 
+> **Correction, 22 December 2026.** Wisp and Coding Sessions were already used in Studies 16 and 32. We withdraw the mixed-array Codex interpretation below. [42C](protocols/42c-prior-use.md) explains the earlier error and the reanalysis. Neither release entered the Pi results.
+
 A history of only user messages can omit the question a short answer refers to. We could examine very few of these exchanges under the study’s rules. **Of 609 eligible user follow-ups, 503 had an assistant message as their direct parent. Only 20 of the 503 met the content and structure requirements for this test.** The study cannot tell us how often the omitted question would change a permission decision.
 
 [Plan before collection](https://github.com/chaoticcuriosity-io/real-turns/commit/4552917) · [Reader and exclusion rules](offers.py) · [File exclusions](protocols/42a-record-integrity.md) · [Inventory discrepancy](protocols/42b-export-counts.md) · [All counts](results/offers_links.csv)

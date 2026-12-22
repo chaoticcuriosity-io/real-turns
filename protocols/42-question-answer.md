@@ -1,5 +1,7 @@
 # Protocol 42 · When the answer alone omits the question
 
+> **Corrected 22 December 2026.** Both releases were previously examined. The Codex tag accounts for the file totals. See [42C](42c-prior-use.md) for the correction and new eligibility checks. The original language below records what the analysis assumed at the time.
+
 **21 December 2026 UTC. Separate structural audit.** Our pre-action comparison defines history as eligible user messages. That boundary matters when a short answer refers to a question the assistant asked. We will check for a specific omitted part of the record. We have already seen the earlier screening, citation and retrieval results. We have inspected source metadata and cards for the two other releases below. We have not read those new session files or run this test on the earlier records. The [seven-project comparison](40b-seven-projects.md) is closed. These data will never enlarge it, tune its display or replace an unsuccessful replication.
 
 ## Evidence question
