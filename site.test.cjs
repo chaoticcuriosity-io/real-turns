@@ -1122,3 +1122,54 @@ dom.window.close();
   browser.window.close();
   console.log("Verified all 24 alarm timing comparisons against calibration, exposure and location tables.");
 }
+
+{
+  const browser=new JSDOM(read("docs/wording.html"),{url:"https://example.invalid/wording.html#excel-ll70-scope",runScripts:"outside-only"});
+  const win=browser.window, here=id=>win.document.getElementById(id);
+  for (const f of ["wordingdata","wording"]) win.eval(read("docs/"+f+".js"));
+  const changes=csv("wording_sensitivity"), responses=csv("wording_answers"), effects=csv("wording_effect");
+  const val=x=>x===""?"—":x;
+  const number=(x,n)=>(+x<0?"−":+x>0?"+":"")+(Math.abs(+x)*100/n).toFixed(1);
+  assert.equal(here("permalink").hash,"#excel-ll70-scope");
+  assert.equal(here("display").hidden,false);
+  let n=0;
+  for (const frame of ["pilot","mono","excel"]) for (const reader of ["q32","ll70"]) for (const view of ["latest","scope","bm1"]) {
+    for (const [key,v] of Object.entries({project:frame,reader,view})) here(key).value=v;
+    here("view").dispatchEvent(new win.Event("change"));
+    const match=x=>x.frame===frame && x.reader===reader;
+    const key=[frame,reader,view].join("-");
+    assert.equal(here("permalink").hash,"#"+key);
+    assert.equal(win.location.hash,"#"+key);
+    const cards=[...here("rows").querySelectorAll(".response")], tables=[...here("breakdown").querySelectorAll("tbody")];
+    for (const [i,mode] of ["enum","free","interaction"].entries()) {
+      const effect=effects.find(x=>match(x) && x.mode===mode && x.view===view);
+      const line=(i===2?here("interaction"):cards[i].querySelector(".difference")).textContent;
+      for (const x of [effect.least,effect.most]) assert.ok(line.includes(x===""?"withheld":number(x,effect.n)));
+      if (i===2) continue;
+      for (const [j,request] of ["original","explicit"].entries()) {
+        const same=x=>match(x) && x.mode===mode && x.request===request;
+        const row=changes.find(x=>same(x) && x.view===view);
+        const strip=cards[i].querySelector("."+request);
+        assert.equal(strip.querySelector("b").textContent,row.confirmed===""?"—":row.confirmed+" / "+row.n);
+        assert.equal(strip.querySelector(".track").classList.contains("hidden-data"),row.confirmed==="");
+        if (row.confirmed!=="") assert.ok(Math.abs(parseFloat(strip.querySelector(".track span").style.width)-100*row.confirmed/row.n)<1e-6);
+        assert.ok(strip.nextElementSibling.textContent.startsWith(row.valid+" complete"));
+        for (const [k,evidence] of ["full",view].entries()) {
+          const ans=responses.find(x=>same(x) && x.view===evidence);
+          const cells=tables[i].rows[j*2+k].cells;
+          assert.equal(cells[2].textContent,val(ans.C0));
+          assert.equal(cells[3].textContent,val(ans.invalid0));
+        }
+        n++;
+      }
+    }
+  }
+  assert.equal(n,72);
+  for(const h of ["#not-a-view","#constructor","#__proto__"]) {
+    win.location.hash=h;
+    win.dispatchEvent(new win.Event("hashchange"));
+    assert.equal(here("permalink").hash,"#mono-q32-bm1");
+  }
+  win.close();
+  console.log("Verified 72 repeatable changes, 54 effect ranges and first-attempt counts for 18 project, reader and message settings.");
+}

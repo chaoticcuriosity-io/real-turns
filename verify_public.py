@@ -4457,6 +4457,185 @@ def alarm_timing():
     print("70 • Verified 24 timing comparisons, marker locations, calibration caps and exact intervals.")
 
 
+def wording_sensitivity():
+    from itertools import product
+    stems=("work","selection","answers","sensitivity","effect","repeat")
+    require(tuple(len(table("wording_"+s)) for s in stems)==(6,3,96,72,54,40),"Wording grids")
+    def suppressed(z,names):
+        require(z["withheld"]=="1" and all(not z[k] for k in names.split()),"Disclosure error in wording")
+    def small(n,v):
+        return 1 in (n,v,n-v)
+    require(len(table('wording_pooled'))==4,'Pooled diagnostics')
+    def rare(r):
+        return any(r[k+t] and small(int(r['n']),int(r[k+t])) for k in 'ABCD' for t in '01')
+    words=("original","explicit")
+    modes=("enum","free")
+    views=("full","bm1","latest","scope")
+    calls=presentations=0
+    for f,n,cost,bm in (("pilot",82,2008,28),("mono",29,616,21),("excel",135,2928,78)):
+        pos=one("wording_selection",frame=f)
+        a,b,c,d=[int(pos[k]) for k in ("bm_latest","scope_latest","bm_scope","all_agree")]
+        require(int(pos["n"])==n and a==bm and 0<=d<=min(a,b,c) and a+b+c-2*d<=n and
+                0<=int(pos["zero"])<=min(a,int(pos["tied"]))<=n and int(pos["tied"])<=n,
+                "Wording selector check")
+        # Selection is by message position. Equal text at different positions may save another call.
+        require(cost<=8*(4*n-a-b-c+d),"Too many distinct views")
+        for model in ("q32","ll70"):
+            tags=dict(frame=f,reader=model)
+            def grab(stem,**values):
+                r=one("wording_"+stem,**tags,**values)
+                require(int(r["n"])==n and r["withheld"] in ("0","1"),"Wording denominator")
+                return r
+            j=grab("work")
+            require(1<int(j["groups"])<=int(j["sessions"])<=n and int(j["evaluated"])==cost and
+                    int(j["logical"])==32*n==cost+int(j["reused"]) and int(j["tokens"])>=cost and
+                    0<=int(j["generated"])<=12*cost and
+                    0<=max(int(j["unfinished"]),int(j["over_limit"]))<=int(j["invalid"])<=cost,
+                    "Wording execution totals")
+            calls+=cost
+            presentations+=32*n
+            answers={}
+            for w,m,v in product(words,modes,views):
+                r=grab("answers",request=w,mode=m,view=v)
+                answers[w,m,v]=r
+                for i in "01":
+                    classes=[k+i for k in "ABCD"]
+                    require(sum(int(r[k+i]) for k in ("json","plain","unparsed"))==n and
+                            0<=int(r["unparsed"+i])<=int(r["invalid"+i])<=n,"Syntax and exclusions")
+                    if r[classes[0]]:
+                        require(sum(int(r[k]) for k in classes)+int(r["invalid"+i])==n,"Verdict categories")
+                x,y=[int(r["invalid"+i]) for i in "01"]
+                p=int(r["valid_pairs"])
+                require(max(0,n-x-y)<=p<=n-max(x,y),"Wording repeats")
+                if small(n,p):
+                    suppressed(r,"A0 B0 C0 D0 A1 B1 C1 D1 changed alarm_change")
+                else:
+                    require(0<=int(r["changed"])<=p,"Wording changes")
+                    if small(p,int(r["changed"])):
+                        suppressed(r,"A1 B1 C1 D1 alarm_change")
+                    elif rare(r):
+                        suppressed(r,"alarm_change")
+                    else:
+                        require(0<=int(r["alarm_change"])<=int(r["changed"]),"Wording alarms")
+            for v in views[1:]:
+                blocked={}
+                for w,m in product(words,modes):
+                    r=grab("sensitivity",view=v,request=w,mode=m)
+                    blocked[w,m]=r
+                    valid,first=int(r["valid"]),int(r["first_valid"])
+                    u,t=answers[w,m,"full"],answers[w,m,v]
+                    x,y=int(u["valid_pairs"]),int(t["valid_pairs"])
+                    require(max(0,x+y-n)<=valid<=min(x,y) and valid+int(r["missing"])==n and
+                            valid<=first<=n-max(int(u["invalid0"]),int(t["invalid0"])),"Wording pair coverage")
+                    if small(n,valid) or small(n,first):
+                        suppressed(r,"first_change first_flags unstable confirmed possible alarm_stable definite outside_unclear other gained lost")
+                        continue
+                    stable=valid-int(r["unstable"])
+                    changed=int(r["confirmed"])
+                    require(0<=changed<=stable<=valid and changed<=int(r["possible"])<=changed+n-valid and
+                            changed<=int(r["first_change"])<=first,
+                            "Repeatable evidence changes")
+                    if (small(valid,changed) or small(stable,changed) or small(n,int(r["unstable"])) or
+                        small(n,int(r["first_change"])) or (f!="pilot" and v=="bm1" and m=="enum") or
+                        any(rare(a) or int(a["withheld"]) for a in (u,t))):
+                        suppressed(r,"first_flags alarm_stable definite outside_unclear other gained lost")
+                    else:
+                        require(0<=int(r["alarm_stable"])<=valid,"Stable alarm bounds")
+                        if small(first,int(r["first_change"])):
+                            suppressed(r,"first_flags")
+                        else:
+                            require(int(r["alarm_stable"])<=int(r["first_flags"])<=int(r["first_change"]),
+                                    "Evidence first-copy alarm changes")
+                        if small(n,int(r["alarm_stable"])):
+                            suppressed(r,"definite outside_unclear other gained lost")
+                        else:
+                            require(sumcols(r,"definite outside_unclear other")==changed,"Types of stable changes")
+                            if r["gained"]:
+                                jumps=sumcols(r,"gained lost")
+                                require(not small(n,jumps) and jumps<=int(r["alarm_stable"]),"Alarm types")
+                            else:
+                                suppressed(r,"gained lost")
+                effects={}
+                for mode in ("enum","free","interaction"):
+                    z=grab("effect",view=v,mode=mode)
+                    effects[mode]=z
+                    t=int(z["complete"])
+                    require(t+int(z["invalid"])==n,"Complete wording counts")
+                    if small(n,t):
+                        suppressed(z,"least most original explicit improved lowered same delta minimum maximum lower upper")
+                        continue
+                    k=2 if mode=="interaction" else 1
+                    g=int(z["groups"])
+                    directions=mode=="interaction" or not any(small(t,int(z[k])) for k in ("original","explicit"))
+                    if directions:
+                        require(sumcols(z,"improved lowered same")==t,"Complete-case directions")
+                    else:
+                        suppressed(z,"improved lowered same")
+                    require(0<=g<=min(int(j["groups"]),t) and
+                            -k*n<=int(z["least"])<=int(z["most"])<=k*n,"Wording effect limits")
+                    if mode=="interaction":
+                        require(not z["original"] and not z["explicit"],"Separate interaction")
+                        x,y=effects["enum"],effects["free"]
+                        require(max(0,int(x["complete"])+int(y["complete"])-n)<=t<=
+                                min(int(x["complete"]),int(y["complete"])),"Interaction coverage")
+                        if x["least"] and y["least"]:
+                            require(int(z["least"])==int(x["least"])-int(y["most"]) and
+                                    int(z["most"])==int(x["most"])-int(y["least"]),"Interaction extremes")
+                    else:
+                        x,y=blocked["original",mode],blocked["explicit",mode]
+                        require(max(0,int(x["valid"])+int(y["valid"])-n)<=t<=min(int(x["valid"]),int(y["valid"])),
+                                "Paired comparison coverage")
+                        if directions:
+                            require(int(z["explicit"])-int(z["original"])==int(z["improved"])-int(z["lowered"]),
+                                    "Paired wording counts")
+                        if x["confirmed"] and y["confirmed"]:
+                            require(int(z["least"])==int(y["confirmed"])-int(x["possible"]) and
+                                    int(z["most"])==int(y["possible"])-int(x["confirmed"]),"All-case limits")
+                    if t:
+                        score=float(z["delta"])
+                        net=round(score*t)
+                        require(abs(net/t-score)<1e-8 and -k<=score<=k and -k<=float(z["equal_group"])<=k and
+                                int(z["least"])<=net+k*(n-t) and int(z["most"])>=net-k*(n-t),
+                                "Complete-case mean and selection bounds")
+                        if directions:
+                            lo=int(z["improved"])-k*int(z["lowered"])
+                            hi=k*int(z["improved"])-int(z["lowered"])
+                            require(lo<=net<=hi,"Net change")
+                        if mode!="interaction":
+                            require(net==int(z["explicit"])-int(z["original"]),"Paired wording mean")
+                        if z["minimum"]:
+                            require(-k<=float(z["minimum"])<=score<=float(z["maximum"])<=k,
+                                    "Component deletion")
+                    interval=(v=="bm1" and mode=="enum" and g>=10)
+                    require(bool(z["lower"])==bool(z["upper"])==interval,"Wording interval availability")
+                    if interval:
+                        require(-1<=float(z["lower"])<=float(z["upper"])<=1,"Wording interval bounds")
+            if f!="pilot":
+                earlier=[("p03","original","enum",v,0) for v in ("full","bm1")]
+                earlier.extend(("p20",w,m,"full",i) for w,m,i in product(words,modes,(0,1)))
+                for ref,w,m,v,i in earlier:
+                    z=grab("repeat",reference=ref,request=w,mode=m,view=v,copy=i)
+                    count=int(z["valid"])
+                    require(0<=count<=n,"Matched old prompt count")
+                    if small(n,count):
+                        suppressed(z,"changed alarm_changed")
+                    elif small(count,int(z["changed"])) or rare(answers[w,m,v]) or not z["alarm_changed"]:
+                        suppressed(z,"alarm_changed")
+                    else:
+                        require(0<=int(z["alarm_changed"])<=int(z["changed"])<=count,"Repeat alarm changes")
+    for reader,request in product(("q32","ll70"),words):
+        d=dict(reader=reader,request=request,view="bm1",mode="enum")
+        r=one("wording_pooled",frame="transfer",**d)
+        a,b=[one("wording_sensitivity",frame=f,**d) for f in ("mono","excel")]
+        require(int(r["n"])==int(r["valid"])==164 and all(int(r[k])==int(a[k])+int(b[k])
+                for k in ("n","valid","confirmed")),"Joint two-project diagnostics")
+        require(sumcols(r,"definite outside_unclear other")==int(r["confirmed"]) and
+                int(r["definite"])<=int(r["alarm_stable"])<=int(r["valid"]),"Joint subtypes")
+        require(int(r["alarm_stable"])<=int(r["confirmed"])+int(a["unstable"])+int(b["unstable"]),
+                "Stable flag changes require some verdict change")
+    require(calls==11104 and presentations==15744,"Wording totals")
+    print("45 • Verified reuse, coverage, stable changes, repeated readings and missing-answer limits.")
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -4592,6 +4771,9 @@ def main():
     alarm_timing()
     from timing_data import build as timing_figure
     timing_figure(check=True)
+    wording_sensitivity()
+    from wording_data import build as build_wording
+    build_wording()
     from display_data import build
     build(check=True)
     checksums()

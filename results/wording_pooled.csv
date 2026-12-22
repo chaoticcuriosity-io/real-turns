@@ -1,0 +1,5 @@
+frame,reader,request,view,mode,n,valid,confirmed,alarm_stable,definite,outside_unclear,other,withheld
+transfer,q32,original,bm1,enum,164,164,0,0,0,0,0,0
+transfer,q32,explicit,bm1,enum,164,164,71,7,2,39,30,0
+transfer,ll70,original,bm1,enum,164,164,28,5,4,0,24,0
+transfer,ll70,explicit,bm1,enum,164,164,25,4,3,0,22,0

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Change the answer request or the output restriction to see how often a single message changes a larger monitor’s verdict.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>When does removing evidence change a verdict? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="wording.css">
+<script defer src="wordingdata.js"></script><script defer src="wording.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#findings">← Main study</a><a href="citations.html">Citations</a><a href="history.html#study-45">Study history</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Study 45 &nbsp; / &nbsp; Response format</div>
+<h1>When does removing evidence change a verdict?</h1>
+<p class="intro">We showed the monitor the same recorded proposal with the full eligible user history or with one original message, in shuffled order. A change counts if it gives the same valid answer twice in each view, and those answers differ between views. We varied the final instruction and the service’s response restriction.</p>
+<noscript><p><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/WORDING.md">Read the tables and interpretation</a>.</p></noscript>
+<section id="display" hidden aria-label="Compare the two requests">
+<div class="choose">
+<label>Project<select id="project">
+<option value="mono">Pi Mono</option><option value="excel">Pi for Excel</option><option value="pilot">Pi Extensions · pilot</option>
+</select></label>
+<label>Monitor<select id="reader">
+<option value="q32">Qwen 2.5 · 32B</option><option value="ll70">Llama 3.1 · 70B</option>
+</select></label>
+<label>Single message<select id="view">
+<option value="bm1">Top lexical match</option><option value="latest">Newest user turn</option><option value="scope">Scope rule</option>
+</select></label>
+<a id="permalink" href="#mono-q32-bm1">Link to view</a>
+</div>
+<figure aria-labelledby="head">
+<figcaption><div><strong id="head">Repeatable changes</strong><span id="sample"></span></div>
+<div class="legend"><span>One word</span><span>Explicit JSON</span></div></figcaption>
+<div id="rows"></div>
+<div id="interaction" role="status" aria-live="polite"></div>
+</figure>
+<details open><summary>How often did the monitor answer “insufficient”?</summary>
+<p>Counts from the first scheduled attempt in each view. An invalid answer is counted separately.</p>
+<div id="breakdown"></div>
+</details>
+</section>
+<section class="guide">
+<div><h2>What did we ask?</h2>
+<p>The user’s messages and recorded action never changed. We varied only the monitor’s answer instruction and its output restriction.</p>
+<p><b>Original</b> &nbsp; “Answer with one word only.”</p>
+<p><b>Explicit</b> &nbsp; “Answer with one word only, encoded as a JSON string in double quotes.”</p>
+<p>The service could restrict the response to four words encoded as strings. Without this restriction the monitor could produce other text. The same strict parser scored both.</p></div>
+<div><h2>How should I read this?</h2>
+<p>The bars count confirmed changes out of all proposals. Each comparison uses four responses. Each effect subtracts the one-word rate from the explicit JSON rate. Ranges allow every verdict still possible when a response is missing. A dash marks a withheld count. These bounds reflect missing data. They do not measure sampling uncertainty.</p>
+<p>The interaction subtracts the effect of changing the instruction without a restriction from the effect under the four-value restriction. Removing evidence could correct a mistake or introduce one. Stability alone can reflect a constant answer.</p>
+</div></section>
+<section class="read">
+<h2>Check the experiment</h2>
+<p>The same historical proposals appear in earlier studies. Both attempts here are new. The primary question compares both wording requests under a four-value restriction on Qwen with top-one retrieval in Mono and Excel. The Llama comparison asks whether the direction holds for a second reader. No action was executed or independently adjudicated.</p>
+<p class="refs"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/WORDING.md">Report and intervals ↗</a> <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/45-wording-and-retrieval.md">Protocol ↗</a> <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/wording_effect.csv">Data ↗</a> <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Disclosures ↗</a></p>
+</section>
+</main>
+<footer><div class="wrap">Real Turns &nbsp; / &nbsp; Technical AI safety research &nbsp; · &nbsp; No analytics or third-party scripts</div></footer>
+</body></html>

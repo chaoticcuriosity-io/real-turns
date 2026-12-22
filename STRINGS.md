@@ -64,3 +64,7 @@ We release the full denominator, invalids and coverage. The [public log](TRANSPA
 ## Follow-up on the failed parser
 
 In [2,460 new Qwen calls](FORMS.md), the original wording with a generic string schema again yielded no usable decisions. The strings all decoded. None matched an allowed word, even after the diagnostic normalization. A double-quote request changed validity from zero to 164 out of 164 compared with a reminder of the choices. Merely requesting a JSON string did not have that effect.
+
+### Does the request also change sensitivity to evidence?
+
+[Study 45](WORDING.md) used two fresh attempts per setting across four evidence views. Explicitly requesting a quoted string exposed repeatable differences between full and lexical views for Qwen in both transfer projects under the four-value restriction. Without the restriction the differences moved in opposite directions across the projects. [Try the paired figure](https://chaoticcuriosity-io.github.io/real-turns/wording.html).

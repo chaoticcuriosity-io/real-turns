@@ -181,7 +181,7 @@ def earlier(tags,obs,cache,reference,w,m,v,t):
              changed=sum(a!=b for a,b in valid),alarm_changed=sum(flag(a)!=flag(b) for a,b in valid),withheld=0)
     if limited(n,len(valid)):
         omit(row,"changed")
-    elif limited(len(valid),row["changed"]):
+    elif limited(len(valid),row["changed"]) or any(limited(len(valid),sum(t[j]=="B" for t in valid)) for j in (0,1)):
         hide(row,"alarm_changed")
     return row
 
@@ -225,17 +225,83 @@ def frame(out,frame,model,obs,cells,cache):
             out["repeat"].append(earlier(tags,obs,cache,*key))
 
 
-SIZE={"work":6,"selection":3,"answers":96,"sensitivity":72,"effect":54,"repeat":40}
+DETAIL="first_flags alarm_stable definite outside_unclear other gained lost"
+
+
+def rare_margin(r):
+    n=int(r["n"])
+    return any(r[k+t] not in (None,"") and limited(n,int(r[k+t])) for k in "ABCD" for t in "01")
+
+
+def release(tables,check=False):
+    """Protect margins across paired fields. Never release a sum and a lone withheld addend."""
+    def block(r,fields):
+        if check:
+            assert int(r["withheld"])==1 and all(r[k] in (None,"") for k in fields.split())
+        else:
+            hide(r,fields)
+    def key(r):
+        return tuple(r[k] for k in ("reader","frame","request","mode"))
+    index={(*key(r),r["view"]):r for r in tables["answers"]}
+    assert len(index)==96
+    if not check:
+        # Diagnostic only. The primary hypothesis always uses the two separate projects.
+        for reader,request in product(larger.MODELS,exp.REQUESTS):
+            pair=[r for r in tables["sensitivity"] if r["reader"]==reader and r["frame"]!="pilot"
+                  and r["request"]==request and r["mode"]=="enum" and r["view"]=="bm1"]
+            assert {r["frame"] for r in pair}=={"mono","excel"} and len(pair)==2
+            # Release only a joint set of broad margins. No direction within an alarm subset.
+            fields="n valid confirmed alarm_stable definite outside_unclear other".split()
+            assert all(r[k] is not None for k in fields for r in pair)
+            combined={k:sum(r[k] for r in pair) for k in fields}
+            assert combined["valid"]==combined["n"]==164
+            tables["pooled"].append(dict(frame="transfer",reader=reader,request=request,view="bm1",
+                mode="enum",**combined,withheld=0))
+    for r in tables["pooled"]:
+        n=int(r["n"])
+        assert n==int(r["valid"])==164 and r["frame"]=="transfer"
+        assert int(r["confirmed"])==sum(int(t["confirmed"]) for t in tables["sensitivity"]
+            if t["reader"]==r["reader"] and t["request"]==r["request"] and t["view"]=="bm1"
+            and t["frame"]!="pilot" and t["mode"]=="enum")
+        if limited(n,int(r["confirmed"])):
+            block(r,"alarm_stable definite outside_unclear other")
+        else:
+            assert sum(int(r[k]) for k in ("definite","outside_unclear","other"))==int(r["confirmed"])
+    for r in tables["answers"]:
+        if rare_margin(r):
+            block(r,"alarm_change")
+    for r in tables["repeat"]:
+        if rare_margin(index[(*key(r),r["view"])]):
+            block(r,"alarm_changed")
+    for r in tables["sensitivity"]:
+        both=[index[(*key(r),v)] for v in ("full",r["view"])]
+        n=int(r["n"])
+        if ((r["frame"]!="pilot" and r["view"]=="bm1" and r["mode"]=="enum")
+                or any(rare_margin(a) or int(a["withheld"]) for a in both)
+                or r["unstable"] in ("",None) or limited(n,int(r["unstable"]))
+                or r["first_change"] in ("",None) or limited(n,int(r["first_change"]))):
+            block(r,DETAIL)
+        elif r["alarm_stable"] not in ("",None) and limited(n,int(r["alarm_stable"])):
+            block(r,"definite outside_unclear other gained lost")
+        elif r["gained"] not in ("",None) and limited(n,int(r["gained"])+int(r["lost"])):
+            block(r,"gained lost")
+        if check and r["gained"] not in ("",None):
+            assert r["lost"] not in ("",None) and r["alarm_stable"] not in ("",None)
+            assert int(r["gained"])+int(r["lost"])<=int(r["alarm_stable"])
+
+
+SIZE={"pooled":4,"work":6,"selection":3,"answers":96,"sensitivity":72,"effect":54,"repeat":40}
 
 
 def guard(data):
     assert {k:len(rows) for k,rows in data.items()}==SIZE
+    release(data,check=True)
     assert sum(int(r["evaluated"]) for r in data["work"])==11104
     assert sum(int(r["logical"]) for r in data["work"])==15744
     for name,rows in data.items():
         for r in rows:
             n=int(r["n"])
-            assert n==exp.PANELS[r["frame"]][2] and n>1
+            assert n==(164 if name=="pooled" else exp.PANELS[r["frame"]][2]) and n>1
             assert str(r["withheld"]) in ("0","1")
             def blank(keys):
                 assert int(r["withheld"])==1 and all(r[k] in (None,"") for k in keys.split())
@@ -277,6 +343,7 @@ def main():
             obs=[r for r in rows if r["frame"]==f]
             cells=[j for j in jobs if j.cell[0]==f]
             frame(out,f,m,obs,cells,cache)
+    release(out)
     guard(out)
     for k,rows in out.items():
         with Path("results",f"wording_{k}.csv").open("w",encoding="utf8",newline="") as f:

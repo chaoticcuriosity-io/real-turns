@@ -605,9 +605,13 @@ ENTRIES = {
         "The assessment waits for both readers and all 480 noncyclic displays.",
     ],
     "45": [
-        "pending",
-        "New paired word requests are in progress.",
-        "The existing format result concerns full histories. No partial run is used.",
+        "mixed",
+        "Under a four-value restriction, asking explicitly for quoted JSON moved Qwen from zero to @ repeatable changes when history was reduced to one message across 164 transfers. Both projects increased.",
+        "Llama moved in opposite directions. Only seven Qwen proposals changed flag status reproducibly. Neither reading was independently judged.",
+        "wording_effect",
+        "reader=q32 mode=enum view=bm1 frame=mono,excel",
+        "sum:explicit",
+        "71",
     ],
     "46": [
         "open",
