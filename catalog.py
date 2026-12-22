@@ -121,6 +121,7 @@ RULES="""
 56 - yield_*
 56B - complete_audit_*
 57 - permission_*
+58 - adjustment_*
 All workload compute_ledger
 """.strip()
 

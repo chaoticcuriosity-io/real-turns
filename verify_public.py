@@ -60,9 +60,19 @@ def check_visible_material():
             continue
         rows = list(csv.reader(txt.splitlines()))
         require(len(rows)>1 and len(set(rows[0]))==len(rows[0]),"Empty table or duplicate fields "+f.name)
-        for row in rows:
-            require(len(row)==len(rows[0]) and all(re.fullmatch(
-                r"(?:[a-zA-Z_][a-zA-Z_0-9]*|-?\d+(?:\.\d+)?|)",v) for v in row),"Cell schema "+f.name)
+        exponent_fields={"scores":"mean_error mse","moments":"full bm1 change midpoint product mean_product covariance full_bias bm1_bias",
+                         "projection":"full_gain bm1_gain full_vs_separate bm1_vs_separate"}
+        measurement=re.fullmatch(r"adjustment_(?:extra_)?(moments|scores|projection)",f.stem)
+        precise=set(exponent_fields[measurement[1]].split()) if measurement else set()
+        require(precise<=set(rows[0]),"Missing measurement column")
+        for j,row in enumerate(rows):
+            require(len(row)==len(rows[0]),"Cell count "+f.name)
+            for k,v in zip(rows[0],row):
+                if j and k in precise:
+                    require(re.fullmatch(r"-?\d\.\d{15}e[+-]\d{2}",v) and abs(float(v))<=4,
+                            "Scientific measurement format "+f.name)
+                else:
+                    require(re.fullmatch(r"(?:[a-zA-Z_][a-zA-Z_0-9]*|-?\d+(?:\.\d+)?|)",v),"Cell schema "+f.name)
     for f in [*ROOT.glob("*.md"),*(ROOT/"protocols").glob("*.md")]:
         for target in re.findall(r"\]\(([^)\s]+)\)",f.read_text(encoding="utf-8-sig")):
             if target.startswith(("https://","http://","#")):
@@ -3348,6 +3358,135 @@ def permission_audit():
             "Unclassified envelopes resolved as settings")
 
 
+def adjustment():
+    from itertools import product
+    import math
+    families=(("adjustment_",("q1","phi"),"consensus_"),)
+    panels={"mono":(29,16),"excel":(135,42)}
+    methods=("raw","scalar","letter","position","offset","four","four_adjusted")
+    folds=range(1,6)
+    views=("full","bm1")
+    checked=0
+    def close(a,b):
+        require(math.isfinite(a) and math.isfinite(b) and abs(a-b)<1e-12,"Adjustment arithmetic")
+
+    for stem,models,control in families:
+        def lookup(label,keys,number):
+            t=table(stem+label)
+            keyed={tuple(r[col] for col in keys.split()):r for r in t}
+            require(len(keyed)==len(t)==number,"Adjustment cells "+label)
+            for r in t:
+                require((int(r["n"]),int(r["groups"]))==panels[r["frame"]] and r["reader"] in models,
+                        "Adjustment transfer denominator")
+            return keyed
+        work=lookup("work","frame reader view fold",40)
+        blocks=lookup("blocks","frame reader view percent reverse fold",240)
+        lists=lookup("lists","frame reader view percent reverse",48)
+        scores=lookup("scores","frame reader view fold method",420)
+        delete=lookup("deletion","frame reader view",8)
+        moments=lookup("moments","frame reader calls fold method",144)
+        projection=lookup("projection","frame reader calls fold",48)
+        robust=lookup("robust","frame reader",4)
+        evidence={(r["frame"],r["reader"],r["view"],r["percent"],r["reverse"],r["fold"]):r
+                  for r in table(control+"folds")}
+        for frame,m in product(panels,models):
+            n,groups=panels[frame]
+            for v in views:
+                d=delete[frame,m,v]
+                require(sumcols(d,"improved worse")<=groups and int(d["reverse"])==0 and int(d["percent"])==20,
+                        "Adjustment deletion schedule")
+                ga,co,both=[int(d[k]) for k in ("gain_margin","cost_margin","both")]
+                require(max(0,ga+co-groups)<=both<=min(ga,co)<=max(ga,co)<=groups,"Adjustment deletion margins")
+                for j in folds:
+                    w=work[frame,m,v,str(j)]
+                    require([int(w[c]) for c in ("display_count","pilot_fit","pilot_levels","transfer_readings",
+                           "transfer_levels","reference")]==[96,7872,31488,96*n,384*n,384*n],"Adjustment calls")
+                    require(all(0<=int(w[c])<=int(w[t]) for c,t in (("pilot_floor","pilot_levels"),
+                            ("transfer_floor","transfer_levels"),("pilot_endpoint","pilot_fit"),
+                            ("scalar_endpoint","transfer_readings"))),"Log floors")
+                for rate,rev in product((10,20,30),("0","1")):
+                    key=frame,m,v,str(rate),rev
+                    row=lists[key]
+                    rotations=[blocks[key+(str(j),)] for j in folds]
+                    k=(n*rate+99)//100
+                    for cell in rotations+[row]:
+                        mult=5 if cell is row else 1
+                        amount=mult*96*384*k
+                        require((int(cell["slots"]),int(cell["total_single"]),int(cell["total_four"]))==
+                                (k,amount,6*amount),"Weighted list denominator")
+                        require(cell["raw"]==cell["scalar"] and
+                                all(0<=int(cell[a])<=amount*(6 if a.startswith("four") else 1) for a in methods),
+                                "Scalar rank invariance")
+                        gain=int(cell["raw"])-int(cell["offset"])
+                        gap=6*int(cell["offset"])-int(cell["four"])
+                        require((int(cell["gain"]),int(cell["gap"]))==(gain,gap) and
+                                int(cell["gain_margin"])==int(100*gain>=amount) and
+                                int(cell["cost_margin"])==int(100*gap<=6*amount) and
+                                abs(gain)<=384*int(cell["swaps"])<=amount,"Adjustment thresholds")
+                        if mult==1:
+                            old=evidence[key+(cell["fold"],)]
+                            require(cell["four"]==old["mean"] and cell["total_four"]==old["total"],
+                                    "Unadjusted list differs from Study 53")
+                        checked+=1
+                    for field in (*methods,"gain","gap","swaps","total_single","total_four"):
+                        require(int(row[field])==sum(int(z[field]) for z in rotations),"Adjustment totals")
+                    for field in ("gain","cost"):
+                        require(int(row[field+"_folds"])==sum(int(z[field+"_margin"]) for z in rotations),
+                                "Adjustment block estimates")
+            for method,fold in product(methods,folds):
+                f,s,change=[scores[frame,m,v,str(fold),method] for v in (*views,"change")]
+                for row in (f,s,change):
+                    require(int(row["evaluations"])==n*(576 if method.startswith("four") else 96)
+                            and 0<=float(row["mse"])<=4 and float(row["mse"])+1e-12>=float(row["mean_error"])**2,
+                            "Score error moment")
+                close(float(change["mean_error"]),float(s["mean_error"])-float(f["mean_error"]))
+            r=robust[frame,m]
+            a,b,c=[int(r[z]) for z in ("full_better","bm1_better","both_better")]
+            require(max(0,a+b-groups)<=c<=min(a,b)<=max(a,b)<=groups,"Pair deletion counts")
+            for cost in ("1","4"):
+                names=("raw","offset") if cost=="1" else ("four","four_adjusted")
+                pool=[projection[frame,m,cost,str(j)] for j in folds]
+                for j in range(6):
+                    key=frame,m,cost,str(j)
+                    proj=projection[key]
+                    total=n*(96 if cost=="1" else 576)*(1 if j else 5)
+                    require(int(proj["pairs"])==total and 0<=sumcols(proj,"lower upper")<=total,"Boundary counts")
+                    if j==0:
+                        for field in ("lower","upper","pairs"):
+                            require(int(proj[field])==sum(int(u[field]) for u in pool),"Boundary sums")
+                    values=[]
+                    for which in ("raw","separate","joint"):
+                        z=moments[key+(which,)]
+                        require(int(z["pairs"])==total,"Matched pairs")
+                        f,s,d,mid,cross,prod,cov,ef,es=[float(z[k]) for k in
+                            "full bm1 change midpoint product mean_product covariance full_bias bm1_bias".split()]
+                        close((f+s)/2,mid+d/4)
+                        close(f+s-2*cross,d)
+                        close(prod,ef*es)
+                        close(cross-prod,cov)
+                        require(min(f,s,d,mid)>=0 and cov**2<=(f-ef**2)*(s-es**2)+1e-12,"Moment feasibility")
+                        if which!="joint":
+                            method=names[int(which=="separate")]
+                            for v,want in (("full",f),("bm1",s),("change",d)):
+                                subset=[scores[frame,m,v,str(a),method] for a in ([j] if j else folds)]
+                                close(sum(float(x["mse"]) for x in subset)/len(subset),want)
+                                close(sum(float(x["mean_error"]) for x in subset)/len(subset),
+                                      {"full":ef,"bm1":es,"change":es-ef}[v])
+                        if not j:
+                            for field in "full bm1 change midpoint product full_bias bm1_bias".split():
+                                close(float(z[field]),sum(float(moments[frame,m,cost,str(a),which][field])
+                                      for a in folds)/5)
+                        values.append((f,s,d))
+                    raw,sep,joint=values
+                    close(raw[2],joint[2])
+                    for i,name in enumerate(("full","bm1")):
+                        close(raw[i]-joint[i],float(proj[name+"_gain"]))
+                        close(sep[i]-joint[i],float(proj[name+"_vs_separate"]))
+                    require(int(proj["joint_gain"])==int(min(raw[x]-joint[x] for x in (0,1))>1e-12),
+                            "Improvement in both views")
+    print("Verified",checked,"list comparisons, full moments, projected estimates and paired differences.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3454,6 +3593,7 @@ def main():
     require(bound_figure(check=True)>=4,"Review policy figures")
     total_census()
     permission_audit()
+    adjustment()
     from display_data import build
     build(check=True)
     checksums()

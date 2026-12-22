@@ -18,7 +18,7 @@ FAMILIES=[
     ("Filtered public chat", "wc", "01 05 06B 08 15 23 35 35B 41 46 47 55 55B"),
     ("Transfer projects", "mono excel", "02 03 03A 07 20 20B 50 50B 56"),
     ("Three Pi projects, including design or threshold fitting", "pi mono excel",
-     "02B 04 06A 10 11 12 12B 14 17 18 19 22 29 31 36 37 38 39 40 40C 42 43 43B 44 45 48 48B 49 51 52 53 54B 56B"),
+     "02B 04 06A 10 11 12 12B 14 17 18 19 22 29 31 36 37 38 39 40 40C 42 43 43B 44 45 48 48B 49 51 52 53 54B 56B 58"),
     ("Seven smaller Pi releases", "mcp auto computer nes queue hud symphony", "40B 40C 52"),
     ("Alarm transition projects", "kobold slides tui glass pinet", "52 54"),
     ("Outside coding releases", "julien openhands", "04A"),

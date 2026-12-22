@@ -207,7 +207,7 @@ def errors(head,fold,v,scores,reference,out):
         mse=float(np.mean(err**2))
         assert mse>=bias**2-1e-14 and np.isfinite(mse)
         out.append(dict(**head,fold=fold,view=v,method=name,evaluations=int(err.size),
-                        mean_error=format(bias,'.16g'),mse=format(mse,'.16g')))
+                        mean_error=format(bias,'.15e'),mse=format(mse,'.15e')))
 
 
 def margins(rows):

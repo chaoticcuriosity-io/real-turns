@@ -19,7 +19,7 @@ VIEWS=("full","bm1","change")
 
 def number(z):
     assert np.isfinite(z)
-    return format(float(z),'.16g')
+    return format(float(z),'.15e')
 
 
 def eq(x,y):
