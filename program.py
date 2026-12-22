@@ -1,7 +1,7 @@
 """One-shot continuation after the locked pilot and Protocol 02. No scheduler.
 
 Each stage is also independently runnable. No task is started on a remote
-host unless the explicit --larger, --binding, --forms, --correction-words, --position-codes or --word-evidence command is selected.
+host unless the explicit --larger, --binding, --forms, --correction-words, --position-codes, --screen-third or --word-evidence command is selected.
 """
 import os
 from pathlib import Path
@@ -163,6 +163,8 @@ def offline():
     step("fidelity_analysis.py")
     step("position_analysis.py")
     step("position_ranks.py")
+    step("screen_agreement.py","--earlier")
+    step("screen_agreement.py")
     step("govern_analysis.py")
     step("label_effects.py")
     step("binding_analysis.py")
@@ -306,6 +308,13 @@ if __name__=="__main__":
         step("binding.py","--plan")
         step("binding.py","--compute")
         step("binding_analysis.py")
+    elif flags==["--screen-forms"]:
+        step("shared_screen.py","--plan")
+        step("screen_agreement.py","--earlier")
+        for model in ("q7","m7"):
+            step("shared_screen.py",model)
+    elif flags==["--screen-third"]:
+        step("shared_screen.py","--third")
     elif flags==["--position-codes"]:
         step("position_codes.py","--plan")
         step("position_code_analysis.py","--earlier")
@@ -380,4 +389,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --position-codes, --one-word, --list-scan, --list-readers, --correction-words, --completed, --seven, --matched-chat, --review-readers, --transitions, --positions, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --position-codes, --screen-forms, --screen-third, --one-word, --list-scan, --list-readers, --correction-words, --completed, --seven, --matched-chat, --review-readers, --transitions, --positions, --selections, --records or --offline.")

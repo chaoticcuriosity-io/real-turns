@@ -280,6 +280,9 @@ The first three commands send only the study's minimized prompts to the owner-co
 .\.venv\Scripts\python.exe program.py --list-scan
 .\.venv\Scripts\python.exe lexical_change.py --acquire
 .\.venv\Scripts\python.exe program.py --list-readers
+.\.venv\Scripts\python.exe program.py --screen-forms
+.\.venv\Scripts\python.exe program.py --screen-third
+.\.venv\Scripts\python.exe screen_agreement.py
 ```
 
 ### 5. Rebuild on the private machine
@@ -717,3 +720,5 @@ Run `python -S cutoff_data.py --check` to compare the generated values for the [
 [63](protocols/63-shared-screen.md) uses the protected user histories, original model screen files, window and proposal ledgers for the pilot and transfers. Run `python shared_screen.py --plan` after the earlier studies. This validates the private request hashes for both first readers and every previously queried third vote, the 609 eligible follow-ups, the old majority decisions and the two prespecified tool subsets. It checks all 144 new forms on each real request against the original without running a model. No new dataset access is needed.
 
 With the original environment and verified local weights, run `python shared_screen.py q7`, then `python shared_screen.py m7` on an available workstation GPU. Each runs a fresh canonical control, 144 forms, an exact repeat and a second ordering within input lengths. The separate `python shared_screen.py --third` command uses the pinned 8B service on the owner's configured Spark for the 333 missing prior screen votes only. It sends only the original independent user-turn question over SSH. Use this option only with an authorized endpoint. Do not run the same stage twice concurrently. Keep all input and score files private.
+
+The equivalent grouped commands are `python program.py --screen-forms` on the workstation and `python program.py --screen-third` for Spark. `python screen_agreement.py --earlier` checks the algebra and reconstructs all 27 original nominations with no new forms. Only after both stages finish, run `python screen_agreement.py` to reconstruct the seven aggregate tables. `program.py --offline` includes these checks. The two pairing policies use the exact same saved votes. This is an offline comparison with no request for human labels and no action execution. In the compute ledger the 276 earlier third opinions remain under their original studies.

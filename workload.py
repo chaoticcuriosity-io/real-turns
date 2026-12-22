@@ -161,6 +161,10 @@ def collect():
         files=[PHASE/f"exports_{s}_{t}_{d}_{v}_{m}_single.json" for (s,t,d),n in cells.items()
                if n>1 for v in ("full","bm1")]
         add("exports_orders",m,files,"fp32",layout="single",expected=sum(v*4 for v in cells.values() if v>1))
+    forms = ["canonical", *[f"f{i:03}" for i in range(144)], "repeat", "reorder"]
+    for m in ("q7", "m7"):
+        add("shared_screen",m,[BASE/"shared_screen"/f"{m}_{name}.json" for name in forms],expected=89523)
+    add("shared_screen","ll8",[BASE/"shared_screen"/"ll8.json"],"q4_k_m",expected=333)
     assert len(set((r["study"],r["model"]) for r in rows))==len(rows)
     return rows
 
