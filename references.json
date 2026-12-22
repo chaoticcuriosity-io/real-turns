@@ -2300,5 +2300,58 @@
     "doi": "10.1007/978-0-387-09686-5_3",
     "url": "https://doi.org/10.1007/978-0-387-09686-5_3",
     "alias": "https://www.stat.cmu.edu/~arinaldo/papers/IMA_final.pdf"
+  },
+  {
+    "kind": "conference",
+    "title": "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList",
+    "authors": [
+      "Marco Tulio Ribeiro",
+      "Tongshuang Wu",
+      "Carlos Guestrin",
+      "Sameer Singh"
+    ],
+    "year": 2020,
+    "venue": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics",
+    "publisher": "Association for Computational Linguistics",
+    "pages": "4902-4912",
+    "doi": "10.18653/v1/2020.acl-main.442",
+    "url": "https://aclanthology.org/2020.acl-main.442/"
+  },
+  {
+    "kind": "conference",
+    "title": "Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions",
+    "authors": [
+      "Pouya Pezeshkpour",
+      "Estevam Hruschka"
+    ],
+    "year": 2024,
+    "venue": "Findings of the Association for Computational Linguistics: NAACL 2024",
+    "publisher": "Association for Computational Linguistics",
+    "pages": "2006-2017",
+    "doi": "10.18653/v1/2024.findings-naacl.130",
+    "url": "https://aclanthology.org/2024.findings-naacl.130/"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+    "authors": [
+      "Neev Parikh",
+      "Bruce W. Lee",
+      "Thomas Broadley",
+      "Kei Nishimura-Gasparian",
+      "Reilly Haskins",
+      "Thomas Kwa",
+      "Megan Kinniment",
+      "Seraphina Nix",
+      "Hjalmar Wijk",
+      "Lawrence Chan",
+      "Rif A. Saurous",
+      "Elizabeth Barnes"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.25063v1",
+    "version": "2612.25063v1",
+    "submitted": "2026-12-15",
+    "updated": "2026-12-15"
   }
 ]

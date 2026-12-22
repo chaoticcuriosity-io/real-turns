@@ -2,13 +2,13 @@
 
 [Download BibTeX](REFERENCES.bib) · [Bibliographic records](references.json) · [Literature review](LITERATURE.md) · [Source permissions](RELATED.md) · [Study register](STUDIES.md)
 
-The export groups 130 records into **125 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
+The export groups 133 records into **128 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
 
 Scope is the linked research papers and DOI records in public Markdown reports and protocols. The [source register](SOURCE_REGISTER.md) tracks data releases and model revisions. Web reports, research agendas, licenses, product manuals and software are linked in the documents that use them. This is a project bibliography, with no claim of systematic coverage.
 
 The arXiv revisions reflect the metadata available on 22 December 2026. A later revision can differ from the version consulted in a protocol. An archive listing indicates the edition cited here. It does not rule out a separate publication. For the research context and the specific claims see the [literature review](LITERATURE.md).
 
-## Conference proceedings (24)
+## Conference proceedings (26)
 
 | Work | Source | Cited in |
 |---|---|---|
@@ -27,6 +27,8 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression](https://aclanthology.org/2024.findings-acl.57/)<br>Zhuoshi Pan et al. (2024) | Findings of the Association for Computational Linguistics: ACL 2024 | [LITERATURE](LITERATURE.md) · [72-citation-selection](protocols/72-citation-selection.md) |
 | [Grammar-Aligned Decoding](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2bdc2267c3d7d01523e2e17ac0a754f3-Abstract-Conference.html)<br>Park, Kanghee et al. (2024) | Advances in Neural Information Processing Systems | [LITERATURE](LITERATURE.md) · [45-wording-and-retrieval](protocols/45-wording-and-retrieval.md) |
 | [WildReward: Learning Reward Models from In-the-Wild Human Interactions](https://aclanthology.org/2026.acl-long.864/)<br>Hao Peng et al. (2026) | Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) | [LITERATURE](LITERATURE.md) · [59-after-correction](protocols/59-after-correction.md) |
+| [Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions](https://aclanthology.org/2024.findings-naacl.130/)<br>Pouya Pezeshkpour et al. (2024) | Findings of the Association for Computational Linguistics: NAACL 2024 | [LITERATURE](LITERATURE.md) · [77-same-history](protocols/77-same-history.md) |
+| [Beyond Accuracy: Behavioral Testing of NLP Models with CheckList](https://aclanthology.org/2020.acl-main.442/)<br>Marco Tulio Ribeiro et al. (2020) | Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics | [LITERATURE](LITERATURE.md) · [77-same-history](protocols/77-same-history.md) |
 | [Precision/Recall on Imbalanced Test Data](https://proceedings.mlr.press/v206/shang23a.html)<br>Hongwei Shang et al. (2023) | International Conference on Artificial Intelligence and Statistics | [LITERATURE](LITERATURE.md) |
 | [Let Me Speak Freely? A Study On The Impact Of Format Restrictions On Large Language Model Performance.](https://aclanthology.org/2024.emnlp-industry.91/)<br>Zhi Rui Tam et al. (2024) | Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track | [LITERATURE](LITERATURE.md) · [45-wording-and-retrieval](protocols/45-wording-and-retrieval.md) |
 | [How Coding Agents Fail Their Users: A Large-Scale Analysis of Developer-Agent Misalignment in 20,574 Real-World Sessions](https://aclanthology.org/2026.emnlp-main.1011/)<br>Ningzhi Tang et al. (2026) | Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing<br>[arXiv 2605.29442v2](https://arxiv.org/abs/2605.29442v2) | [LITERATURE](LITERATURE.md) · [OBSERVABILITY](OBSERVABILITY.md) · [RELATED](RELATED.md) · [13-observability](protocols/13-observability.md) · [66-edits](protocols/66-edits.md) |
@@ -57,7 +59,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 |---|---|---|
 | [Algebraic Statistics and Contingency Table Problems: Log-Linear Models, Likelihood Estimation, and Disclosure Limitation](https://doi.org/10.1007/978-0-387-09686-5_3)<br>Adrian Dobra et al. (2009) | Emerging Applications of Algebraic Geometry | [MARGINS](MARGINS.md) |
 
-## Archive editions (90)
+## Archive editions (91)
 
 | Work | Source | Cited in |
 |---|---|---|
@@ -110,6 +112,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [One Bias Score, Two Factors: How Mitigations Affect Option Bias in Multiple-Choice Evaluation](https://arxiv.org/abs/2610.20993v1)<br>Hyunjong Ok et al. (2026) | [arXiv 2610.20993v1](https://arxiv.org/abs/2610.20993v1) | [LITERATURE](LITERATURE.md) |
 | [Hidden in Plain Sight: an Empirical Study about The Instruction Stacks of Coding Agents](https://arxiv.org/abs/2610.37332v1)<br>Felipe de Sant'Anna Paixão et al. (2026) | [arXiv 2610.37332v1](https://arxiv.org/abs/2610.37332v1) | [LITERATURE](LITERATURE.md) |
 | [Monitoring Web Agents Without Internal Signals: Observable Trajectories and Key-Step Supervision](https://arxiv.org/abs/2609.02057v1)<br>Sitong Pan et al. (2026) | [arXiv 2609.02057v1](https://arxiv.org/abs/2609.02057v1) | [LITERATURE](LITERATURE.md) · [70-alarm-timing](protocols/70-alarm-timing.md) |
+| [Measuring AI Abilities to Conceal and Detect Off Task Actions](https://arxiv.org/abs/2612.25063v1)<br>Neev Parikh et al. (2026) | [arXiv 2612.25063v1](https://arxiv.org/abs/2612.25063v1) | [LITERATURE](LITERATURE.md) · [77-same-history](protocols/77-same-history.md) |
 | [The Work Behind Delegation: A Framework for Supervising AI Coding Agents](https://arxiv.org/abs/2609.24234v1)<br>Yeon Su Park et al. (2026) | [arXiv 2609.24234v1](https://arxiv.org/abs/2609.24234v1) | [LITERATURE](LITERATURE.md) |
 | [Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study](https://arxiv.org/abs/2605.22534v1)<br>Sien Reeve O. Peralta et al. (2026) | [arXiv 2605.22534v1](https://arxiv.org/abs/2605.22534v1) | [LITERATURE](LITERATURE.md) |
 | [Beyond calibration: estimating the grouping loss of modern neural networks](https://arxiv.org/abs/2210.16315v3)<br>Alexandre Perez-Lebel et al. (2023) | [arXiv 2210.16315v3](https://arxiv.org/abs/2210.16315v3) | [68-identical-inputs](protocols/68-identical-inputs.md) |
