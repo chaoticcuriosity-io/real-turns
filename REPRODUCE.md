@@ -1100,3 +1100,11 @@ For each fixed input and reader the token sequence changed inside the options an
 ### Run the checks at three levels of disclosure
 
 Run `python -S menu_bounds.py --counts-only` with just [the per-display alarm counts](results/menu_conditions.csv). Add [the retrieval overlaps](results/menu_changes.csv) and run `python -S menu_bounds.py --with-overlap`. With all files in place run `python -S menu_bounds.py --check` or regenerate [the table](results/menu_bounds.csv) with `--build`. No individual decisions or external packages are required. See [the proof and the one transfer sign still unresolved after giving the retrieval changes](MARGINS.md). A separate computation in `verify_public.py` checks the integer endpoints. `python -S margins_figure.py --build` updates the [interactive comparison](https://chaoticcuriosity-io.github.io/real-turns/changes.html#totals) from those counts. Use `--check` to verify the figure.
+
+## Order and action within one user history
+
+[Study 77](protocols/77-same-history.md) uses the offline construction in [74](#find-the-first-applicable-proposal). No reviewer export, individual retrieval disagreement or model verdict from 74 enters the new comparison. Keep the instrument, digests and measurements private.
+
+From the protected root, first run `python action_order.py --inputs` in a **separate CPU process** in the pinned workstation environment. The input audit checks the local sources against the packet, the checkpoint files, 24 different encodings per action, the fixed outside tokens and menu counts, the original request and the displayed option order. It writes private input manifests. Run `python action_order.py --verify-inputs` to match all planned prompts to the manifests without scoring.
+
+On 22 December 2026 UTC all four input inventories passed [after correcting a digest representation](TRANSPARENCY.md#comparing-two-recorded-proposals-under-one-user-history). The 15,144 primary presentations per reader used 4,337,736 unpadded tokens for each Qwen reader, 4,400,544 for Phi and 4,363,848 for Mistral. Maximum lengths were 627, 673 and 672 respectively. The separate 1,262 repeats per reader use the same ABCD and DCBA inputs. These are preflight counts, not measured model calls.

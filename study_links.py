@@ -138,6 +138,7 @@ CURATED="""\
 74 review 71 - 49 | The same follow-ups are examined along a longer sequence. Additional model readings reuse the first decisions.
 75 inference 10 - 63 | The change question is asked again with the proposed request shown or hidden.
 76 inference 41 47 75 | New correction questions reuse the three chat frames. The filter uses previously measured verdicts.
+77 inference 74 - 31,44 | New full-history readings compare different recorded proposals within one window. No retrieval outputs are used.
 """
 
 

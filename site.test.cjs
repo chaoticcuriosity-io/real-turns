@@ -1021,7 +1021,7 @@ dom.window.close();
   path.click();
   assert.ok(!get("study-01A").hidden);
   assert.equal(visible().length,items.length);
-  assert.equal(linked,176);
+  assert.equal(linked,179);
   console.log("Checked",linked,"study links and",sources.length*additions.length,"source and contribution filters.");
   win.close();
   console.log("Checked",items.length,"questions, aggregate links, filter combinations and direct navigation.");

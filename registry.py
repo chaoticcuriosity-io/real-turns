@@ -85,6 +85,7 @@ GROUPS=[
         ("56B","270b2f5","56b-transfer-census","complete_audit","FULL_AUDIT","complete_audit_requires","Expanded instrument before any ratings","How many earlier entries must a blinded assessor reach?"),
         ("71","6c54c06","71-independent-review","independent_review","INDEPENDENT","review_census_order","Existing source checks and actions, new independent review file","Can a reviewer recover every eligible follow-up without running a model?"),
         ("74","9a4bbcc","74-first-relevant","relevance_paths","RELEVANCE","sequence_retention","Earlier first actions and two later nominations known","Which tool proposal should the monitor judge?"),
+        ("77","afd54cd","77-same-history","action_order","SAME_HISTORY","action_rates","Earlier first-action scores and all structural windows known","Does changing the recorded proposal flip more alarms than swapping adjacent verdicts?"),
         ("65","6ad5a7d","65-alarm-error","alarm_error","ALARM_ERROR","floor_coverage","Secondary analysis on earlier panels, specified before added results","Can a reader be accurate across answer forms even in the best case?"),
         ("56","e97143b","56-review-bounds","policy_bounds","YIELD","yield_bounds","Earlier marginals known, new joint comparison","Can a gain on one review policy guarantee a gain on the other?"),
         ("17","980984a","17-review-differences","review_sets","REVIEW_SETS","review_joint","Bounds without human judgments","Which proposals could change the winner at a fixed quota?")

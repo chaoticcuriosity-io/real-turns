@@ -56,6 +56,11 @@ ENTRIES = {
         "Two readers identify the direction or unit in a correction and recognize its absence in the earlier message.",
         "The frozen grammar defined the samples. Earlier cues may still be implicit.",
     ],
+    "77": [
+        "pending",
+        "Four readers compare real tool requests after the same user turn under all 24 orders of the verdicts.",
+        "Two different steps can warrant the same verdict. This tests variation in a reader without judging applicability.",
+    ],
     "01": [
         "open",
         "The reference process left all @ clean pilot tool proposals after nominated updates unresolved.",
