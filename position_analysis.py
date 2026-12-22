@@ -63,6 +63,29 @@ def choose(r,counts):
     return choices
 
 
+def contrast_support(actions):
+    """Minimum distinct records and groups over the six fixed policy pairs.
+
+    This uses original text equality in memory, without model responses.
+    Three groups and five distinct inputs are the release checks also
+    applied to model-derived selectors in Protocol 72.
+    """
+    from itertools import combinations
+    policies=("bm1","latest","scope","longest")
+    changed={p:[] for p in combinations(policies,2)}
+    for a in actions:
+        picks={k:a.views[k][0] for k in policies[:3]}
+        picks["longest"]=max(range(len(a.text)),key=lambda i:(len(a.text[i]),i))
+        for x,y in changed:
+            if a.text[picks[x]]!=a.text[picks[y]]:
+                changed[x,y].append(a.cluster)
+    rows=min(map(len,changed.values()))
+    groups=min(len(set(clusters)) for clusters in changed.values())
+    if rows<5 or groups<3:
+        raise ValueError("Review linked single-message tables before release")
+    return rows,groups
+
+
 def collect(m):
     old,rows=source.prepare()
     packets=[]
@@ -206,6 +229,7 @@ def repeat(s):
     return tv,flags,shift,np.all(fresh==old,axis=(0,2)),d(second)
 
 def analyze(m,f,states,t):
+    contrast_support([s.action for s in states])
     n=len(states)
     group_count=len({s.action.cluster for s in states})
     meta=dict(project=f,reader=m,n=n,sessions=len({s.action.session for s in states}),groups=group_count,
