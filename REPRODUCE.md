@@ -411,3 +411,7 @@ Run `python -S source_register.py --check` for the offline [crosswalk](SOURCE_RE
 ### Evidence selection under different request wording
 
 [45](protocols/45-wording-and-retrieval.md) requires the local pilot and transfers plus the completed caches for 03 and 20. `python word_evidence.py --plan` verifies exact input matches without running a model. `python test_word_evidence.py` exercises the counting logic on recorded prior decisions. `python word_evidence.py --smoke` runs the first eight scheduled calls per reader if needed. The full stage is `python program.py --word-evidence` on the workstation using the configured dedicated Spark service. Run only one large-model stage at once. `python word_analysis.py` rebuilds aggregate counts from the completed local checkpoints. The offline runner does not launch the local inference service.
+
+### Response shapes after unusable outputs
+
+[20B](protocols/20b-response-shapes.md) requires the finished 20 caches. `python response_shapes.py --plan` checks the 2,460 proposed inputs and 984 exact matches. `python response_shapes.py --smoke` uses the first 12 jobs of the locked order. `python program.py --forms` computes the full set on the same dedicated local Spark one stage at a time. The worker applies the prior parser and a shape check before discarding the response. The offline rebuild is `python form_analysis.py`.

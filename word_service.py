@@ -15,6 +15,7 @@ from sources import load,save,uid
 
 WORKER=constraint.WORKER.replace("z.get('eval_count'),z.get('done_reason')",
     "z.get('eval_count'),z.get('total_duration'),z.get('done_reason')")
+WORKER=WORKER.replace("    except Exception:", "    except (OSError,TimeoutError):")
 assert "total_duration" in WORKER and WORKER!=constraint.WORKER
 compile(WORKER,"local_word_reader","exec")
 MODES=("free","enum")
@@ -100,6 +101,8 @@ def run(name,path,jobs,model,limit=None,worker=WORKER,make=item,check=verify_rec
                     raw=proc.stdout.readline().strip()
                 except OSError:
                     raw=b""
+                if raw==b"verify":
+                    raise RuntimeError("Worker rejected response structure")
                 if raw in (b"pin",b"mem"):
                     raise RuntimeError("Model digest or free memory gate")
                 if raw and raw!=b"retry":

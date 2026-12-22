@@ -213,3 +213,7 @@ While cross-checking the initially masked working tables, we found that the inte
 ### Does a format request change measured evidence sensitivity?
 
 [45](https://github.com/chaoticcuriosity-io/real-turns/commit/83af32b) followed the wording contrast in 20. We know the earlier full-history judgments and the original restricted condition for the lexical selection, including its constant Qwen result. We also know smaller readers’ responses and retrieval overlaps. These are prospective **new decoder calls**, on the same records. The outcome is a change that repeats under two attempts per view. Before inference we reproduced 1,640 earlier input hashes on each reader. Sharing requests when different selectors give the same input reduces the proposed 15,744 logical presentations to 11,104 calls. The earlier responses do not substitute for any new measurements.
+
+### Investigating the parser failure
+
+[20B](https://github.com/chaoticcuriosity-io/real-turns/commit/f73063a) was designed because the original Qwen wording and a generic string restriction produced no valid verdicts in 20. The new worker records coarse form categories on independent calls to that same checkpoint. The approach cannot reconstruct the exact form of earlier discarded outputs. Its preflight matched all 984 earlier request payloads available in the selected conditions. No retrospective recoding of any earlier response is allowed.
