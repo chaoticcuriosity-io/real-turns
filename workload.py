@@ -191,10 +191,56 @@ def collect():
     return rows
 
 
+# Group related work before writing any public file. In particular, adding up
+# third-opinion requests for an early small screen can narrow withheld counts.
+# Keep the raw inventory in memory only. No pooled row includes a verdict.
+POOLS = {
+    "early_reading": set("pilot_screen pilot_ref pilot_reader pilot_attribute pilot_neighbors "
+                         "transfer_screen transfer_ref transfer_reader transfer_attribute".split()),
+    "other_coding": set("outside_extremes trajector_operations recovered_changes recovered_orders "
+                        "exports_changes exports_orders".split()),
+    "direct_chat": {"direction_direct", "limit_direct"},
+}
+
+
+def release_rows(rows):
+    by_stage = {stage:key for key, group in POOLS.items() for stage in group}
+    assert len(by_stage) == sum(map(len,POOLS.values()))
+    assert not set(by_stage).intersection(POOLS)
+    assert all(stage in {r["study"] for r in rows} for stage in by_stage)
+    block = {}
+    for r in rows:
+        assert set(r) == set(FIELDS)
+        assert all(type(r[k]) is int and r[k]>=0 for k in FIELDS[3:])
+        assert r["rows"] == r["evaluations"] + r["skipped"]
+        assert r["tokens"] >= r["evaluations"]
+        name, m, fmt = r["study"], r["model"], r["format"]
+        if name in by_stage:
+            name = by_stage[name]
+            if name != "direct_chat":
+                m = "pooled"
+        tag = (name, m, fmt)
+        if tag in block:
+            assert name in POOLS
+        else:
+            block[tag] = Counter()
+        block[tag].update({field:r[field] for field in FIELDS[3:]})
+    public = [dict(study=name, model=m, format=fmt, **counts)
+              for (name,m,fmt),counts in sorted(block.items())]
+    for fmt in ("bf16","fp32","q4_k_m"):
+        for field in FIELDS[3:]:
+            assert sum(t[field] for t in public if t["format"] == fmt) == sum(
+                           t[field] for t in rows if t["format"] == fmt)
+    assert all(t["format"] in ("bf16","fp32","q4_k_m") and t["evaluations"] >= 100
+               and t["skipped"] != 1 and t["generated"] != 1 for t in public)
+    assert all(t["study"] not in by_stage for t in public)
+    return public
+
+
 def main():
     if not __debug__:
         raise SystemExit("Verification requires Python assertions.")
-    rows=collect()
+    rows=release_rows(collect())
     with (ROOT/"results"/"compute_ledger.csv").open("w",encoding="utf8",newline="") as out:
         writer=csv.DictWriter(out,fieldnames=FIELDS,lineterminator="\n")
         writer.writeheader()

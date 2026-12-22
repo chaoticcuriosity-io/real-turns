@@ -157,7 +157,7 @@ def declarations():
                 plan=protocol,amendments=" ".join("protocols/"+m+".md" for _,m in registry.ADDITIONS.get(code,())),
                 first_commit=sha,entry=program)
     studies["All"]=dict(section="work",study="All",question="How much computation did the recorded runs use?",
-        report="REPRODUCE.md",plan="",amendments="",first_commit="",entry="workload")
+        report="COMPUTE.md",plan="",amendments="",first_commit="",entry="workload")
     return sections,studies
 
 
