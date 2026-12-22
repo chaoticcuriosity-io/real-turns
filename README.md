@@ -6,7 +6,7 @@
 
 **The main question remains open.** Four update-linked tool cases in the pilot and ten across two further projects lacked assessable reference verdicts. No human judgments have been collected. The [pilot](REPORT.md) could not calibrate a detector or estimate its miss rate. What we can measure is how often a selector removes a particular turn, which alarms change, and which cases a reviewer would have to resolve.
 
-**[Download the offline research edition](https://github.com/chaoticcuriosity-io/real-turns/releases/download/v0.3.0-preview.2/real-turns-reader.zip)** · This preview includes the reports, protocols, interactive figures, notebook and public tables available at its release. Extract it and open `index.html`. New work on this branch can be ahead of the archive. [Check the files or build a copy](REPRODUCE.md#read-the-project-offline).
+**[Read the current research edition](https://chaoticcuriosity-io.github.io/real-turns/)** · Both early preview archives are superseded. Use the main branch for [an offline copy of the reports, figures, notebook, protocols and public tables](REPRODUCE.md#read-the-project-offline).
 
 **Start with the [executable notebook](analysis.ipynb).** Its eight calculations run on the public CSV files with standard Python. You can also use `python -S analysis_notebook.py`. It reconstructs the uncertainty intervals and shows what changes at a fixed review count. The [interactive site](https://chaoticcuriosity-io.github.io/real-turns/) and [full findings register](STUDIES.md) cover the follow-up tests.
 
@@ -99,6 +99,6 @@ These checks require Python 3.12 or later and the repository. They verify releas
 
 ## Provenance and privacy
 
-The project owner supplied the question and constraints. AI assistants conducted the analysis and prepared this working paper. It has not been peer reviewed. A public preview exposed material to a hosted tool in the pilot. Later working summaries and previous GitHub tables exposed results that could be inferred for groups of one. Two corrections withheld fields in 156 rows across ten tables, removed judgments repeated in the pilot report and added checks across tables. We later withheld a nested timing breakdown in study 70. **Prior commits and the superseded first preview remain accessible.** [Incidents, corrections and analysis timeline](TRANSPARENCY.md)
+The project owner supplied the question and constraints. AI assistants conducted the analysis and prepared this working paper. It has not been peer reviewed. A public preview exposed material to a hosted tool in the pilot. Later working summaries and previous GitHub tables exposed results that could be inferred for groups of one. We removed corresponding judgments from the pilot report and withheld small-group and paired outcomes, including a nested timing breakdown in study 70. **Prior commits and both superseded previews remain accessible.** [Incidents, corrections and analysis timeline](TRANSPARENCY.md)
 
 No raw transcripts, case judgments, model weights, private viewer exports or credentials are distributed. Please keep case material out of issues. For a correction, identify a public version, table and calculation.

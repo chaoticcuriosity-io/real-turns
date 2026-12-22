@@ -14,8 +14,10 @@ import re
 import sys
 
 import registry
-from public_counts import RELEASE as PUBLIC_MASKS
+import public_counts
+import paired_release
 
+PUBLIC_MASKS=public_counts.RELEASE|paired_release.RELEASE
 ROOT=Path(__file__).resolve().parent
 SITE=ROOT/"docs"
 RESULTS=ROOT/"results"
@@ -196,7 +198,8 @@ def inventory():
         assert all(re.fullmatch("[A-Za-z_][A-Za-z0-9_]*",key) for key in fields),name
         by_study[study].append(dict(table="results/"+f.name,rows=n,columns=len(fields),
             **{k:v for k,v in definition.items() if k!="entry"},analysis=program,
-            extra_public_mask="public_counts.py" if name in PUBLIC_MASKS else "",
+            extra_public_mask=("paired_release.py" if name in paired_release.RELEASE else
+                               "public_counts.py" if name in public_counts.RELEASE else ""),
             fields=" ".join(fields),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest()))
     for code,meta in studies.items():
         if (ROOT/meta["report"]).exists() and code!="All":
@@ -225,7 +228,7 @@ def study_card(code,group):
           f'<div class="record">{material}<h3>{intro}</h3><a href="{MAIN+first["report"]}">Report ↗</a></div>']
     for r in group:
         stem=Path(r["table"]).stem
-        extra=f'<a href="{MAIN}public_counts.py" class="mask">Extra masking</a>' if r["extra_public_mask"] else ""
+        extra=f'<a href="{MAIN}{r["extra_public_mask"]}" class="mask">Extra masking</a>' if r["extra_public_mask"] else ""
         fields=" ".join(f'<code>{escape(s)}</code>' for s in r["fields"].split())
         unit="row" if r["rows"]==1 else "rows"
         part.append(f'<div class="file" id="table-{stem}">'

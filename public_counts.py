@@ -137,4 +137,6 @@ if __name__=="__main__":
     p.add_argument("--apply",action="store_true",help="mask in a release copy of the result directory")
     p.add_argument("--directory",type=Path,default=Path(__file__).resolve().parent/"results")
     args=p.parse_args()
+    import paired_release
     run(args.directory,args.apply)
+    paired_release.run(args.directory,args.apply)

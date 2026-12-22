@@ -10,10 +10,54 @@ from unittest.mock import patch
 import public_counts as policy
 
 
+def check_paired(originals,folder):
+    from collections import defaultdict
+    import paired_release as paired
+    paired.run(folder)
+    rows=rejected=0
+    for name in sorted(paired.RELEASE):
+        source=paired.read(originals/(name+".csv"))
+        public=paired.read(folder/(name+".csv"))
+        if paired.policy(name,source)!=public:
+            raise ValueError("Unmatched reconstruction for "+name)
+        # Run the exact policy on each independent disclosure group. This
+        # keeps tests on the many individual display comparisons tractable.
+        buckets=defaultdict(list)
+        for i,r in enumerate(public):
+            key=tuple(r[k] for k in paired.FAMILY[name].split()) if name in paired.FAMILY else (i,)
+            buckets[key].append(i)
+        for indices in buckets.values():
+            group=[public[i] for i in indices]
+            for i in indices:
+                r,raw=public[i],source[i]
+                rows+=int(r!=raw)
+                for field,expected in raw.items():
+                    saved=r[field]
+                    if saved==expected:
+                        continue
+                    if saved:
+                        raise ValueError("Expected suppression")
+                    r[field]=expected
+                    try:
+                        clean=paired.policy(name,group)
+                        if clean==group:
+                            raise ValueError("Accepted restored cell in "+name)
+                    except ValueError as exc:
+                        if str(exc)!="Incomplete pairing grid":
+                            raise
+                    finally:
+                        r[field]=saved
+                    rejected+=1
+    if (rows,rejected)!=(2300,8508):
+        raise ValueError("Unexpected paired correction footprint")
+    print("Matched ten paired tables. Rejected all",rejected,"single restorations across",rows,"rows.")
+
+
 def test(originals):
     folder=Path(__file__).resolve().parent/"results"
     if folder.resolve()==originals.resolve():
         raise ValueError("A separate unfiltered directory is required")
+    check_paired(originals,folder)
     policy.run(folder,False)
     clean={}
     raw={}

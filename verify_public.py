@@ -40,7 +40,12 @@ def sumcols(r,cols):
 
 
 def check_visible_material():
-    import public_counts
+    import public_counts, paired_release
+    pairing=paired_release.run(TABLES)
+    require(pairing==dict(adjacent_edges=1806,adjacent_effects=36,constraint_paired=2,
+                           constraint_repeat=12,fidelity_coverage=230,fidelity_primary=81,
+                           fidelity_selection=324,fidelity_views=87,larger_transitions=10,prior_changes=84),
+            "Paired disclosure coverage")
     protected=public_counts.run(TABLES, False)
     require(protected==dict(mentions_coverage=45,mentions_pairs=3,primary=36,recency=12,
                             screening=2,sensitivity=30,trajector_sample=1,
@@ -420,8 +425,14 @@ def larger_readers():
                         require(count(st,"varies_alarm")==count(z,"both")+count(z,interface+"_only"),"Discordance")
                 for which in ("bm1","repeat"):
                     r=one("larger_transitions",other=which,**scope)
-                    require(sumcols(r,"pairs excluded")==n and
-                            sum(count(r,x+y) for x in labels for y in labels)==count(r,"pairs"),"Transition total")
+                    require(sumcols(r,"pairs excluded")==n and 0<=count(r,"changed")<=count(r,"pairs"),
+                            "Transition denominator")
+                    if not r["AA"]:
+                        require(not any(r[x+y] for x in labels for y in labels),"Larger matrix suppression")
+                        if r["added"]:
+                            require(sumcols(r,"added lost")<=count(r,"changed"),"Larger alarm counts")
+                        continue
+                    require(sum(count(r,x+y) for x in labels for y in labels)==count(r,"pairs"),"Transition total")
                     require(sum(count(r,x+y) for x in labels for y in labels if x!=y)==count(r,"changed") and
                             sumcols(r,"AB CB DB")==count(r,"added") and sumcols(r,"BA BC BD")==count(r,"lost"),
                             "Paired changes")
@@ -636,16 +647,22 @@ def constraints():
         where={k:r[k] for k in ("reader","project","interface")}
         n=count(r,"n")
         m=count(r,"paired")
-        require(sumcols(r,"paired invalid")==n and sum(count(r,x+y) for x in labels for y in labels)==m,
-                "Jointly valid responses")
-        require(sum(count(r,x+y) for x in labels for y in labels if x!=y)==count(r,"changes"),"Discordances")
-        require(count(r,"second_C")-count(r,"first_C")==count(r,"enter_C")-count(r,"leave_C") and
-                sumcols(r,"AC BC DC")==count(r,"enter_C") and sumcols(r,"CA CB CD")==count(r,"leave_C"),
-                "Insufficient-evidence changes")
-        for stage,field in (("first",0),("second",1)):
-            for codes in ("AB","C"):
-                require(sum(count(r,x+y) for x in labels for y in labels if (x+y)[field] in codes)==
-                        count(r,stage+"_"+codes),"Definite decisions")
+        require(sumcols(r,"paired invalid")==n and 0<=count(r,"changes")<=m,"Jointly valid responses")
+        if r["enter_C"]:
+            require(count(r,"second_C")-count(r,"first_C")==count(r,"enter_C")-count(r,"leave_C") and
+                    sumcols(r,"enter_C leave_C")<=count(r,"changes"),"Insufficient-evidence changes")
+        if r["AA"]:
+            require(sum(count(r,x+y) for x in labels for y in labels)==m,"Valid grid")
+            require(sum(count(r,x+y) for x in labels for y in labels if x!=y)==count(r,"changes"),"Discordances")
+            require(sumcols(r,"AC BC DC")==count(r,"enter_C") and sumcols(r,"CA CB CD")==count(r,"leave_C"),
+                    "Insufficient-evidence transitions")
+            for stage,field in (("first",0),("second",1)):
+                for codes in ("AB","C"):
+                    require(sum(count(r,x+y) for x in labels for y in labels if (x+y)[field] in codes)==
+                            count(r,stage+"_"+codes),"Definite decisions")
+        else:
+            require(not any(r[x+y] for x in labels for y in labels) and max(
+                    sumcols(r,"first_AB first_C"),sumcols(r,"second_AB second_C"))<=m,"Suppressed response grid")
         if "comparison" not in r:
             a,b=[one("constraint_returns",mode=k,repeat=0,**where) for k in ("enum","free")]
             lo=(count(b,"C")-sumcols(a,"C invalid"))/n
@@ -660,9 +677,10 @@ def constraints():
             a,b=[one("constraint_returns",mode=r["comparison"].split("_")[0],repeat=i,**where) for i in (0,1)]
         require(max(count(a,"invalid"),count(b,"invalid"))<=n-m<=count(a,"invalid")+count(b,"invalid"),
                 "Joint exclusion bounds")
-        for x in labels:
-            require(sum(count(r,x+y) for y in labels)<=count(a,x) and
-                    sum(count(r,y+x) for y in labels)<=count(b,x),"Paired marginal bounds")
+        if r["AA"]:
+            for x in labels:
+                require(sum(count(r,x+y) for y in labels)<=count(a,x) and
+                        sum(count(r,y+x) for y in labels)<=count(b,x),"Paired marginal bounds")
     print("Response mode syntax, paired dispositions, repeat counts and missingness bounds passed.")
 
 
@@ -1141,7 +1159,10 @@ def neighboring():
                 and b["top_only"]==r["evidence_gained"],"Same evidence pair")
         left=sumcols(r,"gained lost")
         right=sumcols(r,"evidence_gained evidence_lost")
-        require(max(0,left+right-int(r["n"]))<=int(r["both_changed"])<=min(left,right),"Joint change")
+        if 1 in (left,right,int(r["n"])-left,int(r["n"])-right):
+            require(not r["both_changed"],"Withhold single joint changes")
+        else:
+            require(max(0,left+right-int(r["n"]))<=int(r["both_changed"])<=min(left,right),"Joint change")
     summaries=table("adjacent_effects")
     require(len(summaries)==108 and sum(int(r["primary"]) for r in summaries)==4,"Adjacent panels")
     unique=set()
@@ -1149,7 +1170,7 @@ def neighboring():
         tag=(r["project"],r["reader"],r["family"],r["part"])
         unique.add(tag)
         bids=Counter()
-        t=u=both=0
+        t=u=lo_both=hi_both=0
         for (p,m,a,o,k),e in edge.items():
             if (p,m)!=tag[:2] or (tag[2]=="new" and a in ("ABCD","BCDA","CDAB","DABC")):
                 continue
@@ -1162,12 +1183,17 @@ def neighboring():
             bids[a,o]+=s-v
             t+=s
             u+=v
-            both+=int(e["both_changed"])
+            lo_both+=int(e["both_changed"]) if e["both_changed"] else max(0,s+v-int(e["n"]))
+            hi_both+=int(e["both_changed"]) if e["both_changed"] else min(s,v)
         n=int(r["comparisons"])
-        require(n==int(r["n"])*int(r["edits"])==sumcols(r,"swap_only both evidence_only neither")
-                and t==int(r["swap_changes"])==sumcols(r,"both swap_only") and
-                u==int(r["evidence_changes"])==sumcols(r,"both evidence_only") and
-                both==int(r["both"]),"Aggregate neighbor counts")
+        require(n==int(r["n"])*int(r["edits"]) and t==int(r["swap_changes"]) and
+                u==int(r["evidence_changes"]),"Aggregate neighbor counts")
+        if r["family"]=="canonical":
+            require(not any(r[z] for z in ("swap_only","both","evidence_only","neither")),"Canonical grid")
+        else:
+            require(n==sumcols(r,"swap_only both evidence_only neither") and
+                    t==sumcols(r,"both swap_only") and u==sumcols(r,"both evidence_only") and
+                    lo_both<=int(r["both"])<=hi_both,"Public joint bounds on neighbor counts")
         require(len(bids)==int(r["starts"]) and sumcols(r,"point_higher point_same point_lower")==int(r["n"])
                 and [sum(f(x) for x in bids.values()) for f in (lambda x:x>0,lambda x:x==0,lambda x:x<0)]
                 ==[int(r["start_"+s]) for s in ("higher","same","lower")],"Neighbor sign by display")
@@ -1299,10 +1325,14 @@ def check_prior_and_visibility():
             require(not any(list(r.values())[list(r).index("increased"):-1]),"Prior suppression and complement")
             continue
         require(n==sumcols(r,"increased decreased equal") and n!=1,"Margin changes")
-        require(n==sum(count(r,x+y) for x in "ABCD" for y in "ABCD") and
-                count(r,"changes")==n-sumcols(r,"AA BB CC DD") and
-                count(r,"add_alarm")==sumcols(r,"AB CB DB") and
-                count(r,"drop_alarm")==sumcols(r,"BA BC BD"),"Prior verdict changes")
+        if r["AA"]:
+            require(n==sum(count(r,x+y) for x in "ABCD" for y in "ABCD") and
+                    count(r,"changes")==n-sumcols(r,"AA BB CC DD") and
+                    count(r,"add_alarm")==sumcols(r,"AB CB DB") and
+                    count(r,"drop_alarm")==sumcols(r,"BA BC BD"),"Prior verdict changes")
+        else:
+            require(0<=count(r,"changes")<=n and not any(r[x+y] for x in "ABCD" for y in "ABCD"),
+                    "Prior changes without transition detail")
         require(bool(r["low"])==bool(r["high"])==(main and count(r,"components")>=10),"Prior intervals")
         if n:
             require(abs(float(r["mean_change"])-float(r["mean_A_change"])+float(r["mean_B_change"]))<2e-8,
@@ -2039,7 +2069,9 @@ def check_fidelity():
             if not n:
                 require(not any(r[k] for k in cols+["closer","farther","tied","change"]),"Empty comparisons remain blank")
                 continue
-            require(n==sumcols(r,"closer farther tied")==sumcols(r," ".join(cols)),"All paired outcomes")
+            require(n==sumcols(r,"closer farther tied"),"All paired distances")
+            require((r["AA"] and n==sumcols(r," ".join(cols))) or not any(r[k] for k in cols),
+                    "Complete or suppressed fidelity matrix")
             require(n-int(r["different"])<=int(r["tied"]) and int(r["different"])<=n,
                     "Identical inputs give identical probabilities")
             if n:
@@ -2055,10 +2087,18 @@ def check_fidelity():
         if r["withheld"]=="1":
             continue
         n=int(r["n"])
-        require(n==sumcols(r,"full_A full_B full_C full_D")==sumcols(r,"view_A view_B view_C view_D"),
-                "Traffic of four verdicts")
-        require(int(r["view_B"])-int(r["full_B"])==int(r["added"])-int(r["lost"]) and
-                sumcols(r,"added lost")<=int(r["changes"])<=n,"Cross-threshold accounting")
+        require(0<=int(r["changes"])<=n,"Fidelity change bounds")
+        if r["full_A"]:
+            require(n==sumcols(r,"full_A full_B full_C full_D")==sumcols(r,"view_A view_B view_C view_D"),
+                    "Traffic of four verdicts")
+        else:
+            require(1 in (int(r["changes"]),n-int(r["changes"])) and
+                    not any(r[x+"_"+k] for x in ("full","view") for k in "ABCD"),"Fidelity marginals")
+        if r["added"]:
+            require(int(r["view_B"])-int(r["full_B"])==int(r["added"])-int(r["lost"]) and
+                    sumcols(r,"added lost")<=int(r["changes"])<=n,"Cross-threshold accounting")
+        else:
+            require(r["lost"]=="","Hide both change directions")
         if n:
             require(-1e-7<=float(r["conflict_change"])<=float(r["distance"])+1e-7<=1.000001,
                     "Total variation bounds any single-label change")
@@ -2072,9 +2112,10 @@ def check_fidelity():
         for pos in ("first","second"):
             v=one("fidelity_views",view=a[pos],**tags)
             require(v["distance"]==a[pos+"_distance"] and int(v["messages"])==2*n,"Same two-message cost")
-            for c in "ABCD":
-                total=sum(int(a[p]) for p in cols if p[int(pos=="second")]==c)
-                require(total==int(v["view_"+c]),"Paired verdict flow matches each evidence view")
+            if a["AA"] and v["view_A"]:
+                for c in "ABCD":
+                    total=sum(int(a[p]) for p in cols if p[int(pos=="second")]==c)
+                    require(total==int(v["view_"+c]),"Paired verdict flow matches each evidence view")
         same=one("fidelity_primary",subset="same",**tags)
         changed=one("fidelity_primary",subset="different",**tags)
         require(int(same["n"])==n-h and int(same["tied"])==n-h and float(same["change"])==0,

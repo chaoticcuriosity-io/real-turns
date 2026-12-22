@@ -445,3 +445,22 @@ The [study 70 plan](https://github.com/chaoticcuriosity-io/real-turns/commit/2fe
 After publication of study 70, a further check found that a marginal count was also the denominator of a stricter endpoint. In one secondary setting the joint counts in the earlier table and figure could reveal a timing distinction within a group of one. The original check guarded the interval and treated each endpoint as a count over 40. It missed the nesting. We now withhold both sides of that split in [the analysis](alarm_timing.py), enforce it in the public verifier and mark the observed value withheld on the chart. The equal-placement calculation depends only on session lengths and the overall number of flags. It supplies no observed timing for that case.
 
 The primary comparison is unchanged. This is a correction in the study-specific export in addition to the controls on ten older tables. Earlier commits remain available. The study first appeared after the second preview archive.
+
+### Correction to older cross-tabulations on 22 December 2026 UTC
+
+The timing check prompted a review of older tables in which a marginal total also determines a smaller group. A four-way verdict table can have many proposals and still have just one member of a row or column. Showing the joint distribution can then reveal how a single unnamed case moved between categories. Likewise, a joint-change count for two interventions can expose their overlap on a group of one. The earlier checks missed this. These tables contained no transcript, source coordinate or individual score file.
+
+[Additional controls](paired_release.py) now remove detail in **2,300 rows of ten further tables**. This is the footprint of the correction, including complementary and related cells, not a count of individuals. The calculations retain the original records and scores. Summary counts, score differences, flag rates and the primary comparisons are unchanged.
+
+| Studies | Public changes | Rows changed |
+|---|---|---:|
+| [03](LARGER_READERS.md), [07](CONSTRAINT.md) | Affected four-by-four pairings and selected change directions | 24 |
+| [19](PRIOR.md) | Paired prior-operation grids and related directions | 76 |
+| [22](FIDELITY.md) | Paired judgments, linked subsets, selected margins and directions | 358 |
+| [31](ADJACENT.md) | Per-display joint-change counts and related single-display summaries | 1,842 |
+
+The filters check every row and column margin of the specified four-way tables and the number agreeing or changing. A margin of one or all but one is enough to suppress the matrix. For nested subsets we also remove related grids. Blank fields are omissions. The public verifier checks released matrices and bounds the hidden contributions to the neighboring-swap totals. A complete check of those individual contributions now requires a private reconstruction.
+
+The [local test](disclosure_test.py) compared the corrected tables against fresh filtering of the ten source tables. Restoring any one of the 8,508 withheld values in its disclosure group was rejected. Together with the earlier ten-table check, this tests 9,536 single restorations in twenty tables. The counts exclude the separate in-analysis suppressions such as study 70. No case was inspected to produce these totals. Both downloadable previews used the earlier pairings. Both notices now mark them **superseded**. Earlier versions can remain accessible. We did not alter public Git history.
+
+**Limits of these checks.** We still report aggregate marginal counts, including rare events within larger panels, and comparisons in which all decisions moved the same way. The paper and tables do not guarantee that an observer with other data or combining many different releases cannot infer an outcome. The checks test specific disclosure paths. They are not a guarantee of anonymity, formal differential privacy or protection against all linkage.
