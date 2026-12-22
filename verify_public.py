@@ -2114,6 +2114,8 @@ def check_offers():
 def check_capacity():
     import reproduce_capacity
     reproduce_capacity.run()
+    import capacity_data
+    capacity_data.build(check=True)
 
 
 def checksums():

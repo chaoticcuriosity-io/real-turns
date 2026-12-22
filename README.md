@@ -23,7 +23,7 @@ The display comparison can change every letter and position at once. The removed
 
 ### Holding review capacity fixed changes the result
 
-Across all four transfers, swapping two adjacent verdicts flipped more alarms at 0.50 in the point estimates. At the same 20% review quota, **retrieval displaced more of the review list in every comparison**, by 7.09 to 18.41 percentage points of the positions. Those four directions survived the exact tie bounds and each separate linked-group deletion. Changing the whole display displaced more than retrieval on Qwen and less on Phi. [All budgets](CAPACITY.md)
+Across all four transfers, swapping two adjacent verdicts flipped more alarms at 0.50 in the point estimates. At the same 20% review quota, **retrieval displaced more of the review list in every comparison**, by 7.09 to 18.41 percentage points of the positions. Those four directions survived the exact tie bounds and each separate linked-group deletion. Changing the whole display displaced more than retrieval on Qwen and less on Phi. [Vary the list size](https://chaoticcuriosity-io.github.io/real-turns/capacity.html#excel-phi-neighbor-27) · [All budgets](CAPACITY.md)
 
 A cutoff set by the 17th pilot score reduced the average error in review counts on all four transfers. Three of four exceeded capacity more often. This retrospective check used no conflict labels. [Recompute the change in alarm counts](VOLUME.md)
 

@@ -512,3 +512,53 @@ dom.window.close();
   console.log("Matched display comparison,",tests,"schedule views and all pilot mappings passed.");
   win.close();
 }
+
+{
+  const u="https://local.invalid/capacity.html#excel-phi-neighbor-27";
+  const win=new JSDOM(read("docs/capacity.html"),{runScripts:"outside-only",url:u}).window;
+  const q=win.document;
+  const get=id=>q.getElementById(id);
+  for(const s of q.querySelectorAll("script[src]"))win.eval(read("docs/"+s.getAttribute("src")));
+  const change=(id,v,event="change")=>{
+    get(id).value=v;
+    get(id).dispatchEvent(new win.Event(event));
+  };
+  assert.equal(get("listEvidence").textContent,"45.90%");
+  assert.equal(get("listDisplay").textContent,"27.48%");
+  assert.equal(get("alarmDisplay").textContent,"10.73%");
+  const scores=csv("capacity_curve").filter(r=>r.family==="noncyclic");
+  const fmt=f=>(100*f).toFixed(2)+"%";
+  let tests=0;
+  for(const sample of ["mono","pilot","excel"]){
+    change("sample",sample);
+    assert.equal(get("advance").hidden,sample==="pilot");
+    for(const reader of ["q1","phi"]){
+      change("reader",reader);
+      const rows=scores.filter(r=>r.reader===reader&&r.frame===sample);
+      assert.equal(+get("slots").max,rows.length);
+      for(const edit of ["neighbor","presentation"]){
+        change("edit",edit);
+        for(const r of rows) {
+          change("slots",r.slots,"input");
+          const a=+r.evidence/480/+r.slots, b=+r[edit]/(edit==="neighbor"?1440:480*479)/+r.slots;
+          assert.equal(get("listEvidence").textContent,fmt(a));
+          assert.equal(get("listDisplay").textContent,fmt(b));
+          assert.equal(get("eValue").textContent,fmt(a));
+          assert.equal(get("dValue").textContent,fmt(b));
+          assert.equal(win.location.hash,["#"+sample,reader,edit,r.slots].join("-"));
+          assert.equal(get("share").hash,win.location.hash);
+          assert.match(get("answer").textContent,/on average/);
+          assert.doesNotMatch(q.body.textContent,/undefined|NaN|Infinity/);
+          tests++;
+        }
+        get("reset").click();
+        assert.equal(+get("slots").value,Math.ceil((rows.length+1)/5));
+        assert.equal(get("marker").getAttribute("visibility"),"hidden");
+      }
+    }
+  }
+  assert.equal(tests,972);
+  assert.equal(q.querySelectorAll("script:not([src]),iframe,object,embed,style,[style]").length,0);
+  console.log("All",tests,"display, evidence and quota states checked.");
+  win.close();
+}

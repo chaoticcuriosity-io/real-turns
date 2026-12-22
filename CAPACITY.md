@@ -2,7 +2,7 @@
 
 **22 December 2026 · Retrospective test on the same recorded actions.** Changing two neighboring verdicts flipped more alarms than changing the evidence in four of four transfer comparisons at the 0.50 cutoff. When both lists had the same number of review positions, **changing evidence displaced more of the list in all four**. The gap ranged from 7.09 to 18.41 percentage points of the slots. Neither comparison measures which actions should have been flagged.
 
-[Earlier cutoff test](ADJACENT.md) · [Capacity plan before these counts](https://github.com/chaoticcuriosity-io/real-turns/commit/f2bb7bb) · [Analysis code](capacity.py) · [Count and rank follow-up](VOLUME.md) · [Public checks](reproduce_capacity.py)
+[Vary the review budget](https://chaoticcuriosity-io.github.io/real-turns/capacity.html#excel-phi-neighbor-27) · [Earlier cutoff test](ADJACENT.md) · [Capacity plan before these counts](https://github.com/chaoticcuriosity-io/real-turns/commit/f2bb7bb) · [Analysis code](capacity.py) · [Count and rank follow-up](VOLUME.md) · [Public checks](reproduce_capacity.py)
 
 ## Two questions about the same reader
 

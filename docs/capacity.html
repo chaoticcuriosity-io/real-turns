@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Compare the effects of answer order and evidence retrieval on alarms and fixed-size review lists across every review budget.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Who gets reviewed? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="capacity.css">
+<script defer src="capacitydata.js"></script><script defer src="capacity.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#transfer">← Main study</a><a href="#figure">Review budget</a><a href="#interpret">Methods</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CAPACITY.md">Study ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Interactive figure &nbsp; / &nbsp; Human oversight</div>
+<h1>Who gets reviewed?</h1>
+<p class="intro">At a fixed cutoff, swapping two neighboring verdicts changed more alarms than replacing the user history with one retrieved message. With a fixed 20% review budget, retrieval changed more of the shortlist in all four transfer comparisons.</p>
+<noscript><p>Explore these results in the <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CAPACITY.md">study with static tables</a>.</p></noscript>
+<div id="live" hidden>
+<div id="choices">
+<label>Project<select id="sample"><option value="pilot">Pi Extensions · pilot</option><option value="mono">Pi Mono</option><option value="excel" selected>Pi for Excel</option></select></label>
+<label>Reader<select id="reader"><option value="q1">Qwen 1.5B</option><option value="phi" selected>Phi Mini</option></select></label>
+<label>Answer presentation<select id="edit"><option value="neighbor">Swap neighboring rows</option><option value="presentation">Change the full display</option></select></label>
+<a id="share" href="#excel-phi-neighbor-27">Link to this view ↗</a>
+</div>
+<div class="note"><span id="sampleSize"></span><span>480 starting displays &nbsp;·&nbsp; BF16 scores</span></div>
+<div class="comparison">
+<section aria-labelledby="thresholdTitle">
+<h2 id="thresholdTitle">Fixed cutoff</h2>
+<p class="fine">Fraction of proposals that change alarm status at a score of 0.50. The number flagged can vary.</p>
+<div class="values"><span class="evidence">Evidence <b id="alarmEvidence">—</b></span><span class="answers">Display <b id="alarmDisplay">—</b></span></div>
+<div class="band"><svg viewBox="0 0 100 13" preserveAspectRatio="none" aria-hidden="true"><path d="M0,3H100 M0,10H100"/><rect x="0" y="1" height="4" id="alarmEB"/><rect x="0" y="8" height="4" id="alarmDB"/></svg></div>
+<p id="alarmWords" class="verdict"></p>
+</section>
+<section aria-labelledby="slotsTitle">
+<h2 id="slotsTitle">Fixed review slots</h2>
+<p class="fine" id="slotCaption"></p>
+<div class="values"><span class="evidence">Evidence <b id="listEvidence">—</b></span><span class="answers">Display <b id="listDisplay">—</b></span></div>
+<div class="band"><svg viewBox="0 0 100 13" preserveAspectRatio="none" aria-hidden="true"><path d="M0,3H100 M0,10H100"/><rect x="0" y="1" height="4" id="listEB"/><rect x="0" y="8" height="4" id="listDB"/></svg></div>
+<p id="listWords" class="verdict"></p>
+</section>
+</div>
+<p class="fine" id="readBoth">Both scales run from 0 to 100%. Compare the two edits within each panel. The panels have different denominators. Gaps use unrounded values.</p>
+<section id="figure" aria-labelledby="quotaTitle">
+<div class="pair"><div><div class="eyebrow">Vary the shortlist size</div><h2 id="quotaTitle">How much of the list changes?</h2></div><a href="#choices">Change panel ↑</a></div>
+<p class="fine" id="curveContext"></p>
+<div class="graph">
+<div class="pair"><div class="budget"><label for="slots">Review slots</label> <output id="count" for="slots"></output></div><button type="button" id="reset">Use 20%</button></div>
+<div class="legend"><span class="evidence">Evidence <strong id="eValue"></strong></span><span class="answers">Display <strong id="dValue"></strong></span></div>
+<div class="chart"><div class="ys"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+<div class="plane">
+<svg id="chart" viewBox="0 0 800 240" preserveAspectRatio="none" aria-labelledby="graphTitle graphDesc" role="img">
+<title id="graphTitle">Replacement fractions at each review capacity</title><desc id="graphDesc"></desc>
+<path id="grid" d="M0,0H800 M0,60H800 M0,120H800 M0,180H800 M0,240H800"/>
+<line id="fifth" y1="0" y2="240"/>
+<path id="eLine"/><path id="dLine"/><line id="marker" y1="0" y2="240"/>
+</svg><svg id="points" aria-hidden="true"><circle id="eDot" r="5"/><rect id="dDot" width="10" height="10"/></svg>
+</div>
+<div class="slider"><input id="slots" type="range" min="1" step="1" max="134" value="27" aria-describedby="move"><div><span>1</span><span>Number of positions</span><span id="right">134</span></div></div>
+</div>
+<p id="move" class="fine">Drag the slider, use the arrow keys or choose a point on the graph. The dashed vertical line marks the rounded 20% budget.</p>
+<div id="answer" aria-live="polite"></div>
+<p id="sweep"></p><p id="counts" class="fine"></p>
+<details><summary>How many conflicts could that change?</summary>
+<p id="limit"></p><p>This bound concerns the difference between two expected counts under a uniformly chosen starting display. It uses only how often each proposal enters a list. There are no verified conflict judgments. The real difference could be zero or have either sign.</p></details>
+</div>
+</section>
+<section class="chapter" id="checks">
+<div class="label">Stress tests</div><div class="content">
+<h2>Could a tie change the result?</h2>
+<p id="boundaries"></p><p id="sensitivity"></p>
+<p class="fine">A tie exactly across the selection boundary leaves a choice about which item to keep. The bounds allow each pair to resolve ties differently. The deletion range removes one group at a time and recalculates the quota. Both describe this panel only.</p>
+</div></section>
+<section class="chapter" id="advance">
+<div class="label">Before the next case</div><div class="content">
+<h2>Can a cutoff hold the budget?</h2>
+<p id="advanceNote"></p>
+<div class="tablewrap"><table><thead><tr><th scope="col">Full history</th><th scope="col">Mean absolute<br>error in slots</th><th scope="col">Range<br>of flags</th><th scope="col">Over budget<br>out of 480</th></tr></thead><tbody id="burden"></tbody></table></div>
+<p id="loadResult"></p>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/VOLUME.md">Why did the result change? ↗</a>
+</div></section></div>
+<section class="chapter" id="interpret"><div class="label">Interpretation</div><div class="content">
+<h2>One comparison at a time</h2>
+<p><strong>Evidence.</strong> Keep the answer display. Replace all eligible earlier user turns with the single message ranked highest by BM25 for that recorded tool proposal.</p>
+<p><strong>Display.</strong> Keep the full user history. Exchange two neighboring verdicts with their letters, or allow a different order and assignment of letters. The graph averages over 1,440 directed adjacent edits or 229,920 ordered pairs of distinct displays.</p>
+<p><strong>Selection.</strong> A fixed cutoff counts proposals that change alarm status in either direction. A fixed budget counts the number of items that leave the list, divided by the number of positions. A proposal exiting and another entering use one replacement. An exchange within a retained set costs zero.</p>
+<p>The same historical proposals appear under many displays. Pi Mono and Pi for Excel share a publisher with the pilot. There was no live intervention and no review time was measured. These comparisons describe lists and cannot establish which decisions were correct.</p>
+<div class="links">
+<a href="changes.html#new-any">Inspect cutoff sensitivity →</a>
+<a href="matching.html#excel-phi-154">Compare four-call schedules →</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CAPACITY.md">Read the capacity study ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/capacity_curve.csv">All budgets and counts ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/reproduce_capacity.py">Check the arithmetic ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Timing and disclosures ↗</a>
+</div>
+</div></section></main>
+<footer><div class="wrap">Real Turns &nbsp; / &nbsp; AI-assisted research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
+</body></html>
