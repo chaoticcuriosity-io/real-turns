@@ -60,9 +60,13 @@ ENTRIES = {
         "43",
     ],
     "75": [
-        "pending",
-        "Two readers classify the same user turn with the tool request hidden or shown in two positions.",
-        "A request may help resolve an ambiguous reference. A change of classification cannot establish an error.",
+        "missed",
+        "The proposed action changed nominations by at least five net points in @ of four transfer comparisons. Each reader reversed on ten of 135 Excel proposals.",
+        "At most four Excel reversals matched across readers in the same direction. The action can clarify a request or bias the reading. Accuracy remains unknown.",
+        "proposal_screen",
+        "project=mono,excel form=original",
+        "sum:clears_five",
+        "3",
     ],
     "76": [
         "pending",

@@ -660,3 +660,7 @@ The original [resumption procedure](proposal_screen.py) reconstructs the same in
 The first [archive test](reader_test.py) of [the first edit](https://github.com/chaoticcuriosity-io/real-turns/tree/ab0a131) treated an aborted local byte-range request as a failed file load. In an offline Chromium session we reproduced the notification at three widths. The browser had already read the film’s dimensions and duration, played the film and issued a second range request. The check now permits only a Chromium cancellation of a byte-range request for that specific local media file. It separately verifies the file hash, duration, start of playback and decoding after a seek to the final seconds. Other failed requests remain errors.
 
 The next check stopped at a newer analysis page whose URL settings lacked a test. We added explicit comparisons between the link and the selected controls for the screening and monitor state pages. No research table, media file or estimate changed.
+
+### Completing the interrupted screen
+
+On 22 December 2026 UTC at 20:00 the original accelerator was available again. After the [interruption disclosure](https://github.com/chaoticcuriosity-io/real-turns/commit/9a405d1), the study 75 worker verified all 2,952 input identities per reader and resumed after the 179 saved Llama entries. The next progress count was 180. Both panels completed before analysis. All three invalid replies stayed in the analysis under the original rule. The [four-panel prediction](PROPOSAL_SCREEN.md) failed.

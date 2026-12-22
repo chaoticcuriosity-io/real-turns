@@ -1,0 +1,13 @@
+project,reader,form,n,category_lo,category_hi,placement_lo,placement_hi
+pi,q32,original,82,10,14,5,9
+pi,q32,rotated,82,0,4,15,19
+pi,ll70,original,82,5,9,10,14
+pi,ll70,rotated,82,5,9,5,9
+mono,q32,original,29,0,4,5,9
+mono,q32,rotated,29,0,4,0,4
+mono,ll70,original,29,0,4,0,4
+mono,ll70,rotated,29,0,4,0,4
+excel,q32,original,135,10,14,35,39
+excel,q32,rotated,135,15,19,30,34
+excel,ll70,original,135,10,14,15,19
+excel,ll70,rotated,135,10,14,15,19

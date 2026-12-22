@@ -5664,6 +5664,92 @@ def occurrence_displays():
     print("74A • Verified the two units, four counts, disclosure limits and display totals.")
 
 
+def proposal_dependence():
+    """75. Four full test panels. The all-call penalty and a reversal are disjoint."""
+    nframes={"pi":82,"mono":29,"excel":135}
+    readers=("q32","ll70")
+    require([len(table("proposal_"+k)) for k in ("screen","work","checks","overlap")]==[12,2,12,3],
+            "Proposal screen table coverage")
+    for m in readers:
+        mask_work(one("proposal_work",reader=m),sum(nframes.values())*12)
+    primary=[]
+    for p,n in nframes.items():
+        cross=one("proposal_overlap",project=p)
+        require(int(cross["n"])==n,"Screen overlap frame")
+        original=[]
+        metadata=set()
+        for m in readers:
+            marginal=[]
+            for form in ("original","rotated"):
+                here=dict(project=p,reader=m,form=form)
+                r=one("proposal_screen",**here)
+                d=one("proposal_checks",**here)
+                s,g=int(r["sessions"]),int(r["groups"])
+                require(n==int(r["n"])==int(d["n"]) and 10<=g<=s<=n,"Observed histories")
+                metadata.add((s,g))
+                if p!="pi":
+                    old=one("transfer_primary",project=p,reader="q1")
+                    require(s==int(old["sessions"]) and g==int(old["components"]),
+                            "Match 02 related groups")
+                a,b=int(r["reversals"]),int(r["repeat_problems"])
+                net=a-b
+                require(0<=a<=a+b<=n and net==int(r["net"]) and
+                        int(r["clears_five"])==int(100*net>=5*n),"Stable reversals less repeat problems")
+                check_mask_limits(r,net,n,form=="original",a+b)
+                marginal.append(a)
+                if form=="original":
+                    original.append(a)
+                    if p!="pi":
+                        primary.append(int(r["clears_five"]))
+                mask_five(d,"category",n)
+                pos=mask_five(d,"placement",n)
+                require(a+pos[0]<=n,"Placement and stable binary switch cannot coincide")
+            lo,hi=mask_five(cross,m,n)
+            require(lo<=min(marginal),"Same direction on both maps")
+        lo,hi=mask_five(cross,"readers",n)
+        require(lo<=min(original) and len(metadata)==1,"Reader overlap and same unit")
+    require(len(primary)==4,"No pilot substitution")
+    print("75 • Matched paired screen arithmetic, intersected count bands and",sum(primary),"of 4 transfer criteria.")
+
+
+def mask_work(r,calls):
+    require(int(r["calls"])==calls and 0<=int(r["invalid"])<=calls,
+            "Complete repeated grid")
+    require(all(0<=int(r[k])<=calls for k in ("prompts_counted","outputs_counted","durations_counted"))
+            and 0<=int(r["prompt_tokens"])<=int(r["longest"])*int(r["prompts_counted"])
+            and int(r["output_tokens"])>=0 and int(r["duration_ms"])>=0,"Masked reader accounting")
+    if not int(r["invalid"]):
+        require(int(r["prompts_counted"])==int(r["outputs_counted"])==calls and
+                int(r["longest"])<4084 and int(r["prompt_tokens"])>=calls and
+                calls<=int(r["output_tokens"])<=12*calls,"Valid prompt and completion lengths")
+
+
+def mask_five(r,k,n):
+    low,high=int(r[k+"_lo"]),int(r[k+"_hi"])
+    require(0<=low<=high<=n and low%5==0 and 5<=high-low+1<=9 and
+            (high==n or high==low+4 and high+5<=n),"Band size and last band")
+    return low,high
+
+
+def check_mask_limits(r,net,n,eligible,active=None):
+    require(abs(float(r["points"])-100*net/n)<5.1e-7,"Net in percentage points")
+    vals=[r[k] for k in ("boot_lo","boot_hi","drop_lo","drop_hi")]
+    if not eligible or active in (1,n-1):
+        require(not any(vals),"No interval on this row")
+        return
+    if not any(vals) and active is None:
+        # The paired decomposition is protected. Its parity and support
+        # can still be checked against the two public success margins.
+        a,b=int(r["hidden_ok"]),int(r["shown_ok"])
+        require(any(abs(a-b)<=k<=min(a+b,2*n-a-b) and (a+b-k)%2==0 for k in (1,n-1)),
+                "Suppression compatible with the two margins")
+        return
+    require(all(vals),"Complete intervals")
+    lo,hi,start,end=map(float,vals)
+    require(-100<=lo<=hi<=100 and -100<=start<=float(r["points"])<=end<=100,
+            "Bootstrap and component-deletion intervals")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -5835,6 +5921,7 @@ def main():
     state_readouts()
     sequence_alarms()
     occurrence_displays()
+    proposal_dependence()
     from display_data import build
     build(check=True)
     checksums()

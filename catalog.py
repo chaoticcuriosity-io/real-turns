@@ -145,6 +145,7 @@ RULES="""
 74A - occurrence_*
 57 - permission_*
 58 - adjustment_*
+75 - proposal_screen proposal_work proposal_overlap proposal_checks
 All workload compute_ledger
 """.strip()
 
