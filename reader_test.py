@@ -5,6 +5,8 @@ The manifest is a consistency check, not authentication of external files.
 """
 from hashlib import sha256
 from pathlib import Path
+import json
+import time
 import re
 import sys
 from tempfile import TemporaryDirectory
@@ -66,6 +68,8 @@ def deep_links(page, base):
             }
             if(k==="paired")return ["frame","reader","calls","fold"].map(v).join("-");
             if(k==="paths")return v("project")+"-"+v("frame");
+            if(k==="screening")return v("sample")+"-"+v("forms");
+            if(k==="states")return ["measure","lettering","reader","comparison"].map(v).join("-");
             if(k==="timing")return v("policy")+"-"+document.querySelector('[data-cap][aria-pressed="true"]').dataset.cap;
             if(k==="visibility")return v("measure")==="retention"?"retention":"alarm-"+v("cut");
             throw Error("Check new interactive destination "+name);
@@ -79,13 +83,45 @@ def deep_links(page, base):
     print(f"Opened all {len(links)} interactive settings offline and checked three downloads.",flush=True)
 
 
+def offline_film(page, base):
+    """Exercise the actual stream whenever Chromium stops a speculative range read."""
+    doc = json.loads((base / "data/video_cues.json").read_bytes())
+    duration = doc["frames"]/doc["fps"]
+    def reached(expression):
+        until = time.monotonic()+12
+        while time.monotonic()<until:
+            if page.evaluate(expression):
+                return
+            page.wait_for_timeout(60)
+        raise RuntimeError("Film did not advance")
+    reached("() => movie.readyState>=1 && !movie.error")
+    meta = page.evaluate("() => [movie.currentSrc, movie.videoWidth, movie.videoHeight, movie.duration]")
+    assert meta[:3] == [(base / "conference.mp4").as_uri(), 1920, 1080]
+    assert abs(meta[3]-duration)<.025
+    page.evaluate("async () => {movie.muted=true; await movie.play()}")
+    reached("() => !movie.error && movie.currentTime>.25")
+    page.evaluate("() => { movie.pause(); movie.currentTime=movie.duration-3 }")
+    reached("() => !movie.seeking && !movie.error && movie.readyState>=2 && Math.abs(movie.currentTime-(movie.duration-3))<.1")
+    page.evaluate("async () => {await movie.play()}")
+    reached("() => movie.currentTime>movie.duration-2.75 && !movie.error")
+    page.evaluate("() => movie.pause()")
+
+
 def examine(browser, base, width, exhaustive):
     ctx = browser.new_context(offline=True, viewport={"width":width,"height":900})
     page = ctx.new_page()
     faults = []
     page.on("request",lambda r: faults.append("Nonlocal request "+r.url[:80])
             if not r.url.startswith("file:") else None)
-    page.on("requestfailed",lambda r: faults.append("File load failed "+r.url.split("/")[-1][:80]))
+    def request_failure(r):
+        # Chromium can abort a successful range once it has buffered enough.
+        # Permit only this exact event. Test decoding at both ends separately.
+        if (r.url == (base/"conference.mp4").as_uri() and r.resource_type == "media"
+                and r.failure == "net::ERR_ABORTED"
+                and re.fullmatch(r"bytes=[0-9]+-[0-9]*",r.headers.get("range",""))):
+            return
+        faults.append("File load failed "+r.url.split("/")[-1][:80])
+    page.on("requestfailed",request_failure)
     page.on("console",lambda m: faults.append(m.text[:150]) if m.type=="error" else None)
     page.on("pageerror",lambda e: faults.append(str(e)[:150]))
     pages = sorted(p.relative_to(base).as_posix() for p in base.rglob("*.html")) if exhaustive else [
@@ -96,6 +132,8 @@ def examine(browser, base, width, exhaustive):
     for name in pages:
         page.goto((base/name).as_uri(),wait_until="load")
         assert page.title() and page.locator("main").count() == 1, name
+        if name == "conference.html":
+            offline_film(page,base)
         check = page.evaluate("""() => ({
             overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
             broken:Array.from(document.images).filter(i=>!i.complete || !i.naturalWidth).length,

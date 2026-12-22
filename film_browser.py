@@ -1,4 +1,4 @@
-"""Check the portable and hosted film pages in a local Playwright browsers.
+"""Check the portable and hosted film pages in local Playwright browsers.
 
 Run in a Playwright environment with a Chromium build that decodes H.264
 and AAC. All requests are offline or to an ephemeral loopback HTTP server.
