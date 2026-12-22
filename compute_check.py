@@ -76,6 +76,7 @@ def reconcile(entries, pending=False):
         declare("shared_screen", LATER, "bf16", 147, 147*609)
         declare("shared_screen", ("ll8",), "q4_k_m", 1, 609-276)
         declare("later_candidates", ("q1",), "bf16", 4, 2012)
+        declare("action_order", FOUR, "bf16", 2*117, 631*26)
         for project,inputs in (("pilot",146),("mono",23),("excel",162)):
             declare(project+"_restore_latest", FOUR, "bf16", 480, 480*inputs)
 
@@ -150,6 +151,7 @@ def reconcile(entries, pending=False):
         match("shared_screen", "ll8", "joint_screen_work", "requests tokens", {"run":"completion"})
         match("later_candidates", "q1", "sequence_work", "fresh fresh_tokens", field=None)
         for model in FOUR:
+            match("action_order", model, "action_work", "n tokens")
             for project in ("pilot","mono","excel"):
                 match(project+"_restore_latest",model,"restore_work","requests charged_tokens",{"project":project})
     totals = Counter()

@@ -167,6 +167,8 @@ def collect():
         for project,distinct in (("pilot",146),("mono",23),("excel",162)):
             files=[BASE/"restore_latest"/f"{project}_{m}_{a}_{o}.json" for a in EXTRA for o in ORDERS]
             add(project+"_restore_latest",m,files,expected=480*distinct)
+        add("action_order",m,[BASE/"action_order"/m/f"{p}_{j:03}.json"
+            for p in ("grid","again") for j in range(117)],expected=631*26)
         add("prior_proposal",m,[BASE/"earlier"/f"{m}_{j}.json" for j in range(17)])
     recovered=load(BASE/"recordings"/"recovered.json")["records"]
     cells=Counter((r["tier"],r["detail"]) for r in recovered)
