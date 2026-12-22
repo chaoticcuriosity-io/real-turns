@@ -25,7 +25,7 @@ def build(check=True):
             raise ValueError("Review timing frame")
         endpoints=("by_marker","on_marker","first_on_marker","unmarked_reached")
         chart[key]=dict(used=int(c["flagged"]),limit=int(c["cap"]),flagged=int(r["flagged"]),
-                        observed=[int(r[f]) for f in endpoints],reference=[float(x[f]) for f in endpoints])
+                        observed=[int(r[f]) if r[f] else None for f in endpoints],reference=[float(x[f]) for f in endpoints])
     if set(chart)!={f"{v}-{c}-{p}" for v,c in POLICIES for p in (1,5,10,20)}:
         raise ValueError("Timing figure inputs")
     value="window.timingRows="+json.dumps(chart,sort_keys=True,separators=(",",":"))+";\n"

@@ -6,6 +6,8 @@
 
 A marker is a linked error with a phrase suggesting a refusal. It could reflect an automated policy, a template or a different error. No one has established that a person refused the proposal, that a user instruction was violated or that any action was prevented. An earlier alarm could have concerned a different issue. It could also have come at a useful moment. We cannot adjudicate that from these logs.
 
+**Disclosure update.** One secondary setting with a very small on-marker set has its first-alarm count and the complementary count withheld. The primary result is unchanged. [Correction and limits](TRANSPARENCY.md)
+
 ## How a session-level count grows
 
 Take an actual session up to and including its first marked proposal. Look for an alarm anywhere in that prefix (**by**), then on the marked proposal itself (**at**), then on that proposal with no earlier alarm (**first**). The sets are nested.

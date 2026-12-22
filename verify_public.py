@@ -4387,10 +4387,15 @@ def alarm_timing():
             require(tuple(int(r[z]) for z in ("points","sessions","affected"))==(n,s,h) and
                     int(x["unmarked"])==s-h and all(r[z]==x[z] for z in ("points","flagged","affected")),
                     "Timing denominators")
-            k,a,b,c,d,u=[int(r[z]) for z in
-                        ("flagged","by_marker","on_marker","first_on_marker","earlier_only","unmarked_reached")]
-            require(0<=c<=b<=a<=h and a==b+d and b==c+int(r["earlier_and_on"]) and
-                    0<=u<=s-h and a+b-c+u<=k<=n,"Timing cells and minimum possible flags")
+            k,a,b,d,u=[int(r[z]) for z in
+                        ("flagged","by_marker","on_marker","earlier_only","unmarked_reached")]
+            require(0<=b<=a<=h and a==b+d and 0<=u<=s-h and a+u<=k<=n,"Timing cells")
+            if 1 in (b,h-b):
+                require(r["first_on_marker"]==r["earlier_and_on"]=="","Small on-marker denominator")
+            else:
+                c=int(r["first_on_marker"])
+                require(0<=c<=b and b==c+int(r["earlier_and_on"]) and a+b-c+u<=k,
+                        "Timing partition and minimum possible flags")
             if before is not None:
                 require(all(q<=z for q,z in zip(before,(k,a,b,u))),"Nested flags and session reach")
             before=(k,a,b,u)

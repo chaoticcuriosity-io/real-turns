@@ -439,3 +439,9 @@ A clean public clone at [25a0a6b](https://github.com/chaoticcuriosity-io/real-tu
 ### Counting the same alarms three ways
 
 The [study 70 plan](https://github.com/chaoticcuriosity-io/real-turns/commit/2fe107a) and [implementation](https://github.com/chaoticcuriosity-io/real-turns/commit/149a209) preceded the new calculations. The 40 marked test sessions were already familiar. The plan included both the opportunity calculation and the three definitions of reaching a marker. The observation that the difference of 16 sessions is close to the exposure reference of 15.95 came after the calculation. [The measured results](https://github.com/chaoticcuriosity-io/real-turns/commit/ee67053) matched a new public-source run in a separate checkout and an isolated export from the aggregate cache. Neither check establishes the identity of a person behind an error message.
+
+### Nested timing count on 22 December 2026 UTC
+
+After publication of study 70, a further check found that a marginal count was also the denominator of a stricter endpoint. In one secondary setting the joint counts in the earlier table and figure could reveal a timing distinction within a group of one. The original check guarded the interval and treated each endpoint as a count over 40. It missed the nesting. We now withhold both sides of that split in [the analysis](alarm_timing.py), enforce it in the public verifier and mark the observed value withheld on the chart. The equal-placement calculation depends only on session lengths and the overall number of flags. It supplies no observed timing for that case.
+
+The primary comparison is unchanged. This is a correction in the study-specific export in addition to the controls on ten older tables. Earlier commits remain available. The study first appeared after the second preview archive.

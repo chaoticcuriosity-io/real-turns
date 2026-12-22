@@ -27,14 +27,15 @@
     title.append(node("strong",names[i][0]),node("span",names[i][1]));
     const frame=svg("svg",{viewBox:"0 0 400 32",preserveAspectRatio:"none","aria-hidden":"true"});
     frame.append(svg("rect",{x:0,width:400,y:6,height:20,fill:"#e3ece8"}));
-    frame.append(svg("rect",{x:0,width:n*10,y:6,height:20,fill:"#01675d","class":"actual"}));
+    if(n!==null)frame.append(svg("rect",{x:0,width:n*10,y:6,height:20,fill:"#01675d","class":"actual"}));
     for(const p of [100,200,300]){
       frame.append(svg("line",{x1:p,x2:p,y1:6,y2:26,stroke:"white","stroke-width":1}));
     }
     frame.append(svg("line",{x1:x*10,x2:x*10,y1:1,y2:31,stroke:"white","stroke-width":6}));
     frame.append(svg("line",{x1:x*10,x2:x*10,y1:1,y2:31,stroke:"#ac4322","stroke-width":3,"class":"benchmark"}));
     const label=node("div",null,"values");
-    const one=node("span",n+" / 40","observed");
+    const one=node("span",n===null?"Withheld":n+" / 40","observed");
+    if(n===null)el.classList.add("withheld");
     one.prepend(node("span","Observed ","hide"));
     const two=node("span",x.toFixed(2),"reference");
     two.prepend(node("span","Equal placement ","hide"));

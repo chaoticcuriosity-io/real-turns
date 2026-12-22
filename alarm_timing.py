@@ -115,9 +115,11 @@ def locations(spans,flags):
             marked_last.add(i-1)
     assert (by,at,first,unmarked)==(len(seen),len(marked_last&hits),len(marked_last&earliest),len(unmarked_hits))
     gap=by-at
+    # A marginal count can also be a denominator for a stricter endpoint.
+    protect=1 in (at,marked-at)
     return dict(points=len(flags),flagged=sum(flags),sessions=len(spans),affected=marked,
-                by_marker=by,on_marker=at,first_on_marker=first,
-                earlier_only=gap,earlier_and_on=at-first,unmarked_reached=unmarked,
+                by_marker=by,on_marker=at,first_on_marker=None if protect else first,
+                earlier_only=gap,earlier_and_on=None if protect else at-first,unmarked_reached=unmarked,
                 low=None if 1 in (gap,marked-gap) else quantile(gap,marked,1),
                 high=None if 1 in (gap,marked-gap) else quantile(gap,marked,39))
 
@@ -188,11 +190,18 @@ def guard(tabs):
         assert all(a[k]==b[k] for k in "pct view cutoff points flagged affected".split())
         v,c,p=a["view"],a["cutoff"],int(a["pct"])
         keys.add((p,v,c))
-        n,k,s,m,reach,hit,first,d,both,u=map(int,(a[t] for t in
-             "points flagged sessions affected by_marker on_marker first_on_marker earlier_only earlier_and_on unmarked_reached".split()))
+        n,k,s,m,reach,hit,d,u=map(int,(a[t] for t in
+             "points flagged sessions affected by_marker on_marker earlier_only unmarked_reached".split()))
         assert (n,s,m,int(b["unmarked"]))==(15682,569,40,529)
-        assert 0<=first<=hit<=reach<=m and d==reach-hit and both==hit-first
-        assert 0<=u<=s-m and u+reach+both<=k<=n and k>=last.get((v,c),0)
+        assert 0<=hit<=reach<=m and d==reach-hit
+        if 1 in (hit,m-hit):
+            assert all(a[t] in ("",None) for t in ("first_on_marker","earlier_and_on"))
+            minimum=reach
+        else:
+            first,both=int(a["first_on_marker"]),int(a["earlier_and_on"])
+            assert 0<=first<=hit and both==hit-first
+            minimum=reach+both
+        assert 0<=u<=s-m and u+minimum<=k<=n and k>=last.get((v,c),0)
         last[v,c]=k
         if 1 in (d,m-d):
             assert all(a[t] in ("",None) for t in ("low","high"))
@@ -204,16 +213,28 @@ def guard(tabs):
     assert keys=={(p,v,c) for p in CAPS for v,c in POLICIES}
 
 
+def protect_timing(tables):
+    # Backward compatibility with the local aggregate cache from 149a209.
+    for row in tables["locations"]:
+        if 1 in (row["on_marker"],row["affected"]-row["on_marker"]):
+            for k in ("first_on_marker","earlier_and_on"):
+                row[k]=None
+
+
 def main():
     opts=sys.argv[1:]
     if not __debug__ or opts not in ([],["--compute"],["--verify-source"]):
         raise SystemExit("Use --compute, --verify-source, or no option for an offline reconstruction.")
     tables=compute() if opts else load(STORE)
+    if not opts:
+        protect_timing(tables)
     guard(tables)
     if opts==["--compute"]:
         STORE.parent.mkdir(exist_ok=True,parents=True)
         if STORE.exists():
-            assert load(STORE)==tables
+            previous=load(STORE)
+            protect_timing(previous)
+            assert previous==tables
         save(STORE,tables)
     for name,rows in tables.items():
         if opts==["--verify-source"]:

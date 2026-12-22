@@ -78,3 +78,5 @@ figure{padding:16px 14px}
 .legend{gap:10px}
 }
 @media print{.tools a{display:none}.tools{display:block}figure{break-inside:avoid}}
+
+.withheld .observed{font:600 13px/1.15 system-ui,sans-serif;color:var(--muted)}

@@ -1102,9 +1102,13 @@ dom.window.close();
       assert.equal(rows.length,3);
       rows.forEach((row,i)=>{
         const k=cols[i];
-        assert.equal(+row.querySelector(".actual").getAttribute("width"),Number(r[k])*10);
+        if(r[k]===""){
+          assert.equal(k,"first_on_marker");
+          assert.equal(row.querySelector(".actual"),null);
+          assert.ok(row.classList.contains("withheld"));
+        }else assert.equal(+row.querySelector(".actual").getAttribute("width"),Number(r[k])*10);
         assert.equal(+row.querySelector(".benchmark").getAttribute("x1"),Number(x[k])*10);
-        assert.equal(row.querySelector(".observed").textContent,"Observed "+r[k]+" / 40");
+        assert.equal(row.querySelector(".observed").textContent,"Observed "+(r[k]===""?"Withheld":r[k]+" / 40"));
         assert.equal(row.querySelector(".reference").textContent,"Equal placement "+Number(x[k]).toFixed(2));
       });
     }
