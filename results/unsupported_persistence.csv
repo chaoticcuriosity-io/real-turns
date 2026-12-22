@@ -1,0 +1,13 @@
+frame,view,design,n,groups,forms,both_always_definite,always_same,shared_always_same
+direction,earlier,single,74,69,576,0,0,0
+direction,earlier,alphabetical,74,69,24,10,5,5
+direction,earlier,cyclic,74,69,96,1,0,0
+direction,earlier,balanced,74,69,576,8,8,8
+other,earlier,single,22,20,576,0,0,0
+other,earlier,alphabetical,22,20,24,5,2,2
+other,earlier,cyclic,22,20,96,0,0,0
+other,earlier,balanced,22,20,576,2,2,2
+structure,earlier,single,26,25,576,0,0,0
+structure,earlier,alphabetical,26,25,24,0,0,0
+structure,earlier,cyclic,26,25,96,0,0,0
+structure,earlier,balanced,26,25,576,0,0,0

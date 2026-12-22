@@ -3940,6 +3940,81 @@ def calibration_rotation():
     print("62B • Checked rotation coverage, fixed denominators, original split, memberships and feature contributions.")
 
 
+def unsupported_agreement():
+    stats=table("unsupported_counts")
+    effects=table("unsupported_contrasts")
+    fixed=table("unsupported_persistence")
+    require((len(stats),len(effects),len(fixed))==(99,36,12),"Study 64 complete tables")
+    expected={"direction":(74,69),"other":(22,20),"structure":(26,25)}
+    total=0
+    for frame, (n,groups) in expected.items():
+        for reader in ("q1","phi"):
+            base=one("coupling_frames",frame=frame,reader=reader)
+            require((int(base["common"]),int(base["groups"]))==(n,groups) and int(base["lost"])==0,
+                    "Study 64 earlier frame agreement")
+        for view in ("earlier","latest","full"):
+            for design,width in (("single",576),("balanced",576),("alphabetical",24),("cyclic",96)):
+                keys=dict(frame=frame,view=view,design=design)
+                methods={"shared":width,"independent":width**2}
+                if design=="single":
+                    methods.update(rows=width*24,codes=width*24,different=width*(width-1))
+                values={}
+                comparisons="q_definite phi_definite same_definite opposite same_category both_withhold both_absent".split()
+                margins=set()
+                for policy,pairs in methods.items():
+                    r=one("unsupported_counts",policy=policy,**keys)
+                    require([int(r[k]) for k in ("n","groups","forms","pairs","total")]==[n,groups,width,pairs,n*pairs],
+                            "Study 64 denominator")
+                    vals=[int(r[k]) for k in comparisons]
+                    q,p,d,o,eq,hold,missing=vals
+                    require(all(0<=z<=pairs*n for z in vals),"Study 64 levels")
+                    require(d+o<=min(q,p) and missing<=eq-d<=hold and hold+q+p-d-o==pairs*n,
+                            "Study 64 overlap and withholding")
+                    margins.add((q*width//pairs,p*width//pairs))
+                    require((q*width)%pairs==(p*width)%pairs==0,"Study 64 exact marginal")
+                    values[policy]=vals
+                require(len(margins)==1,"Study 64 invariant marginals")
+                z=one("unsupported_contrasts",**keys)
+                require([int(z[k]) for k in ("n","groups","forms","denominator")]==[n,groups,width,n*width**2],
+                        "Study 64 effect denominator")
+                def rate(name):
+                    return values[name][2]*100/(n*methods[name])
+                def check(k, val):
+                    require(abs(float(z[k])-val)<1e-9,"Study 64 "+k)
+                gap=rate("shared")-rate("independent")
+                require(int(z["numerator"])==width*values["shared"][2]-values["independent"][2],
+                        "Study 64 covariance numerator")
+                check("shared_pct",rate("shared"))
+                check("independent_pct",rate("independent"))
+                check("gap_pp",gap)
+                if design=="single":
+                    for a,b,c in zip(values["independent"],values["different"],values["shared"]):
+                        require(a==b+c,"Study 64 necessary difference")
+                    check("rows_pp",rate("rows")-rate("independent"))
+                    check("codes_pp",rate("codes")-rate("independent"))
+                    check("interaction_pp",rate("shared")-rate("codes")-rate("rows")+rate("independent"))
+                    check("distinct_pp",rate("shared")-rate("different"))
+                else:
+                    require(all(not z[k] for k in ("rows_pp","codes_pp","interaction_pp","distinct_pp")),
+                            "Study 64 ancillary estimates")
+                if design=="single" and view=="earlier":
+                    require(-100<=float(z["lower"])<=float(z["upper"])<=100 and
+                            -100<=float(z["leave_low"])<=gap+1e-8 and gap-1e-8<=float(z["leave_high"])<=100 and
+                            abs(float(z["equal_group"]))<=100,"Study 64 interval bounds")
+                    total+=1
+                else:
+                    require(all(not z[k] for k in ("lower","upper","equal_group","leave_low","leave_high")),
+                            "Study 64 primary intervals only")
+                if view=="earlier":
+                    h=one("unsupported_persistence",**keys)
+                    require((int(h["n"]),int(h["groups"]),int(h["forms"]))==(n,groups,width),"Study 64 persistent rows")
+                    u,v,w=(int(h[k]) for k in ("always_same","shared_always_same","both_always_definite"))
+                    require(0<=u<=v<=w<=n and v*width<=values["shared"][2] and u*width**2<=values["independent"][2]
+                            and w*width<=sum(values["shared"][2:4]),"Study 64 persistence limits")
+    require(total==3,"Study 64 primary family")
+    print("64 • Checked the 99 cross-reader panels, fixed marginals, exact differences and persistent claims.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -4059,6 +4134,7 @@ def main():
     proposal_cutoff()
     response_forms()
     calibration_rotation()
+    unsupported_agreement()
     from display_data import build
     build(check=True)
     checksums()

@@ -86,3 +86,5 @@ The intervals refit both gates on each of 12,000 paired resamples of training an
 Four calls on pilot schedule 154 gave 7 and 8 paired successes on the 22 other directions for Qwen and Phi. On the structural task Qwen now passed nine pairs versus three for length, but lost nine correct visible decisions. The rule allowed only two such losses. Phi still passed none. A pass on the coverage criterion alone would also be inadequate. The length shortcut itself relies on which requests were selected for the study and on the wrapper used for each task.
 
 [Fit counts](results/absence_fit.csv) · [Pair and all-pairs orders](results/absence_ranks.csv) · [Gates](results/absence_gates.csv) · [Paired differences](results/absence_paired.csv) · [Code before analysis](https://github.com/chaoticcuriosity-io/real-turns/commit/6a6c354) · [Scalar readout and explicit resampling check](check_absence.py)
+
+The later [cross-reader comparison](UNSUPPORTED.md) pairs both readers on the same view. Matching judgments about a correction often occurred even when that correction was absent.

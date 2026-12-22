@@ -793,8 +793,12 @@ ENTRIES = {
         "The earlier follow-ups and original screen are known. Agreement cannot validate a change in authority.",
     ],
     "64": [
-        "pending",
-        "The same two readers judge the same visible reply measurements with the correction absent.",
-        "The measurements and earlier within-reader analyses were known before the cross-reader comparison.",
+        "missed",
+        "Without seeing the correction, the readers gave the same definite answer in @%, 64.99% and 43.20% of shared readings. Sharing a form increased this rate in only one of three samples.",
+        "The readers saw reply measurements. An unsupported guess can be right. The comparison cannot establish authorization.",
+        "unsupported_contrasts",
+        "frame=direction view=earlier design=single",
+        "round2:shared_pct",
+        "57.13",
     ],
 }
