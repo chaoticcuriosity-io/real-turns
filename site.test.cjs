@@ -1051,7 +1051,7 @@ dom.window.close();
   path.click();
   assert.ok(!get("study-01A").hidden);
   assert.equal(visible().length,items.length);
-  assert.equal(linked,179);
+  assert.equal(linked,183);
   console.log("Checked",linked,"study links and",sources.length*additions.length,"source and contribution filters.");
   win.close();
   console.log("Checked",items.length,"questions, aggregate links, filter combinations and direct navigation.");
@@ -1601,4 +1601,76 @@ dom.window.close();
   assert.equal(get("forms").value,"grid");
   browser.window.close();
   console.log("Verified cross-model vote pairing in all six project and form views.");
+}
+
+// Study 73. Recover every ordering, sign, value and plotted endpoint.
+{
+  const browser=new JSDOM(read("docs/states.html"),{runScripts:"outside-only",url:"https://example.invalid/states.html#final-balanced-phi-aligned"});
+  const w=browser.window;
+  const get=id=>w.document.getElementById(id);
+  w.eval(read("docs/statedata.js"));
+  w.eval(read("docs/states.js"));
+  const set=(id,v)=>{
+    get(id).value=v;
+    get(id).dispatchEvent(new w.Event("change"));
+  };
+  assert.deepEqual(["measure","lettering","reader","comparison"].map(k=>get(k).value),["final","balanced","phi","aligned"]);
+  const published=csv("state_differences");
+  const earlier=csv("transfer_primary");
+  const rows=csv("state_criteria");
+  const meanings=["Consistent","Explicit conflict","Insufficient evidence","Outside scope"];
+  const labels=["0–10%",">10–25%",">25 to <50%","50 to <75%","75 to <90%","90–100%"];
+  const bands=["0_10","10_25","25_50","50_75","75_90","90_100"];
+  const coord=(x,limit)=>7+13*(1+x/limit);
+  for(const {measure:m,lettering:l,decision,role} of rows){
+    set("measure",m);
+    set("lettering",l);
+    const ref=published.filter(r=>r.measure===m&&r.lettering===l);
+    assert.equal(ref.length,4);
+    assert.equal(get("status").textContent.startsWith("Primary test."),role==="primary");
+    assert.ok(get("status").textContent.includes({
+      description:"favor description order",mixed:"Neither factor",control_missed:"control failed",letters:"favor printed letter order"
+    }[decision]));
+    const step=ref[0].unit==="pp"?5:0.25;
+    const cap=Math.max(step,Math.ceil(Math.max(...ref.flatMap(a=>
+      ["aligned","crossed"].flatMap(k=>["","_low","_high"].map(h=>Math.abs(Number(a[k+h]))))))/step)*step);
+    for(const [j,group] of ["aligned","crossed"].entries()){
+      const block=get("chart").querySelector("."+group);
+      assert.equal(block.querySelector(".ticks span:last-child").textContent,"+"+cap);
+      const lines=block.querySelectorAll(".mark:not(.legend)");
+      assert.equal(lines.length,4);
+      for(const [i,line] of [...lines].entries()){
+        const a=ref.find(r=>r.reader===["q1","q1","phi","phi"][i]&&r.project===(i%2?"excel":"mono"));
+        const c=(e,k)=>Number(line.querySelector(e).getAttribute(k));
+        const val=Number(a[group]),lo=Number(a[group+"_low"]),hi=Number(a[group+"_high"]);
+        for (const [x,y] of [[c("circle","cx"),val],[c(".interval","x1"),lo],[c(".interval","x2"),hi]]) {
+          assert.ok(Number.isFinite(x)&&Math.abs(x-coord(y,cap))<1e-7);
+        }
+        const dec=a.unit==="pp"?2:3;
+        assert.equal(line.querySelector(".value").textContent.replace("−","-"),
+            (val>0?"+":"")+val.toFixed(dec));
+        assert.equal(line.querySelector(".share").textContent,labels[bands.indexOf(a[group+"_band"])]);
+        const exact=get("data").querySelectorAll("p")[j*4+i].textContent.replaceAll("−","-");
+        for(const suffix of ["","_low","_high","_equal"])assert.ok(exact.includes(Number(a[group+suffix]).toFixed(8)));
+      }
+    }
+    for(const k of ["q1","phi"])for(const d of ["aligned","crossed"]){
+      set("reader",k);
+      set("comparison",d);
+      assert.equal(w.location.hash,["#"+m,l,k,d].join("-"));
+      const orders=earlier.find(r=>r.reader===k&&r.project==="mono");
+      const pair=[orders.low_order,orders.high_order];
+      for(const [j,t] of [...get("menus").querySelectorAll("ol")].entries()){
+        const words=pair[d==="crossed"?1-j:j];
+        assert.equal([...t.querySelectorAll("b")].map(el=>el.textContent).join(""),pair[j]);
+        assert.deepEqual([...t.querySelectorAll("span")].map(el=>el.textContent),[...words].map(a=>meanings[a.charCodeAt(0)-65]));
+        assert.equal(t.querySelector(".conflict b").textContent,pair[j][words.indexOf("B")]);
+      }
+    }
+  }
+  w.location.hash="#invalid";
+  w.dispatchEvent(new w.Event("hashchange"));
+  assert.deepEqual(["measure","lettering","reader","comparison"].map(k=>get(k).value),["half","original","q1","crossed"]);
+  browser.window.close();
+  console.log("Verified 48 monitor views, plotted intervals and letter mappings.");
 }

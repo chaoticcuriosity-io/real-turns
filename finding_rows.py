@@ -33,9 +33,13 @@ ENTRIES = {
         "1",
     ],
     "73": [
-        "pending",
-        "We vary description and letter order separately and compare saved representations in two readers.",
-        "Earlier output results are known. Decodability alone cannot show whether the monitor uses a signal.",
+        "mixed",
+        "At half depth, the crossed state mean favored the high-alarm description order in @ of four original comparisons, both for Qwen. Both Phi means favored the printed letter order.",
+        "The primary test required a common direction. Averaging four letter substitutions gave a different pattern. State separation does not establish causal use.",
+        "state_differences",
+        "measure=half lettering=original",
+        "positive:crossed",
+        "2",
     ],
     "74": [
         "observed",

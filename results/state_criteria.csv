@@ -1,0 +1,13 @@
+lettering,measure,role,panels,decision
+original,quarter,secondary,4,mixed
+original,half,primary,4,mixed
+original,three_quarters,secondary,4,mixed
+original,final,secondary,4,mixed
+original,conflict,secondary,4,mixed
+original,literal_b,secondary,4,mixed
+balanced,quarter,secondary,4,description
+balanced,half,secondary,4,description
+balanced,three_quarters,secondary,4,description
+balanced,final,secondary,4,description
+balanced,conflict,secondary,4,description
+balanced,literal_b,secondary,4,control_missed

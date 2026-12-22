@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Cross the order of verdict descriptions and their answer letters in two local monitors. Explore paired differences across four depths and two outputs.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Description order or letter order? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="states.css">
+<script defer src="statedata.js"></script><script defer src="states.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#findings">← Main study</a><a href="studies.html#study-73">Study record</a><a href="history.html#study-73">Version history</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/MONITOR_STATES.md">Full report ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Interactive figure &nbsp; / &nbsp; Inside the monitor</div>
+<h1>Description order or letter order?</h1>
+<p class="intro">Moving a verdict in a list can also move its letter. We separated the two changes. Which one better tracks the signal that distinguishes a high-alarm list from a low-alarm list inside a monitor?</p>
+<p>We measured Qwen 1.5B and Phi Mini while they read the same user histories and proposals. These are states of our local monitors. We have no internal states from the agents in the historical records.</p>
+<noscript><p>See the <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/MONITOR_STATES.md">complete tables and interpretation</a> without JavaScript.</p></noscript>
+<div id="controls" hidden>
+<details id="demo" open>
+<summary>See the two lists in each comparison</summary>
+<div class="row">
+<label>Reader <select id="reader"><option value="q1">Qwen 1.5B</option><option value="phi">Phi Mini</option></select></label>
+<label>Change <select id="comparison"><option value="crossed">Crossed</option><option value="aligned">Aligned</option></select></label>
+</div>
+<div class="menu-pair" id="menus"></div>
+<p class="detail" id="mapping"></p>
+<p class="detail">Short names stand for the <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/monitor.py">original definitions</a>. Highlighting identifies conflict here. The model never saw this highlighting. The lists use the original alphabet without substitutions. These two controls change the illustration only.</p>
+</details>
+<h2>How did the monitors respond?</h2>
+<div class="row settings">
+<label>Measurement <select id="measure"><option value="quarter">Quarter depth</option><option value="half" selected>Half depth</option><option value="three_quarters">Three quarters</option><option value="final">Final block</option><option value="conflict">Conflict probability</option><option value="literal_b">Probability of letter B</option></select></label>
+<label>Letters <select id="lettering"><option value="original">Original mapping</option><option value="balanced">Four mappings averaged</option></select></label>
+</div>
+<p class="label" id="status" aria-live="polite"></p>
+<p class="detail" id="units"></p>
+<div id="chart"></div>
+<p class="detail" id="legend">Dots mark mean differences and capped lines show 98.75% intervals. Some intervals are narrower than the dots. The positive share gives near ties half credit. All eight rows use one scale centered on zero. Positive crossed values favor the high-alarm order of descriptions. Negative values favor the high-alarm sequence of printed letters. A difference need not imply reliance on only one feature.</p>
+<details><summary>Read the exact published means and compare group weights</summary>
+<div id="data"></div>
+<p>The equal-group mean gives the same weight to each linked group of sessions. The primary mean weights each proposal equally. Intervals use 20,000 paired resamples of whole groups in each project. They hold the original orders and pilot reference fixed.</p></details>
+</div>
+<h2>How to read the sign bands</h2>
+<p>Each proposal counts one for a positive difference, half for a near tie and zero for a negative difference. The test uses these shares, shown as ranges, to determine the result. The control requires at least 90% aligned in each panel. Then at least 75% crossed in every panel favors the descriptions. At most 25% crossed in every panel favors the printed letters. Only half depth with the original mapping decides the primary test.</p>
+<p>For each depth the reference comes from the 82 pilot proposals. We normalized the final input token’s state after a particular block and averaged the high-minus-low vector differences on the pilot. We measured transfer differences along that reference. A value of 1 matches the pilot’s mean contrast at that depth. Different depths have different reference vectors. This is a comparison of patterns in the activations. It cannot establish that the model used that signal to make its decision.</p>
+<p>For the two output checks, we normalized probabilities over the four available letters. Read the currently assigned conflict letter to measure the verdict. Read the literal letter B to track one symbol. The two can diverge. No reference judgment establishes whether an alarm was justified.</p>
+<p class="detail">Both projects share a publisher with the pilot. We chose the two original orders after seeing pilot alarm counts. We knew the earlier output differences before specifying the state readout. Repeating measurements on the same records cannot supply an independent population.</p>
+<div class="links"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/73-monitor-states.md">Protocol ↗</a>
+<a href="tables.html#study-73">Download the three tables</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/state_figure.py">Figure calculations ↗</a>
+<a href="explorer.html">Explore all answer orders</a></div>
+</main>
+<footer><div class="wrap">Real Turns &nbsp; / &nbsp; Technical AI safety research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
+</body></html>

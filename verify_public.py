@@ -92,7 +92,10 @@ def check_visible_material():
         for j,row in enumerate(rows):
             require(len(row)==len(rows[0]),"Cell count "+f.name)
             for k,v in zip(rows[0],row):
-                if j and k in precise:
+                if j and f.stem=="state_differences" and k in ("aligned_band","crossed_band"):
+                    require(v in {"0_10","10_25","25_50","50_75","75_90","90_100"},
+                            "Only registered positive-share bands")
+                elif j and k in precise:
                     require(re.fullmatch(r"-?\d\.\d{15}e[+-]\d{2}",v) and abs(float(v))<=4,
                             "Scientific measurement format "+f.name)
                 else:
@@ -5495,6 +5498,90 @@ def screen_forms():
           complete,sum(pass_point),sum(pass_interval))
 
 
+def state_readouts():
+    """73. Verify the paired decomposition, output cross-check and registered decision."""
+    import math
+    comparison="state_differences"
+    bands=("0_10","10_25","25_50","50_75","75_90","90_100")
+    names=("quarter","half","three_quarters","final","conflict","literal_b")
+    depth={"q1":("7","14","21","28"),"phi":("8","16","24","32")}
+    projects={"mono":(29,16,16),"excel":(135,44,42)}
+    require(len(table(comparison))==48 and len(table("state_criteria"))==12
+            and len(table("state_work"))==6,"State grid")
+    total=vectors=replay=matched=0
+    for reader in depth:
+        for project in ("pilot","mono","excel"):
+            row=one("state_work",project=project,reader=reader)
+            n,forms=int(row["n"]),int(row["forms"])
+            require((n,forms)==((82,2) if project=="pilot" else (projects[project][0],16)),
+                    "Paired display counts")
+            h=n*forms
+            require(h==int(row["inputs"]) and 4*h==int(row["vectors"]) and
+                    int(row["tokens"])%forms==0 and
+                    h<=int(row["tokens"])<=h*int(row["max_tokens"])<=h*3072,
+                    "Four depths and fixed token lengths")
+            require(0<=float(row["mean_choice_mass"])<=1.00001 and
+                    0<=float(row["max_logit_error"])<=0.002,"Recovered output check")
+            total+=h
+            vectors+=4*h
+            seen=int(row["replay_prompts"])
+            checked=int(row["replay_fields"])
+            require((seen,checked)==((0,0) if project=="pilot" else (2*n,29)),
+                    "Replay control size")
+            replay+=seen
+            matched+=checked
+            if project!="pilot":
+                a=one("transfer_primary",project=project,reader=reader)
+                require(a["max_tokens"]==row["max_tokens"] and a["components"]==row["groups"]
+                        and a["sessions"]==row["sessions"],"Match transfer histories")
+    require((total,vectors,replay,matched)==(5576,22304,656,116),"Full replay and vector counts")
+    for lettering in ("original","balanced"):
+        for j,name in enumerate(names):
+            kwargs=dict(lettering=lettering,measure=name)
+            criterion=one("state_criteria",**kwargs)
+            primary=(lettering,name)==("original","half")
+            require(criterion["role"]==("primary" if primary else "secondary") and
+                    criterion["panels"]=="4","Registered primary measurement")
+            controls=[]
+            crossed=[]
+            for project,sizes in projects.items():
+                for reader in depth:
+                    loc=dict(project=project,reader=reader)
+                    row=one(comparison,**kwargs,**loc)
+                    require(tuple(int(row[k]) for k in ("n","sessions","groups"))==sizes and
+                            (row["unit"],row["block"])==(("reference",depth[reader][j]) if j<4 else ("pp","head")),
+                            "Monitor and layer")
+                    controls.append(row["aligned_band"])
+                    crossed.append(row["crossed_band"])
+                    for which in ("aligned","crossed"):
+                        require(row[which+"_band"] in bands,"Registered sign bands only")
+                        k=[which,which+"_equal",which+"_low",which+"_high"]
+                        nums=[float(row[t]) for t in k]
+                        require(all(math.isfinite(x) for x in nums) and nums[2]<=nums[3]
+                                and (j<4 or all(abs(x)<=100.00001 for x in nums)),
+                                "Mean, equal-component estimate and paired intervals")
+                    a,b=float(row["aligned"]),float(row["crossed"])
+                    require(abs((a+b)/2-float(row["descriptions"]))<1.1e-8 and
+                            abs((a-b)/2-float(row["letters"]))<1.1e-8,"Independent factorial identities")
+                    if lettering=="original" and name=="conflict":
+                        literal=one(comparison,lettering="original",measure="literal_b",**loc)
+                        require(all(row[k]==literal[k] for k in row if k.startswith("aligned")),
+                                "Original aligned response is B")
+                        baseline=one("threshold_integral",**loc)
+                        require(abs(a-100*float(baseline["integrated"]))<=1.1e-6,
+                                "Paired score difference agrees with 02B")
+            if set(controls)!={"90_100"}:
+                result="control_missed"
+            elif set(crossed)<=set(bands[-2:]):
+                result="description"
+            elif set(crossed)<=set(bands[:2]):
+                result="letters"
+            else:
+                result="mixed"
+            require(criterion["decision"]==result,"Four-panel decision")
+    print("73 • Verified factor contrasts at four depths, probability controls, 02B identity and all decisions.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -5610,6 +5697,10 @@ def main():
     paired_figure(check=True)
     check_followup()
     check_binding()
+    from test_clean_imports import run as independent_imports
+    independent_imports()
+    from state_figure import build as monitor_figure
+    monitor_figure(check=True)
     from screening_data import build as vote_figure
     vote_figure(check=True)
     from citation_data import build as citation_figure
@@ -5658,6 +5749,7 @@ def main():
     margins_figure.build(True)
     position_labels()
     screen_forms()
+    state_readouts()
     from display_data import build
     build(check=True)
     checksums()
