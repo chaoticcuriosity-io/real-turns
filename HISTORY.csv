@@ -610,3 +610,5 @@ study,role,file,sequence,commit,utc,action,blob
 02,table,results/frame_alarm_limits.csv,408,2a19358c88c4ecc882fca751062ffdc1661128d2,2026-12-22T14:32:07Z,A,c09c3ca85ed9efdba7a4b3b09c87d0dbc92481b5
 02,table,results/frame_grid_limits.csv,408,2a19358c88c4ecc882fca751062ffdc1661128d2,2026-12-22T14:32:07Z,A,4d6a531596b17c2dc0c5f1f14bbc6b40c826fbcf
 02,table,results/frame_latest_limits.csv,408,2a19358c88c4ecc882fca751062ffdc1661128d2,2026-12-22T14:32:07Z,A,c7bf8d8524129dae503a28dde5f1e4201e9dd792
+75,plan,protocols/75-proposal-screen.md,410,b9a8cac3227a38a033cbfd87ec29238f2980067f,2026-12-22T14:43:42Z,A,3470e922b4bab6800a53f0c654c5361b321bfe81
+76,plan,protocols/76-cue-visibility.md,410,b9a8cac3227a38a033cbfd87ec29238f2980067f,2026-12-22T14:43:42Z,A,2d32e5a14766ede9e6f787492aa45e35230aca06

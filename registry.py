@@ -38,6 +38,7 @@ GROUPS=[
     ("evidence","Evidence and attribution",[
         ("42","4552917","42-question-answer","offers","OFFERS","offers_links","Known follow-ups, two reused exports, corrected in 42C","What if a short reply refers to the assistant’s question?"),
         ("36","7f8d1ec","36-review-evidence","evidence_audit","COVERAGE_AUDIT","evidence_audit","Review design only, no human labels","Which two-message disagreements merit review?"),
+        ("75","b9a8cac","75-proposal-screen","proposal_analysis","PROPOSAL_SCREEN","proposal_screen","Same user messages and question, new calls on known tool requests","Does seeing the proposal change what the user appears to have asked?"),
         ("63","d4a50cc","63-shared-screen","shared_screen","SCREEN_AGREEMENT","joint_screen_contrasts","New paired annotation forms on 609 known follow-ups","Does sharing the same answer form change which updates qualify?"),
         ("10","3c21f2c","10-governing-turn","govern_analysis","GOVERNING","govern_agreement","Model nominations on known actions","Which earlier instructions do the readers cite?"),
         ("38","870797f","38-label-dependence","label_effects","LABELS","labels_shifts","One model citation per proposal, known frames","Does moving answer codes change which selector looks better?"),
@@ -112,6 +113,7 @@ GROUPS=[
         ("23","aead1a4","23-paired-visibility","visibility_analysis","VISIBILITY","visibility_paired","Unseen draw of chat turns","Does a reader know when a correction is missing?"),
         ("35","8606358","35-structure","structure_analysis","STRUCTURE","structure_paired","New count definitions on reused chat groups","Which sentence and paragraph requests can a reader check?"),
         ("46","357dbbd","46-one-word","one_word","ONE_WORD","one_flow","One eligible case, outcome withheld","Did a corrected reply stay within a single word?"),
+        ("76","b9a8cac","76-cue-visibility","cue_analysis","CUE_VISIBILITY","cue_pairs","Previously selected chat corrections and earlier direct answers known","Can a monitor identify a request without seeing the length of the proposed reply?"),
         ("47","c89b390","47-request-and-visibility","request_analysis","REQUESTS","requests_effects","Format transfer on measured replies","Does asking for JSON help identify absent corrections?"),
         ("67","c86d356","67-script-retrieval","query_analysis","SCRIPT_RETRIEVAL","query_script_paired","New paired queries in previously sampled groups","Can a retriever find a correction after dropping every term in it?"),
         ("64","eecabaf","64-shared-absence","unsupported_agreement","UNSUPPORTED","unsupported_contrasts","Earlier within-reader results known, new cross-reader test","Do both readers endorse a judgment without the correction?"),

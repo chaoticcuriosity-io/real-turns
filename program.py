@@ -1,7 +1,8 @@
 """One-shot continuation after the locked pilot and Protocol 02. No scheduler.
 
 Each stage is also independently runnable. No task is started on a remote
-host unless the explicit --larger, --binding, --forms, --correction-words, --position-codes, --screen-third or --word-evidence command is selected.
+host unless the explicit --larger, --binding, --forms, --correction-words, --position-codes,
+--screen-third, --proposal-screen, --cue-visibility or --word-evidence command is selected.
 """
 import os
 from pathlib import Path
@@ -172,6 +173,7 @@ def offline():
     step("label_effects.py")
     step("binding_analysis.py")
     step("position_code_analysis.py")
+    step("proposal_analysis.py")
     step("word_analysis.py")
     step("form_analysis.py")
     step("one_word.py","--offline")
@@ -182,6 +184,7 @@ def offline():
     step("list_markers.py","--offline")
     step("list_readers.py")
     step("request_analysis.py")
+    step("cue_analysis.py")
     step("evidence_budgets.py")
     step("file_mentions.py")
     step("nesting.py")
@@ -345,6 +348,18 @@ if __name__=="__main__":
         step("position_code_analysis.py","--earlier")
         step("position_codes.py","--compute")
         step("position_code_analysis.py")
+    elif flags==["--proposal-screen"]:
+        step("notice_snapshot.py","--review")
+        step("proposal_screen.py","--plan")
+        step("proposal_analysis.py","--earlier")
+        step("proposal_screen.py","--compute")
+        step("notice_snapshot.py","--review")
+        step("proposal_analysis.py")
+    elif flags==["--cue-visibility"]:
+        step("cue_visibility.py","--plan")
+        step("cue_analysis.py","--earlier")
+        step("cue_visibility.py","--compute")
+        step("cue_analysis.py")
     elif flags==["--forms"]:
         step("response_shapes.py","--plan")
         step("response_shapes.py","--compute")
@@ -441,4 +456,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --position-codes, --screen-forms, --screen-third, --script-retrieval, --one-word, --list-scan, --list-readers, --correction-words, --completed, --seven, --matched-chat, --review-readers, --monitor-states, --sequence-reader, --restore-latest, --transitions, --positions, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --position-codes, --screen-forms, --screen-third, --proposal-screen, --cue-visibility, --script-retrieval, --one-word, --list-scan, --list-readers, --correction-words, --completed, --seven, --matched-chat, --review-readers, --monitor-states, --sequence-reader, --restore-latest, --transitions, --positions, --selections, --records or --offline.")

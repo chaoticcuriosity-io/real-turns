@@ -46,6 +46,16 @@ ENTRIES = {
         "one:variable",
         "50",
     ],
+    "75": [
+        "pending",
+        "Two readers classify the same user turn with the tool request hidden or shown in two positions.",
+        "A request may help resolve an ambiguous reference. A change of classification cannot establish an error.",
+    ],
+    "76": [
+        "pending",
+        "Two readers identify the direction or unit in a correction and recognize its absence in the earlier message.",
+        "The frozen grammar defined the samples. Earlier cues may still be implicit.",
+    ],
     "01": [
         "open",
         "The reference process left all @ clean pilot tool proposals after nominated updates unresolved.",

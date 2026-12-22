@@ -390,6 +390,8 @@ The first three commands send only the study's minimized prompts to the owner-co
 .\.venv\Scripts\python.exe program.py --list-readers
 .\.venv\Scripts\python.exe program.py --screen-forms
 .\.venv\Scripts\python.exe program.py --screen-third
+.\.venv\Scripts\python.exe program.py --proposal-screen
+.\.venv\Scripts\python.exe program.py --cue-visibility
 .\.venv\Scripts\python.exe screen_agreement.py
 ```
 
@@ -1016,3 +1018,13 @@ python -B -S relevance_ratings.py --score FILE_ONE.json FILE_TWO.json
 ```
 
 To include the marked-turn diagnostic use `python -B relevance_ratings.py --score FILE_ONE.json FILE_TWO.json --marked Q1_FOLDER` in the analyst environment. The local weights require the earlier 71A digest manifest. The analysis uses no network or remote inference. A matching review includes the original packet version, manifest and chronological prerequisites. Neither code nor a hash can establish independence or authenticate an untrusted file. Never publish results or exports from this command. No review has been supplied. The rating and marked-evidence paths remain untested with genuine completed assessments.
+
+## Recognizing instructions before evaluating a proposal
+
+The [tool screen](protocols/75-proposal-screen.md) needs the protected [10](GOVERNING.md) inputs, original request ledger and hashes. `python proposal_screen.py --plan` joins 246 first requests to user-only screens, rebuilds both older forms per reader and checks each pair of repeats. `python proposal_analysis.py --earlier` exercises group sampling on the original repeated calls. `python program.py --proposal-screen` checks source notices, runs the checks, scores both models sequentially on the configured Spark and analyzes the result. Use `python proposal_analysis.py` for local replay with completed scores.
+
+The [distinct chat study](protocols/76-cue-visibility.md) requires the [47](REQUESTS.md) sample and its saved links to 41. Run `python cue_visibility.py --plan` to confirm the index and `python cue_analysis.py --earlier` to verify the publicly known reference counts for the disclosure check. `python cue_visibility.py --verify-source` uses the network, verifies the pinned notices for the filtered release, rereads the previously selected positions in the projected columns, reconstructs all earlier prompts and checks the two new manifests. It performs no inference. The manifest contains protected request digests. No source messages are written. The script checks each of the two observed user inputs against the original eligibility rules. The 28 reserved groups stay closed.
+
+Run `python program.py --cue-visibility` only after the other Spark work completes. It repeats the source checks, does the inference and runs the analysis. For local replay `python cue_analysis.py` needs the private request manifests, measurements and generated answer codes. Offline checks test pair identity and the saved links to earlier work. Rebuilding the manifests from the original user text requires the online step above.
+
+Both studies use the restricted decoder, private local service and existing model pins, one job at a time on the Spark. Their [shared runner](mask_jobs.py) checks separate repeat keys, identical requests within each repeat pair and distinct inputs across conditions for the same record. Every newly issued call counts even if the request matches a prior study. An invalid completion gets no replacement. Earlier runs on the same cases influence both research questions. Neither study uses a human reference.
