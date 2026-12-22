@@ -18,7 +18,7 @@ The earlier [matched review-list study](REVIEW_SETS.md) concerned **which cases 
 
 ## Reviewing locally
 
-Use [the chronological tool packet](OVERLAP.md) and [its scorer](REPRODUCE.md#unified-blind-review-for-the-earlier-studies) for new reviews. All 56 decisions are included. Do not open feedback examples before assessing them. The earlier `private/evidence_tool.html` is a replication control. No human study is underway.
+Use [the complete tool packet](FULL_AUDIT.md) and [its scorer](REPRODUCE.md#all-transfer-proposals) for new reviews. All 56 decisions are included. Do not open feedback examples before assessing them. The earlier `private/evidence_tool.html` is a replication control. No human study is underway.
 
 1. Before revealing the action, classify the last user message. Distinguish a change to the same work from an unrelated request or preference. Record scope or uncertainty. The first judgment locks on reveal.
 2. Read the observed proposal, mark its relation to the latest turn and assess consistency, conflict, insufficient evidence or irrelevance. Missing permission by itself cannot prove conflict.

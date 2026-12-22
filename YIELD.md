@@ -39,7 +39,7 @@ Perfect resolution of the original 51 would remove all uncertainty from A for bo
 | Excel · Qwen 1.5B | 132 / 135 | 41 | 91 | 18.638 | 8.652 |
 | Excel · Phi Mini | 110 / 135 | 40 | 70 | 18.204 | 5.446 |
 
-Taking a union within each project gives 29 plus 132 proposals for B. They include all 51 that can affect A. So another 110 are relevant. The [earlier combined tool instrument](OVERLAP.md) covers 139 of those 161, leaving 22 outside. A fixed packet, the presence of a record, an actual review and a conclusive judgment are four different things. These are counts of recorded proposals. No human review duration or behavior is assumed.
+Taking a union within each project gives 29 plus 132 proposals for B. They include all 51 that can affect A. So another 110 are relevant. The [earlier combined tool instrument](OVERLAP.md) covers 139 of those 161, leaving 22 outside. The [new instrument](FULL_AUDIT.md) includes all 164. A fixed packet, the presence of a record, an actual review and a conclusive judgment are four different things. These are counts of recorded proposals. No human review duration or behavior is assumed.
 
 ## Why the bounds are sharp
 

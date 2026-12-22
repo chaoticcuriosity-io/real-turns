@@ -574,7 +574,7 @@ node chronology.test.cjs --union
 python union_ratings.py --check
 ```
 
-The [order and overlap audit](OVERLAP.md) is part of the offline run. The recommended files are `private/union_tool.html` and `private/union_text.html`. They contain overlapping histories. Separate reviewers are needed to assess each independently. The five earlier packets and the feedback tutorial should stay closed during blind work. Keep reviews, packets and all exports local.
+The [order and overlap audit](OVERLAP.md) is part of the offline run. The 54B files are `private/union_tool.html` and `private/union_text.html`. For a new tool review use the [expanded version](#all-transfer-proposals) below. They contain overlapping histories. Separate reviewers are needed to assess each independently. The five earlier packets and the feedback tutorial should stay closed during blind work. Keep reviews, packets and all exports local.
 
 The next commands require **genuine ratings** of the corresponding version. After saving an unmodified export directly under `private/`, run only the applicable line. A second independent file for the same task can be appended as another leaf name.
 
@@ -596,3 +596,21 @@ After the list scan, run `python list_markers.py --acquire` to index exactly the
 ### What the two fixed-capacity policies can establish
 
 After the earlier review sets and union are built, run `python policy_bounds.py --earlier`. The code verifies the 17 memberships and 43 inclusion-frequency bounds, then calculates the sharp joint endpoints in [56](protocols/56-review-bounds.md) with two integer algorithms. Only after completing 44, run `python policy_bounds.py --additional` for the two additional readers and the four-reader union. Neither stage reads reviewer exports or constructs trial answers. In the output, quantities for the per-display average are in integer units of 1/480 of a proposal.
+
+### All transfer proposals
+
+The recommended tool version for a **new** reviewer is now `private/complete_tool.html`. It contains the entire 54B tool union plus 23 proposals needed to cover all 164 paired tools. The previous tool version remains a replication control. The separate text packet is unchanged. Reviewers should avoid all exposure before opening their own version. [Procedure and limitations](FULL_AUDIT.md)
+
+After the 54B build and earlier 56 checks, verify the new file without judgments.
+
+```powershell
+python complete_audit.py
+node chronology.test.cjs --complete
+python complete_ratings.py --check
+```
+
+The 315-item packet is distinct from the earlier 292-item version. The HTML page, manifest, ratings and summaries stay under `private/`. After 44 and the additional 56 checks, `python complete_ratings.py --additional --check` also validates the two additional reader grids. These checks never generate review responses.
+
+Only when a genuine assessment file exists, place that export in the private directory and run `python complete_ratings.py private-complete-tool.json`. After 44 use `python complete_ratings.py --additional private-complete-tool.json` for all four. Append a second distinct export name to retain two reviewers separately and also calculate the conservative joint reading. The original names are examples of the browser's download naming convention. An incomplete file remains incomplete. A privacy exclusion in either file suppresses matching user histories from both. The commands reject an incompatible manifest, order, rating or file location and never update public results.
+
+The private summary in `private/phase2/` uses a separate name for the two-reader and four-reader versions. It contains counts for earlier studies under their own inclusion rules plus bounds on listed and missed qualifying conflicts for the paired 164. Do not overwrite a different existing private report. Recall bounds are exact pairs of numerator and denominator, conditional on a positive total. For a paired difference the coefficients share one unknown status per proposal. The ratios and finite bounds in this command apply only to the recorded paired sample.

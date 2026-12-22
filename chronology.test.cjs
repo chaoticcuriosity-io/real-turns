@@ -60,5 +60,7 @@ if(process.argv.length===2){
   check("union","text",251,85,163,"phase2/union_text");
   console.log("Integrated audit checked 543 follow-ups across two local packets. No answers entered.");
 }else{
-  throw new Error("Use without arguments or with --union");
+  if(process.argv.length!==3||process.argv[2]!=="--complete")throw new Error("Use without arguments, --union or --complete");
+  check("complete","tool",315,97,215,"phase2/complete_tool");
+  console.log("Complete instrument checked for inert rendering and chronological access.");
 }

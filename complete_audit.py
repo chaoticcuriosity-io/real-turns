@@ -19,7 +19,7 @@ from transfer_audit import first_events,sample
 
 META=WORK/"complete_tool.json"
 PAGE=P/"complete_tool.html"
-STEMS=("roster","order","requires")
+STEMS=("roster","order","requires","walkthrough")
 
 
 def link(project,u):
@@ -156,7 +156,9 @@ def build():
     verify()
     events,clusters,projects=prior.index_all()
     rows,links,census,old,displays,stats,base=combine(events,clusters,projects)
-    trails=prior.earlier(events,{"complete_tool":rows})
+    guides=prior.guides()
+    sources=dict(complete_tool=rows,**guides)
+    trails=prior.earlier(events,sources)
     order,deps=chronological(rows,clusters,trails)
     data,frame=prior.prepare("tool",rows,links,events,order,deps)
     data.pop("manifest")
@@ -169,6 +171,13 @@ def build():
     assert agreement["user_later"]==sum(map(bool,deps))
     targets=dict(fixed=old,averaged=displays,transfer=set(census))
     tabs=dict(roster=stats,order=[agreement],requires=requirements(frame,events,targets,base))
+    # Additional exposure check after the primary prerequisite counts.
+    tabs["walkthrough"]=[]
+    for name,guide in guides.items():
+        result=prior.pair_counts("complete_tool",name,sources,trails)
+        result["early_items"]=sum(any(r["update"] in trails[t["history"][-1]] for t in guide.values())
+                                  for r in rows.values())
+        tabs["walkthrough"].append(result)
     guard(tabs)
     return tabs,data,frame
 
@@ -187,6 +196,10 @@ def guard(tabs):
     assert (int(r["shown"]),int(r["censored"]),int(r["absent"]))==(197,69,49)
     assert total(r,"user_inversions proposal_inversions user_affected proposal_affected")==0
     assert int(r["user_pairs"])>=int(r["proposal_pairs"])>=387
+    assert tuple(x["second"] for x in tabs["walkthrough"])==prior.GUIDES
+    for x in tabs["walkthrough"]:
+        assert x["first"]=="complete_tool" and int(x["left"])==315
+        assert int(x["same_proposal"])<=int(x["right"]) and int(x["early_items"])<=int(x["left_earlier"])
     req=tabs["requires"]
     assert [r["target"] for r in req]==["fixed","averaged","transfer"]
     for r,n,old in zip(req,(51,161,164),(51,139,141),strict=True):

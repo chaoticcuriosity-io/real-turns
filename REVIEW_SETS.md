@@ -32,7 +32,7 @@ On Excel, two shared proposals switch sides between readers. Each such item has 
 
 ## Review locally
 
-Use [the combined chronological tool packet](OVERLAP.md) before opening any examples with feedback. It includes all 51 priority proposals once. The [integrated scorer](union_ratings.py) routes each genuine judgment to the appropriate analyses while retaining the original policy signs, unresolved conditions and bounds. [Instructions](REPRODUCE.md#unified-blind-review-for-the-earlier-studies)
+Use [the complete chronological tool packet](FULL_AUDIT.md) before opening any examples with feedback. It includes all 51 priority proposals once. The [integrated scorer](complete_ratings.py) routes each genuine judgment to the appropriate analyses while retaining the original policy signs, unresolved conditions and bounds. [Instructions](REPRODUCE.md#all-transfer-proposals)
 
 The earlier priority and transfer-plus-addendum routes remain reproducibility controls. Both allowed later user evidence to appear before an earlier action. Disclose any prior exposure. For existing original-format exports only, the historical scoring commands are
 

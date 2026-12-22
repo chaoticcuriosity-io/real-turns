@@ -15,7 +15,7 @@ A further 15 and 136 follow-ups form a **separate diagnostic stratum**. These ar
 
 ## How to review
 
-Use the new [chronological packet](OVERLAP.md) and its [build and scoring instructions](REPRODUCE.md#unified-blind-review-for-the-earlier-studies). The tool packet gives the same 251 transfer follow-ups plus 41 additional cases for the two other comparisons. It keeps these memberships hidden from the reviewer. The text packet retains all 251. Neither the additional cases nor the diagnostic stratum enter the probability denominator. A different reviewer should evaluate the overlapping text cases for an independent assessment.
+For new reviews use the [complete transfer packet](FULL_AUDIT.md) and its [build and scoring instructions](REPRODUCE.md#all-transfer-proposals). The tool packet gives the same 251 transfer follow-ups plus 64 other entries for the full census and comparison studies. It keeps these memberships hidden from the reviewer. The text packet retains all 251. Neither the additional cases nor the diagnostic stratum enter the probability denominator. A different reviewer should evaluate the overlapping text cases for an independent assessment.
 
 The original shuffled instrument could reveal later context before an earlier judgment. We retain `transfer_audit.py` and `node audit.test.cjs` as reproducibility checks. The earlier `audit_scores.py` accepts only genuine exports from the original version. Report any previous exposure. Do not combine such an export with a new one from the same reviewer.
 

@@ -3265,6 +3265,47 @@ def yield_checks():
     print("Verified fixed and display-averaged list widths, unions and tie envelopes.")
 
 
+def total_census():
+    totals=one("complete_audit_order")
+    original=one("packets_order",packet="union_tool")
+    require(totals["packet"]=="complete_tool" and count(totals,"n")==315==sumcols(totals,"shown censored absent"),"Census roster")
+    require(count(totals,"shown")==count(original,"shown")+23 and count(totals,"n")==count(original,"n")+23,"Transfer extension")
+    for col in ("absent","censored"):
+        require(totals[col]==original[col],"No substitute points")
+    for kind in ("user","proposal"):
+        require(count(totals,kind+"_inversions")==count(totals,kind+"_affected")==0,"Checked historical order")
+        require(count(totals,kind+"_pairs")>=count(original,kind+"_pairs"),"Earlier links preserved")
+    require(count(totals,"groups")==97 and count(totals,"user_later")==215,"Chronology test dimensions")
+    roster=table("complete_audit_roster")
+    require(len(roster)==2,"Two project census")
+    for frame,n in (("mono",29),("excel",135)):
+        r=one("complete_audit_roster",frame=frame)
+        require(sumcols(r,"existing added")==n==count(r,"n") and 0<count(r,"groups")<=count(r,"sessions")<=n,"Distinct project positions")
+        for k,c in (("a","fixed"),("b","averaged")):
+            m=one("yield_sets",frame=frame,readers="earlier",policy=k)
+            require(r[c]==m["required"] and r["existing"]==m["packet"],"Earlier list union")
+            if k=="b":
+                require(m["in_packet"]==r["averaged_old"],"Previously covered positions")
+    req=table("complete_audit_requires")
+    require(len(req)==3,"Three actual subsets")
+    for key,d,c in (("fixed","fixed","fixed"),("averaged","averaged","averaged_old"),("transfer","n","existing")):
+        r=one("complete_audit_requires",target=key)
+        require(sum(count(v,d) for v in roster)==count(r,"n") and sum(count(v,c) for v in roster)==count(r,"in_prior"),"Dependency denominator")
+        require(sumcols(r,"n extra")==count(r,"closure")==sumcols(r,"shown censored absent"),"Closure accounting")
+        require(0<=count(r,"gated")<=count(r,"n")<=count(r,"shown") and
+                count(r,"gated")<=count(r,"prerequisite_pairs")<=count(totals,"user_pairs"),"Access restrictions")
+        require(count(r,"in_prior")<=count(r,"in_prior_closed")<=count(r,"closure")<=315,"Covered and extra")
+    for k in ("n","closure","sessions","gated","prerequisite_pairs","shown","censored","absent"):
+        require([count(v,k) for v in req]==sorted(count(v,k) for v in req),"Nested real targets")
+    for name in ("review","transfer_review"):
+        a=one("packets_walkthrough",first="union_tool",second=name)
+        b=one("complete_audit_walkthrough",first="complete_tool",second=name)
+        require(count(b,"left")==315 and a["right"]==b["right"],"Feedback viewer inventory")
+        for k in ("same_user","same_proposal","left_earlier","right_earlier","early_items"):
+            require(count(a,k)<=count(b,k),"No removal of earlier overlap")
+    print("Checked the combined census, gate counts and inherited audit coverage.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3367,6 +3408,7 @@ def main():
     observed_lists()
     reply_index()
     yield_checks()
+    total_census()
     from display_data import build
     build(check=True)
     checksums()

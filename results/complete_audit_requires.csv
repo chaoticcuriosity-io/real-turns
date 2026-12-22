@@ -1,0 +1,4 @@
+target,n,in_prior,sessions,prerequisite_pairs,gated,extra,closure,in_prior_closed,shown,censored,absent
+fixed,51,51,25,158,41,61,112,105,92,10,10
+averaged,161,139,59,381,114,37,198,176,163,17,18
+transfer,164,141,60,385,116,35,199,176,164,17,18
