@@ -1,0 +1,10 @@
+# 39A · Linked denominators in the message-code tables
+
+**22 December 2026 UTC, while 39 was running.** We know operational progress, earlier studies and the design of [39](39-message-codes.md). We have not opened the new response statistics. This disclosure supplement adds checks to the original plan. It does not change a scoring rule or a comparison.
+
+A row with 19 or more proposals can still describe one response by subtraction. We will inspect the published schema and apply these protections before looking at any outcome.
+
+* Retain flow, missing counts and eligibility. Where a valid response group has size one, withhold its outcome fields. When splitting incorrect citations of messages or splitting non-message responses into subtypes, omit the breakdown of a group of one.
+* For a paired row, suppress changes and related fields if the valid or invalid pair count is one, or if exactly one valid return from either side drops out on pairing. In the latter check use separately collected endpoint totals, including the original comparison with the earlier study. If a changed or unchanged subgroup contains just one proposal, suppress the raw-code persistence field and all more detailed breakdowns. Keep the overall change count when the paired denominator passes.
+* For an effect on complete cases, also check whether exactly one otherwise valid pair for any constituent comparison was excluded. Withhold the numerical effect, complete-case breakdowns, intervals and quantitative bounds if so or if any constituent change count had to be suppressed. As in 39, retain the sign test of the worst-case full-sample difference and basic eligibility. There will be no attempt to infer an omitted value by reading across rows.
+* This controls specific conditional counts. It provides no general guarantee against reconstruction by someone with other information. Complete margins, including zeros and rare events in large groups, can be informative. No identifiers, inputs, response texts or per-proposal decisions may be published.
