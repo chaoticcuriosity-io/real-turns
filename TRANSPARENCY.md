@@ -359,3 +359,7 @@ A targeted isolated replay from [cf70412](https://github.com/chaoticcuriosity-io
 ## Removal and replacement requests
 
 The [question](https://github.com/chaoticcuriosity-io/real-turns/commit/b56e3e7), [grammar](https://github.com/chaoticcuriosity-io/real-turns/commit/3cbda7a) and [analysis code](https://github.com/chaoticcuriosity-io/real-turns/commit/6b52c57) preceded the 61 screen. It used a new criterion on a previously sampled corpus. [Four records survived](LEXICAL.md), two in each definition. Both definitions failed the release minimum. All eight measurement rows withhold outcomes. The acquisition and analysis routines ran locally. We inspected only the checked sample flow and group sizes. No follow-up monitor was fitted, reserve group opened or instruction changed.
+
+## Setting cutoffs without test scores
+
+[Study 62](CUTOFF.md) followed the first-marker rankings and a literature check on actual human approvals. The [plan](https://github.com/chaoticcuriosity-io/real-turns/commit/0d7e3c0) and [code](https://github.com/chaoticcuriosity-io/real-turns/commit/747100c) precede the new split of the original fitting groups and refitting. The test set, first marker counts, earlier rankings and distribution of operation types were known. The secondary result using all test outcomes to move the threshold gives a hindsight limit. We never used that threshold as a proposed advance policy.

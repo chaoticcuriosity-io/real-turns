@@ -1,0 +1,13 @@
+frame,view,cut,n,marked,affected,flags,captured,unmarked_flags,missed,groups_missed,bypassed
+calibration,clock,clock,15542,29,29,14506,29,14477,0,0,1036
+calibration,full,full,15542,29,29,14638,29,14609,0,0,904
+calibration,recent,full,15542,29,29,15541,29,15512,0,0,1
+calibration,error,full,15542,29,29,15389,29,15360,0,0,153
+calibration,recent,recent,15542,29,29,14879,29,14850,0,0,663
+calibration,error,error,15542,29,29,14459,29,14430,0,0,1083
+test,clock,clock,15682,40,40,14452,40,14412,0,0,1230
+test,full,full,15682,40,40,14688,40,14648,0,0,994
+test,recent,full,15682,40,40,15682,40,15642,0,0,0
+test,error,full,15682,40,40,15528,40,15488,0,0,154
+test,recent,recent,15682,40,40,14996,38,14958,2,2,686
+test,error,error,15682,40,40,14397,40,14357,0,0,1285

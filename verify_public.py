@@ -3727,6 +3727,70 @@ def lexical_changes():
                      -1<=float(row["lower"])<=float(row["upper"])<=1),"lexical interval")
 
 
+def proposal_cutoff():
+    splits=table("cutoff_split")
+    require([r["frame"] for r in splits]==["train","calibration","test"],"threshold split order")
+    for key in ("points","groups","sessions","positive","affected_groups"):
+        require(sum(int(r[key]) for r in splits[:2])==int(one("first_split",frame="fit")[key]) and
+                int(splits[2][key])==int(one("first_split",frame="test")[key]),"threshold split integrity")
+    require([int(r["affected_groups"]) for r in splits]==[15,29,40] and
+            int(splits[1]["groups"])==29+688*29//44 and .90**29<.05<.90**28,
+            "threshold calibration size")
+    for model,features in (("clock",15),("full",36)):
+        fit=one("cutoff_fit",reader=model)
+        require(fit["train"]==splits[0]["points"] and int(fit["features"])==features and
+                0<=float(fit["gradient_billionths"])<1000,"threshold reduced training")
+    specs=(("clock","clock"),("full","full"),("recent","full"),("error","full"),
+           ("recent","recent"),("error","error"))
+    require([len(table("cutoff_"+k)) for k in ("split","fit","operating","paired","frontier")]
+            ==[3,2,12,5,24],"threshold inventory")
+    point={}
+    for row in splits[1:]:
+        n,m=int(row["points"]),int(row["positive"])
+        for v,c in specs:
+            z=one("cutoff_operating",view=v,cut=c,frame=row["frame"])
+            f,h,l,b,u=(int(z[k]) for k in ("flags","captured","missed","bypassed","unmarked_flags"))
+            require(int(z["n"])==n==f+b and int(z["marked"])==m==h+l and f==h+u and
+                    min(f,h,l,b,u,b-l)>=0 and int(z["affected"])==int(row["affected_groups"]) and
+                    0<=int(z["groups_missed"])<=l,"threshold margins")
+            if row["frame"]=="test":
+                require(int(z["groups_missed"])==l,"first markers in distinct test groups")
+                point[v,c]=(f,h)
+            elif v==c:
+                require(l==0,"threshold calibration coverage")
+    for base,v,c in [("full",a,b) for a,b in specs[2:]]+[("clock","full","full")]:
+        r=one("cutoff_paired",baseline=base,view=v,cut=c)
+        x,g=point[base,base]
+        y,h=point[v,c]
+        require(int(r["flag_change"])==y-x and int(r["hit_change"])==h-g and
+                int(r["criterion"])==int(36<=g<=h and y<=x<15682),"threshold comparison")
+        detail="gained lost mark_gained mark_lost flag_low flag_high mark_low mark_high".split()
+        if r["withheld"]=="1":
+            require(all(not r[k] for k in detail),"threshold withheld fields")
+            continue
+        inc,dec,p,q=(int(r[k]) for k in detail[:4])
+        for total,a,b,plus,minus in ((15682,x,y,inc,dec),(40,g,h,p,q),(15642,x-g,y-h,inc-p,dec-q)):
+            require(min(plus,minus)>=0 and 0<=a-minus==b-plus and a+plus<=total and
+                    1 not in (a,b,total-a,total-b,plus+minus,total-plus-minus),"threshold paired masks")
+        for k in ("flag","mark"):
+            require((k=="mark" and not r[k+"_low"] and not r[k+"_high"]) or
+                    -1<=float(r[k+"_low"])<=float(r[k+"_high"])<=1,"threshold paired interval")
+    for view in ("full","recent","error","clock"):
+        last=0
+        hits=0
+        for target in (20,32,36,38,39,40):
+            z=one("cutoff_frontier",view=view,target=target)
+            f,h=int(z["flags"]),int(z["captured"])
+            require(last<=f and hits<=h and target<=h<=f and f+int(z["bypassed"])==int(z["n"])==15682
+                    and h+int(z["missed"])==int(z["marked"])==40,"threshold lower envelopes")
+            if last and target<=hits:
+                require((f,h)==(last,hits),"threshold tie plateau")
+            last,hits=f,h
+            require(all(held>=f for (a,b),(held,found) in point.items() if a==view and found>=target),
+                    "threshold hindsight minimum")
+    print("62 • Checked all split totals, six calibrated policies, paired differences and hindsight limits.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3841,6 +3905,7 @@ def main():
     from citation_data import build as citation_figure
     citation_figure(check=True)
     lexical_changes()
+    proposal_cutoff()
     from display_data import build
     build(check=True)
     checksums()

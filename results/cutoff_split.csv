@@ -1,0 +1,4 @@
+frame,groups,sessions,points,positive,affected_groups,most_sessions,most_points,most_positive
+train,250,319,9837,16,15,19,817,2
+calibration,482,545,15542,29,29,19,600,1
+test,529,569,15682,40,40,8,366,1
