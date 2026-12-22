@@ -31,6 +31,8 @@ CONTENT = re.compile(
     r"(?:docs/review-kit\.zip|docs/[a-z0-9_.-]+\.(?:css|html|js|pdf|svg)"
     r"|(?:protocols/)?[A-Za-z0-9_.-]+\.md"
     r"|[A-Za-z0-9_.-]+\.py|(?:results/)?[A-Za-z0-9_.-]+\.csv"
+    r"|(?:review|audit|relevance)\.html|(?:chronology|relevance)\.js"
+    r"|[a-z_]+\.test\.cjs|(?:[a-z]+-)?requirements\.txt"
     r"|results/[a-z0-9_]+\.svg|analysis\.ipynb|CITATION\.(?:cff|bib)"
     r"|REFERENCES\.bib|references\.json|lock\.json|croissant\.json"
     r"|data/real-turns-[a-z0-9_-]+/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.json)"
@@ -69,7 +71,7 @@ def target(path):
         return "read/"+path[:-3]+".html"
     if path.endswith(".csv"):
         return "tables/"+path.removeprefix("results/")[:-4]+".html"
-    if path.endswith(".py"):
+    if path.endswith((".py",".html",".cjs",".js",".txt")):
         return "code/"+path+".html"
     if path in ("analysis.ipynb", "lock.json", "references.json"):
         return "read/"+path+".html"
@@ -117,6 +119,11 @@ def routes(src, dest, text, files):
         download = False
         if base.startswith(SITE):
             key = "docs/"+(base[len(SITE):] or "index.html")
+        elif base in (GH+"/tree/main/results",GH+"/tree/main/data"):
+            key = "docs/tables.html" if base.endswith("/results") else "docs/evaluations.html"
+        elif base.startswith(GH+"/raw/refs/heads/main/"):
+            key = base[len(GH+"/raw/refs/heads/main/"):]
+            download = True
         elif base.startswith(GH+"/blob/main/"):
             key = base[len(GH+"/blob/main/"):]
         elif base.startswith(RAW):
@@ -259,7 +266,7 @@ def make(sha, files):
         elif src.endswith(".ipynb"):
             text = report_page(src,sha,notebook(src,text,dest,files))
             result[src] = raw
-        elif src.endswith(".py") or src in ("lock.json","references.json"):
+        elif dest.startswith("code/") or src in ("lock.json","references.json"):
             text = report_page(src,sha,"<h1>"+src+"</h1><pre><code>"+escape(text)+"</code></pre>")
         result[dest] = text.encode()
     help_text = f"""Real Turns · Who changed the scope?
@@ -269,6 +276,8 @@ Use studies.html to find a finding, its limitations, protocol and analysis.
 Use tables.html for downloadable counts and associated reports.
 Use read/analysis.ipynb.html to read the notebook and saved outputs.
 The unmodified notebook is analysis.ipynb in the top folder.
+The eight-page working report is brief.pdf. In-PDF links use online references.
+For offline links to the analyses, start from index.html or studies.html.
 
 Local figures use JavaScript and work offline. The rendered articles, code
 listings and tables need no scripts. To keep this copy portable, links to
@@ -312,6 +321,8 @@ class Inventory(HTMLParser):
                 continue
             url = urlsplit(a[attr])
             if url.scheme:
+                require(not a[attr].startswith((SITE,RAW,GH+"/raw/",GH+"/blob/main/",GH+"/tree/main/")),
+                        "Current project resource points outside offline folder "+self.name)
                 require(url.scheme=="https" and tag=="a" and attr=="href",
                         "External resource in "+self.name)
                 continue

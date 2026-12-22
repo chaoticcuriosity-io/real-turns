@@ -32,7 +32,9 @@ python -m venv .reading
 
 [The builder](reader_bundle.py) reads Git HEAD. Uncommitted changes and local caches do not enter the archive. It validates local references, report fragments and file contents. It records a per-file manifest in the ZIP and the revision in `START.txt`. To compare a downloaded copy, put it at `output/real-turns-reader.zip` in a checkout of the matching revision, then run just the `--check` step. That check compares every file after decompression. An internal manifest can detect accidental changes but cannot authenticate an untrusted download.
 
-The optional [browser check](reader_test.py) uses Playwright for Python 1.66.1 with Chromium. Run `python reader_test.py --all` in that environment after building the ZIP yourself. It opens all HTML documents in an offline browser context, visits selected pages at two narrow widths, checks for unintended external requests and tests changing an assumption and following a link. This checks rendering and navigation, with no inference or data collection.
+In a complete checkout with Git history, `python -S reference_paths.py` checks [current and historical link destinations](reference_paths.py). It reads local object types for cited commits and paths. It does not load earlier table contents or visit the web. The links within a PDF still refer to online material. Use the HTML register and local code listings when offline.
+
+The optional [browser check](reader_test.py) uses Playwright for Python 1.66.1 with Chromium. Run `python reader_test.py --all` in that environment after building the ZIP yourself. It opens all HTML documents in an offline browser context, visits selected pages at two narrow widths, checks for unintended external requests and tests changing an assumption and following a link. It also checks that linked chart settings are actually selected and that the register, evidence map and bibliography downloads stay local. This checks rendering and navigation, with no inference or data collection.
 
 ## Work through the results
 

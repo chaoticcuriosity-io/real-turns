@@ -36,6 +36,49 @@ def unpack(folder):
             path.write_bytes(value)
 
 
+def deep_links(page, base):
+    from reference_paths import audit
+    links = audit()
+    for path,anchor in links:
+        name = Path(path).name
+        assert re.fullmatch(r"[a-z]+\.html",name)
+        assert re.fullmatch(r"[A-Za-z0-9_+&=.%-]+",anchor)
+        page.goto((base/name).as_uri()+"#"+anchor,wait_until="load")
+        selected = page.evaluate("""([name,key])=>{
+            const id=k=>document.getElementById(k);
+            const v=k=>id(k).value;
+            const on=k=>id(k).getAttribute("aria-pressed")==="true";
+            const pins={bounds:"permalink",capacity:"share",changes:"permalink",
+                corrections:"pin",error:"link",explorer:"permalink",feedback:"permalink",
+                matching:"stateLink",roles:"permalink",turns:"pin",wording:"permalink"};
+            const k=name.split(".")[0];
+            if(k in pins) return id(pins[k]).hash.slice(1);
+            if(k==="agreement")return ["earlier","latest","full"].find(on)+"-"+v("design");
+            if(k==="citations")return v("project")+"-"+(on("counts")?"counts":"rates");
+            if(k==="cutoffs"){
+                const mode=["advance","hindsight","rotation"].find(on);
+                return mode+"-"+v(mode==="hindsight"?"goal":"cut");
+            }
+            if(k==="evaluations"){
+                const q=new URLSearchParams(key);
+                return [...q].every(([s,val])=>v(s)===val)&&
+                    [...document.querySelectorAll("tbody tr")].some(r=>!r.hidden)?key:"";
+            }
+            if(k==="paired")return ["frame","reader","calls","fold"].map(v).join("-");
+            if(k==="paths")return v("project")+"-"+v("frame");
+            if(k==="timing")return v("policy")+"-"+document.querySelector('[data-cap][aria-pressed="true"]').dataset.cap;
+            if(k==="visibility")return v("measure")==="retention"?"retention":"alarm-"+v("cut");
+            throw Error("Check new interactive destination "+name);
+        }""",[name,anchor])
+        assert selected == anchor, (name,anchor,selected)
+    for name,dest in [("index.html","EVIDENCE_MAP.csv"),("index.html","REFERENCES.bib"),
+                      ("studies.html","FINDINGS.csv")]:
+        page.goto((base/name).as_uri())
+        assert (base/dest).is_file()
+        assert page.locator(f'a[href="{dest}"]').count() >= 1
+    print(f"Opened all {len(links)} interactive settings offline and checked three downloads.",flush=True)
+
+
 def examine(browser, base, width, exhaustive):
     ctx = browser.new_context(offline=True, viewport={"width":width,"height":900})
     page = ctx.new_page()
@@ -74,6 +117,8 @@ def examine(browser, base, width, exhaustive):
     assert href == (base/"results/floor_coverage.csv").as_uri() and (base/"results/floor_coverage.csv").is_file()
     page.locator("header nav a").nth(1).click()
     assert page.url.endswith("studies.html#study-65")
+    if width == 1200:
+        deep_links(page, base)
     assert not faults, faults
     ctx.close()
     print(f"Checked {len(pages)} documents and local interaction at {width}px",flush=True)
