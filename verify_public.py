@@ -3408,6 +3408,8 @@ def main():
     observed_lists()
     reply_index()
     yield_checks()
+    from bounds_data import build as bound_figure
+    require(bound_figure(check=True)>=4,"Review policy figures")
     total_census()
     from display_data import build
     build(check=True)

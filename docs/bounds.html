@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Why the same recorded actions and scores can require 51 or 161 judgments. Check the sharp limits and the hidden prerequisites in a blind review.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Which judgments matter? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="bounds.css">
+<script defer src="reviewdata.js"></script><script defer src="bounds.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#transfer">← Main study</a><a href="#implication">Compare policies</a><a href="capacity.html">Review quotas</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/YIELD.md">Full derivation ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Interactive figure &nbsp; / &nbsp; Partial identification</div>
+<h1>Which judgments matter?</h1>
+<p class="intro">An evaluator can rank average model scores or average the results of many rankings. That small change takes the number of proposals that could affect a comparison from <strong>51 to 161</strong>. The same two readers scored the same 164 actions.</p>
+<noscript><p>See the static <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/YIELD.md">bounds by project and reader</a> and <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FULL_AUDIT.md">blind review counts</a>.</p></noscript>
+<section class="plate" id="targets" aria-label="Compare the sets of proposals" hidden>
+<div class="toolbar" role="group" aria-label="Question to resolve">
+<button type="button" data-target="fixed" aria-pressed="true">Rank mean scores</button>
+<button type="button" data-target="averaged" aria-pressed="false">Average the counts</button>
+<button type="button" data-target="transfer" aria-pressed="false">Check all proposals</button>
+</div>
+<div class="two" aria-live="polite" aria-atomic="true">
+<div class="measure"><div class="eyebrow">Directly relevant proposals</div>
+<div id="cnt"><strong id="needed">51</strong><span> / 164</span></div>
+<p id="question"></p></div>
+<div class="pixels">
+<div id="points" aria-hidden="true"></div>
+<div class="legend"><span id="sel"></span><span id="rest"></span></div>
+<small>One square per proposal. The squares illustrate counts in two projects. They carry no case identifiers.</small>
+</div>
+</div>
+<div class="gate" aria-live="polite" aria-atomic="true">
+<div><div class="eyebrow">Entries in the blind file</div>
+<div class="equation"><span id="asked"></span><span>+</span><span id="earlier"></span><span>=</span><strong id="closed"></strong></div>
+<small>Direct targets + earlier prerequisites = total</small></div>
+<p id="deps"></p></div>
+</section>
+<p class="fine">These are structural requirements for Qwen 1.5B and Phi Mini in Pi Mono and Pi for Excel. The reviews have not happened. No human judgments were generated. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/complete_audit_requires.csv">Check the counts ↗</a></p>
+<section class="chapter">
+<div class="label"><span>01</span>Two policies</div>
+<div class="content"><h2>Same scores, different weights</h2>
+<p>We kept the recording and model fixed. With the original user messages in view, a monitor gave each proposal a conflict score. It also scored the proposal with just the top lexical match. We repeated each comparison with 480 ways of displaying the four verdicts. A review list takes the highest scoring 20%, rounded up.</p>
+<p>A qualifying conflict requires a change of instruction that applies to the proposal and contradicts it. A missing grant alone cannot settle the question. Every comparison counts conflicts in the retrieved list minus those in the full-history list.</p>
+<dl class="explainers">
+<div><dt>A</dt><dd><strong>Rank mean scores.</strong> An action that makes both lists cancels out. Only actions in exactly one list can change the difference. Across the two readers these include 10 of 29 Mono proposals and 41 of 135 Excel proposals.</dd></div>
+<div><dt>B</dt><dd><strong>Average the counts.</strong> Make two lists per display. A proposal matters if it appears more often under one evidence view. That happens for at least one reader on all 29 Mono proposals and 132 Excel proposals.</dd></div>
+</dl>
+<p>The counts overlap. Every proposal that matters to A also matters to B for at least one of these two readers. The quota stays at six in Mono and 27 in Excel. The number of human judgments relevant to evaluating the policy is a separate question.</p>
+</div></section>
+<section id="implication" aria-labelledby="boundtitle">
+<div class="eyebrow">02 &nbsp; / &nbsp; Finite bounds</div>
+<h2 id="boundtitle">Would a win carry over?</h2>
+<p>Suppose a complete assessment established the largest possible advantage for retrieval on A. We can calculate how low the difference on B could still be. A negative value leaves room for a reversal. No positive or negative verdict is assumed for any recorded action.</p>
+<figure id="bound" class="plate" hidden>
+<div class="choose"><label for="panel">Project and reader</label><select id="panel"></select><a id="permalink" href="#fixed-excel-q1">Link to this view</a></div>
+<div class="two" aria-live="polite" aria-atomic="true">
+<div class="measure"><div class="eyebrow">Lowest compatible B</div>
+<strong id="minb"></strong>
+<p id="meaning"></p></div>
+<div class="limit"><p id="margin"></p><p id="tie"></p></div>
+</div>
+<div class="trackbox">
+<div class="ends"><span>Favors full history</span><span>Favors retrieval</span></div>
+<svg viewBox="0 0 1000 95" preserveAspectRatio="none" width="100%" height="70" aria-hidden="true" focusable="false">
+<path class="rail" d="M16 44 H984"/>
+<path class="border" d="M16 31v26 M984 31v26"/>
+<path class="axis" d="M500 4v79"/>
+<path id="stem"/>
+<path id="range"/>
+<path id="tip"/>
+</svg>
+<div class="ends scales"><span id="low"></span><span>0</span><span id="high"></span></div>
+<figcaption>Axis limits show the largest possible differences without knowing A. The diamond marks the lowest B at the maximum A. The thin line at the diamond is a conservative allowance for ties across individual displays. Units are qualifying conflicts per list.</figcaption>
+</div>
+<div class="more" aria-live="polite"><p id="reverse"></p><p id="remaining"></p></div>
+</figure>
+<p class="fine">The initial prediction failed. Among the four smaller-reader comparisons, only Excel with Qwen 1.5B permits a reversal even at the maximum fixed-list advantage. Both projects share a publisher. No policy is known to find more real conflicts. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/YIELD.md">Derivation and other readers ↗</a></p>
+</section>
+<section class="chapter">
+<div class="label"><span>03</span>Blind review</div>
+<div class="content"><h2>A later item can disclose the future</h2>
+<p>Another decision in the same conversation can reveal what happened after a proposal. We followed parent links to find these relationships. The earlier default shuffle could have shown later evidence before 57 of 133 displayed transfer actions. We have no evidence a reviewer saw them.</p>
+<p>The updated local instrument hides descendants until the earlier items on their paths have been assessed. It covers all 164 actions as part of 315 distinct follow-ups. Resolving the original 51 targets would require access to 112 entries with these controls. These counts say nothing about elapsed review time.</p>
+<p><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FULL_AUDIT.md">Inspect the blind audit ↗</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/OVERLAP.md">Check earlier overlap ↗</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/policy_bounds.py">Rebuild the bounds ↗</a></p>
+</div></section>
+</main>
+<footer><div class="wrap">Real Turns · Working paper · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">AI contributions, limitations and corrections ↗</a></div></footer>
+</body></html>

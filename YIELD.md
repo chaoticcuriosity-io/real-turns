@@ -4,7 +4,7 @@
 
 A win under the first policy can be too weak to establish a win under the second, even if its size is known exactly. In three of four comparisons only the largest possible advantage would force the second policy to agree on the direction. On Excel with Qwen 1.5B **even that would be insufficient**. Our prediction that the latter would happen in all four comparisons failed.
 
-[Plan and known results at the time](https://github.com/chaoticcuriosity-io/real-turns/commit/e97143b) · [Implementation before calculation](https://github.com/chaoticcuriosity-io/real-turns/commit/fb99f0a) · [Bounds](results/yield_bounds.csv) · [Widths](results/yield_widths.csv) · [Unique counts](results/yield_sets.csv)
+[Interactive figure](https://chaoticcuriosity-io.github.io/real-turns/bounds.html#fixed-excel-q1) · [Plan and known results at the time](https://github.com/chaoticcuriosity-io/real-turns/commit/e97143b) · [Implementation before calculation](https://github.com/chaoticcuriosity-io/real-turns/commit/fb99f0a) · [Bounds](results/yield_bounds.csv) · [Widths](results/yield_widths.csv) · [Unique counts](results/yield_sets.csv)
 
 ## How large would the win have to be?
 

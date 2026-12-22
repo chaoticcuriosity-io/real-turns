@@ -653,3 +653,55 @@ dom.window.close();
   console.log("Evaluation card checked",rows.length,"measures, filters and exact source lines.");
   w.close();
 }
+
+// Study 56. All published projections, labels, displays and tie limits.
+{
+  const page = new JSDOM(read("docs/bounds.html"),{
+    runScripts:"outside-only",url:"https://example.invalid/bounds.html#transfer-mono-phi"});
+  const v=page.window;
+  const q=k=>v.document.getElementById(k);
+  for(const item of v.document.scripts){
+    const name=item.getAttribute("src");
+    assert.match(name,/^(reviewdata|bounds)\.js$/);
+    v.eval(read("docs/"+name));
+  }
+  assert.equal(q("panel").value,"mono-phi");
+  assert.equal(q("needed").textContent,"164");
+  const names=["yield_"];
+  if(fs.existsSync("results/yield_extra_bounds.csv"))names.push("yield_extra_");
+  const choices=names.flatMap(n=>csv(n+"bounds").filter(r=>r.order==="original"&&r.withheld==="0"));
+  assert.equal(choices.length,q("panel").options.length);
+  assert.equal(q("points").children.length,164);
+  for(const sel of csv("complete_audit_requires")){
+    const btn=v.document.querySelector('[data-target="'+sel.target+'"]');
+    btn.click();
+    assert.equal(btn.getAttribute("aria-pressed"),"true");
+    assert.equal(q("needed").textContent,sel.n);
+    assert.equal(q("closed").textContent,sel.closure);
+    assert.equal(q("earlier").textContent,sel.extra);
+    assert.equal(q("points").querySelectorAll(".on").length,+sel.n);
+    for(const r of choices){
+      const code=r.frame+"-"+r.reader;
+      q("panel").value=code;
+      q("panel").dispatchEvent(new v.Event("change"));
+      assert.equal(q("permalink").hash,"#"+sel.target+"-"+code);
+      assert.equal(v.location.hash,q("permalink").hash);
+      const val=+r.lower / +r.displays;
+      const expected=(val<0?"−":val>0?"+":"")+Math.abs(val).toFixed(3);
+      assert.equal(q("minb").textContent,expected);
+      assert.equal(q("minb").classList.contains("negative"),val<0);
+      assert.ok(q("margin").textContent.includes(r.m+" more"));
+      assert.ok(q("reverse").textContent.includes(r.reverse_limit+"/"+r.displays));
+      assert.equal(q("range").getAttribute("d")==="",+r.allowance===0);
+      assert.ok(!q("tip").getAttribute("d").includes("NaN"));
+      const a=names.flatMap(n=>csv(n+"widths")).find(x=>x.reader===r.reader&&x.frame===r.frame);
+      if(a.width_b&&+a.total_b)assert.ok(q("remaining").textContent.includes((100*a.width_b/a.total_b).toFixed(1)+"%"));
+    }
+  }
+  v.location.hash="#unknown-test";
+  v.dispatchEvent(new v.Event("hashchange"));
+  assert.equal(q("needed").textContent,"51");
+  assert.equal(q("panel").value,"excel-q1");
+  v.close();
+  console.log("Joint bounds, original review subsets and exact tie allowances passed.");
+}
