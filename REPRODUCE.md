@@ -535,3 +535,17 @@ When the GPU is available, `python program.py --transitions` checks the frozen f
 ### Fixed-list overlap and four-call rules
 
 [53](protocols/53-votes-and-ranks.md) consumes the previously scored noncyclic display arrays. Run `python consensus.py --earlier` after the 480 original display scores, `capacity.py` and its dependencies have been checked. Use `python consensus.py --additional` only after both new readers in study 44 have completed and `reader_transfer.py` has written the earlier capacity checks for those grids. No new prompts are needed. The script verifies the displayed pairs against the existing counts, recomputes all four-call comparisons and checks a complete schedule per fold directly from set differences. These are stability calculations without reviewed labels.
+
+### Chronological review for the five new releases
+
+After the protected 52 frame has been built, use the project Python environment and the pinned Node dependencies. To verify both model joins too, finish the 52 scoring stage first.
+
+```powershell
+python transition_audit.py
+node audit.test.cjs --transitions
+python future_context.py
+node chronology.test.cjs
+python transition_ratings.py --check
+```
+
+The [chronology audit](CENSUS.md) produces one public aggregate table. The first viewer is a structural control. Use only `private/chronology_tool.html` for any real assessment. Do not copy these files out of the protected workspace. The offline analysis checks the two packets and joins but never reads a human export. Only after a genuine review, place the unmodified export in `private/` and run `python transition_ratings.py private-chronology-tool.json`. An independent second filename may be added in the same directory. Both are leaf names. The local summary contains sensitive small cells and must remain private. A previous differing summary will not be overwritten.

@@ -112,6 +112,7 @@ RULES="""
 51 - trigram_*
 52 - transitions_*
 53 - consensus_*
+54 - census_context
 All workload compute_ledger
 """.strip()
 

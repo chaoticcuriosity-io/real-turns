@@ -67,7 +67,7 @@ def local_inputs(root,folder):
             rel=src.relative_to(base)
             if any(not SAFENAME.fullmatch(k) or k.startswith(".") for k in rel.parts):
                 continue
-            if src.name in ("prior_counts_private.json","visibility_counts_private.json"):
+            if src.name in ("prior_counts_private.json","visibility_counts_private.json","blind_packet.json","chronology.json"):
                 continue
             if group in RAW:
                 if src.suffix:
@@ -96,7 +96,7 @@ def copy_code(repo,target,env):
     for src in repo.iterdir():
         if src.name not in names:
             continue
-        if src.is_file() and src.suffix in (".cjs",".py",".json",".md",".txt",".html"):
+        if src.is_file() and src.suffix in (".cjs",".js",".py",".json",".md",".txt",".html"):
             require(SAFENAME.fullmatch(src.name) and not src.is_symlink(),"Check checkout filenames")
             if src.suffix==".json" and src.name not in ("lock.json","package.json","package-lock.json"):
                 continue

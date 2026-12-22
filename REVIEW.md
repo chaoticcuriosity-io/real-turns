@@ -39,3 +39,7 @@ Use **Exclude for privacy** before entering a judgment if a case looks sensitive
 Use **Resume from JSON** on the opening screen to restore your own earlier export for this packet. The viewer starts at the first unrecorded case. Only locked decisions and exclusions survive. Your previous choices stay locked. Other reviewers should use a blank copy and keep their exports separate. The JSON is unencrypted. It contains no transcript but still links your decisions to the protected case records. Keep it private and away from shared folders.
 
 The browser and [local scorer](review_scores.py) check the known choices, references, marked evidence and uniqueness of submitted cases. Export validation cannot authenticate who reviewed the records, whether they saw earlier results, or whether their choices were substantively correct. If using the separate [transfer review](AUDIT.md), finish the blind assessment before opening the selected transfer cases. The pilot, transfer and targeted audit exports are distinct.
+
+### Separate chronological census
+
+For a review of the **five further releases** use the [chronological packet](CENSUS.md). Never open another version before assessing the same items. The guided walkthrough above is separate from this instrument. Record any previous exposure and keep the files local.

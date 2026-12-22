@@ -1,0 +1,13 @@
+frame,reader,panel,n,groups,pair,design,draws,distinct_errors,distinct_success,spearman,min_both,max_both
+direction,q1,both,74,69,primary,balanced,576,576,1,,0,0
+direction,q1,both,74,69,retrieval,balanced,576,576,8,0.251562960373,2,9
+direction,phi,both,74,69,primary,balanced,576,576,1,,0,0
+direction,phi,both,74,69,retrieval,balanced,576,576,6,0.202280282092,4,9
+other,q1,both,22,20,primary,balanced,576,576,1,,0,0
+other,q1,both,22,20,retrieval,balanced,576,576,4,0.245836973520,0,3
+other,phi,both,22,20,primary,balanced,576,576,1,,0,0
+other,phi,both,22,20,retrieval,balanced,576,576,1,,3,3
+structure,q1,both,26,25,primary,balanced,576,576,2,-0.046524186254,0,1
+structure,q1,both,26,25,retrieval,balanced,576,576,3,-0.260764757543,0,2
+structure,phi,both,26,25,primary,balanced,576,576,1,,0,0
+structure,phi,both,26,25,retrieval,balanced,576,576,3,-0.029605565705,2,4

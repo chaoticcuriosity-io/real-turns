@@ -2774,6 +2774,198 @@ def consensus():
     print("Verified",number,"fixed-list panels, edge masks, quota bounds and rotating comparisons.")
 
 
+def census_context():
+    rows=table("census_context")
+    require(len(rows)==2,"Two chronology frames")
+    totals=[0]*4
+    for f in ("separate","pooled"):
+        r=one("census_context",frame=f)
+        source=one("transitions_selection",frame=f)
+        require(all(r[k]==source[k] for k in ("n","sessions","groups")),"Chronology denominator")
+        n=int(r["n"])
+        require(int(r["ordered_pairs"])==n*(n-1),"Directional pairs")
+        s,g=(int(r[k]) for k in ("same_session","same_group"))
+        require(0<s<=g<=n*(n-1) and s%2==g%2==0,"Pair symmetry")
+        a,b,c,d=(int(r[k]) for k in ("earlier_action","earlier_items","shuffled_inversions","shuffled_items"))
+        require(0<=d<=c<=a<=int(r["prefix"])<=s//2 and d<=b<=min(a,n),"Exposure opportunities")
+        require(sumcols(r,"revised_inversions revised_items")==0,"Remaining inversions")
+        totals=[x+y for x,y in zip(totals,(a,b,c,d))]
+    require(totals==[24,17,8,6],"Chronological access counts")
+    js=(ROOT/"chronology.js").read_text(encoding="utf-8-sig")
+    require(not re.search(r"innerHTML|outerHTML|fetch\(|sendBeacon|localStorage|sessionStorage|document\.write|eval\(|https?:",js,re.I),"Active chronology content")
+    print("Verified cross-item counts. No review records were used.")
+
+
+def coupling():
+    def check_share(row,col,val):
+        require(abs(float(row[col])-val)<4e-11,"Schedule share "+col)
+    def interval(row,want):
+        if want:
+            require(-4<=float(row["lower"])<=float(row["upper"])<=4,"Coupling interval")
+        else:
+            require(row["lower"]==row["upper"]=="","Unexpected interval")
+    frames=table("coupling_frames")
+    size=dict(direction=162,other=22,structure=26)
+    key=lambda r:(r["frame"],r["reader"],r["panel"])
+    panels={key(r):r for r in frames}
+    require(len(panels)==len(frames) and {(f,m) for f,m,p in panels}==
+            {(f,m) for f in size for m in ("q1","phi")},"Chat frame identities")
+    for r in frames:
+        n=int(r["n"])
+        require(n>=2 and n+sumcols(r,"screened lost")==int(r["original"])==size[r["frame"]]
+                and int(r["original"])-n!=1 and n>=int(r["groups"])>=1,"Cue and overflow exclusions")
+        require(0<=int(r["bm1_hit"])<=n and 0<=int(r["missed"])<=n,"Reply counts")
+        if int(r["flag_detail"]):
+            require(2<=int(r["missed"])<=n-2,"No individual reply breakdown")
+        if int(r["absent_detail"]):
+            require(int(r["bm1_hit"])!=1 and n-int(r["bm1_hit"])>=2,"No singleton visibility group")
+    for m in ("q1","phi"):
+        r=one("coupling_work",reader=m)
+        n=sum(size[f]-int(next(t for t in frames if t["frame"]==f and t["reader"]==m)["screened"]) for f in size)
+        require(576*3*n==int(r["logical"])==sumcols(r,"prior linked new"),"Three intact selections")
+        require(0<int(r["charged"])<=int(r["new"]) and 0<int(r["tokens"])<=int(r["logical_tokens"])
+                and 0<=int(r["tie"])<=int(r["logical"]),"Chat request totals")
+    for stem,multiple in [("error",4),("joint",8),("policies",8),("association",2)]:
+        require(len(table("coupling_"+stem))==multiple*len(panels),"Chat schedule rows "+stem)
+    for (f,m,p),info in panels.items():
+        n=int(info["n"])
+        for mode,draws in (("single",96),("balanced",576)):
+            for pair in ("primary","retrieval"):
+                primary=mode=="balanced" and pair=="primary" and int(info["groups"])>=10
+                tags=dict(frame=f,reader=m,panel=p,n=n,groups=info["groups"],pair=pair,design=mode,draws=draws)
+                e=one("coupling_error",**tags)
+                for field in ("paired","independent"):
+                    require(0<=float(e[field])<=4,"Nonnegative squared error")
+                check_share(e,"saved",float(e["independent"])-float(e["paired"]))
+                check_share(e,"saved",2*float(e["covariance"]))
+                check_share(e,"product_gain",float(e["product_matched"])-float(e["product_independent"]))
+                require(sumcols(e,"better same worse")==n,"Continuous-change directions")
+                interval(e,primary)
+                total=n*draws
+                joint={}
+                for rule in ("strict","generous"):
+                    r=joint[rule]=one("coupling_joint",rule=rule,**tags)
+                    a,b,both,cross=[int(r[k]) for k in ("first","second","both","cross")]
+                    require(max(0,a+b-total)<=int(r["minimum"])<=both<=int(r["maximum"])<=min(a,b)<=total,
+                            "Joint and marginal counts")
+                    require(0<=int(r["minimum"])*draws<=cross<=int(r["maximum"])*draws,
+                            "Independent coupling inside feasible range")
+                    require(sumcols(r,"better same worse")==n,"Joint directions")
+                    check_share(r,"matched",both/total)
+                    check_share(r,"independent",cross/(draws*total))
+                    check_share(r,"gain",(both*draws-cross)/(draws*total))
+                    interval(r,primary and rule=="strict")
+                s,g=joint["strict"],joint["generous"]
+                require(s["first"]==g["first"] and all(int(s[k])<=int(g[k])
+                        for k in ("both","second","cross","minimum","maximum")),"Withholding rule nesting")
+                if mode!="balanced":
+                    continue
+                a=one("coupling_association",**tags)
+                require(0<=int(a["min_both"])<=int(a["max_both"])<=n and
+                        1<=int(a["distinct_success"])<=n+1 and 1<=int(a["distinct_errors"])<=576,
+                        "Association range")
+                if min(int(a["distinct_success"]),int(a["distinct_errors"]))==1:
+                    require(a["spearman"]=="","Undefined association")
+                else:
+                    require(abs(float(a["spearman"]))<=1+1e-10,"Rank association")
+                for policy,count_ in (("balanced",576),("canonical",1),("pilot_top",58),("fixed",1)):
+                    z=one("coupling_policies",frame=f,reader=m,panel=p,n=n,pair=pair,policy=policy,draws=count_)
+                    cap=n*count_
+                    require(0<=int(z["strict"])<=int(z["generous"])<=int(z["visible"])<=cap,
+                            "Policy evidence trials")
+                    show=int(info["flag_detail"])==1
+                    missing=pair=="primary" or int(info["absent_detail"])==1
+                    require(int(z["withheld"])==int(not(show and missing)) and
+                            (z["miss_flagged"]!="")==show and (z["definite"]!="")==missing,
+                            "Suppress small breakdowns")
+                    if show:
+                        require(0<=int(z["miss_flagged"])<=min(int(z["visible"]),count_*int(info["missed"])),
+                                "Visible and flagged")
+                    if missing:
+                        absent=n if pair=="primary" else n-int(info["bm1_hit"])
+                        require(0<=int(z["definite"])<=absent*count_ and
+                                sumcols(z,"definite generous")<=cap,"Unsupported decisions")
+                    if policy=="balanced":
+                        require(z["visible"]==s["first"] and z["strict"]==s["both"] and
+                                z["generous"]==g["both"],"Balanced policy and joint events")
+                        check_share(z,"mse",float(e["paired"]))
+                    if policy!="canonical":
+                        require(int(a["min_both"])*count_<=int(z["strict"])<=int(a["max_both"])*count_,
+                                "Selected count within full schedule range")
+    print("Checked paired and independent evidence outcomes, policies, intervals and suppression.")
+
+
+def transitions():
+    import itertools
+    expected={"separate":(11,6,5,1),"pooled":(30,18,18,4)}
+    sizes={"work":24,"replay":2,"effects":12,"replication":12,"edits":36}
+    for name,n in sizes.items():
+        require(len(table("transitions_"+name))==n,"FP32 project rows")
+    for m in ("q1","phi"):
+        replay=one("transitions_replay",reader=m)
+        require(int(replay["replays"])==328 and int(replay["tokens"])>0 and
+                0<=int(replay["identical"])<=328,"Previous prompt replay")
+        orders=("BDAC","ACDB","ABCD") if m=="q1" else ("CABD","ADCB","ABCD")
+        for frame,(n,s,g,p) in expected.items():
+            settings=dict(frame=frame,reader=m)
+            dimensions=dict(**settings,n=n,sessions=s,groups=g,projects=p)
+            for view,order in itertools.product(("full","bm1"),orders):
+                work=one("transitions_work",view=view,order=order,**dimensions)
+                require(int(work["initial"])==n and sumcols(work,"withheld excluded overflow nonfinite")==0,
+                        "All comparison orders fit")
+                require(0<=int(work["ties"])<=n and 0<float(work["median_tokens"])<=int(work["max_tokens"])<=3072
+                        and 0<=float(work["min_mass"])<=float(work["median_mass"])<=1.0001,"FP32 prompt checks")
+            for cut in (25,50,75):
+                r=one("transitions_replication",cut=cut,**dimensions)
+                y=one("transitions_effects",cut=cut,**dimensions)
+                require((r["low_order"],r["high_order"])==orders[:2],"Original order choices")
+                require(sumcols(r,"higher_score equal_score")<=n and int(r["higher_score"])>=int(r["added"]) and
+                        n-sumcols(r,"higher_score equal_score")>=int(r["lost"]),"Order score direction")
+                step=int(r["high"])-int(r["low"])
+                require(step==int(r["added"])-int(r["lost"]) and
+                        abs(float(r["delta"])-step/n)<1e-8 and abs(float(r["equal_session"]))<=1,
+                        "High versus low comparison")
+                values=[]
+                for j,order in enumerate(orders):
+                    edit=one("transitions_edits",order=order,n=n,cut=cut,**settings)
+                    a,b,u,v,d=[int(edit[k]) for k in ("full","retrieved","added","lost","net")]
+                    require(0<=a<=n and 0<=b<=n and 0<=u<=min(n-a,b) and 0<=v<=min(a,n-b)
+                            and b-a==d==u-v and abs(float(edit["delta"])-d/n)<=1e-8,"Retrieval change")
+                    if j!=2:
+                        require(a==int(r[("low","high")[j]]),"Same full-view totals")
+                    if cut==50 and edit["tiefree"]:
+                        require(0<=int(edit["top_changed"])<=int(edit["tiefree"])<=n and int(edit["tiefree"])>=5,
+                                "Top letter sensitivity")
+                    else:
+                        require(edit["tiefree"]==edit["top_changed"]=="","Letter suppression")
+                    values.append(d)
+                low,high=min(values),max(values)
+                require(int(y["net_min"])==low and int(y["net_max"])==high and
+                        int(y["sign_reverse"])==int(low<0<high) and
+                        abs(float(y["mean_range"])-(high-low)/n)<=1e-8,"Across-order spread")
+                changed=int(y["changed"])
+                same= int(y["both"])
+                x,z=[int(y[k]) for k in ("full_var","retrieved_var")]
+                require(0<=same<=min(x,z)<=max(x,z)<=n and x+z-same<=n and
+                        x+z-2*same<=changed<=x+z-same,"Within-arm stability and cancellation")
+                require(0<=int(y["opposite"])<=min(same,changed) and changed<=int(y["any_effect"])<=n and
+                        abs(float(y["fraction"])-changed/n)<1e-8,"Transition invariance")
+                pairs=[int(y[k]) for k in ("low_high","low_usual","high_usual")]
+                require(2*changed<=sum(pairs)<=2*changed+int(y["opposite"]) and max(pairs)<=changed,
+                        "Three-way transition identity")
+                for (i,j),different in zip(itertools.combinations(range(3),2),pairs):
+                    require(0<=different<=n and abs(values[i]-values[j])<=2*different,
+                            "Pairwise transition range")
+                if n>=20 and g>=10 and cut==50:
+                    require(-1<=float(r["lower"])<=float(r["upper"])<=1 and
+                            int(r["supported"])==int(float(r["lower"])>0) and
+                            0<=float(y["lower"])<=float(y["upper"])<=1,"Descriptive intervals")
+                else:
+                    require(r["lower"]==r["upper"]==r["supported"]==y["lower"]==y["upper"]=="",
+                            "No directional claim in small or secondary comparisons")
+    print("Verified five-project replication and all alarm-transition changes.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2868,6 +3060,9 @@ def main():
     evaluation_json()
     transition_sources()
     consensus()
+    census_context()
+    coupling()
+    transitions()
     from display_data import build
     build(check=True)
     checksums()

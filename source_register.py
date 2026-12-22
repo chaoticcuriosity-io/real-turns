@@ -20,7 +20,7 @@ FAMILIES=[
     ("Three Pi projects, including design or threshold fitting", "pi mono excel",
      "02B 04 06A 10 11 12 12B 14 17 18 19 22 29 31 36 37 38 39 40 40C 42 43 43B 44 45 48 48B 49 51 52 53"),
     ("Seven smaller Pi releases", "mcp auto computer nes queue hud symphony", "40B 40C 52"),
-    ("Alarm transition projects", "kobold slides tui glass pinet", "52"),
+    ("Alarm transition projects", "kobold slides tui glass pinet", "52 54"),
     ("Outside coding releases", "julien openhands", "04A"),
     ("AgentLogs linkage only", "agentlogs", "09 09B 09C"),
     ("Published annotation package", "annotations", "13"),

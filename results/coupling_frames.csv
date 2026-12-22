@@ -1,0 +1,7 @@
+frame,reader,panel,n,groups,original,screened,lost,common,bm1_hit,missed,flag_detail,absent_detail
+direction,q1,both,74,69,162,88,0,74,9,1,0,1
+direction,phi,both,74,69,162,88,0,74,9,1,0,1
+other,q1,both,22,20,22,0,0,22,3,0,0,1
+other,phi,both,22,20,22,0,0,22,3,0,0,1
+structure,q1,both,26,25,26,0,0,26,4,7,1,1
+structure,phi,both,26,25,26,0,0,26,4,7,1,1

@@ -6,9 +6,11 @@ const tidy=s=>s.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n");
 const template=tidy(fs.readFileSync("audit.html","utf8"));
 check(!/innerHTML|outerHTML|fetch\(|sendBeacon|localStorage|sessionStorage|document\.write|eval\(|https?:/i.test(template),"unsafe markup");
 const evidence=process.argv.includes("--evidence");
-const routes=evidence ? JSON.parse(fs.readFileSync("private/phase2/evidence_audit.json","utf8")).packets :
+const census=process.argv.includes("--transitions");
+const routes=census ? JSON.parse(fs.readFileSync("private/alarm_transitions/blind_packet.json","utf8")).packets :
+  evidence ? JSON.parse(fs.readFileSync("private/phase2/evidence_audit.json","utf8")).packets :
   process.argv.includes("--lists") ? JSON.parse(fs.readFileSync("private/phase2/review_lists.json","utf8")).packets : null;
-const kinds=evidence ? ["evidence"] : routes ? ["priority","addendum"] : ["tool","text"];
+const kinds=census ? ["transition"] : evidence ? ["evidence"] : routes ? ["priority","addendum"] : ["tool","text"];
 for(const kind of kinds){
   const name=routes ? "private/"+kind+"_tool.html" : "private/audit_"+kind+".html";
   if(routes&&!Object.keys(routes[kind].records).length){check(!fs.existsSync(name),"unexpected packet");continue;}
@@ -17,6 +19,7 @@ for(const kind of kinds){
   const blank=routes ? template.replace("private-audit-","private-"+kind+"-") : template;
   check(page===blank.replace("__PRIVATE_B64__",b64),"unexpected markup");
   const packet=JSON.parse(Buffer.from(b64,"base64").toString("utf8"));
+  if(census)check(packet.records.length===41,"census size");
   if(routes){
     const manifest=routes[kind];
     check(packet.kind==="tool"&&packet.manifest===manifest.manifest,"packet linkage");
@@ -60,6 +63,7 @@ for(const kind of kinds){
   console.log("Blinded "+kind+" review",packet.records.length,"real records, no judgments");
   dom.window.close();
 }
+if (!census) {
 const summary=tidy(fs.readFileSync("private/transfer_review.html","utf8"));
 check(!summary.includes("The first three")&&!summary.includes("20-minute walkthrough"),"retained-case sample description");
 check(summary.includes("private-transfer-review.json"),"separate export");
@@ -67,3 +71,4 @@ check(summary.includes('data-guide="transfer"')&&!summary.includes('data-guide="
 const retained=JSON.parse(Buffer.from(summary.match(/const data="([A-Za-z0-9+/=]+)"/)[1],"base64").toString("utf8"));
 check(retained.length===15&&retained.every(r=>r.arms.length===6&&r.outcome),"missing transfer linkage");
 console.log("Selected review",retained.length,"records checked");
+}

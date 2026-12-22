@@ -1,6 +1,6 @@
 # Source register
 
-**77 registered questions draw on 27 source releases or annotation packages.** Fourteen repositories share one Pi publisher. Several others produced no eligible proposals. Some analyses only inspect schema, aggregate labels or structural fields. A new study number, publication platform, repository or revision does not establish independent users, sessions, decisions or evidence of safety.
+**78 registered questions draw on 27 source releases or annotation packages.** Fourteen repositories share one Pi publisher. Several others produced no eligible proposals. Some analyses only inspect schema, aggregate labels or structural fields. A new study number, publication platform, repository or revision does not establish independent users, sessions, decisions or evidence of safety.
 
 Study numbers show the source family, including screens, development, comparisons with earlier decisions and pilot fitting where relevant. A family may supply no observations to a specific endpoint. Use the individual [study plans and reports](STUDIES.md) for exact denominators, and [source notes](RELATED.md) for attribution, access restrictions and exclusions. All names below identify public repositories. Individual records remain local.
 
@@ -14,7 +14,7 @@ Study numbers show the source family, including screens, development, comparison
 | Transfer projects | mono, excel | 02, 03, 03A, 07, 20, 20B, 50, 50B |
 | Three Pi projects, including design or threshold fitting | pi, mono, excel | 02B, 04, 06A, 10, 11, 12, 12B, 14, 17, 18, 19, 22, 29, 31, 36, 37, 38, 39, 40, 40C, 42, 43, 43B, 44, 45, 48, 48B, 49, 51, 52, 53 |
 | Seven smaller Pi releases | mcp, auto, computer, nes, queue, hud, symphony | 40B, 40C, 52 |
-| Alarm transition projects | kobold, slides, tui, glass, pinet | 52 |
+| Alarm transition projects | kobold, slides, tui, glass, pinet | 52, 54 |
 | Outside coding releases | julien, openhands | 04A |
 | AgentLogs linkage only | agentlogs | 09, 09B, 09C |
 | Published annotation package | annotations | 13 |
