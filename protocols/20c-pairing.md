@@ -1,0 +1,9 @@
+# 20C · Pairing and disclosure in the response-form test
+
+**22 December 2026 UTC.** Study [20B](20b-response-shapes.md) is running. We know the earlier results from [20](../STRINGS.md) and operational progress on the new calls. We have not examined the new outcomes. The two 20B comparisons of primary interest concern response form and validity, and are unchanged.
+
+An aggregate can contain many valid pairs and still lose one valid response on joining. If we publish the count of conflict choices before and after joining, subtraction can reveal whether that one response was a conflict. A direction may also be inferable when only one choice changes. Apply a stronger form of the [39A check](39a-code-privacy.md) to **all** new paired response breakdowns, including repeat comparisons with the older calls.
+
+* Retain the validity table, final validity gain and loss counts, and the paired interval on validity. Retain the separate totals of valid and invalid attempts. The original small-cell rules on forms and choices continue to apply.
+* Omit the verdict comparison fields from the change count through the bounds if any of the following equals one. Check valid pairs, the complement, either endpoint's valid or invalid count, the number of valid answers lost from either side by pairing, and the number of changed or unchanged answers within valid pairs. Apply the same check to the earlier-service comparisons. Keep the comparison row and a suppression flag. Do not reconstruct withheld answers from other tables.
+* The rule addresses one kind of conditional disclosure. It does not guarantee anonymity against external information or prevent all deductions from deterministic distributions. This addition does not alter the requests, parser, project denominators, validity estimates, or independent unit.
