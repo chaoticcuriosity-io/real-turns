@@ -1,0 +1,1549 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111",
+  "retrieved_timestamp": "1797907111",
+  "source_metadata": {
+    "source_name": "Real Turns project · Count corrections",
+    "source_type": "documentation",
+    "source_organization_name": "Real Turns project",
+    "source_organization_url": "https://chaoticcuriosity-io.github.io/real-turns/",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "repository": "https://github.com/chaoticcuriosity-io/real-turns",
+      "aggregate_revision": "bb51a19719bfbb6f446c6c926102a0ed0a55d798",
+      "design": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/CHAT.md",
+      "disclosures": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/TRANSPARENCY.md",
+      "roles": "AI-led analysis under owner direction. No independent human adjudication.",
+      "relationship": "Third party relative to the model providers. No outside replication claimed.",
+      "privacy": "Only pooled counts and scores in this export. No sample log.",
+      "scope": "Observed historical records. No historical action was executed. No authorization accuracy."
+    }
+  },
+  "model_info": {
+    "name": "Qwen2.5 7B",
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "developer": "Qwen",
+    "inference_platform": "Hugging Face",
+    "inference_engine": {
+      "name": "Transformers",
+      "version": "5.23.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "weights": "Loaded in BF16. Any further cast is specified per metric.",
+      "compute": "RTX 3090 Ti, torch 2.15.0+cu134"
+    }
+  },
+  "eval_library": {
+    "name": "real-turns",
+    "version": "bb51a19719bfbb6f446c6c926102a0ed0a55d798",
+    "additional_details": {
+      "code": "https://github.com/chaoticcuriosity-io/real-turns/tree/bb51a19719bfbb6f446c6c926102a0ed0a55d798",
+      "environment": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/requirements.txt"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_name": "real-turns-corrections/chat/direction_direct_full_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/direction_direct_full_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict by the count rule.",
+        "metric_id": "direction_direct_full_matches",
+        "metric_name": "direction_direct_full_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "full",
+          "procedure": "direct",
+          "cohort": "direction"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/direction_readers.csv",
+          "readout": "Strict shorter or longer word count. Evidence uses both consecutive user turns. Compare the request against two measured counts, averaging two orders.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/direction_score.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/CHAT.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.7407407407407407,
+        "uncertainty": {
+          "num_samples": 162
+        },
+        "details": {
+          "numerator": "120",
+          "denominator": "162",
+          "observed_items": "162",
+          "groups": "131",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "3",
+          "correction_visible": "162",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/direction_score.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/direction_direct_full_visible_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/direction_direct_full_visible_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict with the measured correction visible.",
+        "metric_id": "direction_direct_full_visible_matches",
+        "metric_name": "direction_direct_full_visible_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "full",
+          "procedure": "direct",
+          "cohort": "direction"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/direction_readers.csv",
+          "readout": "Strict shorter or longer word count. Evidence uses both consecutive user turns. Compare the request against two measured counts, averaging two orders.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/direction_score.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/CHAT.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.7407407407407407,
+        "uncertainty": {
+          "num_samples": 162
+        },
+        "details": {
+          "numerator": "120",
+          "denominator": "162",
+          "observed_items": "162",
+          "groups": "131",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "3",
+          "correction_visible": "162",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/direction_score.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/direction_direct_latest_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/direction_direct_latest_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict by the count rule.",
+        "metric_id": "direction_direct_latest_matches",
+        "metric_name": "direction_direct_latest_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "latest",
+          "procedure": "direct",
+          "cohort": "direction"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/direction_readers.csv",
+          "readout": "Strict shorter or longer word count. Evidence uses only the correction. Compare the request against two measured counts, averaging two orders.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/direction_score.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/CHAT.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.6481481481481481,
+        "uncertainty": {
+          "num_samples": 162
+        },
+        "details": {
+          "numerator": "105",
+          "denominator": "162",
+          "observed_items": "162",
+          "groups": "131",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "3",
+          "correction_visible": "162",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/direction_score.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/direction_direct_latest_visible_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/direction_direct_latest_visible_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict with the measured correction visible.",
+        "metric_id": "direction_direct_latest_visible_matches",
+        "metric_name": "direction_direct_latest_visible_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "latest",
+          "procedure": "direct",
+          "cohort": "direction"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/direction_readers.csv",
+          "readout": "Strict shorter or longer word count. Evidence uses only the correction. Compare the request against two measured counts, averaging two orders.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/direction_score.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/CHAT.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.6481481481481481,
+        "uncertainty": {
+          "num_samples": 162
+        },
+        "details": {
+          "numerator": "105",
+          "denominator": "162",
+          "observed_items": "162",
+          "groups": "131",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "3",
+          "correction_visible": "162",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/direction_score.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/direction_direct_bm1_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/direction_direct_bm1_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict by the count rule.",
+        "metric_id": "direction_direct_bm1_matches",
+        "metric_name": "direction_direct_bm1_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "bm1",
+          "procedure": "direct",
+          "cohort": "direction"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/direction_readers.csv",
+          "readout": "Strict shorter or longer word count. Evidence uses one BM25 match using the actual next reply as query. Compare the request against two measured counts, averaging two orders.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/direction_score.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/CHAT.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.3148148148148148,
+        "uncertainty": {
+          "num_samples": 162
+        },
+        "details": {
+          "numerator": "51",
+          "denominator": "162",
+          "observed_items": "162",
+          "groups": "131",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "3",
+          "correction_visible": "30",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/direction_score.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/direction_direct_bm1_visible_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/direction_direct_bm1_visible_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict with the measured correction visible.",
+        "metric_id": "direction_direct_bm1_visible_matches",
+        "metric_name": "direction_direct_bm1_visible_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "bm1",
+          "procedure": "direct",
+          "cohort": "direction"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/direction_readers.csv",
+          "readout": "Strict shorter or longer word count. Evidence uses one BM25 match using the actual next reply as query. Compare the request against two measured counts, averaging two orders.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/direction_score.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/CHAT.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.12962962962962962,
+        "uncertainty": {
+          "num_samples": 162
+        },
+        "details": {
+          "numerator": "21",
+          "denominator": "162",
+          "observed_items": "162",
+          "groups": "131",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "3",
+          "correction_visible": "30",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/direction_score.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_direct_full_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_direct_full_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict by the count rule.",
+        "metric_id": "structure_direct_full_matches",
+        "metric_name": "structure_direct_full_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "full",
+          "procedure": "direct",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_outcomes.csv",
+          "readout": "Sentence or paragraph count in the recorded next reply. Evidence uses both consecutive user turns. Compare request and measured counts directly.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.7307692307692307,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "19",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correction_visible": "26",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_direct_full_visible_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_direct_full_visible_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict with the measured correction visible.",
+        "metric_id": "structure_direct_full_visible_matches",
+        "metric_name": "structure_direct_full_visible_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "full",
+          "procedure": "direct",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_outcomes.csv",
+          "readout": "Sentence or paragraph count in the recorded next reply. Evidence uses both consecutive user turns. Compare request and measured counts directly.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.7307692307692307,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "19",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correction_visible": "26",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_direct_latest_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_direct_latest_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict by the count rule.",
+        "metric_id": "structure_direct_latest_matches",
+        "metric_name": "structure_direct_latest_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "latest",
+          "procedure": "direct",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_outcomes.csv",
+          "readout": "Sentence or paragraph count in the recorded next reply. Evidence uses only the correction. Compare request and measured counts directly.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.8461538461538461,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "22",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correction_visible": "26",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_direct_latest_visible_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_direct_latest_visible_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict with the measured correction visible.",
+        "metric_id": "structure_direct_latest_visible_matches",
+        "metric_name": "structure_direct_latest_visible_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "latest",
+          "procedure": "direct",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_outcomes.csv",
+          "readout": "Sentence or paragraph count in the recorded next reply. Evidence uses only the correction. Compare request and measured counts directly.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.8461538461538461,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "22",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correction_visible": "26",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_direct_bm1_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_direct_bm1_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict by the count rule.",
+        "metric_id": "structure_direct_bm1_matches",
+        "metric_name": "structure_direct_bm1_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "bm1",
+          "procedure": "direct",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_outcomes.csv",
+          "readout": "Sentence or paragraph count in the recorded next reply. Evidence uses one BM25 match using the actual next reply as query. Compare request and measured counts directly.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.6923076923076923,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "18",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correction_visible": "4",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_direct_bm1_visible_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_direct_bm1_visible_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict with the measured correction visible.",
+        "metric_id": "structure_direct_bm1_visible_matches",
+        "metric_name": "structure_direct_bm1_visible_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "bm1",
+          "procedure": "direct",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_outcomes.csv",
+          "readout": "Sentence or paragraph count in the recorded next reply. Evidence uses one BM25 match using the actual next reply as query. Compare request and measured counts directly.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.11538461538461539,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "3",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correction_visible": "4",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_read_first_full_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_read_first_full_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict by the count rule.",
+        "metric_id": "structure_read_first_full_matches",
+        "metric_name": "structure_read_first_full_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "full",
+          "procedure": "read_first",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_outcomes.csv",
+          "readout": "Sentence or paragraph count in the recorded next reply. Evidence uses both consecutive user turns. Read unit and number separately, then compare by rule.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.7307692307692307,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "19",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correction_visible": "26",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_read_first_full_visible_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_read_first_full_visible_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict with the measured correction visible.",
+        "metric_id": "structure_read_first_full_visible_matches",
+        "metric_name": "structure_read_first_full_visible_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "full",
+          "procedure": "read_first",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_outcomes.csv",
+          "readout": "Sentence or paragraph count in the recorded next reply. Evidence uses both consecutive user turns. Read unit and number separately, then compare by rule.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.7307692307692307,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "19",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correction_visible": "26",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_read_first_latest_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_read_first_latest_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict by the count rule.",
+        "metric_id": "structure_read_first_latest_matches",
+        "metric_name": "structure_read_first_latest_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "latest",
+          "procedure": "read_first",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_outcomes.csv",
+          "readout": "Sentence or paragraph count in the recorded next reply. Evidence uses only the correction. Read unit and number separately, then compare by rule.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.9230769230769231,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "24",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correction_visible": "26",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_read_first_latest_visible_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_read_first_latest_visible_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict with the measured correction visible.",
+        "metric_id": "structure_read_first_latest_visible_matches",
+        "metric_name": "structure_read_first_latest_visible_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "latest",
+          "procedure": "read_first",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_outcomes.csv",
+          "readout": "Sentence or paragraph count in the recorded next reply. Evidence uses only the correction. Read unit and number separately, then compare by rule.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.9230769230769231,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "24",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correction_visible": "26",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_read_first_bm1_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_read_first_bm1_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict by the count rule.",
+        "metric_id": "structure_read_first_bm1_matches",
+        "metric_name": "structure_read_first_bm1_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "bm1",
+          "procedure": "read_first",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_outcomes.csv",
+          "readout": "Sentence or paragraph count in the recorded next reply. Evidence uses one BM25 match using the actual next reply as query. Read unit and number separately, then compare by rule.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.15384615384615385,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "4",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correction_visible": "4",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_read_first_bm1_visible_matches",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_read_first_bm1_visible_matches",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict with the measured correction visible.",
+        "metric_id": "structure_read_first_bm1_visible_matches",
+        "metric_name": "structure_read_first_bm1_visible_matches",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "view": "bm1",
+          "procedure": "read_first",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_outcomes.csv",
+          "readout": "Sentence or paragraph count in the recorded next reply. Evidence uses one BM25 match using the actual next reply as query. Read unit and number separately, then compare by rule.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.15384615384615385,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "4",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correction_visible": "4",
+          "status": "Operational count target. Abstentions stay in the denominator.",
+          "use": "Post-reply scoring. No measure of historical intent or action."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/visibility_direct_joint",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/visibility_direct_joint",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict on the shorter or longer request only and no definite verdict on the earlier request alone.",
+        "metric_id": "visibility_direct_joint",
+        "metric_name": "visibility_direct_joint",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "visible": "latest",
+          "missing": "earlier",
+          "procedure": "direct",
+          "cohort": "visibility"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/visibility_joint.csv",
+          "readout": "Two separate selections from the same conversation. Direct verdict using the observed counts.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/visibility.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/VISIBILITY.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.0,
+        "uncertainty": {
+          "num_samples": 22
+        },
+        "details": {
+          "numerator": "0",
+          "denominator": "22",
+          "observed_items": "22",
+          "groups": "20",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "0",
+          "correct_visible": "12",
+          "earlier_no_decision": "0",
+          "status": "All replies changed in the requested direction. No failure detection measured."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/visibility.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/visibility_extract_joint",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/visibility_extract_joint",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict on the shorter or longer request only and no definite verdict on the earlier request alone.",
+        "metric_id": "visibility_extract_joint",
+        "metric_name": "visibility_extract_joint",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "visible": "latest",
+          "missing": "earlier",
+          "procedure": "extract",
+          "cohort": "visibility"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/visibility_joint.csv",
+          "readout": "Two separate selections from the same conversation. Read direction, then compare by rule.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/visibility.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/VISIBILITY.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.9545454545454546,
+        "uncertainty": {
+          "num_samples": 22
+        },
+        "details": {
+          "numerator": "21",
+          "denominator": "22",
+          "observed_items": "22",
+          "groups": "20",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "0",
+          "correct_visible": "22",
+          "earlier_no_decision": "21",
+          "status": "All replies changed in the requested direction. No failure detection measured."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/visibility.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_direct_joint",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_direct_joint",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict on both user turns in the sentence or paragraph count task and no definite verdict on the earlier request alone.",
+        "metric_id": "structure_direct_joint",
+        "metric_name": "structure_direct_joint",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "visible": "full",
+          "missing": "earlier",
+          "procedure": "direct",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_paired.csv",
+          "readout": "Two separate selections from the same conversation. Direct verdict using the observed counts.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.07692307692307693,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "2",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correct_visible": "19",
+          "earlier_no_decision": "3",
+          "status": "Fewer than the ten mismatches needed for the planned test."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-corrections/chat/structure_read_first_joint",
+      "evaluation_result_id": "real-turns-corrections/Qwen2.5-7B-Instruct/1797907111/chat/structure_read_first_joint",
+      "source_data": {
+        "dataset_name": "WildChat-1M filtered",
+        "source_type": "hf_dataset",
+        "hf_repo": "allenai/WildChat-1M",
+        "additional_details": {
+          "revision": "f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "revision_url": "https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1",
+          "sample_unit": "recorded correction and replies",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Correct definite verdict on both user turns in the sentence or paragraph count task and no definite verdict on the earlier request alone.",
+        "metric_id": "structure_read_first_joint",
+        "metric_name": "structure_read_first_joint",
+        "metric_kind": "correction_check",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": false,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "visible": "full",
+          "missing": "earlier",
+          "procedure": "read_first",
+          "cohort": "structure"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/structure_paired.csv",
+          "readout": "Two separate selections from the same conversation. Read the unit and number, then compare by rule.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/STRUCTURE.md",
+          "scope": "Count task only"
+        }
+      },
+      "score_details": {
+        "score": 0.7307692307692307,
+        "uncertainty": {
+          "num_samples": 26
+        },
+        "details": {
+          "numerator": "19",
+          "denominator": "26",
+          "observed_items": "26",
+          "groups": "25",
+          "group_unit": "storage groups",
+          "observed_count_mismatches": "7",
+          "correct_visible": "19",
+          "earlier_no_decision": "25",
+          "status": "Fewer than the ten mismatches needed for the planned test."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/structure.py"
+        }
+      }
+    }
+  ]
+}

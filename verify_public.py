@@ -2642,6 +2642,16 @@ def five_trigrams():
     print("Checked the five-trigram discrepancy and broader overlap counts.")
 
 
+def evaluation_json():
+    from evaluation_card import build
+    from evaluation_export import BUILT
+    n,m=build(check=True)
+    expected={"orders":4,"lists":18,"corrections":22}
+    require(n==len(BUILT) and m==sum(expected[g]-6*(g=="corrections" and code=="m7")
+                                    for g,code,*_ in BUILT), "Evaluation records and measures")
+    print("Verified",n,"evaluation records and",m,"aggregates, CSV and reading guide.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2733,6 +2743,7 @@ def main():
     linked_quota()
     run_order()
     five_trigrams()
+    evaluation_json()
     from display_data import build
     build(check=True)
     checksums()

@@ -36,3 +36,10 @@ __pycache__/
 !/docs/*.svg
 !/docs/.nojekyll
 /node_modules/
+
+!/EVALUATIONS.csv
+!/data/
+!/data/real-turns-*/
+!/data/real-turns-*/*/
+!/data/real-turns-*/*/*/
+!/data/real-turns-*/*/*/*.json

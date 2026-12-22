@@ -1,6 +1,6 @@
 # Real Turns · Who changed the scope?
 
-[Research site](https://chaoticcuriosity-io.github.io/real-turns/) · [All studies](STUDIES.md) · [Source register](SOURCE_REGISTER.md) · [Research program](PROGRAM.md) · [Related work](LITERATURE.md) · [Disclosures](TRANSPARENCY.md) · [Reproduction](REPRODUCE.md)
+[Research site](https://chaoticcuriosity-io.github.io/real-turns/) · [All studies](STUDIES.md) · [Evaluation card and JSON](EVALUATIONS.md) · [Source register](SOURCE_REGISTER.md) · [Research program](PROGRAM.md) · [Related work](LITERATURE.md) · [Disclosures](TRANSPARENCY.md) · [Reproduction](REPRODUCE.md)
 
 **When a user changes an instruction, can an independent monitor flag a conflict before the next proposed action?** We compared the same recorded coding-agent proposals with full eligible user history and with selected original evidence. We never executed a recorded action.
 

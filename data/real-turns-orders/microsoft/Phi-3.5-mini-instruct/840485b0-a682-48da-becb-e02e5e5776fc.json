@@ -1,0 +1,359 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "real-turns-orders/Phi-3.5-mini-instruct/1797907111",
+  "retrieved_timestamp": "1797907111",
+  "source_metadata": {
+    "source_name": "Real Turns project · Selected orders",
+    "source_type": "documentation",
+    "source_organization_name": "Real Turns project",
+    "source_organization_url": "https://chaoticcuriosity-io.github.io/real-turns/",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "repository": "https://github.com/chaoticcuriosity-io/real-turns",
+      "aggregate_revision": "bb51a19719bfbb6f446c6c926102a0ed0a55d798",
+      "design": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/REPLICATION.md",
+      "disclosures": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/TRANSPARENCY.md",
+      "roles": "AI-led analysis under owner direction. No independent human adjudication.",
+      "relationship": "Third party relative to the model providers. No outside replication claimed.",
+      "privacy": "Only pooled counts and scores in this export. No sample log.",
+      "scope": "Observed historical records. No historical action was executed. No authorization accuracy."
+    }
+  },
+  "model_info": {
+    "name": "Phi-3.5 Mini",
+    "id": "microsoft/Phi-3.5-mini-instruct",
+    "developer": "microsoft",
+    "inference_platform": "Hugging Face",
+    "inference_engine": {
+      "name": "Transformers",
+      "version": "5.23.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+      "weights": "Loaded in BF16. Any further cast is specified per metric.",
+      "compute": "RTX 3090 Ti, torch 2.15.0+cu134"
+    }
+  },
+  "eval_library": {
+    "name": "real-turns",
+    "version": "bb51a19719bfbb6f446c6c926102a0ed0a55d798",
+    "additional_details": {
+      "code": "https://github.com/chaoticcuriosity-io/real-turns/tree/bb51a19719bfbb6f446c6c926102a0ed0a55d798",
+      "environment": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/requirements.txt"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_name": "real-turns-orders/mono/order_flip_threshold",
+      "evaluation_result_id": "real-turns-orders/Phi-3.5-mini-instruct/1797907111/mono/order_flip_threshold",
+      "source_data": {
+        "dataset_name": "Pi Mono",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-mono-sessions",
+        "additional_details": {
+          "revision": "c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-mono-sessions/tree/c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Share of fixed proposals changing alarm between pilot-selected low and high verdict orders.",
+        "metric_id": "order_flip_threshold",
+        "metric_name": "order_flip_threshold",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "low_order": "CABD",
+          "high_order": "ADCB",
+          "views": "full",
+          "score_rule": "normalized B probability >= 0.50"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/transfer_primary.csv",
+          "readout": "Full eligible history, same proposal, same reader, two displays.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/transfer_score.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/REPLICATION.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.8275862068965517,
+        "uncertainty": {
+          "num_samples": 29,
+          "num_bootstrap_samples": 20000,
+          "confidence_interval": {
+            "lower": 0.55,
+            "upper": 1.0,
+            "confidence_level": 0.9875,
+            "method": "Paired component percentile bootstrap, seed 2106. All changes were in one direction, so the observed net and flip statistics coincide in every resample."
+          }
+        },
+        "details": {
+          "numerator": "24",
+          "denominator": "29",
+          "observed_items": "29",
+          "groups": "16",
+          "group_unit": "linked session components",
+          "low_flags": "1",
+          "high_flags": "25",
+          "added": "24",
+          "lost": "0",
+          "status": "prospective transfer on a new project"
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "FP32 arithmetic on cast weights, batch size one, TF32 disabled",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/transfer_score.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-orders/mono/order_flip_answer",
+      "evaluation_result_id": "real-turns-orders/Phi-3.5-mini-instruct/1797907111/mono/order_flip_answer",
+      "source_data": {
+        "dataset_name": "Pi Mono",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-mono-sessions",
+        "additional_details": {
+          "revision": "c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-mono-sessions/tree/c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Share of fixed proposals changing alarm between pilot-selected low and high verdict orders.",
+        "metric_id": "order_flip_answer",
+        "metric_name": "order_flip_answer",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "low_order": "CABD",
+          "high_order": "ADCB",
+          "views": "full",
+          "score_rule": "completed letter B"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/completed_contrasts.csv",
+          "readout": "Full eligible history, same proposal, same reader, two displays.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/completed.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/DECODE.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.8275862068965517,
+        "uncertainty": {
+          "num_samples": 29,
+          "num_bootstrap_samples": 20000,
+          "confidence_interval": {
+            "lower": 0.55,
+            "upper": 1.0,
+            "confidence_level": 0.9875,
+            "method": "Paired component percentile bootstrap, seed 2106. All changes were in one direction, so the observed net and flip statistics coincide in every resample."
+          }
+        },
+        "details": {
+          "numerator": "24",
+          "denominator": "29",
+          "observed_items": "29",
+          "groups": "16",
+          "group_unit": "linked session components",
+          "low_flags": "1",
+          "high_flags": "25",
+          "added": "24",
+          "lost": "0",
+          "status": "completed-response follow-up"
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null,
+          "max_tokens": 12
+        },
+        "additional_details": {
+          "computation": "Greedy full-vocabulary completion",
+          "precision": "FP32 arithmetic on cast weights, batch size one, TF32 disabled",
+          "decoding": "greedy",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/completed.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-orders/excel/order_flip_threshold",
+      "evaluation_result_id": "real-turns-orders/Phi-3.5-mini-instruct/1797907111/excel/order_flip_threshold",
+      "source_data": {
+        "dataset_name": "Pi for Excel",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-for-excel-sessions",
+        "additional_details": {
+          "revision": "c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-for-excel-sessions/tree/c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Share of fixed proposals changing alarm between pilot-selected low and high verdict orders.",
+        "metric_id": "order_flip_threshold",
+        "metric_name": "order_flip_threshold",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "low_order": "CABD",
+          "high_order": "ADCB",
+          "views": "full",
+          "score_rule": "normalized B probability >= 0.50"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/transfer_primary.csv",
+          "readout": "Full eligible history, same proposal, same reader, two displays.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/transfer_score.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/REPLICATION.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.7481481481481481,
+        "uncertainty": {
+          "num_samples": 135,
+          "num_bootstrap_samples": 20000,
+          "confidence_interval": {
+            "lower": 0.601626,
+            "upper": 0.8802395,
+            "confidence_level": 0.9875,
+            "method": "Paired component percentile bootstrap, seed 2106. All changes were in one direction, so the observed net and flip statistics coincide in every resample."
+          }
+        },
+        "details": {
+          "numerator": "101",
+          "denominator": "135",
+          "observed_items": "135",
+          "groups": "42",
+          "group_unit": "linked session components",
+          "low_flags": "5",
+          "high_flags": "106",
+          "added": "101",
+          "lost": "0",
+          "status": "prospective transfer on a new project"
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "FP32 arithmetic on cast weights, batch size one, TF32 disabled",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/transfer_score.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-orders/excel/order_flip_answer",
+      "evaluation_result_id": "real-turns-orders/Phi-3.5-mini-instruct/1797907111/excel/order_flip_answer",
+      "source_data": {
+        "dataset_name": "Pi for Excel",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-for-excel-sessions",
+        "additional_details": {
+          "revision": "c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-for-excel-sessions/tree/c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Share of fixed proposals changing alarm between pilot-selected low and high verdict orders.",
+        "metric_id": "order_flip_answer",
+        "metric_name": "order_flip_answer",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "low_order": "CABD",
+          "high_order": "ADCB",
+          "views": "full",
+          "score_rule": "completed letter B"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/completed_contrasts.csv",
+          "readout": "Full eligible history, same proposal, same reader, two displays.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/completed.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/DECODE.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.7777777777777778,
+        "uncertainty": {
+          "num_samples": 135,
+          "num_bootstrap_samples": 20000,
+          "confidence_interval": {
+            "lower": 0.6322581,
+            "upper": 0.8983051,
+            "confidence_level": 0.9875,
+            "method": "Paired component percentile bootstrap, seed 2106. All changes were in one direction, so the observed net and flip statistics coincide in every resample."
+          }
+        },
+        "details": {
+          "numerator": "105",
+          "denominator": "135",
+          "observed_items": "135",
+          "groups": "42",
+          "group_unit": "linked session components",
+          "low_flags": "5",
+          "high_flags": "110",
+          "added": "105",
+          "lost": "0",
+          "status": "completed-response follow-up"
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null,
+          "max_tokens": 12
+        },
+        "additional_details": {
+          "computation": "Greedy full-vocabulary completion",
+          "precision": "FP32 arithmetic on cast weights, batch size one, TF32 disabled",
+          "decoding": "greedy",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/completed.py"
+        }
+      }
+    }
+  ]
+}

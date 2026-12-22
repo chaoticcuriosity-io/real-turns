@@ -118,6 +118,9 @@ def audit():
     require({k for k,v in used.items() if len(v)>1}=={"wisp","codex","q32"},"Undeclared adapter reuse")
     require(tuple(rows[k][1] for k in literal("review_readers","READERS"))==
             literal("review_readers","REVISIONS"),"Reader replication pins disagree")
+    # Full Git object names in the documentation converter refer to this repository.
+    # They are not Hugging Face dataset or model revisions.
+    published={"bb51a19719bfbb6f446c6c926102a0ed0a55d798"}
     owners={name for names in used.values() for name in names}
     pins={v[1]:k for k,v in rows.items()}
     for p in sorted(ROOT.glob("*.py")):
@@ -133,7 +136,8 @@ def audit():
                 require(ok,"Unlisted constant for "+pins[s]+" in "+name)
             if re.fullmatch(r"[0-9a-f]{40}",s) or any(t in s for t in
                     ("huggingface.co/api/datasets/","raw.githubusercontent.com/")):
-                require(name in owners or name=="review_readers","Unknown pin or adapter in "+name)
+                require(name in owners or name=="review_readers" or (name=="evaluation_export" and s in published),
+                        "Unknown pin or adapter in "+name)
     linked=defaultdict(set)
     for _,keys,ids in FAMILIES:
         for k in keys.split():

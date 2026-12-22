@@ -601,3 +601,55 @@ dom.window.close();
   console.log("Verified all",files.length,"catalog entries, field names, links and filters.");
   win.close();
 }
+
+{
+  const page=new JSDOM(read("docs/evaluations.html"),{runScripts:"outside-only",url:"https://example.invalid/evaluations.html#family=corrections&reader=q7&outcome=Joint+success"});
+  const w=page.window, d=w.document, rows=[...d.querySelectorAll("tbody tr")];
+  const control=k=>d.getElementById(k);
+  const visible=()=>rows.filter(e=>!e.hidden);
+  const select=(key,value)=>{
+    const field=control(key);
+    field.value=value;
+    assert.equal(field.value,value);
+    field.dispatchEvent(new w.Event("change"));
+  };
+  w.eval(read("docs/evaluations.js"));
+  assert.equal(visible().length,4);
+  for(const r of visible()) assert.equal(r.dataset.outcome,"Joint success");
+  select("family","orders");
+  assert.equal(visible().length,0);
+  assert(control("total").textContent.startsWith("No measures"));
+  control("clear").click();
+  assert.equal(visible().length,rows.length);
+  assert.equal(rows.length,read("EVALUATIONS.csv").trim().split(/\r?\n/).length-1);
+  const unique=new Set();
+  for(const r of rows){
+    const [n,m]=r.querySelector(".fraction").textContent.replaceAll(",","").split("/").map(Number);
+    const value=r.querySelector(".perc").firstChild.textContent;
+    assert(Math.abs(parseFloat(value)-n/m*100)<=.00500001);
+    const links=[...r.querySelectorAll("a")];
+    assert.equal(links.length,3);
+    for(const a of links) {
+      const match=a.href.match(/^https:\/\/github.com\/chaoticcuriosity-io\/real-turns\/blob\/(?:main|[a-f0-9]{40})\/([^#]+)(?:#L(\d+))?$/);
+      assert(match);
+      assert(fs.existsSync(match[1]));
+      if(match[2]){
+        assert(!unique.has(a.href));unique.add(a.href);
+        const record=read(match[1]), line=record.split(/\r?\n/)[+match[2]-1];
+        const obj=JSON.parse(record);
+        const found=obj.evaluation_results.filter(e=>line.includes(JSON.stringify(e.evaluation_name)));
+        assert.equal(found.length,1);
+        assert.equal(found[0].score_details.score,n/m);
+        assert(!("detailed_evaluation_results" in obj));
+        assert.equal(links[1].href,found[0].metric_config.additional_details.table);
+        assert.equal(links[2].href,found[0].metric_config.additional_details.methods);
+      }
+    }
+  }
+  assert.equal(unique.size,rows.length);
+  select("family","lists");select("frame","excel");select("reader","phi");select("outcome","Slot replaced");
+  assert.deepEqual(visible().map(r=>r.querySelector(".perc").firstChild.textContent),["41.78%","27.48%","45.90%"]);
+  assert(w.location.hash.includes("Slot+replaced"));
+  console.log("Evaluation card checked",rows.length,"measures, filters and exact source lines.");
+  w.close();
+}

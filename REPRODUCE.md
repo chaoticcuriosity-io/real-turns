@@ -518,3 +518,7 @@ Run `python mono_slots.py --earlier` immediately after the corresponding 50 comp
 ## Discrepancy in grouping
 
 After the pilot and both transfers, run `python -S trigram_audit.py`. This step rechecks the original ledgers against both the implemented filter and the five-trigram rule in the pilot plan. It also compares every earlier eligible user turn against the two project transfers. It reads the previously generated `results/transfer_primary.csv` for the conservative bounds. No action, inference or reallocation enters the [audit](TRIGRAMS.md).
+
+### Machine-readable evaluation records
+
+The [evaluation guide](EVALUATIONS.md) describes the selected measures, repeated comparison denominators and the two independent format checks. Run `python -S evaluation_export.py --check` and `python -S evaluation_card.py --check` on the public checkout. The [flat file](EVALUATIONS.csv) and [interactive guide](https://chaoticcuriosity-io.github.io/real-turns/evaluations.html) derive entirely from the public aggregate tables. These files duplicate selected results and stay separate from the main table catalog.
