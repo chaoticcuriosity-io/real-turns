@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Follow the same 413 user messages through two analysis choices. Compare first tool queries with the range over eligible later requests.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Which request matters? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="paths.css">
+<script defer src="pathsdata.js"></script><script defer src="paths.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#findings">← Main study</a><a href="#flow">Sample flow</a><a href="#method">Methods</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE.md">Full report ↗</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<div class="eyebrow">Studies 71 and 74 &nbsp; / &nbsp; Before a tool call</div>
+<h1>Which request matters?</h1>
+<p class="intro">After a user message, an agent may propose several tools before the user speaks again. In this window, each tool request can serve as the search query for one user message. Does the search bring back the newest instruction?</p>
+<noscript><p>In Excel, BM25 kept the newest turn for 78 of 135 first requests, for every request in 46 windows and for at least one in 96. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE.md">Read the results and limits without JavaScript.</a></p></noscript>
+<section id="panel" hidden aria-label="Compare recorded queries">
+<div class="filters">
+<label>Project<select id="project"><option value="excel">Pi for Excel</option><option value="mono">Pi Mono</option></select></label>
+<label>Which requests are eligible?<select id="frame"><option value="all">Whole window</option><option value="before_bundle">Before any bundled request</option></select></label>
+<a id="pin" href="#excel-all">Link to this view</a>
+</div>
+<div id="output" aria-live="polite" aria-atomic="true">
+<figure id="chart">
+<figcaption>
+<div><span class="label" id="study"></span><strong id="outcome">When does BM25 keep the newest user message?</strong></div>
+<span id="kind"></span>
+</figcaption>
+<div class="readings">
+<div><span id="lowlabel">Every request</span><b id="low"></b></div>
+<div><span>First request</span><b id="first"></b></div>
+<div><span id="highlabel">At least one request</span><b id="high"></b></div>
+</div>
+<div class="graph" aria-hidden="true">
+<div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+<div class="track"><div id="range"></div><div id="point"></div></div>
+</div>
+<div class="legend"><span id="band"></span><span id="dot">First request</span></div>
+<p id="conclusion"></p>
+<p id="reason"></p>
+</figure>
+<dl class="base">
+<div><dt>Windows</dt><dd id="windows"></dd></div>
+<div><dt>With several choices</dt><dd id="multiple"></dd></div>
+<div><dt>Distinct requests¹</dt><dd id="actions"></dd></div>
+<div><dt>Linked groups</dt><dd id="groups"></dd></div>
+</dl>
+<p id="frameNote" class="fine"></p>
+<div class="breakout" id="split" hidden>
+<h2>Why the first count can change</h2>
+<p class="note">The four groups below divide the 135 Excel windows. Each window contributes once.</p>
+<div id="composition" role="list"></div>
+<p class="detail" id="variation"></p>
+</div>
+</div>
+</section>
+<section id="flow" class="chapter">
+<div><div class="label">Sample flow</div><h2>Two ways to select a proposal</h2></div>
+<div>
+<p>Start with the same <b>413 follow-ups</b> across the two projects. Which messages changed an instruction, and whether the change applied, still need independent review.</p>
+<div class="source"><b>413</b> eligible follow-ups <span>83 Mono &nbsp; · &nbsp; 330 Excel</span></div>
+<div class="branches">
+<section><div class="label">A &nbsp; / &nbsp; First request</div>
+<h3>Was a tool visible?</h3>
+<dl>
+<div><dt>First request withheld</dt><dd id="censored">159</dd></div>
+<div><dt>No request observed</dt><dd id="absent">90</dd></div>
+<div><dt>First request visible</dt><dd id="shown">164</dd></div>
+</dl>
+<p>Follow later requests in these 164 windows for the comparison above.</p></section>
+<section><div class="label">B &nbsp; / &nbsp; Change screen</div>
+<h3>Did models see a change?</h3>
+<dl>
+<div><dt>Possible updates</dt><dd id="updates">19</dd></div>
+<div><dt>Tool proposals retained</dt><dd id="nominated">10</dd></div>
+<div><dt>Unresolved verdicts</dt><dd id="unresolved">10</dd></div>
+</dl>
+<p>Each step narrows or preserves the prior set. No assessable reference verdict survived.</p></section>
+</div>
+<p class="overlap">Eight of the ten match a first request. The other two are later Excel requests. All ten appear somewhere in the 164 windows. Treating ten out of 164 as a success rate would mix the two questions.</p>
+<p class="fine">For the blind first-request review, reaching 164 target items requires 69 additional earlier entries, 233 in all. These are prerequisites. No review time was observed.</p>
+</div>
+</section>
+<section class="chapter" id="method">
+<div><div class="label">Methods</div><h2>Reading the limits</h2></div>
+<div>
+<p><b>One query per window.</b> Hold the user history fixed. Use each real eligible request as a separate search query. The smallest total counts windows in which every query retrieves the newest message. The largest counts windows in which any query does. This assumes we choose one request in every window. A reviewer could find none applicable.</p>
+<p><b>Boundaries.</b> Stop at a new user message, branch, compaction, end of path, withheld proposal or eighth distinct request. Where several requests appear in one message, block order is visible and execution order is unknown. The stricter view stops before that entire message. Repeated display text can conceal different edits.</p>
+<p><b>Uncertainty.</b> Stripes show deliberately widened public limits for small counts. The endpoints may be unreachable. These are different from the sampling interval on the fraction of Excel windows with variable retrieval. Neither establishes which instruction governs an action or whether an alarm is correct.</p>
+<p><b>Human review.</b> The reviewer first decides whether an instruction changed, then inspects one recorded proposal at a time. Only a clear unrelated judgment advances the search. Uncertainty stops it. No one has supplied ratings. The public page contains no review items.</p>
+<div class="refs"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/74-first-relevant.md">Analysis plan ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/sequence_coverage.csv">Windows ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/sequence_retention.csv">Retention ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/INDEPENDENT.md">Review routes ↗</a><a href="history.html#study-74">Analysis history →</a><a href="turns.html">Compare message selectors →</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">Real Turns · Public aggregate counts only. All comparisons run in this page.</div></footer>
+</body>
+</html>

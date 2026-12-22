@@ -908,6 +908,8 @@ The scorer writes a confidential, content-addressed `private/blind_errors_*.json
 
 ## Find the first applicable proposal
 
+The [public figure](https://chaoticcuriosity-io.github.io/real-turns/paths.html) uses only released aggregates. Run `python -B -S paths_data.py --check` to compare the chart data with the tables. The site tests check both projects and both window definitions, including protection of the smaller cells. They require no conversation files.
+
 [Study 74](RELEVANCE.md) asks a different question from [71](INDEPENDENT.md). Choose one before seeing the histories. This route also uses the four pinned releases and the same removal, revision, licensing and privacy safeguards as the [independent review](#reconstruct-a-blind-review-without-inference). Use a trusted clean checkout, Python 3.12 and no model or account. The first invocation needs the network and approximately 545 MB of original source files.
 
 ```powershell

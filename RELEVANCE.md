@@ -2,7 +2,7 @@
 
 **A majority disappears as a guarantee when we allow later proposals.** In Pi for Excel, a lexical search returned the newest user message for 78 of the 135 first tool requests. It did so for every eligible request in only 46 windows. In 50 windows the answer depends on which real proposal supplies the query. No reviewer has yet identified which proposal, if any, was governed by a change.
 
-[Plan fixed before counting](https://github.com/chaoticcuriosity-io/real-turns/blob/9a4bbcc/protocols/74-first-relevant.md) · [Path reconstruction](relevance_paths.py) · [Disclosure checks](sequence_limits.py) · [Build the blind instrument](REPRODUCE.md#find-the-first-applicable-proposal)
+[Plan fixed before counting](https://github.com/chaoticcuriosity-io/real-turns/blob/9a4bbcc/protocols/74-first-relevant.md) · [Compare projects and windows](https://chaoticcuriosity-io.github.io/real-turns/paths.html) · [Path reconstruction](relevance_paths.py) · [Disclosure checks](sequence_limits.py) · [Build the blind instrument](REPRODUCE.md#find-the-first-applicable-proposal)
 
 ## Two decisions that are easy to confuse
 

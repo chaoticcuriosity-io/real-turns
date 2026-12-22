@@ -5312,6 +5312,8 @@ def main():
     from timing_data import build as timing_figure
     timing_figure(check=True)
     wording_sensitivity()
+    from paths_data import build as build_paths
+    build_paths()
     from turns_data import build as build_turns
     build_turns()
     from corrections_data import build as build_corrections

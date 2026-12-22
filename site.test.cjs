@@ -1336,3 +1336,59 @@ dom.window.close();
   page.window.close();
   console.log("Verified all 144 single-message score and shortlist comparisons against the released counts.");
 }
+
+// The first query, the first applicable query and the earlier positive screen have different targets.
+{
+  const panel = new JSDOM(read("docs/paths.html"), {runScripts:"outside-only",url:"https://reader.invalid/paths.html#mono-before_bundle"});
+  const win = panel.window, d=win.document, by=id=>d.getElementById(id);
+  const contents=id=>by(id).textContent;
+  const choose=(id,value)=>{
+    by(id).value=value;
+    by(id).dispatchEvent(new win.Event("change"));
+  };
+  const get=(t,filter)=>csv(t).find(r=>Object.entries(filter).every(([k,v])=>r[k]===v));
+  const links=[...d.querySelectorAll("[id]")].map(el=>el.id);
+  assert.equal(links.length,new Set(links).size);
+  assert.ok(!d.querySelector("script:not([src]),iframe,object,embed"));
+  for (const code of d.querySelectorAll("script")){
+    const src=code.getAttribute("src");
+    assert.ok(["pathsdata.js","paths.js"].includes(src));
+    win.eval(read("docs/"+src));
+  }
+  assert.ok(!by("panel").hidden);
+  assert.equal(contents("windows"),"25");
+  assert.equal(contents("first"),"Withheld");
+  assert.equal(contents("censored"),"159");assert.equal(contents("absent"),"90");assert.equal(contents("shown"),"164");
+  assert.equal(contents("updates"),"19");assert.equal(contents("nominated"),"10");assert.equal(contents("unresolved"),"10");
+  for(const project of ["excel","mono"]){
+    for(const frame of ["all","before_bundle"]){
+      choose("project",project);choose("frame",frame);
+      const cover=get("sequence_coverage",{project,frame});
+      const r=get("sequence_retention",{project,frame});
+      const current="#"+project+"-"+frame;
+      assert.equal(by("pin").getAttribute("href"),current);
+      assert.equal(win.location.hash,current);
+      assert.equal(contents("windows"),r.windows);
+      assert.equal(contents("groups"),r.groups);
+      assert.equal(contents("actions"),cover.opportunities);
+      assert.equal(contents("multiple"),cover.multiple);
+      for(const id of ["low","high"]){
+        assert.equal(contents(id),(id==="low"?r.lower:r.upper)+" / "+r.windows);
+      }
+      const exact=r.release==="exact";
+      const first=frame==="all";
+      assert.equal(by("point").hidden,!first);
+      assert.equal(by("dot").hidden,!first);
+      assert.equal(contents("first"),first?get("wording_selection",{frame:project}).bm_latest+" / "+r.windows:"Withheld");
+      assert.equal(by("split").hidden,!exact);
+      assert.equal(contents("kind"),exact?"Exact range":"Outer limits");
+      const groups=[...by("composition").querySelectorAll("b")].map(el=>Number(el.textContent));
+      assert.deepEqual(groups,exact?[46,32,18,39]:[]);
+      assert.ok(Math.abs(parseFloat(by("range").style.left)-100*r.lower/r.windows)<1e-6);
+      assert.ok(Math.abs(parseFloat(by("range").style.width)-100*(r.upper-r.lower)/r.windows)<1e-6);
+      if(!exact)assert.equal(contents("variation"),"");
+    }
+  }
+  panel.window.close();
+  console.log("Checked first-action flow, nomination counts, suppression and four candidate ranges.");
+}
