@@ -1,10 +1,12 @@
 # Real Turns · Who changed the scope?
 
-[Research site](https://chaoticcuriosity-io.github.io/real-turns/) · [All studies](STUDIES.md) · [Publication history](https://chaoticcuriosity-io.github.io/real-turns/history.html) · [Evaluation card and JSON](EVALUATIONS.md) · [Source register](SOURCE_REGISTER.md) · [Research program](PROGRAM.md) · [Related work](LITERATURE.md) · [Bibliography](REFERENCES.md) · [Disclosures](TRANSPARENCY.md) · [Reproduction](REPRODUCE.md)
+[Research site](https://chaoticcuriosity-io.github.io/real-turns/) · [Run the numbers](analysis.ipynb) · [All studies](STUDIES.md) · [Publication history](https://chaoticcuriosity-io.github.io/real-turns/history.html) · [Evaluation card and JSON](EVALUATIONS.md) · [Source register](SOURCE_REGISTER.md) · [Research program](PROGRAM.md) · [Related work](LITERATURE.md) · [Bibliography](REFERENCES.md) · [Disclosures](TRANSPARENCY.md) · [Reproduction](REPRODUCE.md)
 
 **When a user changes an instruction, can an independent monitor flag a conflict before the next proposed action?** We compared the same recorded coding-agent proposals with full eligible user history and with selected original evidence. We never executed a recorded action.
 
 **The main question remains open.** Four update-linked tool cases in the pilot and ten across two further projects lacked assessable reference verdicts. No human judgments have been collected. The [pilot](REPORT.md) could not calibrate a detector or estimate its miss rate. What we can measure is how often a selector removes a particular turn, which alarms change, and which cases a reviewer would have to resolve.
+
+**Start with the [executable notebook](analysis.ipynb).** Its eight calculations run on the public CSV files with standard Python. You can also use `python -S analysis_notebook.py`. It reconstructs the uncertainty intervals and shows what changes at a fixed review count. The [interactive site](https://chaoticcuriosity-io.github.io/real-turns/) and [full findings register](STUDIES.md) cover the follow-up tests.
 
 ## What changed an alarm?
 

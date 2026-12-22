@@ -4047,6 +4047,8 @@ def main():
     registry.build(check=True)
     import bibliography
     bibliography.build(check=True)
+    import analysis_notebook
+    analysis_notebook.build(check=True)
     import catalog
     catalog.build(check=True)
     from review_validation import check_template

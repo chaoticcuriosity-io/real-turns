@@ -2,6 +2,19 @@
 
 Read [REPORT.md](REPORT.md) for findings, [REVIEW.md](REVIEW.md) for the 20-minute walkthrough, and [PLAN.md](PLAN.md) for the locked protocol. The private compiled viewer (`private/review.html`) is local to this workstation. See [RELATED.md](RELATED.md) for provenance, public sources, limitations and the landing-page preview incident.
 
+## Work through the results
+
+Read the saved cells in [analysis.ipynb](analysis.ipynb) on GitHub. In a fresh Python 3.12 kernel at the root, use Run All. The only inputs are aggregate CSV files. The code cells import standard-library modules. You can obtain the same printed results without Jupyter.
+
+```powershell
+python -S analysis_notebook.py
+python -S analysis_notebook.py --check
+```
+
+The notebook computes the reference denominator, lexical retention, paired alarms, exact whole-group intervals, fixed-budget comparison, wider display change, blind review prerequisites and a separate missing-instruction test. It is a teaching selection from the full register. Its calculation of the four exact bootstrap distributions uses pairs of integers as dictionary keys. The separately written [16-interval check](recompute_intervals.py) uses a polynomial expansion with packed exponents. Both condition on the published histograms.
+
+The generator directly calls the analysis functions, checks the outputs and compares them with the stored notebook. It never executes source from an existing notebook. Use `python -S analysis_notebook.py --build` to regenerate the file after a deliberate change. During release preparation we also validated the schema with nbformat 5.10.4 and actually ran every cell with nbclient 0.10.2 and ipykernel 6.29.5, using a fresh temporary working directory containing just the aggregate CSVs under `results`. All displayed outputs matched. No protected logs, user decisions, credentials or live models are needed.
+
 ## Verify public results without reconstructing conversations
 
 In an extracted release or a fresh repository clone, Python 3.12 or newer is sufficient for the aggregate checks. The command uses the standard library only. It verifies the public part of the original local lock, cell formats, paired identities, selection counts, audit samples and links. It cannot observe upstream traces or human judgments.
