@@ -115,6 +115,7 @@ RULES="""
 47 - requests_*
 48 - positions_*
 48B - positions_quota positions_lists
+68 - identical_*
 49 - branch_*
 50 - representatives_*
 50B - mono_slots_*

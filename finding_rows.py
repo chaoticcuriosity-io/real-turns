@@ -828,4 +828,9 @@ ENTRIES = {
         "round2:gap_pp",
         "29.03",
     ],
+    "68": [
+        "pending",
+        "We ask how often repeated retrieved inputs would force any reader to disagree with the full-history alarm.",
+        "This is fidelity to a fixed reader on recorded decisions. The correct verdict is unknown.",
+    ],
 }
