@@ -1,0 +1,5 @@
+# 53A · Withholding identifying margins at the two ends
+
+22 December 2026 UTC. Before running the comparison in [53](53-votes-and-ranks.md), we identified a conflict between publishing the full curve and withholding a single proposal’s vote count. At a single review position the optimal overlap is exactly the largest inclusion frequency. At one fewer position than the number of observations, the complement can have the same problem. Compute and verify all capacities locally. For those two edge capacities omit the new fixed-list and policy totals. Release the existing paired turnover count, which sums over the full sample, and a suppression indicator. Suppress the cutoff comparison for a panel if fewer than three proposals have variable binary decisions. The 10%, 20% and 30% budgets all stay away from both edges.
+
+These protections concern direct small values and complements in this reporting design. They do not guarantee that no inference is possible from all jointly released tables or from the public source files.
