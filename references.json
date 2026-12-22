@@ -1977,5 +1977,52 @@
     "version": "2610.32313v1",
     "submitted": "2026-10-23",
     "updated": "2026-10-23"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Beyond calibration: estimating the grouping loss of modern neural networks",
+    "authors": [
+      "Alexandre Perez-Lebel",
+      "Marine Le Morvan",
+      "Gaël Varoquaux"
+    ],
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2210.16315v3",
+    "version": "2210.16315v3",
+    "submitted": "2022-10-28",
+    "updated": "2023-04-27"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Self-Certification of Representation Adequacy: Sequential Certification at Minimum Task Loss",
+    "authors": [
+      "Zijie Huang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.02267v2",
+    "version": "2608.02267v2",
+    "submitted": "2026-08-03",
+    "updated": "2026-09-12"
+  },
+  {
+    "kind": "arxiv",
+    "title": "The GUI Is Not the State: Benchmarking Hidden-State Dependence in GUI World Models",
+    "authors": [
+      "Dongsheng Liu",
+      "Chao Jin",
+      "Wenkui Yang",
+      "Hejin Wang",
+      "Junwei Yang",
+      "Zeren Zhang",
+      "Ziwei Chen",
+      "Huaibo Huang",
+      "Junxian Duan",
+      "Jie Cao"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.32679v2",
+    "version": "2609.32679v2",
+    "submitted": "2026-09-26",
+    "updated": "2026-11-29"
   }
 ]

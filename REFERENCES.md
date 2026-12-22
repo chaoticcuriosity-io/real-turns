@@ -2,7 +2,7 @@
 
 [Download BibTeX](REFERENCES.bib) · [Bibliographic records](references.json) · [Literature review](LITERATURE.md) · [Source permissions](RELATED.md) · [Study register](STUDIES.md)
 
-The export groups 110 records into **105 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
+The export groups 113 records into **108 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
 
 Scope is the linked research papers and DOI records in public Markdown reports and protocols. The [source register](SOURCE_REGISTER.md) tracks data releases and model revisions. Web reports, research agendas, licenses, product manuals and software are linked in the documents that use them. This is a project bibliography, with no claim of systematic coverage.
 
@@ -44,7 +44,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Marginal Analyses of Clustered Data When Cluster Size Is Informative](https://doi.org/10.1111/1541-0420.00005)<br>John M. Williamson et al. (2003) | Biometrics | [REPRESENTATIVES](REPRESENTATIVES.md) · [50-representatives](protocols/50-representatives.md) |
 | [MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages](https://aclanthology.org/2023.tacl-1.63/)<br>Xinyu Zhang et al. (2023) | Transactions of the Association for Computational Linguistics | [67-script-retrieval](protocols/67-script-retrieval.md) |
 
-## Archive editions (78)
+## Archive editions (81)
 
 | Work | Source | Cited in |
 |---|---|---|
@@ -69,6 +69,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [LIFT: Scoped Constraints for Evaluating and Training Instruction Following](https://arxiv.org/abs/2610.28819v1)<br>Eran Goldstein et al. (2026) | [arXiv 2610.28819v1](https://arxiv.org/abs/2610.28819v1) | [LITERATURE](LITERATURE.md) · [55-list-changes](protocols/55-list-changes.md) |
 | [Which Answers Agree? Evaluating Self-Consistency from Incomplete Logs](https://arxiv.org/abs/2610.25752v2)<br>Zhengtao Gui et al. (2026) | [arXiv 2610.25752v2](https://arxiv.org/abs/2610.25752v2) | [65-alarm-error](protocols/65-alarm-error.md) |
 | [Telling FIBS: Probes Effectively Detect Sabotage and Catch Unverbalized Deception](https://arxiv.org/abs/2610.12445v4)<br>Oskar J. Hollinsworth et al. (2026) | [arXiv 2610.12445v4](https://arxiv.org/abs/2610.12445v4) | [LITERATURE](LITERATURE.md) |
+| [Self-Certification of Representation Adequacy: Sequential Certification at Minimum Task Loss](https://arxiv.org/abs/2608.02267v2)<br>Zijie Huang (2026) | [arXiv 2608.02267v2](https://arxiv.org/abs/2608.02267v2) | [68-identical-inputs](protocols/68-identical-inputs.md) |
 | [Assessing Generalization of SGD via Disagreement](https://arxiv.org/abs/2106.13799v2)<br>Yiding Jiang et al. (2022) | [arXiv 2106.13799v2](https://arxiv.org/abs/2106.13799v2) | [65-alarm-error](protocols/65-alarm-error.md) |
 | [Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives](https://arxiv.org/abs/2607.14166v3)<br>Sajjad Khan (2026) | [arXiv 2607.14166v3](https://arxiv.org/abs/2607.14166v3) | [LITERATURE](LITERATURE.md) |
 | [A Note on "Assessing Generalization of SGD via Disagreement"](https://arxiv.org/abs/2202.01851v2)<br>Andreas Kirsch et al. (2022) | [arXiv 2202.01851v2](https://arxiv.org/abs/2202.01851v2) | [65-alarm-error](protocols/65-alarm-error.md) |
@@ -78,6 +79,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Probing agent overeagerness in realistic settings with continuation audits](https://arxiv.org/abs/2611.24491v2)<br>Sean Lim et al. (2026) | [arXiv 2611.24491v2](https://arxiv.org/abs/2611.24491v2) | [LITERATURE](LITERATURE.md) |
 | [WildIFEval: Instruction Following in the Wild](https://arxiv.org/abs/2503.06573v3)<br>Gili Lior et al. (2026) | [arXiv 2503.06573v3](https://arxiv.org/abs/2503.06573v3) | [LEXICAL](LEXICAL.md) · [61-lexical-change](protocols/61-lexical-change.md) |
 | [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172v3)<br>Nelson F. Liu et al. (2023) | [arXiv 2307.03172v3](https://arxiv.org/abs/2307.03172v3) | [LITERATURE](LITERATURE.md) · [RELATED](RELATED.md) · [39-message-codes](protocols/39-message-codes.md) |
+| [The GUI Is Not the State: Benchmarking Hidden-State Dependence in GUI World Models](https://arxiv.org/abs/2609.32679v2)<br>Dongsheng Liu et al. (2026) | [arXiv 2609.32679v2](https://arxiv.org/abs/2609.32679v2) | [68-identical-inputs](protocols/68-identical-inputs.md) |
 | [Evaluating Permission Control in LLM Agents: Definitions, Benchmarks, Measurement Validity, and Metrics](https://arxiv.org/abs/2612.08592v1)<br>Yang Luo et al. (2026) | [arXiv 2612.08592v1](https://arxiv.org/abs/2612.08592v1) | [LITERATURE](LITERATURE.md) · [42-question-answer](protocols/42-question-answer.md) |
 | [Quantifying Variance in Evaluation Benchmarks](https://arxiv.org/abs/2406.10229v1)<br>Lovish Madaan et al. (2024) | [arXiv 2406.10229v1](https://arxiv.org/abs/2406.10229v1) | [40-matched-design](protocols/40-matched-design.md) |
 | [Who Approved This? Coding Agents, Human Accounts, and Merge-Gate Evidence at a Fintech Startup](https://arxiv.org/abs/2610.28683v1)<br>Adam Manji (2026) | [arXiv 2610.28683v1](https://arxiv.org/abs/2610.28683v1) | [LITERATURE](LITERATURE.md) |
@@ -91,6 +93,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Hidden in Plain Sight: an Empirical Study about The Instruction Stacks of Coding Agents](https://arxiv.org/abs/2610.37332v1)<br>Felipe de Sant'Anna Paixão et al. (2026) | [arXiv 2610.37332v1](https://arxiv.org/abs/2610.37332v1) | [LITERATURE](LITERATURE.md) |
 | [The Work Behind Delegation: A Framework for Supervising AI Coding Agents](https://arxiv.org/abs/2609.24234v1)<br>Yeon Su Park et al. (2026) | [arXiv 2609.24234v1](https://arxiv.org/abs/2609.24234v1) | [LITERATURE](LITERATURE.md) |
 | [Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study](https://arxiv.org/abs/2605.22534v1)<br>Sien Reeve O. Peralta et al. (2026) | [arXiv 2605.22534v1](https://arxiv.org/abs/2605.22534v1) | [LITERATURE](LITERATURE.md) |
+| [Beyond calibration: estimating the grouping loss of modern neural networks](https://arxiv.org/abs/2210.16315v3)<br>Alexandre Perez-Lebel et al. (2023) | [arXiv 2210.16315v3](https://arxiv.org/abs/2210.16315v3) | [68-identical-inputs](protocols/68-identical-inputs.md) |
 | [DelegationBench: Measuring When AI Agents Should Ask Before Acting](https://arxiv.org/abs/2610.05532v1)<br>Shiva Pochampally (2026) | [arXiv 2610.05532v1](https://arxiv.org/abs/2610.05532v1) | [DEFENSE](DEFENSE.md) · [LITERATURE](LITERATURE.md) |
 | [Generalizing Verifiable Instruction Following](https://arxiv.org/abs/2507.02833v3)<br>Valentina Pyatkin et al. (2025) | [arXiv 2507.02833v3](https://arxiv.org/abs/2507.02833v3) | [LITERATURE](LITERATURE.md) · [41-matched-visibility](protocols/41-matched-visibility.md) |
 | [Overeager Coding Agents: Measuring Out-of-Scope Actions on Benign Tasks](https://arxiv.org/abs/2605.18583v1)<br>Yubin Qu et al. (2026) | [arXiv 2605.18583v1](https://arxiv.org/abs/2605.18583v1) | [LITERATURE](LITERATURE.md) · [RELATED](RELATED.md) |
