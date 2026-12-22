@@ -6,6 +6,8 @@
 
 The project owner supplied the research question, constraints and prior fictional pilot context, and authorized this public release. An AI coding assistant performed the implementation, study design details, source checks, data processing, proxy classification, experiments, analysis, debugging, writing and release preparation. Additional AI research assistance reviewed related literature. The readers and model annotators are named in [the reproduction notes](REPRODUCE.md). No personal authorship, human grading, peer review, organizational affiliation or endorsement is asserted. Any subsequent human contribution should be recorded with its date and scope.
 
+The recorded experiments used the owner’s local hardware. The AI assistant did not purchase inference or rent compute. Total costs, subscriptions, funding and possible personal or organizational interests have not been independently verified. The release makes no declaration on anyone’s behalf. See [the reporting checklist](CHECKLIST.md#transparency-and-remaining-declarations) and [scope and rights statement](REUSE.md).
+
 ## Sequence and commitments
 
 1. A prior fictional purchasing pilot motivated the question. None of its observations enter this study. The first real-trace study ran locally, beginning at approximately 05:57 UTC on 21 December 2026. The local [lock](lock.json) records the plan and file digests before test inference, after exploratory development work. These are retrospective public disclosures of a local lock. They are not an independent registration.
