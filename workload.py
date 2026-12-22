@@ -144,6 +144,9 @@ def collect():
         add("visibility",m,[BASE/"visibility"/f"{m}_cache.json"])
         add("structure",m,[BASE/"structure"/f"structure_{m}_cache.json"])
         add("fidelity",m,[BASE/"fidelity"/f"{m}_{j}.json" for j in range(17)])
+        listing=BASE/"list_changes"
+        add("list_reader",m,[listing/f"{m}_list_scores.json"],
+            expected=len(load(listing/f"{m}_list_manifest.json")["manifest"]))
         add("all_positions",m,[BASE/"all_positions"/f"{m}_{j}.json" for j in range(17)],expected=19601)
         for project,distinct in (("pilot",146),("mono",23),("excel",162)):
             files=[BASE/"restore_latest"/f"{project}_{m}_{a}_{o}.json" for a in EXTRA for o in ORDERS]
