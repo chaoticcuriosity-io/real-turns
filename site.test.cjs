@@ -953,3 +953,68 @@ dom.window.close();
   win.close();
   console.log("Checked",items.length,"questions, aggregate links, filter combinations and direct navigation.");
 }
+
+{
+  const d=new JSDOM(read("docs/agreement.html"),{runScripts:"outside-only",url:"https://example.invalid/agreement.html#earlier-single"});
+  const win=d.window, doc=win.document, get=id=>doc.getElementById(id);
+  win.eval(read("docs/agreementdata.js"));
+  win.eval(read("docs/agreement.js"));
+  const count=csv("unsupported_counts"), diff=csv("unsupported_contrasts"), always=csv("unsupported_persistence");
+  const num=x=>Number(x.replace("−","-").replace(/ pp.*$/,"").replace("%",""));
+  function check(view,design){
+    const panels=[...doc.querySelectorAll(".sample")];
+    assert.equal(panels.length,3);
+    assert.equal(get("design").value,design);
+    assert.equal(get(view).getAttribute("aria-pressed"),"true");
+    assert.equal(doc.querySelectorAll("button[aria-pressed=true]").length,1);
+    for(const [i,frame] of ["direction","other","structure"].entries()){
+      const pick=r=>r.frame===frame&&r.view===view&&r.design===design;
+      const z=diff.find(pick), panel=panels[i], odds=panel.querySelector(".contrast");
+      assert.ok(Math.abs(num(odds.firstChild.nodeValue)-Number(z.gap_pp))<=.00501);
+      const limits=panel.querySelector(".ci");
+      if(z.lower){
+        assert.ok(limits);
+        const [lo,hi]=limits.textContent.split(" to ").map(num);
+        assert.ok(Math.abs(lo-Number(z.lower))<=.00501&&Math.abs(hi-Number(z.upper))<=.00501);
+      }else assert.equal(limits,null);
+      const exact=doc.querySelectorAll(".countblock")[i];
+      if(view==="earlier"){
+        const f=always.find(pick);
+        assert.ok(exact.textContent.includes("in "+f.always_same+" of "+f.n+" conversations."));
+      }
+      for(const [j,policy] of ["shared","independent"].entries()){
+        const r=count.find(x=>pick(x)&&x.policy===policy), block=panel.querySelectorAll(".measure")[j];
+        const total=Number(r.total);
+        const values=[Number(r.same_definite),Number(r.opposite),total-r.same_definite-r.opposite-r.both_withhold,Number(r.both_withhold)];
+        assert.ok(Math.abs(num(block.querySelector(".rate").textContent)-values[0]*100/total)<.00501);
+        const rects=block.querySelectorAll("rect");
+        assert.equal(rects.length,4);
+        let start=0;
+        for(const [k,rect] of [...rects].entries()){
+          assert.ok(Math.abs(Number(rect.getAttribute("x"))-start)<1e-8);
+          const width=1000*values[k]/total;
+          assert.ok(Math.abs(Number(rect.getAttribute("width"))-width)<1e-8);
+          assert.ok(rect.textContent.includes(values[k].toLocaleString("en-US")+" / "+total.toLocaleString("en-US")));
+          start+=width;
+        }
+        assert.ok(Math.abs(start-1000)<1e-8);
+        assert.ok(exact.querySelectorAll("p")[j].textContent.includes(total.toLocaleString("en-US")+" pairings"));
+      }
+    }
+  }
+  for(const view of ["earlier","latest","full"]){
+    get(view).click();
+    for(const design of ["single","alphabetical","cyclic","balanced"]){
+      get("design").value=design;
+      get("design").dispatchEvent(new win.Event("change"));
+      check(view,design);
+    }
+  }
+  for(const id of ["earlier-alphabetical","full-single","bad-link"]){
+    win.location.hash="#"+id;
+    win.dispatchEvent(new win.Event("hashchange"));
+    check(...(id==="bad-link"?["earlier","single"]:id.split("-")));
+  }
+  win.close();
+  console.log("Checked 288 agreement chart segments across 36 comparisons, grouped intervals, counts and deep links.");
+}

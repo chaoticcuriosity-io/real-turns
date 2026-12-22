@@ -4130,6 +4130,8 @@ def main():
     citation_figure(check=True)
     from cutoff_data import build as cutoff_figure
     cutoff_figure(check=True)
+    from agreement_data import build as shared_forms, DEST as shared_asset
+    require(shared_forms()==shared_asset.read_text(encoding="utf8"),"Rebuild shared-form figure")
     lexical_changes()
     proposal_cutoff()
     response_forms()

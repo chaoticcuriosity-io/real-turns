@@ -2,7 +2,7 @@
 
 **Separate chat study · 22 December 2026 UTC.** Neither reader saw the correction. They still gave the **same definite verdict** in 57.13%, 64.99% and 43.20% of the paired readings across three recorded chat samples. Giving them the same answer form instead of pairing the available forms independently changed these rates by **−0.95, −0.31 and +1.54 percentage points**. Our prediction of an increase of at least one point in all three samples **failed**. The high absolute agreement mostly survives independent choice of form.
 
-[Analysis plan](https://github.com/chaoticcuriosity-io/real-turns/commit/eecabaf) · [Code before new pairing](https://github.com/chaoticcuriosity-io/real-turns/commit/6f0087f) · [Input study](COUPLING.md) · [Pair counts](results/unsupported_counts.csv) · [Effects](results/unsupported_contrasts.csv) · [Persistence](results/unsupported_persistence.csv)
+[Interactive comparison](https://chaoticcuriosity-io.github.io/real-turns/agreement.html) · [Analysis plan](https://github.com/chaoticcuriosity-io/real-turns/commit/eecabaf) · [Code before new pairing](https://github.com/chaoticcuriosity-io/real-turns/commit/6f0087f) · [Input study](COUPLING.md) · [Pair counts](results/unsupported_counts.csv) · [Effects](results/unsupported_contrasts.csv) · [Persistence](results/unsupported_persistence.csv)
 
 ## What was missing?
 

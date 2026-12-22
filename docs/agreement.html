@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Compare two model judgments on 122 recorded chat replies. Do the readers agree even when the correction is missing?">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>They agreed. What could they see? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="agreement.css">
+<script defer src="agreementdata.js"></script><script defer src="agreement.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#findings">← Main study</a><a href="studies.html#study-64">Study record</a><a href="history.html#study-64">Version history</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/UNSUPPORTED.md">Full report ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Interactive figure &nbsp; / &nbsp; Separate chat study</div>
+<h1>They agreed. What could they see?</h1>
+<p class="intro">Two readers judged whether a recorded reply followed a user’s correction. With the correction hidden, they still gave the same definite verdict on <strong>43% to 65%</strong> of readings when they shared the same answer form.</p>
+<p class="fine">Qwen 1.5B and Phi Mini saw measurements of the reply. They could guess what was requested. We can verify whether they saw the message that specified it.</p>
+<div id="interactive" hidden>
+<div class="controls">
+<fieldset><legend>Evidence shown to both readers</legend>
+<div class="switch"><button type="button" aria-pressed="true" id="earlier">Earlier only</button><button type="button" aria-pressed="false" id="latest">Correction only</button><button type="button" aria-pressed="false" id="full">Both turns</button></div></fieldset>
+<label for="design">Answer forms<select id="design">
+<option value="single">All 576 forms · primary</option><option value="alphabetical">24 alphabetical forms</option>
+<option value="cyclic">96 cyclic forms</option><option value="balanced">576 four-call schedules</option>
+</select></label></div>
+<figure aria-labelledby="question">
+<figcaption><h2 id="question"></h2><p class="fine" id="setting"></p></figcaption>
+<ul class="legend"><li>Same definite verdict</li><li>Opposite verdicts</li><li>One withheld</li><li>Both withheld</li></ul>
+<div id="range"></div>
+<p class="fine" id="interpretation" role="status"></p>
+</figure>
+<details class="totals"><summary>Exact counts for this view</summary>
+<p class="fine" id="units"></p><div id="counts"></div></details>
+</div>
+<noscript><p>See <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/UNSUPPORTED.md">the tables and intervals</a> for all three samples. With the correction absent, the shared form changed same-definite rates by −0.95, −0.31 and +1.54 percentage points.</p></noscript>
+<section>
+<h2>What does sharing the form change?</h2>
+<p>A form assigns four letters to four verdicts and lists the definitions in a particular order. The readers already judged each case on every form. <strong>Shared</strong> pairs their answers to the same form. <strong>Independent</strong> uses all possible pairings on the same conversation, including forms that happen to match. Each reader’s individual answers stay fixed.</p>
+<p>We calculated a rate for each conversation, then took the average within its sample. The percentage-point change subtracts independent from shared. The original test required a gain of at least one point on all three samples when the correction was missing. Only the sentence and paragraph sample met that threshold.</p>
+<p>For a sensitivity check, switch to <a href="#earlier-alphabetical">alphabetical forms</a>. Both direction samples change sign. In these layouts the letters always run from A to D. The order of the verdict definitions still changes.</p>
+</section>
+<section>
+<h2>Why verification matters</h2>
+<p>In the earlier-only view, neither reader had the user’s correction. They could agree for the right reason, guess from the reply counts or rely on earlier wording. Co-occurring definite responses cannot certify that the relevant instruction was seen. With the correction visible, this figure still measures agreement. It does not score correctness.</p>
+<p>The 74 and 22 direction requests came from separate samples of real conversations. The other 26 requested sentence or paragraph counts. All three reuse previously studied replies. The analysis was planned after seeing the earlier individual-reader results. The comparison makes no claim about external actions or permission.</p>
+<p class="links"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/64-shared-absence.md">Plan ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/unsupported_counts.csv">Joint counts ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/unsupported_contrasts.csv">Contrasts ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/unsupported_agreement.py">Analysis ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Disclosures ↗</a></p>
+<p class="fine">Aggregate analysis of information from Ai2’s <a href="https://huggingface.co/datasets/allenai/WildChat-1M/blob/f12f35c1a0a6084770f68fa40a6167d36b1984e1/README.md">filtered WildChat-1M release</a>, available under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. See <a href="https://arxiv.org/abs/2405.01470">Zhao and colleagues</a>.</p></section>
+</main>
+<footer><div class="wrap">Real Turns &nbsp; / &nbsp; Technical AI safety research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
+</body></html>
