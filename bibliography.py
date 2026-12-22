@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 INPUT = ROOT / "references.json"
 TARGETS = ("REFERENCES.bib","REFERENCES.md")
 DOMAINS = {"arxiv.org", "aclanthology.org", "proceedings.mlr.press",
-           "proceedings.colm.cc", "proceedings.neurips.cc", "doi.org",
+           "proceedings.colm.cc", "proceedings.iclr.cc", "proceedings.neurips.cc", "doi.org",
            "openreview.net", "epubs.siam.org", "www.dbai.tuwien.ac.at",
            "pubmed.ncbi.nlm.nih.gov", "pmc.ncbi.nlm.nih.gov"}
 

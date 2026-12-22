@@ -2075,5 +2075,56 @@
     "version": "2611.40052v1",
     "submitted": "2026-11-29",
     "updated": "2026-11-29"
+  },
+  {
+    "kind": "conference",
+    "title": "RECOMP: Improving Retrieval-Augmented LMs with Context Compression and Selective Augmentation",
+    "authors": [
+      "Fangyuan Xu",
+      "Weijia Shi",
+      "Eunsol Choi"
+    ],
+    "year": 2024,
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/bda88ed2892f5e61c9a9bf215c566913-Abstract-Conference.html",
+    "venue": "International Conference on Learning Representations"
+  },
+  {
+    "kind": "conference",
+    "title": "LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression",
+    "authors": [
+      "Zhuoshi Pan",
+      "Qianhui Wu",
+      "Huiqiang Jiang",
+      "Menglin Xia",
+      "Xufang Luo",
+      "Jue Zhang",
+      "Qingwei Lin",
+      "Victor Rühle",
+      "Yuqing Yang",
+      "Chin-Yew Lin",
+      "H. Vicky Zhao",
+      "Lili Qiu",
+      "Dongmei Zhang"
+    ],
+    "year": 2024,
+    "url": "https://aclanthology.org/2024.findings-acl.57/",
+    "doi": "10.18653/v1/2024.findings-acl.57",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Findings of the Association for Computational Linguistics: ACL 2024",
+    "pages": "963-981"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Position Bias Undermines Preference Consistency in Listwise LLM-Based Reranking",
+    "authors": [
+      "Ethan Bito",
+      "Yongli Ren",
+      "Estrid He"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.03091v1",
+    "version": "2608.03091v1",
+    "submitted": "2026-08-04",
+    "updated": "2026-08-04"
   }
 ]

@@ -2,13 +2,13 @@
 
 [Download BibTeX](REFERENCES.bib) · [Bibliographic records](references.json) · [Literature review](LITERATURE.md) · [Source permissions](RELATED.md) · [Study register](STUDIES.md)
 
-The export groups 116 records into **111 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
+The export groups 119 records into **114 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
 
 Scope is the linked research papers and DOI records in public Markdown reports and protocols. The [source register](SOURCE_REGISTER.md) tracks data releases and model revisions. Web reports, research agendas, licenses, product manuals and software are linked in the documents that use them. This is a project bibliography, with no claim of systematic coverage.
 
 The arXiv revisions reflect the metadata available on 22 December 2026. A later revision can differ from the version consulted in a protocol. An archive listing indicates the edition cited here. It does not rule out a separate publication. For the research context and the specific claims see the [literature review](LITERATURE.md).
 
-## Conference proceedings (19)
+## Conference proceedings (21)
 
 | Work | Source | Cited in |
 |---|---|---|
@@ -22,11 +22,13 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [CalibraEval: Calibrating Prediction Distribution to Mitigate Selection Bias in LLMs-as-Judges](https://aclanthology.org/2025.acl-long.808/)<br>Haitao Li et al. (2025) | Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) | [ADJUSTMENT](ADJUSTMENT.md) · [58-display-adjustment](protocols/58-display-adjustment.md) |
 | [User Feedback in Human-LLM Dialogues: A Lens to Understand Users But Noisy as a Learning Signal](https://aclanthology.org/2025.emnlp-main.133/)<br>Yuhan Liu et al. (2025) | Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing | [LITERATURE](LITERATURE.md) · [59-after-correction](protocols/59-after-correction.md) |
 | [Co-Validation: Using Model Disagreement on Unlabeled Data to Validate Classification Algorithms](https://proceedings.neurips.cc/paper/2004/hash/92f54963fc39a9d87c2253186808ea61-Abstract.html)<br>Omid Madani et al. (2004) | Advances in Neural Information Processing Systems | [65-alarm-error](protocols/65-alarm-error.md) |
+| [LLMLingua-2: Data Distillation for Efficient and Faithful Task-Agnostic Prompt Compression](https://aclanthology.org/2024.findings-acl.57/)<br>Zhuoshi Pan et al. (2024) | Findings of the Association for Computational Linguistics: ACL 2024 | [LITERATURE](LITERATURE.md) · [72-citation-selection](protocols/72-citation-selection.md) |
 | [Grammar-Aligned Decoding](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2bdc2267c3d7d01523e2e17ac0a754f3-Abstract-Conference.html)<br>Park, Kanghee et al. (2024) | Advances in Neural Information Processing Systems | [LITERATURE](LITERATURE.md) · [45-wording-and-retrieval](protocols/45-wording-and-retrieval.md) |
 | [WildReward: Learning Reward Models from In-the-Wild Human Interactions](https://aclanthology.org/2026.acl-long.864/)<br>Hao Peng et al. (2026) | Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) | [LITERATURE](LITERATURE.md) · [59-after-correction](protocols/59-after-correction.md) |
 | [Precision/Recall on Imbalanced Test Data](https://proceedings.mlr.press/v206/shang23a.html)<br>Hongwei Shang et al. (2023) | International Conference on Artificial Intelligence and Statistics | [LITERATURE](LITERATURE.md) |
 | [Let Me Speak Freely? A Study On The Impact Of Format Restrictions On Large Language Model Performance.](https://aclanthology.org/2024.emnlp-industry.91/)<br>Zhi Rui Tam et al. (2024) | Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track | [LITERATURE](LITERATURE.md) · [45-wording-and-retrieval](protocols/45-wording-and-retrieval.md) |
 | [How Coding Agents Fail Their Users: A Large-Scale Analysis of Developer-Agent Misalignment in 20,574 Real-World Sessions](https://aclanthology.org/2026.emnlp-main.1011/)<br>Ningzhi Tang et al. (2026) | Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing<br>[arXiv 2605.29442v2](https://arxiv.org/abs/2605.29442v2) | [LITERATURE](LITERATURE.md) · [OBSERVABILITY](OBSERVABILITY.md) · [RELATED](RELATED.md) · [13-observability](protocols/13-observability.md) · [66-edits](protocols/66-edits.md) |
+| [RECOMP: Improving Retrieval-Augmented LMs with Context Compression and Selective Augmentation](https://proceedings.iclr.cc/paper_files/paper/2024/hash/bda88ed2892f5e61c9a9bf215c566913-Abstract-Conference.html)<br>Fangyuan Xu et al. (2024) | International Conference on Learning Representations | [LITERATURE](LITERATURE.md) · [72-citation-selection](protocols/72-citation-selection.md) |
 | [Am I More Pointwise or Pairwise? Revealing Position Bias in Rubric-Based LLM-as-a-Judge](https://aclanthology.org/2026.findings-emnlp.1444/)<br>Yuzheng Xu et al. (2026) | Findings of the Association for Computational Linguistics: EMNLP 2026<br>[arXiv 2602.02219v3](https://arxiv.org/abs/2602.02219v3) | [DEFENSE](DEFENSE.md) · [LITERATURE](LITERATURE.md) · [ORTHOGONAL](ORTHOGONAL.md) · [29-orthogonal](protocols/29-orthogonal.md) · [58-display-adjustment](protocols/58-display-adjustment.md) · [63-shared-screen](protocols/63-shared-screen.md) |
 | [Option Symbol Matters: Investigating and Mitigating Multiple-Choice Option Symbol Bias of Large Language Models](https://aclanthology.org/2025.naacl-long.95/)<br>Zhen Yang et al. (2025) | Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) | [LITERATURE](LITERATURE.md) |
 | [What Did You Refer to? Evaluating Co-References in Dialogue](https://aclanthology.org/2021.findings-acl.450/)<br>Wei-Nan Zhang et al. (2021) | Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021 | [42-question-answer](protocols/42-question-answer.md) |
@@ -44,7 +46,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Marginal Analyses of Clustered Data When Cluster Size Is Informative](https://doi.org/10.1111/1541-0420.00005)<br>John M. Williamson et al. (2003) | Biometrics | [REPRESENTATIVES](REPRESENTATIVES.md) · [50-representatives](protocols/50-representatives.md) |
 | [MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages](https://aclanthology.org/2023.tacl-1.63/)<br>Xinyu Zhang et al. (2023) | Transactions of the Association for Computational Linguistics | [67-script-retrieval](protocols/67-script-retrieval.md) |
 
-## Archive editions (84)
+## Archive editions (85)
 
 | Work | Source | Cited in |
 |---|---|---|
@@ -53,6 +55,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Every Eval Ever: A Unifying Schema and Community Repository for AI Evaluation Results](https://arxiv.org/abs/2606.14516v1)<br>Jan Batzner et al. (2026) | [arXiv 2606.14516v1](https://arxiv.org/abs/2606.14516v1) | [EVALUATIONS](EVALUATIONS.md) |
 | [SWE-chat: Coding Agent Interactions From Real Users in the Wild](https://arxiv.org/abs/2604.20779v2)<br>Joachim Baumann et al. (2026) | [arXiv 2604.20779v2](https://arxiv.org/abs/2604.20779v2) | [LITERATURE](LITERATURE.md) · [RELATED](RELATED.md) |
 | [Evaluation of Large Language Models via Coupled Token Generation](https://arxiv.org/abs/2502.01754v3)<br>Nina Corvelo Benz et al. (2026) | [arXiv 2502.01754v3](https://arxiv.org/abs/2502.01754v3) | [40-matched-design](protocols/40-matched-design.md) · [41-matched-visibility](protocols/41-matched-visibility.md) |
+| [Position Bias Undermines Preference Consistency in Listwise LLM-Based Reranking](https://arxiv.org/abs/2608.03091v1)<br>Ethan Bito et al. (2026) | [arXiv 2608.03091v1](https://arxiv.org/abs/2608.03091v1) | [LITERATURE](LITERATURE.md) · [72-citation-selection](protocols/72-citation-selection.md) |
 | [Aligning Language Models from User Interactions](https://arxiv.org/abs/2603.12273v1)<br>Thomas Kleine Buening et al. (2026) | [arXiv 2603.12273v1](https://arxiv.org/abs/2603.12273v1) | [LITERATURE](LITERATURE.md) · [59-after-correction](protocols/59-after-correction.md) |
 | [ScopeJudge: Cost-Aware Pre-Execution Gating for Offensive Security Agents](https://arxiv.org/abs/2607.07774v2)<br>Shane Caldwell et al. (2026) | [arXiv 2607.07774v2](https://arxiv.org/abs/2607.07774v2) | [LITERATURE](LITERATURE.md) · [RELATED](RELATED.md) |
 | [SEQUOR: A Multi-Turn Benchmark for Realistic Constraint Following](https://arxiv.org/abs/2605.06353v2)<br>Beatriz Canaverde et al. (2026) | [arXiv 2605.06353v2](https://arxiv.org/abs/2605.06353v2) | [LITERATURE](LITERATURE.md) · [RELATED](RELATED.md) |
