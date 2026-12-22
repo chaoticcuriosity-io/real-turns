@@ -165,6 +165,7 @@ def offline():
     step("fidelity_analysis.py")
     step("position_analysis.py")
     step("position_ranks.py")
+    step("citation_selection.py")
     step("screen_agreement.py","--earlier")
     step("screen_agreement.py")
     step("govern_analysis.py")
@@ -400,10 +401,12 @@ if __name__=="__main__":
     elif flags==["--positions"]:
         step("all_positions.py","--plan")
         step("position_ranks.py","--earlier")
+        step("citation_selection.py","--earlier")
         for model in ("q1","phi","q7","m7"):
             step("all_positions.py",model)
         step("position_analysis.py")
         step("position_ranks.py")
+        step("citation_selection.py")
     elif flags==["--selections"]:
         step("fidelity.py","--validate")
         for model in ("q1","phi","q7","m7"):

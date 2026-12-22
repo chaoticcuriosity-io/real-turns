@@ -23,6 +23,11 @@ ENTRIES = {
         "one:n",
         "413",
     ],
+    "72": [
+        "pending",
+        "The citation policy is fixed before the remaining single-turn runs.",
+        "The larger model saw all evidence. Matching a smaller monitor would not establish authority.",
+    ],
     "01": [
         "open",
         "The reference process left all @ clean pilot tool proposals after nominated updates unresolved.",

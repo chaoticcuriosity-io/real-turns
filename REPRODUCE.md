@@ -615,7 +615,7 @@ The [selection control](protocols/48-one-turn-control.md) and [list comparison](
 
 1. `python all_positions.py --plan` confirms every overlapping prompt and cache hash, without any new forward passes. `python position_ranks.py --earlier` tests rank arithmetic on available actual responses, including direct enumeration on small subsets. The latter check reports no substantive outcomes.
 2. `python program.py --positions` repeats both checks and scores all views for Qwen 1.5B, Phi Mini, Qwen 7B and Mistral 7B in turn. Allow exclusive use of the workstation GPU. There are 24,378 logical presentations, 19,601 distinct requests and 8,789 distinct inputs also measured in 22 per reader. Repeated inputs from 22 get new forward passes here so comparisons use a common batch formation rule.
-3. `python position_analysis.py` and `python position_ranks.py` are the two offline stages after scoring. The second program checks rank sums in memory against direct pair comparisons and small exact enumerations. No resampling enters the list calculation. The descriptive distance intervals in 48 do use the fixed component resampling procedure.
+3. `python position_analysis.py` and `python position_ranks.py` are the first two offline stages after scoring. The second program checks rank sums in memory against direct pair comparisons and small exact enumerations. No resampling enters the list calculation. The descriptive distance intervals in 48 do use the fixed component resampling procedure.
 
 ## Table inventory
 
@@ -836,3 +836,7 @@ The inventory includes distinct calls in the two-stage list measurement as well 
 [Study 70](TIMING.md) uses the same PublicAI Foundation open sample and handling rules as [62](CUTOFF.md). Recheck the [source terms and notices](protocols/21-trajector.md). From a clean checkout with Python 3.12 use `python -B -S alarm_timing.py --verify-source`. It reads the public files again, checks all original session boundaries, refits the structural models and compares the three tables, including the exact combination counts rounded for presentation. No model service, user account, or earlier cached scores are required.
 
 For the full local pipeline, `python alarm_timing.py --compute` stores only the aggregate result under `private/phase2`. Run the same command without options to rebuild tables offline. `python -S timing_data.py --check` verifies the interactive comparison against those files. The offline browser tests use all 24 policies and limits.
+
+## Citation as a selection rule
+
+[72](protocols/72-citation-selection.md) and the [overlap note](protocols/72a-prior-nominations.md) link existing citations from 10 to the complete 48 measurements. Run `python citation_selection.py --earlier` after 10 and 22 to check the joins and earlier measurements. The test uses genuine stored single-turn inputs and the existing recodings. It requires no inference or network. Run `python citation_selection.py` after 48 and 48B. Both steps are included in `python program.py --positions`. The final step is also in the full offline reconstruction. A missing reading prevents a completed primary comparison. The analysis never exposes a citation choice or score for a specific action.

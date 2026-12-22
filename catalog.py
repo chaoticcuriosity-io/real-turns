@@ -118,6 +118,7 @@ RULES="""
 47 - requests_*
 48 - positions_*
 48B - positions_quota positions_lists
+72 - nomination_*
 68 - identical_*
 69 - restore_*
 49 - branch_*

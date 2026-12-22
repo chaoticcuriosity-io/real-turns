@@ -47,6 +47,7 @@ GROUPS=[
         ("68","6455120","68-identical-inputs","identical_inputs","IDENTICAL","identical_alarms","Prior prompt counts known, new bounds before opening added grids","What can no reader recover from identical retrieved inputs?"),
         ("69","74f5173","69-restore-latest","restore_analysis","RESTORE","restore_pairs","New matched readings on known proposals with an omitted latest turn","Will adding the latest message reduce disagreement with the full reader?"),
         ("48B","2883630","48b-positions-and-review","position_ranks","POSITIONS","positions_lists","Exact counts across all single-turn selections","Do selected messages preserve the review list?"),
+        ("72","8408e0c","72-citation-selection","citation_selection","NOMINATIONS","nomination_effects","Prior citations known, downstream policies declared before scoring all positions","Can a larger reader choose one original turn for a smaller monitor?"),
         ("26","f3d0ab8","26-feedback-slots","feedback_slots","FEEDBACK","feedback_joint","Out-of-source check on known message layouts","Can two slots preserve text and a refusal marker?"),
         ("26B","0de9a85","26b-error-expiry","error_expiry","FEEDBACK","expiry_cost","Post hoc policy on the same opportunities","What does an expiry horizon save and lose?"),
         ("26C","f1d179b","26c-error-boundary","feedback_boundary","FEEDBACK","boundary_challenge","Derived rule and challenge on previously seen records","What if the feedback still matters after a new message?"),
@@ -144,6 +145,7 @@ ADDITIONS={
     "24":(("Adjacency rule","24a-indexed-and-linked"),),
     "42":(("Syntax screen","42a-record-integrity"),("Source counts","42b-export-counts"),
           ("Correction","42c-prior-use")),
+    "72":(("Previous nominations and disclosure","72a-prior-nominations"),),
     "47":(("Privacy amendment","47a-parent-size"),)
 }
 
