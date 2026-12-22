@@ -39,6 +39,7 @@ The [prospective small transfer](MATCHING.md#what-happened-on-the-new-proposals)
 
 | Question | Finding | Inspect |
 |---|---|---|
+| Can the larger readers cite a message whose position is known? | Qwen found the last turn in 183 of 187 cases and the previous one in 73. Llama went from 181 to 90. After exchanging the codes, 81 and 57 previous-turn answers stayed wrong in the same way. | [Citation controls](BINDING.md) |
 | Can one pilot-adjusted reading replace four? | Single readings came 42–68% closer in full-history mean squared error on the smaller readers. Their lists remained 6.54–8.60 points less stable. Adjusting the scores separately could make the estimated effect of retrieval worse. | [Adjustment and paired estimation](ADJUSTMENT.md) |
 | Can we verify reported approvals? | In two reportable formats 1,369/1,369 and 1,125/1,126 proposals linked to returns. None linked to a structured permission decision under the named-field rule. All 47 wider matches were settings. | [Permission links](PERMISSIONS.md) |
 | Did the most extreme orders carry over? | In a prospective transfer at FP32, conflict scores rose on all 164 proposals for each reader. We selected the orders on the pilot. | [Replication](REPLICATION.md) · [Cutoff and dependence checks](THRESHOLDS.md) |

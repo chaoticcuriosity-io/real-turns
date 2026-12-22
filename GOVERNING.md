@@ -68,3 +68,7 @@ Only Excel reached ten contributing groups. The interval uses 5,000 paired resam
 The union uses one or two messages and the full view can be much longer. They are coverage controls. They are not matched-cost changes. [All message counts and hits](results/govern_retention.csv) · [Paired differences](results/govern_paired.csv)
 
 The primary evidence problem is how little of each frame the conditional result describes. In every project the one-turn comparison could reverse if the remaining cases were resolved differently. [The explicit bounds](EVIDENCE.md) quantify this sensitivity. The [blind review design](COVERAGE_AUDIT.md) isolates which original judgments could matter for the full two-message difference without conditioning on a model nomination. Neither a unanimous citation nor a disagreement establishes the applicable instruction. A reader can miss another necessary turn even when its single citation is correct.
+
+## A direct control with known positions
+
+[Study 39](BINDING.md) kept the same 187 proposals with at least three eligible messages. Asked for the preceding user turn, Qwen 32B gave the last one instead 107 times and Llama 70B did so 79 times with the original constrained request. Stable citations do not by themselves validate an evidence label.

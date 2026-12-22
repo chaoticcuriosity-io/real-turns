@@ -3518,6 +3518,151 @@ def check_followup():
     print("59 • Reconstructed both follow-up frames, bounds and all four secondary suppressions.")
 
 
+def check_binding():
+    sizes={"pi":65,"mono":19,"excel":103}
+    cs={"pi":17,"mono":9,"excel":33}
+    questions=("governing","latest","previous")
+    assignments=("original","repeat","messages","other","both")
+    modes=("enum","free")
+    sides=dict(joint=("original","both"),repeat=("original","repeat"),
+               turns=("original","messages"),nonturns=("original","other"),
+               turns_second=("other","both"),nonturns_second=("messages","both"))
+    def check(ok):
+        require(ok,"39 • inconsistent controls, paired effects or privacy rule")
+    def eq(s,x):
+        return bool(s) and abs(float(s)-x)<.00000006
+    def suppressed(r,start,stop="withheld"):
+        keys=list(r)
+        check(r["withheld"]=="1" and all(r[f]=="" for f in keys[keys.index(start):keys.index(stop)]))
+    def indexed(name,fields,n):
+        values=table("binding_"+name)
+        index={tuple(r[k] for k in ("project reader mode "+fields).split()):r for r in values}
+        check(len(index)==len(values)==n)
+        return index
+    returns=indexed("returns","question assignment",180)
+    pairs=indexed("pairs","question pair",240)
+    primary=indexed("primary","pair",72)
+    partial=indexed("partial","question pair",72)
+    work=indexed("work","",12)
+    check(sum(int(x["n"]) for x in work.values())==11220)
+    available={}
+    for (p,m,v,q,a),r in returns.items():
+        n=sizes[p]
+        k=count(r,"invalid")
+        check(m in ("q32","ll70") and v in modes and q in questions and a in assignments)
+        check(count(r,"n")==n and 0<=k<=n)
+        available[p,m,v,q,a]=n-k
+        if n-k==1:
+            suppressed(r,"plain")
+            continue
+        check(sumcols(r,"plain json unparsed")==n and count(r,"unparsed")<=k)
+        nonspecific=n-k-count(r,"specific")
+        if nonspecific==1:
+            check(r["withheld"]=="1" and not r["none"] and not r["unclear"])
+        else:
+            check(nonspecific==sumcols(r,"none unclear")>=0)
+        if q=="governing":
+            check(not any(r[f] for f in ("correct","wrong","other_target","other_message")))
+        else:
+            check(sumcols(r,"correct wrong")==n-k)
+            rest=count(r,"specific")-count(r,"correct")
+            if rest==1:
+                check(r["withheld"]=="1" and not r["other_target"] and not r["other_message"])
+            else:
+                check(sumcols(r,"other_target other_message")==rest>=0)
+    for (p,m,v),r in work.items():
+        n=sizes[p]*15
+        check(r["withheld"]=="0" and n==count(r,"n") and count(r,"max_input")>0 and
+              count(r,"invalid")==sum(count(returns[p,m,v,q,a],"invalid") for q in questions for a in assignments))
+        check(eq(r["requests_per_second"],n*1e9/count(r,"service_ns")))
+    for (p,m,v,q,e),r in pairs.items():
+        n=sizes[p]
+        k=count(r,"paired")
+        if e=="prior":
+            check(v=="cross" and q=="governing")
+            ends=(n,available[p,m,"enum",q,"original"])
+        elif e=="service":
+            check(v=="cross")
+            ends=[available[p,m,t,q,"original"] for t in modes]
+        else:
+            ends=[available[p,m,v,q,a] for a in sides[e]]
+        check(n==count(r,"n")==sumcols(r,"paired invalid") and max(0,sum(ends)-n)<=k<=min(ends))
+        if 1 in (k,n-k) or any(x-k==1 for x in ends):
+            suppressed(r,"changes")
+            continue
+        c=count(r,"changes")
+        check(0<=c<=k and eq(r["minimum"],c/n) and eq(r["maximum"],(c+n-k)/n))
+        check(eq(r["rate"],c/k) if k else not r["rate"])
+        if 1 in (c,k-c):
+            suppressed(r,"same_raw")
+            continue
+        check(r["withheld"]=="0" and c==sumcols(r,"other_message citation_status noncitations"))
+        check(0<=count(r,"same_raw_changed")<=min(c,count(r,"same_raw")) and
+              count(r,"same_raw")-count(r,"same_raw_changed")<=k-c)
+        if q=="governing":
+            check(r["stable_wrong"]=="")
+        else:
+            check(0<=count(r,"stable_wrong")<=k-c)
+        if e in ("repeat","service","prior"):
+            check(count(r,"same_raw")==k-c and not count(r,"same_raw_changed"))
+    for collection in (primary,partial):
+        for key,r in collection.items():
+            p,m,v=key[:3]
+            n=sizes[p]
+            k=count(r,"complete")
+            if collection is primary:
+                parts=[pairs[p,m,v,q,key[-1]] for q in questions]
+                scale=1
+            else:
+                check(key[-1] in ("turns","nonturns"))
+                parts=[pairs[p,m,v,key[-2],e] for e in (key[-1],"repeat")]
+                scale=2
+            missing=[n-count(a,"paired") for a in parts]
+            check(n==count(r,"n")==sumcols(r,"invalid complete") and max(missing)<=n-k<=sum(missing))
+            check(r["positive"] in ("0","1"))
+            if 1 in (k,n-k) or any(not a["changes"] or count(a,"paired")-k==1 for a in parts):
+                suppressed(r,"groups","positive")
+                continue
+            check(r["withheld"]=="0")
+            lo,hi=(count(r,c) for c in ("low_units","high_units"))
+            changes=[count(a,"changes") for a in parts]
+            expected=2*changes[0]-scale*sum(changes[1:])
+            check(lo==expected-scale*sum(missing[1:]) and hi==expected+2*missing[0])
+            check(eq(r["minimum"],lo/(2*n)) and eq(r["maximum"],hi/(2*n)) and
+                  int(lo>0)==int(r["positive"]))
+            check(0<=count(r,"groups")<=min(k,cs[p]))
+            check(0<=count(r,"first")<=min(k,changes[0]) and
+                  0<=count(r,"reference")<=min((len(parts)-1)*k,sum(changes[1:])))
+            num=2*count(r,"first")-scale*count(r,"reference")
+            check(eq(r["effect"],num/(2*k)) if k else not r["effect"])
+            if n==k:
+                check(num==lo==hi and count(r,"groups")==cs[p])
+            if count(r,"groups")>=10:
+                check(-1<=float(r["lower95"])<=float(r["upper95"])<=1)
+            else:
+                check(not r["lower95"] and not r["upper95"])
+    totals={
+        "q32":(183,73,107,81,62,57,73,13,29,31,4,9,185,86,0),
+        "ll70":(181,90,79,57,74,61,78,7,23,48,5,6,176,94,24)}
+    for m,outcomes in totals.items():
+        def ans(q,f="correct",v="enum"):
+            return sum(count(returns[p,m,v,q,"original"],f) for p in sizes)
+        def delta(q,f="changes",e="joint",v="enum"):
+            return sum(count(pairs[p,m,v,q,e],f) for p in sizes)
+        check((ans("latest"),ans("previous"),ans("previous","other_target"),
+               delta("previous","stable_wrong"),delta("previous"),delta("previous","same_raw_changed"),
+               delta("governing"),delta("governing","other_message"),delta("governing","citation_status"),
+               delta("governing","noncitations"),delta("governing",e="repeat"),
+               delta("governing",e="prior",v="cross"),ans("latest",v="free"),ans("previous",v="free"),
+               sum(count(work[p,m,"free"],"invalid") for p in sizes))==outcomes)
+        for p in sizes:
+            check(not count(work[p,m,"enum"],"invalid") and
+                  all(primary[p,m,v,"joint"]["positive"]=="1" for v in modes))
+    check(sum(count(r,"prompt") for r in work.values())==4544600 and
+          sum(count(r,"output") for r in work.values())==39979)
+    print("39 • Verified 11,220 requests, mapped changes, complete-case effects, bounds and disclosure masks.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3628,6 +3773,7 @@ def main():
     from paired_data import build as paired_figure
     paired_figure(check=True)
     check_followup()
+    check_binding()
     from display_data import build
     build(check=True)
     checksums()

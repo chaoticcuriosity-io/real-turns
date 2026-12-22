@@ -119,6 +119,7 @@ ADDITIONS={
     "58":(("Paired estimate","58a-paired-estimate"),),
     "57":(("Field map","57a-permission-map"),("Settings check","57b-setting-check")),
     "55":(("Query markers","55c-list-markers"),),
+    "39":(("Disclosure checks","39a-code-privacy"),),
     "41":(("Absence scores","41b-absence-scores"),),
     "54":(("Chronological access","54a-future-context"),),
     "53":(("Edge suppression","53a-capacity-edges"),),
