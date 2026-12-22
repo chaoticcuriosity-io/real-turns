@@ -13,6 +13,7 @@ import sys
 import numpy as np
 
 import shared_screen as s
+import screen_release
 
 STEMS = ("work", "checks", "votes", "counts", "contrasts", "nominations", "bounds")
 ROOT = Path("results")
@@ -238,6 +239,8 @@ def analyze(t, project, name, population, rows, q, m, indices):
     expected = x.sum(axis=1)*y.sum(axis=1)
     observed = (x*y).sum(axis=1)
     cov = width * observed - expected
+    if name in ("grid","alpha") and population == "all":
+        assert np.count_nonzero(cov) != 1, "Primary screen disclosure review required"
     totals = {}
     for method, a, b in pair_index(indices):
         yes, counts = paired_counts(q, m, a, b)
@@ -304,7 +307,8 @@ def selection(t, project, panel, design, rows, q, m, third, fixed):
             accepted=n_yes, mean=number(n_yes/k), minimum=int(shared.sum(axis=0).min()) if ranged else None,
             maximum=int(shared.sum(axis=0).max()) if ranged else None, ever=ever, always=always,
             old=pre if has_old else None, retained=int(count[old].sum()) if has_old else None,
-            gained=gains if has_old else None, lost=losses if has_old else None, withheld=int(not has_old)))
+            gained=gains if has_old else None, lost=losses if has_old else None, withheld=int(not has_old),
+            _gainers=int((count[~old]>0).sum()), _losers=int((count[old]<k).sum())))
     cov = width*together - a*b
     effect = (1-2*third)*cov
     assert np.array_equal(effect, width*shared.sum(axis=1)-cross)
@@ -318,6 +322,7 @@ def selection(t, project, panel, design, rows, q, m, third, fixed):
         missing=int((~fixed).sum()) if show else None, shared_minus_independent=total,
         denominator=width**2, net=number(total/width**2),
         known=known if show else None, radius=radius if show else None,
+        _known=int(np.count_nonzero(cov[fixed])), _missing=int(np.count_nonzero(cov[~fixed])),
         lower=number((known-radius)/width**2) if show else None,
         upper=number((known+radius)/width**2) if show else None, withheld=int(not show)))
 
@@ -391,7 +396,11 @@ def run():
                   *(scores[r].subset(selected, jj) for r in s.READERS), third[selected], fixed[selected])
     safeguard(t)
     guard(t)
-    return t
+    export = screen_release.project(t)
+    tested = screen_release.restore_test(t,export)
+    print("Additional screen fields protected", tested)
+    guard(export)
+    return export
 
 
 def guard(t):
@@ -445,6 +454,11 @@ def old_checks():
     assert all(r["old"] == r["accepted"] == 27 and r["lost"] == r["gained"] == 0
                for r in t["nominations"])
     assert all(row["shared_minus_independent"] == 0 for row in t["bounds"])
+    assert all(r["_gainers"] == r["_losers"] == 0 for r in t["nominations"])
+    assert all(not screen_release.exposure(r["n"],r["ever"],r["always"]) for r in t["nominations"])
+    assert all(r["_known"] == r["_missing"] == 0 for r in t["bounds"])
+    vote_rows(t,"all","canonical",observed,q,m)
+    assert all(r["ever"] == r["always"] == r["positives"] for r in t["votes"])
     print("Verified form pairings and 27 original nominations. No new votes read.")
 
 

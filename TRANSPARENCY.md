@@ -516,3 +516,7 @@ We copied the tracked [analysis code](https://github.com/chaoticcuriosity-io/rea
 ### Disclosure checks on position labels
 
 We added [60A](https://github.com/chaoticcuriosity-io/real-turns/commit/b6922ce) while the first of two readers was running. The earlier 39 results and the throughput of the first reader were known. No new responses or output metrics had been examined. We exercised the additional [linked-count checks](index_release.py) on the paired responses from 39. The change removes some supporting fields, including intervals if they could expose a single changed answer. The success counts, denominators and decision criteria are unchanged.
+
+### A single follow-up can contribute many votes
+
+We specified the [63A checks](https://github.com/chaoticcuriosity-io/real-turns/commit/6a7d65c) and added a [release pass](screen_release.py) before collecting the 144-form grids or completing third opinions. For instance, if only one follow-up ever switches between a positive and a negative vote, combining the always-positive count with the pooled total could recover that follow-up’s vote count. The new checks suppress supporting counts together and also consider subsets obtained by subtraction. The archive test reused only the 276 follow-ups with all original opinions. It recovered the 27 earlier nominations. It cannot test variation across new forms.
