@@ -2,7 +2,7 @@
 
 [Explore the chronology](https://chaoticcuriosity-io.github.io/real-turns/history.html) · [Download events](HISTORY.csv) · [Study register](STUDIES.md) · [Full disclosures](TRANSPARENCY.md)
 
-**97 registered questions** share 93 primary plan files, 18 supplemental protocols and 374 result tables. The covered changes span 21 Dec 2026, 15:55 UTC through 22 Dec 2026, 09:30 UTC. This scope excludes edits to prose reports, software, graphics and other materials.
+**97 registered questions** share 93 primary plan files, 18 supplemental protocols and 374 result tables. The covered changes span 21 Dec 2026, 15:55 UTC through 22 Dec 2026, 09:49 UTC. This scope excludes edits to prose reports, software, graphics and other materials.
 
 | Initial plan compared with the first currently assigned CSV | Questions |
 |---|---:|
@@ -12,13 +12,14 @@
 
 A commit describes a version of a file. It cannot establish when analysis began, who had observed the data, when a commit was pushed, or whether a plan was independent of earlier evidence. Committer timestamps are supplied by the local clock. The order here comes from ancestry. The [pilot lock](lock.json) was local. No independent registration is claimed.
 
-## 5 edited plans, 2 edited supplements and 7 edited tables
+## 5 edited plans, 2 edited supplements and 12 edited tables
 
 The following rows show changed files and supplements first recorded with or after an assigned table. Read the disclosure log for details of what the researchers already knew. A new supplemental question can follow an earlier result without changing that result.
 
 | Question | First table | Change or addition | Context |
 |---|---|---|---|
-| [01](https://chaoticcuriosity-io.github.io/real-turns/history.html#study-01) | 21 Dec 2026, 15:55 UTC | [primary.csv](results/primary.csv) (edit 0d2bf3d), [windows.csv](results/windows.csv) (edit 0d2bf3d) | The pilot plan and results entered this repository together. A later correction masked small disclosure cells in two tables. |
+| [01](https://chaoticcuriosity-io.github.io/real-turns/history.html#study-01) | 21 Dec 2026, 15:55 UTC | [primary.csv](results/primary.csv) (edit 0d2bf3d), [windows.csv](results/windows.csv) (edit 0d2bf3d), [primary.csv](results/primary.csv) (edit d720af1), [recency.csv](results/recency.csv) (edit d720af1), [screening.csv](results/screening.csv) (edit d720af1), [sensitivity.csv](results/sensitivity.csv) (edit d720af1) | The pilot plan and results entered this repository together. Two subsequent corrections withheld fields in small groups, including some recoverable from other totals. |
+| [02](https://chaoticcuriosity-io.github.io/real-turns/history.html#study-02) | 21 Dec 2026, 16:10 UTC | [transfer_scope_primary.csv](results/transfer_scope_primary.csv) (edit d720af1), [transfer_scope_screening.csv](results/transfer_scope_screening.csv) (edit d720af1) | The first commit also includes earlier pilot results. The project transfer had a separate measurement schedule. A subsequent disclosure correction withheld some conditional results. |
 | [04A](https://chaoticcuriosity-io.github.io/real-turns/history.html#study-04A) | 21 Dec 2026, 16:26 UTC | [04-adapter-note.md](protocols/04-adapter-note.md) (added fbb7aae) | The OpenHands adapter changed after a zero-yield screen. Both unsuccessful screens remain visible. |
 | [10](https://chaoticcuriosity-io.github.io/real-turns/history.html#study-10) | 21 Dec 2026, 22:48 UTC | [10-governing-turn.md](protocols/10-governing-turn.md) (edit 55c15b0) | A counting error was corrected before inference. The target fell from 327 to 326 proposals. |
 | [16](https://chaoticcuriosity-io.github.io/real-turns/history.html#study-16) | 21 Dec 2026, 18:34 UTC | [16-outside-operator.md](protocols/16-outside-operator.md) (edit bfda4a9) | The primary frame excluded one malformed stream after a decoding error. An earlier prefix remains a separate check. |

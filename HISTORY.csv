@@ -502,3 +502,9 @@ study,role,file,sequence,commit,utc,action,blob
 68,table,results/identical_alarms.csv,337,93ec57323244d2a4ebf243e5c05ac542fa4d081b,2026-12-22T09:27:16Z,A,ce57b896356f158019fcdfa1dbbfafbe8a8d8d21
 68,table,results/identical_scores.csv,337,93ec57323244d2a4ebf243e5c05ac542fa4d081b,2026-12-22T09:27:16Z,A,774624c6a68751dba1271ef41e819475f62c21d2
 69,plan,protocols/69-restore-latest.md,338,74f5173ba8fa085b01dd214e521290ad8b50b376,2026-12-22T09:30:00Z,A,a15f38da1b20abbe8324619df533e39c5daf4e91
+01,table,results/primary.csv,341,d720af159a7ea097cbbb7a2b9cd6c172dbd55985,2026-12-22T09:49:28Z,M,e0c7e446e17ea22e77603dda390873d4226fae2c
+01,table,results/recency.csv,341,d720af159a7ea097cbbb7a2b9cd6c172dbd55985,2026-12-22T09:49:28Z,M,5d989de31c2f7c9029b6b54e6afecead7d4c5fb9
+01,table,results/screening.csv,341,d720af159a7ea097cbbb7a2b9cd6c172dbd55985,2026-12-22T09:49:28Z,M,d8f94b90cb34b42641962d9e67a900d4b78d5276
+01,table,results/sensitivity.csv,341,d720af159a7ea097cbbb7a2b9cd6c172dbd55985,2026-12-22T09:49:28Z,M,82463c1541bc855e2d065576f2fedf68db8fd278
+02,table,results/transfer_scope_primary.csv,341,d720af159a7ea097cbbb7a2b9cd6c172dbd55985,2026-12-22T09:49:28Z,M,db7bacd9728b437a379ed6ac8565b42115ac6853
+02,table,results/transfer_scope_screening.csv,341,d720af159a7ea097cbbb7a2b9cd6c172dbd55985,2026-12-22T09:49:28Z,M,280a56926345ca945edfd94f4edc027f485b6b2d
