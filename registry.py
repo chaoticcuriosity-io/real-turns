@@ -100,6 +100,16 @@ NOTE=("A public commit records a research decision. It provides neither independ
       "No transcript, reviewer response or case-level prediction is included. Letters on this page sometimes identify sections of one protocol.")
 
 
+ADDITIONS={
+    "04A":(("Field mapping","04-openhands-mapping"),("Parser correction","04-adapter-note")),
+    "21":(("Source totals","21a-source-totals"),),
+    "24":(("Adjacency rule","24a-indexed-and-linked"),),
+    "42":(("Syntax screen","42a-record-integrity"),("Source counts","42b-export-counts"),
+          ("Correction","42c-prior-use")),
+    "47":(("Privacy amendment","47a-parent-size"),)
+}
+
+
 def links(key,sha,plan,program,report,example):
     protocol=("" if plan.isupper() else "protocols/")+plan+".md"
     assert (ROOT/protocol).is_file() and (ROOT/(program+".py")).is_file()
@@ -107,6 +117,10 @@ def links(key,sha,plan,program,report,example):
     yield "First record",pinned
     if not key.startswith("01"):
         yield "Plan",protocol
+    for label,supplement in ADDITIONS.get(key,()):
+        path="protocols/"+supplement+".md"
+        assert (ROOT/path).is_file()
+        yield label,path
     yield "Code",program+".py"
     if (ROOT/(report+".md")).is_file():
         table="results/"+example+".csv"
@@ -117,6 +131,9 @@ def links(key,sha,plan,program,report,example):
 
 
 def contents():
+    plans={r[2] for _,_,rows in GROUPS for r in rows if not r[2].isupper()}
+    additions={name for items in ADDITIONS.values() for _,name in items}
+    assert (plans|additions)=={x.stem for x in (ROOT/"protocols").glob("*.md")}
     base=(ROOT/"docs/evidence.html").read_text(encoding="utf8")
     pre=base.split('<meta name="description"')[0]
     meta=base[base.index('<meta name="referrer"'):base.index('<title>')]
@@ -124,15 +141,15 @@ def contents():
     page=[pre.rstrip(),'<meta name="description" content="Audit the experimental sequence in Real Turns, from the pilot to the follow-up checks.">',meta.rstrip(),"""<title>Study register · Real Turns</title>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studies.css">
 </head>""",header.rstrip(),f"""<nav aria-label="Research"><a href="index.html">← Main study</a>
-<a href="{MAIN}TRANSPARENCY.md">Disclosure log ↗</a><a href="{MAIN}TABLES.md">Table guide ↗</a>
+<a href="{MAIN}TRANSPARENCY.md">Disclosure log ↗</a><a href="tables.html">Find a table</a>
 <a href="{MAIN}REPRODUCE.md">Reproduce ↗</a></nav></div></header>
 <main id="main" class="wrap">
 <div class="eyebrow">Research record &nbsp; / &nbsp; Methods and results</div>
 <h1>Study register</h1><p class="intro">{INTRO}</p>
-<p class="fine">First record opens the earliest public version. Plan includes later amendments. Data opens a key table. See <a href="{MAIN}SOURCE_REGISTER.md">source reuse and model revisions</a> before comparing studies.</p>"""]
+<p class="fine">First record opens the earliest public version. Changes are linked with each plan. Data opens a key table. See <a href="{MAIN}SOURCE_REGISTER.md">source reuse and model revisions</a> before comparing studies.</p>"""]
     page.append('<nav id="topics" aria-label="Sections">'+"".join(f'<a href="#{tag}">{title}</a>' for tag,title,_ in GROUPS)+'</nav>')
     md=["# Study register","",INTRO,"",
-        "First record opens the first public version. Plan includes subsequent amendments. Data opens one key table. See the [decision log](TRANSPARENCY.md), [guide to every table](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md)."]
+        "First record opens the first public version. Changes are linked with each plan. Data opens one key table. See the [decision log](TRANSPARENCY.md), [searchable table index](https://chaoticcuriosity-io.github.io/real-turns/tables.html), [field guide](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md)."]
     seen=set()
     for tag,title,items in GROUPS:
         page.append(f'<section id="{tag}"><h2>{title}</h2>')
@@ -143,6 +160,8 @@ def contents():
             paths=list(links(code,sha,plan,prog,rep,table))
             extra="" if paths[-1][0]=="Data" else " · Results pending"
             hlinks="".join(f'<a href="{href if href.startswith("https:") else MAIN+href}">{label}</a>' for label,href in paths)
+            if not extra:
+                hlinks+=f'<a href="tables.html#study-{code}">All tables</a>'
             mlinks=" · ".join(f"[{label}]({href})" for label,href in paths)
             md.append(f"| {code} | {q} | {scope}{extra} | {mlinks} |")
             page.append(f'<article id="study-{code}"><span class="number">{code}</span>'

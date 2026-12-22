@@ -562,3 +562,42 @@ dom.window.close();
   console.log("All",tests,"display, evidence and quota states checked.");
   win.close();
 }
+
+{
+  const page=new JSDOM(read("docs/tables.html"),{runScripts:"outside-only",url:"https://example.invalid/tables.html"});
+  const {window:win}=page,d=win.document,get=id=>d.getElementById(id);
+  const files=fs.readdirSync("results").filter(x=>x.endsWith(".csv")).sort();
+  const items=[...d.querySelectorAll(".file")];
+  assert.equal(files.length,items.length);
+  assert.deepEqual(items.map(z=>z.querySelector(".name a").textContent).sort(),files);
+  for (const file of files) {
+    const name=file.slice(0,-4),row=get("table-"+name);
+    const [h,...values]=read("results/"+file).trim().split(/\r?\n/);
+    assert.deepEqual([...row.querySelectorAll("code")].map(z=>z.textContent),h.split(","));
+    assert.equal(row.querySelector(".size").textContent.replace(/,/g,"").split(" ")[0],String(values.length));
+    assert.ok(row.querySelector(".access a").href.endsWith("/results/"+file));
+    assert.ok(fs.existsSync(row.querySelector(".program").textContent));
+  }
+  win.eval(read("docs/tables.js"));
+  const visible=()=>[...d.querySelectorAll(".file:not([hidden])")];
+  const search=t=>{get("term").value=t;get("term").dispatchEvent(new win.Event("input"));};
+  assert.equal(visible().length,files.length);
+  search("COMPLETED_replay.csv");
+  assert.deepEqual(visible().map(z=>z.id),["table-completed_replay"]);
+  get("area").value="chat";
+  get("area").dispatchEvent(new win.Event("change"));
+  assert.equal(visible().length,0);
+  assert.equal(get("none").hidden,false);
+  get("reset").click();
+  assert.equal(d.activeElement.id,"term");
+  search("paired_new_schedules.csv");
+  assert.deepEqual(visible().map(z=>z.id),["table-paired_new_schedules"]);
+  search("equal_project");
+  assert.ok(visible().length>=2 && visible().includes(get("table-paired_new_effects")));
+  assert.ok(visible().every(z=>z.textContent.includes("equal_project")));
+  get("reset").click();
+  assert.equal(visible().length,files.length);
+  assert.equal(d.querySelectorAll("script:not([src]),iframe,object,embed,form").length,0);
+  console.log("Verified all",files.length,"catalog entries, field names, links and filters.");
+  win.close();
+}

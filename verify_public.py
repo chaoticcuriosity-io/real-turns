@@ -2458,6 +2458,8 @@ def main():
     file_mentions()
     import registry
     registry.build(check=True)
+    import catalog
+    catalog.build(check=True)
     import source_register
     source_register.build(check=True)
     threshold_stress()

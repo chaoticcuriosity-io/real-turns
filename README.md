@@ -60,7 +60,7 @@ The latter studies use information from [Trajector-SWE-20K (open sample), Public
 
 ## Inspect and reproduce
 
-The [study register](STUDIES.md) links each question to its commitment, analysis, status and data. It includes unsuccessful screens, missing outcomes and follow-up tests on reused data. [Table guide](TABLES.md) · [Aggregate files](results/) · [Reporting checklist](CHECKLIST.md) · [Discussion guide](DEFENSE.md) · [20-minute review](REVIEW.md)
+The [study register](STUDIES.md) links each question to its commitment, analysis, status and data. It includes unsuccessful screens, missing outcomes and follow-up tests on reused data. [Search every table and field](https://chaoticcuriosity-io.github.io/real-turns/tables.html) · [Machine-readable index](CATALOG.csv) · [Field guide](TABLES.md) · [Aggregate files](results/) · [Reporting checklist](CHECKLIST.md) · [Discussion guide](DEFENSE.md) · [20-minute review](REVIEW.md)
 
 ```sh
 python -S verify_public.py

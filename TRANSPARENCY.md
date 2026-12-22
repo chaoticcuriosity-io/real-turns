@@ -237,3 +237,17 @@ The [seven-release plan](https://github.com/chaoticcuriosity-io/real-turns/commi
 ### All original single-message alternatives
 
 We fixed [48](https://github.com/chaoticcuriosity-io/real-turns/commit/2eba18b) and [48B](https://github.com/chaoticcuriosity-io/real-turns/commit/2883630) after seeing earlier evidence and interface findings. The 187 proposals and 1,247 eligible positions are known. Before new inference, the plans committed to the full position set, policy comparisons and exact list arithmetic. The hash check verified the 8,789 overlapping inputs per reader. Structural checks used the old scores only, with no results on individual records displayed. A new reference average does not turn these reused projects into a new holdout.
+
+### Cross-check of public versions
+
+At the 71-question checkpoint all 71 first-record links in the [register](STUDIES.md) resolved to local Git objects. We compared their version of the protocol with the present file. Five of the study entries differed, with the following changes. Standalone amendments are also linked beside the relevant plans in the register. The Git timestamps and commit order describe the public record. They cannot independently establish when a researcher first saw an observation.
+
+| Study | Change after the initial text |
+|---|---|
+| 10 | [Arithmetic before inference](https://github.com/chaoticcuriosity-io/real-turns/commit/55c15b0) corrected 327 proposals and 7,578 calls to 326 and 7,566. |
+| 16 | [After a decoding error](https://github.com/chaoticcuriosity-io/real-turns/commit/bfda4a9), the primary frame excluded one malformed session. Its earlier prefix remained a separate check. |
+| 19 | [Before matching](https://github.com/chaoticcuriosity-io/real-turns/commit/c4e5062), a note made explicit that the Mono sample already missed the group minimum. |
+| 35 | [Corrected a relative link](https://github.com/chaoticcuriosity-io/real-turns/commit/2ed36d9) to source restrictions. |
+| 42 | [Withdrew claims of first use](https://github.com/chaoticcuriosity-io/real-turns/commit/04d2a0c) for two previously examined releases and corrected the attribution of export counts. |
+
+The [table inventory](CATALOG.csv) records exact schemas and byte digests for the current public tables. Its analysis links and study assignments are human-readable documentation prepared by the AI assistant. The consistency checks cannot certify every assignment, privacy guarantee or scientific interpretation.

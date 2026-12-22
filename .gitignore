@@ -27,6 +27,7 @@ __pycache__/
 !/protocols/
 !/protocols/*.md
 !/CITATION.cff
+!/CATALOG.csv
 !/docs/
 !/docs/*.html
 !/docs/*.css
