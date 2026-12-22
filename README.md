@@ -25,7 +25,7 @@ The display comparison can change every letter and position at once. The removed
 
 Across all four transfers, swapping two adjacent verdicts flipped more alarms at 0.50 in the point estimates. At the same 20% review quota, **retrieval displaced more of the review list in every comparison**, by 7.09 to 18.41 percentage points of the positions. Those four directions survived the exact tie bounds and each separate linked-group deletion. Changing the whole display displaced more than retrieval on Qwen and less on Phi. [Vary the list size](https://chaoticcuriosity-io.github.io/real-turns/capacity.html#excel-phi-neighbor-27) · [All budgets](CAPACITY.md)
 
-Keeping just one proposal per original group preserved the four directions on average. Merging identical screened actions narrowed Mono to 13 groups. There the Qwen 1.5B replacement gap changed sign, with a swap displacing 0.7 percentage points more than retrieval. [One proposal per group](REPRESENTATIVES.md)
+Keeping just one proposal per original group preserved the four directions on average. Merging identical screened actions narrowed Mono to 13 groups. There the Qwen 1.5B replacement gap changed sign, with a swap displacing 0.7 percentage points more than retrieval. [One proposal per group](REPRESENTATIVES.md) · [Only combining the coarser grouping with the smaller quota reversed the average](REPRESENTATIVES.md#three-slots-or-four)
 
 A cutoff set by the 17th pilot score reduced the average error in review counts on all four transfers. Three of four exceeded capacity more often. This retrospective check used no conflict labels. [Recompute the change in alarm counts](VOLUME.md)
 

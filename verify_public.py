@@ -2502,6 +2502,58 @@ def representative_results():
     print("One-per-group sensitivity, reported directions and component sizes checked.")
 
 
+def linked_quota():
+    for suffix,readers in (("",("q1","phi")),):
+        prefix="mono_slots_"+suffix
+        for k,num in (("cells",16),("paths",4),("signs",8)):
+            require(len(table(prefix+k))==num,"Complete two-by-two review-count check")
+        def rounded(r,k):
+            return round(1000*float(r[k]))
+        for reader in readers:
+            for tie in ("asc","desc"):
+                changes={}
+                for mode,n,m in (("original",16,480),("action",13,352)):
+                    key=dict(reader=reader,tie=tie,grouping=mode)
+                    for quota in (3,4):
+                        r=one(prefix+"cells",**key,slots=quota)
+                        require((int(r["groups"]),int(r["choices"]))==(n,m),"Representative count in Mono")
+                        if quota==(n+4)//5:
+                            z=one("representatives_"+suffix+"lists",**key,frame="mono")
+                            require(all(r[k]==z[k] for k in ("swap","evidence","gap","sign")),"Agreement with main budget")
+                        d=rounded(r,"gap")
+                        changes[mode,quota]=d
+                        require(abs(rounded(r,"swap")-rounded(r,"evidence")-d)<=1 and
+                            float(r["low"])<=float(r["gap"])<=float(r["high"]),"Representative range")
+                        require(not d or int(r["sign"])==((d>0)-(d<0)),"Quota gap sign")
+                    s=one(prefix+"signs",**key)
+                    require((int(s["groups"]),int(s["choices"]))==(n,m),"Sign counts agree")
+                    labels=("neg","tie","pos")
+                    fields=[s[a+"_"+b] for a in labels for b in labels]
+                    if s["withheld"]=="1":
+                        require(not any(fields),"No small-cell directions")
+                    else:
+                        require(s["withheld"]=="0" and sum(map(int,fields))==m and
+                                not any(0<int(v)<5 for v in fields),"All sets counted and no small cell")
+                        for i,quota in enumerate((4,3)):
+                            r=one(prefix+"cells",**key,slots=quota)
+                            for a in labels:
+                                count=sum(int(s[b+"_"+c]) for b in labels for c in labels if (b,c)[i]==a)
+                                if float(r["low"])>0 or float(r["high"])<0:
+                                    require(count==(m if a==("pos" if float(r["low"])>0 else "neg") else 0),
+                                            "Every selection agrees with a strict range")
+                p=one(prefix+"paths",reader=reader,tie=tie)
+                u3,u4,a3,a4=[changes[mode,k] for mode in ("original","action") for k in (3,4)]
+                for k,target in (("slots_original",u3-u4),("slots_action",a3-a4),
+                        ("merge_three",a3-u3),("merge_four",a4-u4),("diagonal",a3-u4)):
+                    require(abs(rounded(p,k)-target)<=1,"Review-count and link contrasts")
+                for k,a,b in (("slots_mean","slots_original","slots_action"),
+                              ("merge_mean","merge_three","merge_four")):
+                    require(abs(2*rounded(p,k)-rounded(p,a)-rounded(p,b))<=2,"Mean of both comparison paths")
+                require(abs(rounded(p,"slots_mean")+rounded(p,"merge_mean")-rounded(p,"diagonal"))<=1,
+                        "Components sum to the diagonal before rounding")
+    print("Checked every crossed Mono grouping and budget against the main study.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2590,6 +2642,7 @@ def main():
     check_small_frame()
     check_branch_replay()
     representative_results()
+    linked_quota()
     from display_data import build
     build(check=True)
     checksums()

@@ -442,3 +442,5 @@ The script uses an isolated working directory below `private`, builds the event,
 ## One proposal per linked group
 
 After the earlier noncyclic scores and capacity summaries exist, run `python representatives.py --earlier`. After the complete additional-reader grids and summaries, run `python representatives.py --additional`. The first route checks all 480 choices under the original Mono groups against explicit enumeration. Both routes reconstruct group membership, check exact selection counts, and include the reversed tie order. The joint rank check uses only existing observations. No new scoring is initiated.
+
+Run `python mono_slots.py --earlier` immediately after the corresponding 50 computation, and `python mono_slots.py --additional` after the other two models are complete. The script uses the original rows and both rank-counting methods. It checks the original two quotas against 50 and suppresses the entire table of paired directions when a nonempty sign cell contains fewer than five representative sets.

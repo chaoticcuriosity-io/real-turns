@@ -39,3 +39,20 @@ For alarm flips, average each group's individual flip fractions and then average
 We repeated the original calculation with each proposal in its own group, checked the marginal list sizes exactly and compared the joint counts to direct enumeration on small sets of actual proposals. We also enumerated every Mono choice, including all 352 after the action merges, for every display and both tie rules. The results agreed. Exact arithmetic covers the selection counts, conditional on the stored floating-point ranks. A public check covers group counts, signs, arithmetic and ranges. Recomputing the rankings requires private reconstruction.
 
 The additional two readers have a separate [precommitted test](protocols/44-reader-transfer.md). Their 480-display panels had not started when we specified this analysis. None of these differences establishes how many real conflicts a reviewer would have found.
+
+## Three slots or four?
+
+**Only the combination of both changes reversed Qwen’s average.** After seeing the sign change, we [specified a second check](https://github.com/chaoticcuriosity-io/real-turns/commit/29fa3cf). Keep the project fixed. Apply both list sizes to the same 480 choices of one proposal per original group, then again to the 352 choices under the action links. On each choice, average the adjacent swap and the evidence comparison across the earlier displays. Count displaced positions as a share of slots.
+
+| Reader · grouping | Four slots, mean gap | Range across choices | Three slots, mean gap | Range across choices |
+|---|---:|---:|---:|---:|
+| Qwen 1.5B · original | −0.5 | −6.7 to +4.2 | −0.3 | −9.3 to +5.3 |
+| Qwen 1.5B · action links | −0.3 | −4.6 to +3.1 | **+0.7** | −5.3 to +4.8 |
+| Phi Mini · original | −12.0 | −23.6 to −5.3 | −12.8 | −25.1 to −4.8 |
+| Phi Mini · action links | −10.0 | −23.6 to −3.4 | −11.1 | −25.3 to −2.8 |
+
+All numbers are percentage points of review positions, swap minus evidence. The first Qwen row shows the effect of reducing the quota while holding the original grouping fixed. The first Qwen column shows the effect of merging groups while holding four slots fixed. Each change on its own moved the result about +0.2 points. Making the second change added about +1.0. Averaging the two possible sequences assigns +0.6 points to the quota and +0.6 to grouping. This is an accounting choice. It cannot tell us how a review team should allocate its time.
+
+The Qwen gap could be positive or negative in **each** of the four cells. The Phi gap was negative in every choice at both quotas, also under the reversed tie order. The direct count and the joint rank algorithm agreed on the aggregate at every quota. We suppressed the Qwen cross-tabulations with sparse combinations of signs, including their margins. The sets overlap extensively. These ranges are not confidence intervals.
+
+[All cells](results/mono_slots_cells.csv) · [Two comparison paths](results/mono_slots_paths.csv) · [Direction counts and suppression](results/mono_slots_signs.csv) · [Code](mono_slots.py)

@@ -1,0 +1,5 @@
+reader,tie,slots_original,slots_action,merge_four,merge_three,slots_mean,merge_mean,diagonal
+q1,asc,0.002,0.010,0.002,0.010,0.006,0.006,0.012
+q1,desc,0.002,0.010,0.002,0.010,0.006,0.006,0.012
+phi,asc,-0.008,-0.011,0.020,0.017,-0.010,0.018,0.009
+phi,desc,-0.009,-0.012,0.020,0.017,-0.011,0.019,0.008

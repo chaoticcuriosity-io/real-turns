@@ -108,6 +108,7 @@ RULES="""
 48B - positions_quota positions_lists
 49 - branch_*
 50 - representatives_*
+50B - mono_slots_*
 All workload compute_ledger
 """.strip()
 

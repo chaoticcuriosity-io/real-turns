@@ -61,6 +61,7 @@ GROUPS=[
         ("44","c5c1555","44-reader-transfer","reader_transfer","READERS","readers_alarms","Two larger readers on existing cases and unscored displays","Does the reversal travel to two 7B readers?"),
         ("43","f2bb7bb","43-review-capacity","capacity","CAPACITY","capacity_summary","Known cutoffs, new fixed review comparisons","Does changing evidence replace more of the review list?"),
         ("50","e0b1f03","50-representatives","representatives","REPRESENTATIVES","representatives_lists","Earlier displays, new dependence check","Does the reversal survive one proposal per linked group?"),
+        ("50B","29fa3cf","50b-three-or-four","mono_slots","REPRESENTATIVES","mono_slots_cells","After a reversal on Mono","Did the number of slots or the change of grouping matter?"),
         ("43B","212d54a","43b-counts-and-ranks","capacity_policy","VOLUME","capacity_rules","Post hoc response to four ranking reversals","What if review numbers come from the pilot?"),
         ("17","980984a","17-review-differences","review_sets","REVIEW_SETS","review_joint","Bounds without human judgments","Which proposals could change the winner at a fixed quota?")
     ]),
