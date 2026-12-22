@@ -144,7 +144,7 @@ The [release filter](public_counts.py) now acts on **156 distinct rows in ten ta
 
 The audit compared a new filtered copy of all ten original local tables against the distributed rows. All matched. Applying the filter again makes no change. The raw reconstruction fails the release check. In a separate test, restoring any one of the 1,028 original values at a time caused the check to fail. This [test](disclosure_test.py) can detect a reversal of the known suppressions. It cannot detect an unrecognized disclosure channel. The changes affect what can be reconstructed from a public download. They leave the private scores, denominators, eligibility, test commitments, 82-proposal pilot and 164-proposal transfer comparisons unchanged.
 
-The first downloadable archive, **v0.3.0-preview.1**, used the earlier tables. Its release notice now warns against using or redistributing it. Prior commits, tags and downloaded copies can remain accessible. No history was rewritten. Use the [corrected public tables](https://github.com/chaoticcuriosity-io/real-turns/commit/d720af1) or a later revision. These checks target specific disclosure paths. A rare count, homogeneous group or combination with other data may still be informative. They do not constitute a formal privacy guarantee.
+The first downloadable archive, **v0.3.0-preview.1**, used the earlier tables. Its release notice now warns against using or redistributing it. Prior commits, tags and downloaded copies can remain accessible. No history was rewritten. That [revision](https://github.com/chaoticcuriosity-io/real-turns/commit/d720af1) was followed by further corrections below. Use the current branch. These checks target specific disclosure paths. A rare count, homogeneous group or combination with other data may still be informative. They do not constitute a formal privacy guarantee.
 
 ### Further decisions
 
@@ -450,7 +450,7 @@ The primary comparison is unchanged. This is a correction in the study-specific 
 
 The timing check prompted a review of older tables in which a marginal total also determines a smaller group. A four-way verdict table can have many proposals and still have just one member of a row or column. Showing the joint distribution can then reveal how a single unnamed case moved between categories. Likewise, a joint-change count for two interventions can expose their overlap on a group of one. The earlier checks missed this. These tables contained no transcript, source coordinate or individual score file.
 
-[Additional controls](paired_release.py) now remove detail in **2,300 rows of ten further tables**. This is the footprint of the correction, including complementary and related cells, not a count of individuals. The calculations retain the original records and scores. Summary counts, score differences, flag rates and the primary comparisons are unchanged.
+[Additional controls](paired_release.py), [committed here](https://github.com/chaoticcuriosity-io/real-turns/commit/0dda227), now remove detail in **2,300 rows of ten further tables**. This is the footprint of the correction, including complementary and related cells, not a count of individuals. The calculations retain the original records and scores. Summary counts, score differences, flag rates and the primary comparisons are unchanged.
 
 | Studies | Public changes | Rows changed |
 |---|---|---:|

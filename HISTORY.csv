@@ -513,3 +513,13 @@ study,role,file,sequence,commit,utc,action,blob
 70,table,results/timing_exposure.csv,347,ee67053edf971bc37225870edc5b65f19855acf8,2026-12-22T10:08:41Z,A,96a015cb1eb0817e40f46082f9107c8ec93b1d62
 70,table,results/timing_locations.csv,347,ee67053edf971bc37225870edc5b65f19855acf8,2026-12-22T10:08:41Z,A,2be9a4009a64f73b06add2e03541a15ac4fa23c7
 70,table,results/timing_locations.csv,349,51e3f8b16d03e29211ac2b03325d4b5ec5ee5637,2026-12-22T10:11:41Z,M,feaff203a3459495ef2d5d1bf4d780989542cb8a
+03,table,results/larger_transitions.csv,351,0dda227b512ab70abafd60b32e250b299cbadbbb,2026-12-22T10:20:59Z,M,91605c1052db3eef1e423ecf53f077c1d35d7717
+07,table,results/constraint_paired.csv,351,0dda227b512ab70abafd60b32e250b299cbadbbb,2026-12-22T10:20:59Z,M,e9ca22e3ef0f991d468124baa5672fc0775693ee
+07,table,results/constraint_repeat.csv,351,0dda227b512ab70abafd60b32e250b299cbadbbb,2026-12-22T10:20:59Z,M,2a1276a04c0d15626788eb3d4e4ad681f0275896
+19,table,results/prior_changes.csv,351,0dda227b512ab70abafd60b32e250b299cbadbbb,2026-12-22T10:20:59Z,M,cb01cd7c09e0581ca8699ce0af6c449dac7a56cc
+22,table,results/fidelity_coverage.csv,351,0dda227b512ab70abafd60b32e250b299cbadbbb,2026-12-22T10:20:59Z,M,e7a0297cd2ad1871278e239958c017cf8135ceb3
+22,table,results/fidelity_primary.csv,351,0dda227b512ab70abafd60b32e250b299cbadbbb,2026-12-22T10:20:59Z,M,33642c9973bc0f5c0afcc7e82d024b8bdd292a07
+22,table,results/fidelity_selection.csv,351,0dda227b512ab70abafd60b32e250b299cbadbbb,2026-12-22T10:20:59Z,M,d045ed55852182eb9a7616f8291e8194ea2d198b
+22,table,results/fidelity_views.csv,351,0dda227b512ab70abafd60b32e250b299cbadbbb,2026-12-22T10:20:59Z,M,59a8f5bbc19a4b7e53814c8b5163fad38114a1be
+31,table,results/adjacent_edges.csv,351,0dda227b512ab70abafd60b32e250b299cbadbbb,2026-12-22T10:20:59Z,M,d2d67b8e39c0f890346171d4482779444dea9fe9
+31,table,results/adjacent_effects.csv,351,0dda227b512ab70abafd60b32e250b299cbadbbb,2026-12-22T10:20:59Z,M,fd604366b70c4c3de440adfd20bca4de18dfdfc5

@@ -165,11 +165,15 @@ def stats(studies):
 
 
 NOTES={
+    "03": "A later disclosure correction suppressed some four-way transition grids.",
+    "07": "A later disclosure correction withheld selected transition and repeat details.",
+    "22": "Paired grids with small margins and related subgroups are withheld.",
+    "31": "Certain single-display overlaps are withheld. Paired flag totals remain available.",
     "70": "One small on-marker set allowed a nested timing split. The two conditional counts are now withheld.",
     "10": "A counting error was corrected before inference. The target fell from 327 to 326 proposals.",
     "16": "The primary frame excluded one malformed stream after a decoding error. An earlier prefix remains a separate check.",
     "18": "Later privacy checks masked additional cells in two published tables.",
-    "19": "An added note identifies the project below the group minimum.",
+    "19": "An added note identifies the project below the group minimum. Some transition detail was later withheld.",
     "21": "A privacy correction masked cells in the sample table.",
     "35": "The plan’s link to source restrictions was fixed.",
     "42": "Two releases had already been used. Claims of first use were withdrawn and two tables were corrected. The Pi results were preserved.",
