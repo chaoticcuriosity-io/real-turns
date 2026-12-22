@@ -2596,6 +2596,7 @@ def run_order():
         ["permission_shapes.py --check","permission_shapes.py --acquire","permission_shapes.py --schema",
          "permission_links.py --confirm","permission_settings.py --confirm","program.py --offline"],
         ["program.py --binding","program.py --position-codes","program.py --offline"],
+        ["program.py --records","program.py --script-retrieval","program.py --offline"],
         ["program.py --matched-chat","next_request.py --acquire","program.py --offline"],
         ["program.py --one-word","program.py --list-scan","program.py --list-readers"],
         ["program.py --workstation","program.py --completed"]]:
@@ -4165,6 +4166,108 @@ def edit_scope():
     print("66 • Checked original intake, script eligibility, continuity and small-cell suppression.")
 
 
+def script_retrieval():
+    stems=("flow","frames","queries","paired","scripts")
+    require(tuple(len(table("query_script_"+s)) for s in stems)==(11,4,24,12,8),
+            "Script retrieval table coverage")
+    flow={r["measure"]:int(r["value"]) for r in table("query_script_flow")}
+    require(flow["groups"]==560 and flow["rows"]==558996>=flow["long_enough"]>=flow["matches"]
+            and sum(flow[k] for k in ("irregular","excluded","short","same_or_mixed","prefixes"))==flow["matches"]
+            and flow["prefixes"]==flow["duplicates"]+flow["kept"], "Language change flow")
+    def shown(r,cols,state):
+        require(all(bool(r[k])==state for k in cols.split()), "Script disclosure rule")
+    def safe(size,*vals):
+        require(all(0<=v<=size and v!=1 and size-v!=1 for v in vals),"Singleton or invalid script count")
+    def band(v):
+        if v=="one_to_nine":
+            return 1,9
+        return int(v),int(v)
+    low=high=0
+    for frame in ("han_han","han_latin","latin_han","latin_latin"):
+        meta=one("query_script_frames",frame=frame)
+        lo,hi=band(meta["prefixes"])
+        low+=lo
+        high+=hi
+        eligible=int(meta["eligible"])==1
+        large=int(meta["large"])==1
+        if eligible:
+            n=int(meta["pairs"])
+            g=int(meta["groups"])
+            unavailable=int(meta["unavailable"])
+            total=n+unavailable
+            require(lo==hi==total and 10<=n and 5<=g<=n and large==(n>=30 and g>=20),
+                    "Pairing denominator")
+        else:
+            require(not large and (band(meta["pairs"])[1]<10 or band(meta["groups"])[0]<5),
+                    "Unreleased script frame")
+        zero={}
+        for tokenizer in ("original","unigram","bigram"):
+            where=dict(frame=frame,tokenizer=tokenizer)
+            r=one("query_script_paired",**where)
+            role="small" if not large else "primary" if frame=="han_han" and tokenizer=="original" else "secondary"
+            vis=bool(int(r["margins"]))
+            joint=bool(int(r["joint"]))
+            bounds=bool(int(r["bounds"]))
+            require(r["role"]==role and joint<=vis<=eligible and bounds<=vis,"Query release state")
+            shown(r,"delta gap_pp",vis)
+            shown(r,"remain lost gain never equal_pp delete_min delete_max low95 high95",joint)
+            shown(r,"passed",joint and role=="primary")
+            shown(r,"min_delta max_delta min_pp max_pp lower_twenty",bounds)
+            a,b=[one("query_script_queries",query=q,**where) for q in ("prior","next")]
+            for z in (a,b):
+                details=bool(int(z["detail"]))
+                require(int(z["margins"])==vis and details<=vis,"Paired margin disclosure")
+                shown(z,"kept",vis)
+                shown(z,"unique tied tied_kept zero",details)
+                if vis:
+                    safe(n,int(z["kept"]))
+                if details:
+                    kept,solo,ties,shared,none=[int(z[k]) for k in ("kept","unique","tied","tied_kept","zero")]
+                    require(kept==solo+shared and none<=shared<=ties,"Tie identity")
+                    safe(n,solo,none,shared,shared-none,ties-shared,n-ties-solo,ties)
+                    if tokenizer=="original":
+                        zero[z["query"]]=none
+                        if frame.startswith("han_"):
+                            require(kept==none and solo==0,"A termless instruction won without a tie")
+                    elif z["query"] in zero:
+                        safe(n,zero[z["query"]]-none)
+            if vis:
+                delta=int(r["delta"])
+                require(delta==int(b["kept"])-int(a["kept"]) and
+                        abs(float(r["gap_pp"])-100*delta/n)<1e-8,"Wrong query difference")
+            if joint:
+                base,lost,gain,neither=[int(r[c]) for c in ("remain","lost","gain","never")]
+                safe(n,base,lost,gain,neither)
+                require(base+lost+gain+neither==n and gain-lost==delta and base+lost==int(a["kept"]) and
+                        -100<=float(r["delete_min"])<=float(r["gap_pp"])<=float(r["delete_max"])<=100 and
+                        -100<=float(r["equal_pp"])<=100 and -100<=float(r["low95"])<=float(r["high95"])<=100,
+                        "Paired cells, grouped estimates or interval")
+                if role=="primary":
+                    require(int(r["passed"])==int(5*delta>=n and float(r["low95"])>0),"Query criterion")
+            if bounds:
+                left,right=[int(r[x]) for x in ("min_delta","max_delta")]
+                require(left<=delta<=right and right-left==unavailable and
+                        abs(float(r["min_pp"])-100*left/total)<1e-8 and
+                        abs(float(r["max_pp"])-100*right/total)<1e-8 and
+                        int(r["lower_twenty"])==int(5*left>=total),"Prefix sensitivity")
+                safe(unavailable,delta-left)
+        prev=None
+        for cutoff in (90,80):
+            s=one("query_script_scripts",frame=frame,cutoff=cutoff)
+            release=bool(int(s["visible"]))
+            require(release<=eligible,"Script measurement coverage")
+            shown(s,"requested opposite remaining",release)
+            if release:
+                parts=[int(s[c]) for c in ("requested","opposite","remaining")]
+                safe(n,*parts)
+                require(sum(parts)==n,"Script categories")
+                if prev:
+                    safe(n,parts[0]-prev[0],parts[1]-prev[1])
+                prev=parts
+    require(low<=flow["kept"]<=high,"Language eligibility counts")
+    print("67 • Checked paired retrieval, tie attribution, missing replies and script thresholds.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -4295,6 +4398,7 @@ def main():
     unsupported_agreement()
     alarm_error()
     edit_scope()
+    script_retrieval()
     from display_data import build
     build(check=True)
     checksums()

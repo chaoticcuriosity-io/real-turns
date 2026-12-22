@@ -320,6 +320,7 @@ The first three commands send only the study's minimized prompts to the owner-co
 Only after both device queues, the CPU stages and all input checks have completed, rebuild the local summaries, compiled viewers and tests. This also generates the compute ledger, both one-representative calculations and the two-by-two check of grouping and quota. No human responses are required. Unlike the isolated check below, the following command writes into the **current** working tree.
 
 ```powershell
+.\.venv\Scripts\python.exe program.py --script-retrieval
 .\.venv\Scripts\python.exe program.py --offline
 ```
 
@@ -768,3 +769,14 @@ The [reference index](REFERENCES.md) and [BibTeX file for related work](REFERENC
 From the root of a public checkout run `python -S -B edit_scope.py --verify-source`. This reconstructs [Study 66](EDIT_SCOPE.md) from the pinned open sample in memory, checks the original screening totals and compares the four aggregate tables. The command downloads the four PublicAI files of about 212 MB in total. It checks the publicly available lock entries. The three unrelated private Pi pilot inputs are not used. It leaves all release tables unchanged.
 
 In the private project use `python edit_scope.py --compute` for the protected aggregate cache, then `python edit_scope.py --flow` for eligibility only and `python edit_scope.py --analyze` for the disclosure-checked tables. The last command is part of the full offline build. It enforces the [primary cell masking rule](protocols/66a-primary-masking.md) even if the cache was made by the earlier code.
+
+## Paired retrieval across writing systems
+
+Study 67 reuses the 560 groups in the filtered WildChat draw. Read [the plan](protocols/67-script-retrieval.md) and [handling notes](RELATED.md) first. The project environment with PyArrow is needed. Run from the repository root in a private workspace. No GPU, model, access token or pilot database is needed.
+
+```text
+python -B script_query.py --metadata
+python -B query_analysis.py --verify-source
+```
+
+The second command reads the allowed columns twice for retained groups and compares the five published tables field by field. Its discovery pass checks the seed selection against the previous digest. It uses the next message for no inclusion or deduplication decision. With network access the alternative `python -B program.py --script-retrieval` also saves local counters and commitments under `private/`. Send logs there. With those counters, run `python -B script_query.py --offline` and `python -B query_analysis.py --check`. [How to interpret the results](SCRIPT_RETRIEVAL.md)

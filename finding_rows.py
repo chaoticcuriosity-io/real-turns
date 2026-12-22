@@ -820,8 +820,12 @@ ENTRIES = {
         "568",
     ],
     "67": [
-        "pending",
-        "We compare rankings using the two recorded replies on either side of a request to change language.",
-        "The original tokenizer cannot retain Han characters. A tie resolved by recency could still count as a hit.",
+        "met",
+        "On 31 recorded requests written in Han, changing the query from the preceding to the next reply raised retrieval by @ percentage points. All hits came from ties at zero.",
+        "Nine missing replies lower the minimum gain to 17.5 points. Script counts cannot establish language or meaning.",
+        "query_script_paired",
+        "frame=han_han tokenizer=original",
+        "round2:gap_pp",
+        "29.03",
     ],
 }

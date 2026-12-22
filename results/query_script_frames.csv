@@ -1,0 +1,5 @@
+frame,prefixes,pairs,groups,unavailable,eligible,large
+han_han,40,31,27,9,1,1
+han_latin,one_to_nine,one_to_nine,one_to_nine,one_to_nine,0,0
+latin_han,one_to_nine,one_to_nine,one_to_nine,one_to_nine,0,0
+latin_latin,0,0,0,0,0,0

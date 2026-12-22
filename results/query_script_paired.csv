@@ -1,0 +1,13 @@
+frame,tokenizer,role,margins,joint,bounds,remain,lost,gain,never,delta,gap_pp,equal_pp,delete_min,delete_max,low95,high95,passed,min_delta,max_delta,min_pp,max_pp,lower_twenty
+han_han,original,primary,1,1,1,4,0,9,18,9,29.0322580645,27.7777777778,26.6666666667,31.0344827586,14.2857142857,43.7500000000,1,7,16,17.5000000000,40.0000000000,0
+han_han,unigram,secondary,1,1,1,0,3,10,18,7,22.5806451613,22.2222222222,20.0000000000,26.6666666667,0.0000000000,43.3333333333,,5,14,12.5000000000,35.0000000000,0
+han_han,bigram,secondary,1,0,1,,,,,4,12.9032258065,,,,,,,2,11,5.0000000000,27.5000000000,0
+han_latin,original,small,0,0,0,,,,,,,,,,,,,,,,,
+han_latin,unigram,small,0,0,0,,,,,,,,,,,,,,,,,
+han_latin,bigram,small,0,0,0,,,,,,,,,,,,,,,,,
+latin_han,original,small,0,0,0,,,,,,,,,,,,,,,,,
+latin_han,unigram,small,0,0,0,,,,,,,,,,,,,,,,,
+latin_han,bigram,small,0,0,0,,,,,,,,,,,,,,,,,
+latin_latin,original,small,0,0,0,,,,,,,,,,,,,,,,,
+latin_latin,unigram,small,0,0,0,,,,,,,,,,,,,,,,,
+latin_latin,bigram,small,0,0,0,,,,,,,,,,,,,,,,,
