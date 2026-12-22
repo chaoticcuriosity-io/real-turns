@@ -2542,7 +2542,7 @@ def check_branch_replay():
 
 def representative_results():
     sizes={}
-    for prefix,readers in (("representatives_",("q1","phi")),):
+    for prefix,readers in (("representatives_",("q1","phi")),("representatives_extra_",("q7","m7"))):
         for table_name,num in (("alarms",16),("lists",32)):
             require(len(table(prefix+table_name))==num,"All linked-group treatments present")
         for f,n in (("mono",29),("excel",135)):
@@ -2575,7 +2575,7 @@ def representative_results():
 
 
 def linked_quota():
-    for suffix,readers in (("",("q1","phi")),):
+    for suffix,readers in (("",("q1","phi")),("extra_",("q7","m7"))):
         prefix="mono_slots_"+suffix
         for k,num in (("cells",16),("paths",4),("signs",8)):
             require(len(table(prefix+k))==num,"Complete two-by-two review-count check")
@@ -2768,7 +2768,7 @@ def transition_sources():
 
 def consensus():
     import collections
-    families=(("consensus_",("q1","phi"),"capacity_"),)
+    families=(("consensus_",("q1","phi"),"capacity_"),("consensus_extra_",("q7","m7"),"readers_"))
     number=0
     for prefix,models,old in families:
         curve=table(prefix+"curve")

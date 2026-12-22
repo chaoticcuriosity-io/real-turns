@@ -40,7 +40,29 @@ This comparison asks about agreement with individual decisions. The [earlier fou
 
 ## The separate test on two 7B readers
 
-The [criterion](protocols/53-votes-and-ranks.md) requires counting appearances to reduce mean unshared positions in all four full-history transfers at the 20% quota. This part was committed before the new displays were scored. The smaller-reader results do not count toward that test. Results pending.
+The [criterion](protocols/53-votes-and-ranks.md) requires counting appearances to reduce mean unshared positions in all four full-history transfers at the 20% quota. This part was committed before the new displays were scored. The smaller-reader results do not count toward that test.
+
+**The 7B readers passed this test.** With four readings and a 20% budget, counting list appearances before consulting probabilities reduced average replacement by 1.36 to 6.75 percentage points on these four transfers. Every block gave the same direction. It also survived reversing the tie key and using only the key within count ties. Mean rank did better than Count on both Mistral panels. An improvement over the mean does not make Count the best method.
+
+| Project and reader | Best | Mean | Count | Rank | Key | Count − Mean | Five block gaps |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mono · Qwen 7B | 17.95 | 21.00 | 19.64 | 20.22 | 19.76 | -1.36 | -1.81 / -1.24 / -1.09 / -1.22 / -1.46 |
+| Mono · Mistral 7B | 24.48 | 30.74 | 26.41 | 25.68 | 27.09 | -4.33 | -3.69 / -4.10 / -5.49 / -4.43 / -3.96 |
+| Excel · Qwen 7B | 21.63 | 25.97 | 24.18 | 24.64 | 25.21 | -1.79 | -1.62 / -1.79 / -1.97 / -1.80 / -1.75 |
+| Excel · Mistral 7B | 26.61 | 37.49 | 30.75 | 28.72 | 30.51 | -6.75 | -6.15 / -5.77 / -7.48 / -7.51 / -6.83 |
+
+The first five numerical columns give percentages of positions lost. Best is the minimum possible using knowledge of all 384 comparison lists in each block. Key uses the appearance count with ties resolved only by the existing proposal key. The last two columns give percentage point gaps from the unrounded totals, first combined and then by block in fixed order. Each block contains 576 four-call schedules.
+
+| Project and reader | Better | Equal | Worse | Split ties | Best tie | Worst tie |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mono · Qwen 7B | 875 | 1690 | 315 | 1318 | 18.96 | 21.70 |
+| Mono · Mistral 7B | 1763 | 803 | 314 | 2180 | 25.39 | 29.11 |
+| Excel · Qwen 7B | 2198 | 102 | 580 | 2814 | 22.81 | 27.46 |
+| Excel · Mistral 7B | 2820 | 8 | 52 | 2845 | 27.96 | 33.61 |
+
+Better, equal and worse refer to Count relative to Mean on each of the 2,880 schedules. Split ties counts schedules where only some equally frequent proposals reach the list. Best and worst tie percentages show attainable endpoints over resolutions of those ties. On both Qwen panels the least favorable tie resolution would lose to Mean. On both Mistral panels it would still beat Mean. These endpoints use the reference lists and cannot be implemented in advance.
+
+At 10% and 30% Count also beat Mean on average in all four full-history comparisons under the primary tie rule. It did so in all four retrieved-view transfers at 20%. These comparisons reuse the same cases, and the criteria concern agreement with a family of displays. [7B totals](results/consensus_extra_summary.csv) · [All five blocks for every policy](results/consensus_extra_folds.csv) · [Every list size](results/consensus_extra_curve.csv) · [Alarm floors](results/consensus_extra_alarm.csv)
 
 ## Checks and interpretation
 

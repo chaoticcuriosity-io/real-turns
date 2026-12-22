@@ -56,3 +56,22 @@ All numbers are percentage points of review positions, swap minus evidence. The 
 The Qwen gap could be positive or negative in **each** of the four cells. The Phi gap was negative in every choice at both quotas, also under the reversed tie order. The direct count and the joint rank algorithm agreed on the aggregate at every quota. We suppressed the Qwen cross-tabulations with sparse combinations of signs, including their margins. The sets overlap extensively. These ranges are not confidence intervals.
 
 [All cells](results/mono_slots_cells.csv) · [Two comparison paths](results/mono_slots_paths.csv) · [Direction counts and suppression](results/mono_slots_signs.csv) · [Code](mono_slots.py)
+
+## The two 7B readers
+
+**The joint criterion failed** with the original grouping and under all three coarser choices. The direction of the alarm gap at 0.50 depended on which model scored the action. The list gap stayed negative in all 16 project, reader and grouping comparisons with either tie rule. These additional checks were [specified before these grids](protocols/50-representatives.md) and use the same [7B scores](READERS.md).
+
+| Project and reader | Flag gap, original | List gap, original | List gap, action | List gap, request | List gap, both |
+|---|---:|---:|---:|---:|---:|
+| Mono · Qwen 7B | −4.4 | −27.3 | −31.6 | −27.3 | −31.6 |
+| Mono · Mistral 7B | +2.2 | −23.7 | −28.3 | −23.7 | −28.3 |
+| Excel · Qwen 7B | −2.2 | −17.9 | −16.3 | −16.4 | −16.3 |
+| Excel · Mistral 7B | +1.7 | −15.3 | −22.5 | −10.2 | −11.3 |
+
+All values are percentage points, neighboring swap minus BM25. We average over the existing representative choices. The positive Mistral alarm gap survived every representative choice for each grouping. For Qwen on Excel, individual choices could reverse its negative mean alarm gap after merging requests or both kinds of links. We have no independent evidence on the legitimacy of any of the proposed actions.
+
+### Three slots versus four on Mono
+
+The separate [50B check](protocols/50b-three-or-four.md) gave no sign reversal on either 7B reader. At three slots the list gaps were −31.4 and −31.6 points for Qwen, and −27.7 and −28.3 for Mistral, for the original and action groupings respectively. At four slots they were −27.3 and −25.8, and −23.7 and −23.7. Retrieval displaced more than a swap for every one of the 480 original and 352 merged choices at both quotas and with both tie rules.
+
+[Alarms](results/representatives_extra_alarms.csv) · [Lists](results/representatives_extra_lists.csv) · [Crossed cells](results/mono_slots_extra_cells.csv) · [Decomposition](results/mono_slots_extra_paths.csv) · [Joint signs](results/mono_slots_extra_signs.csv)

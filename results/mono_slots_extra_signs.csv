@@ -1,0 +1,9 @@
+reader,tie,grouping,groups,choices,withheld,neg_neg,neg_tie,neg_pos,tie_neg,tie_tie,tie_pos,pos_neg,pos_tie,pos_pos
+q7,asc,original,16,480,0,480,0,0,0,0,0,0,0,0
+q7,asc,action,13,352,0,352,0,0,0,0,0,0,0,0
+q7,desc,original,16,480,0,480,0,0,0,0,0,0,0,0
+q7,desc,action,13,352,0,352,0,0,0,0,0,0,0,0
+m7,asc,original,16,480,0,480,0,0,0,0,0,0,0,0
+m7,asc,action,13,352,0,352,0,0,0,0,0,0,0,0
+m7,desc,original,16,480,0,480,0,0,0,0,0,0,0,0
+m7,desc,action,13,352,0,352,0,0,0,0,0,0,0,0
