@@ -976,6 +976,8 @@ python -B -S blind_monitor.py --check
 python -B -S blind_errors.py --check
 ```
 
+The [completed clean replay](TRANSPARENCY.md#running-the-analyst-replay-in-an-empty-checkout) used local weight files and the same workstation as the original study. After changing the environment, check the import sequence with `python -B -S test_clean_imports.py`. This test uses an empty directory structure and no observations.
+
 The first command verifies the four public releases and pinned model. To reuse existing local weights append `--weights DIRECTORY`, pointing at a folder with a `q1` subdirectory. The model metadata is checked online in either case. The program stages only the verified model files in a temporary directory, using the pinned standard loader. The original reader scores two displays for both views on each project, using its original batched BF16 settings. It reconstructs the same 413-entry packet and checks every public field before accepting a replay. Different hardware or library versions could change the scores. Stop on failure. Do not replace a previously saved file. The other two commands are offline checks using standard Python.
 
 For the full protected pipeline `python -B -S blind_monitor.py --offline` uses the earlier study’s factorial grid after the [71](protocols/71-independent-review.md) packet has been created. It reads four existing batch files, never an export. The original calls are already included in the cyclic reader totals. The separate replay is a reproduction check and contributes no new evidence units. `program.py --offline` also calls the label-free checker. It never calls the scorer.
