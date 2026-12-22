@@ -1,0 +1,1810 @@
+[
+  {
+    "kind": "arxiv",
+    "title": "Learning with Selectively Labeled Data from Multiple Decision-makers",
+    "authors": [
+      "Jian Chen",
+      "Zhehao Li",
+      "Xiaojie Mao"
+    ],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2306.07566v4",
+    "version": "2306.07566v4",
+    "submitted": "2023-06-13",
+    "updated": "2025-05-27"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "authors": [
+      "Nelson F. Liu",
+      "Kevin Lin",
+      "John Hewitt",
+      "Ashwin Paranjape",
+      "Michele Bevilacqua",
+      "Fabio Petroni",
+      "Percy Liang"
+    ],
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2307.03172v3",
+    "version": "2307.03172v3",
+    "submitted": "2023-07-06",
+    "updated": "2023-11-20"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Large Language Models Are Not Robust Multiple Choice Selectors",
+    "authors": [
+      "Chujie Zheng",
+      "Hao Zhou",
+      "Fandong Meng",
+      "Jie Zhou",
+      "Minlie Huang"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2309.03882v4",
+    "version": "2309.03882v4",
+    "submitted": "2023-09-07",
+    "updated": "2024-02-22"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How I learned to start worrying about prompt formatting",
+    "authors": [
+      "Melanie Sclar",
+      "Yejin Choi",
+      "Yulia Tsvetkov",
+      "Alane Suhr"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2310.11324v2",
+    "version": "2310.11324v2",
+    "submitted": "2023-10-17",
+    "updated": "2024-07-01"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Instruction-Following Evaluation for Large Language Models",
+    "authors": [
+      "Jeffrey Zhou",
+      "Tianjian Lu",
+      "Swaroop Mishra",
+      "Siddhartha Brahma",
+      "Sujoy Basu",
+      "Yi Luan",
+      "Denny Zhou",
+      "Le Hou"
+    ],
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2311.07911v1",
+    "version": "2311.07911v1",
+    "submitted": "2023-11-14",
+    "updated": "2023-11-14"
+  },
+  {
+    "kind": "arxiv",
+    "title": "AI Control: Improving Safety Despite Intentional Subversion",
+    "authors": [
+      "Ryan Greenblatt",
+      "Buck Shlegeris",
+      "Kshitij Sachan",
+      "Fabien Roger"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2312.06942v5",
+    "version": "2312.06942v5",
+    "submitted": "2023-12-12",
+    "updated": "2024-07-23"
+  },
+  {
+    "kind": "arxiv",
+    "title": "WildChat: 1M ChatGPT Interaction Logs in the Wild",
+    "authors": [
+      "Wenting Zhao",
+      "Xiang Ren",
+      "Jack Hessel",
+      "Claire Cardie",
+      "Yejin Choi",
+      "Yuntian Deng"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2405.01470v1",
+    "version": "2405.01470v1",
+    "submitted": "2024-05-02",
+    "updated": "2024-05-02"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Unveiling Selection Biases: Exploring Order and Token Sensitivity in Large Language Models",
+    "authors": [
+      "Sheng-Lun Wei",
+      "Cheng-Kuang Wu",
+      "Hen-Hsen Huang",
+      "Hsin-Hsi Chen"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2406.03009v1",
+    "version": "2406.03009v1",
+    "submitted": "2024-06-05",
+    "updated": "2024-06-05"
+  },
+  {
+    "kind": "arxiv",
+    "title": "The Treatment of Ties in Rank-Biased Overlap",
+    "authors": [
+      "Matteo Corsi",
+      "Julián Urbano"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2406.07121v1",
+    "version": "2406.07121v1",
+    "submitted": "2024-06-11",
+    "updated": "2024-06-11"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Quantifying Variance in Evaluation Benchmarks",
+    "authors": [
+      "Lovish Madaan",
+      "Aaditya K. Singh",
+      "Rylan Schaeffer",
+      "Andrew Poulton",
+      "Sanmi Koyejo",
+      "Pontus Stenetorp",
+      "Sharan Narang",
+      "Dieuwke Hupkes"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2406.10229v1",
+    "version": "2406.10229v1",
+    "submitted": "2024-06-14",
+    "updated": "2024-06-14"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Attention Instruction: Amplifying Attention in the Middle via Prompting",
+    "authors": [
+      "Meiru Zhang",
+      "Zaiqiao Meng",
+      "Nigel Collier"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2406.17095v1",
+    "version": "2406.17095v1",
+    "submitted": "2024-06-24",
+    "updated": "2024-06-24"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Following Length Constraints in Instructions",
+    "authors": [
+      "Weizhe Yuan",
+      "Ilia Kulikov",
+      "Ping Yu",
+      "Kyunghyun Cho",
+      "Sainbayar Sukhbaatar",
+      "Jason Weston",
+      "Jing Xu"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2406.17744v1",
+    "version": "2406.17744v1",
+    "submitted": "2024-06-25",
+    "updated": "2024-06-25"
+  },
+  {
+    "kind": "arxiv",
+    "title": "PositionID: LLMs can Control Lengths, Copy and Paste with Explicit Positional Awareness",
+    "authors": [
+      "Zekun Wang",
+      "Feiyu Duan",
+      "Yibo Zhang",
+      "Wangchunshu Zhou",
+      "Ke Xu",
+      "Wenhao Huang",
+      "Jie Fu"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2410.07035v1",
+    "version": "2410.07035v1",
+    "submitted": "2024-10-09",
+    "updated": "2024-10-09"
+  },
+  {
+    "kind": "arxiv",
+    "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+    "authors": [
+      "Di Wu",
+      "Hongwei Wang",
+      "Wenhao Yu",
+      "Yuwei Zhang",
+      "Kai-Wei Chang",
+      "Dong Yu"
+    ],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2410.10813v2",
+    "version": "2410.10813v2",
+    "submitted": "2024-10-14",
+    "updated": "2025-03-04"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+    "authors": [
+      "Evan Miller"
+    ],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2411.00640v1",
+    "version": "2411.00640v1",
+    "submitted": "2024-11-01",
+    "updated": "2024-11-01"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Collaborative Gym: A Framework for Enabling and Evaluating Human-Agent Collaboration",
+    "authors": [
+      "Yijia Shao",
+      "Vinay Samuel",
+      "Yucheng Jiang",
+      "John Yang",
+      "Diyi Yang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2412.15701v6",
+    "version": "2412.15701v6",
+    "submitted": "2024-12-20",
+    "updated": "2026-08-08"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Evaluation of Large Language Models via Coupled Token Generation",
+    "authors": [
+      "Nina Corvelo Benz",
+      "Stratis Tsirtsis",
+      "Eleni Straitouri",
+      "Ivi Chatzi",
+      "Ander Artola Velasco",
+      "Suhas Thejaswi",
+      "Manuel Gomez-Rodriguez"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2502.01754v3",
+    "version": "2502.01754v3",
+    "submitted": "2025-02-03",
+    "updated": "2026-03-24"
+  },
+  {
+    "kind": "arxiv",
+    "title": "WildIFEval: Instruction Following in the Wild",
+    "authors": [
+      "Gili Lior",
+      "Asaf Yehudai",
+      "Ariel Gera",
+      "Liat Ein-Dor"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2503.06573v3",
+    "version": "2503.06573v3",
+    "submitted": "2025-03-09",
+    "updated": "2026-06-11"
+  },
+  {
+    "kind": "arxiv",
+    "title": "LIFEBench: Evaluating Length Instruction Following in Large Language Models",
+    "authors": [
+      "Wei Zhang",
+      "Zhenhong Zhou",
+      "Kun Wang",
+      "Junfeng Fang",
+      "Yuanhe Zhang",
+      "Rui Wang",
+      "Ge Zhang",
+      "Xavier Li",
+      "Li Sun",
+      "Lingjuan Lyu",
+      "Yang Liu",
+      "Sen Su"
+    ],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2505.16234v2",
+    "version": "2505.16234v2",
+    "submitted": "2025-05-22",
+    "updated": "2025-06-11"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Generalizing Verifiable Instruction Following",
+    "authors": [
+      "Valentina Pyatkin",
+      "Saumya Malik",
+      "Victoria Graf",
+      "Hamish Ivison",
+      "Shengyi Huang",
+      "Pradeep Dasigi",
+      "Nathan Lambert",
+      "Hannaneh Hajishirzi"
+    ],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2507.02833v3",
+    "version": "2507.02833v3",
+    "submitted": "2025-07-03",
+    "updated": "2025-11-11"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Dependence-Aware Label Aggregation for LLM-as-a-Judge via Ising Models",
+    "authors": [
+      "Krishnakumar Balasubramanian",
+      "Aleksandr Podkopaev",
+      "Shiva Prasad Kasiviswanathan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2601.22336v1",
+    "version": "2601.22336v1",
+    "submitted": "2026-01-29",
+    "updated": "2026-01-29"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Am I More Pointwise or Pairwise? Revealing Position Bias in Rubric-Based LLM-as-a-Judge",
+    "authors": [
+      "Yuzheng Xu",
+      "Tosho Hirasawa",
+      "Tadashi Kozuno",
+      "Yoshitaka Ushiku"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2602.02219v3",
+    "version": "2602.02219v3",
+    "submitted": "2026-02-02",
+    "updated": "2026-09-09"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Towards a Science of AI Agent Reliability",
+    "authors": [
+      "Stephan Rabanser",
+      "Sayash Kapoor",
+      "Peter Kirgis",
+      "Kangheng Liu",
+      "Saiteja Utpala",
+      "Arvind Narayanan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2602.16666v3",
+    "version": "2602.16666v3",
+    "submitted": "2026-02-18",
+    "updated": "2026-06-02"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Aligning Language Models from User Interactions",
+    "authors": [
+      "Thomas Kleine Buening",
+      "Jonas Hübotter",
+      "Barna Pásztor",
+      "Idan Shenfeld",
+      "Giorgia Ramponi",
+      "Andreas Krause"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2603.12273v1",
+    "version": "2603.12273v1",
+    "submitted": "2026-02-18",
+    "updated": "2026-02-18"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Programming by Chat: A Large-Scale Behavioral Analysis of 11,579 Real-World AI-Assisted IDE Sessions",
+    "authors": [
+      "Ningzhi Tang",
+      "Chaoran Chen",
+      "Zihan Fang",
+      "Gelei Xu",
+      "Maria Dhakal",
+      "Yiyu Shi",
+      "Collin McMillan",
+      "Yu Huang",
+      "Toby Jia-Jun Li"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2604.00436v2",
+    "version": "2604.00436v2",
+    "submitted": "2026-04-01",
+    "updated": "2026-08-23"
+  },
+  {
+    "kind": "arxiv",
+    "title": "The Format Tax",
+    "authors": [
+      "Ivan Yee Lee",
+      "Loris D'Antoni",
+      "Taylor Berg-Kirkpatrick"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2604.03616v1",
+    "version": "2604.03616v1",
+    "submitted": "2026-04-04",
+    "updated": "2026-04-04"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Comparing Human Oversight Strategies for Computer-Use Agents",
+    "authors": [
+      "Chaoran Chen",
+      "Zhiping Zhang",
+      "Zeya Chen",
+      "Eryue Xu",
+      "Yinuo Yang",
+      "Ibrahim Khalilov",
+      "Simret A Gebreegziabher",
+      "Yanfang Ye",
+      "Ziang Xiao",
+      "Yaxing Yao",
+      "Tianshi Li",
+      "Toby Jia-Jun Li"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2604.04918v2",
+    "version": "2604.04918v2",
+    "submitted": "2026-04-06",
+    "updated": "2026-09-12"
+  },
+  {
+    "kind": "arxiv",
+    "title": "SWE-chat: Coding Agent Interactions From Real Users in the Wild",
+    "authors": [
+      "Joachim Baumann",
+      "Vishakh Padmakumar",
+      "Xiang Li",
+      "John Yang",
+      "Diyi Yang",
+      "Sanmi Koyejo"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2604.20779v2",
+    "version": "2604.20779v2",
+    "submitted": "2026-04-22",
+    "updated": "2026-10-01"
+  },
+  {
+    "kind": "arxiv",
+    "title": "SEQUOR: A Multi-Turn Benchmark for Realistic Constraint Following",
+    "authors": [
+      "Beatriz Canaverde",
+      "Duarte M. Alves",
+      "José Pombal",
+      "Giuseppe Attanasio",
+      "André F. T. Martins"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.06353v2",
+    "version": "2605.06353v2",
+    "submitted": "2026-05-07",
+    "updated": "2026-05-08"
+  },
+  {
+    "kind": "arxiv",
+    "title": "The Position Curse: LLMs Struggle to Locate the Last Few Items in a List",
+    "authors": [
+      "Zhanqi Zhang",
+      "Hua-Dong Xiong",
+      "Robert C. Wilson",
+      "Mikio Aoi",
+      "Marcelo G. Mattar",
+      "Li Ji-An"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.07127v1",
+    "version": "2605.07127v1",
+    "submitted": "2026-05-08",
+    "updated": "2026-05-08"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Hedwig: Dynamic Autonomy for Coding Agents Under Local Oversight",
+    "authors": [
+      "Tanjal Shukla",
+      "K. J. Kevin Feng",
+      "Leijie Wang",
+      "Mohammad Rostami",
+      "Amy X. Zhang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.11495v1",
+    "version": "2605.11495v1",
+    "submitted": "2026-05-12",
+    "updated": "2026-05-12"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Overeager Coding Agents: Measuring Out-of-Scope Actions on Benign Tasks",
+    "authors": [
+      "Yubin Qu",
+      "Ying Zhang",
+      "Yanjun Zhang",
+      "Gelei Deng",
+      "Yuekang Li",
+      "Leo Yu Zhang",
+      "Yi Liu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.18583v1",
+    "version": "2605.18583v1",
+    "submitted": "2026-05-18",
+    "updated": "2026-05-18"
+  },
+  {
+    "kind": "arxiv",
+    "title": "ContextEcho: A Benchmark for Persona Drift in Long Agentic-Coding Sessions",
+    "authors": [
+      "Xianzhong Ding",
+      "Yangyang Yu",
+      "Changwei Liu",
+      "Bill Zhao",
+      "Le Chen",
+      "Tao Chen"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.24279v3",
+    "version": "2605.24279v3",
+    "submitted": "2026-05-22",
+    "updated": "2026-10-29"
+  },
+  {
+    "kind": "arxiv",
+    "title": "How Coding Agents Fail Their Users: A Large-Scale Analysis of Developer-Agent Misalignment in 20,574 Real-World Sessions",
+    "authors": [
+      "Ningzhi Tang",
+      "Chaoran Chen",
+      "Gelei Xu",
+      "Yiyu Shi",
+      "Yu Huang",
+      "Collin McMillan",
+      "Tao Dong",
+      "Toby Jia-Jun Li"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.29442v2",
+    "version": "2605.29442v2",
+    "submitted": "2026-05-28",
+    "updated": "2026-08-31"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels",
+    "authors": [
+      "Guneet Kohli"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.29800v1",
+    "version": "2605.29800v1",
+    "submitted": "2026-05-28",
+    "updated": "2026-05-28"
+  },
+  {
+    "kind": "arxiv",
+    "title": "What You Approve Is What Executes: Consent Integrity for Black-Box LLM Agents",
+    "authors": [
+      "Xiaoqi Weng"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2606.02668v1",
+    "version": "2606.02668v1",
+    "submitted": "2026-06-01",
+    "updated": "2026-06-01"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Evaluation Cards: An Interpretive Layer for AI Evaluation Reporting",
+    "authors": [
+      "Avijit Ghosh",
+      "Anka Reuel",
+      "Jenny Chim",
+      "Wm. Matthew Kennedy",
+      "Srishti Yadav",
+      "Jennifer Mickel",
+      "Yanan Long",
+      "Andrew Tran",
+      "Anastassia Kornilova",
+      "Damian Stachura",
+      "Kevin Klyman",
+      "Felix Friedrich",
+      "Jeba Sania",
+      "Jan Batzner",
+      "Anoop Mishra",
+      "Eliya Habba",
+      "Yixiong Hao",
+      "Nathan Heath",
+      "Shalaleh Rismani",
+      "Usman Gohar",
+      "Andrea Loehr",
+      "David Manheim",
+      "Ruchira Dhar",
+      "Sree Harsha Nelaturu",
+      "Aarush Sinha",
+      "Leshem Choshen",
+      "Drishti Sharma",
+      "Ishan Khire",
+      "Amit Saha",
+      "Subramanyam Sahoo",
+      "Michael Hardy",
+      "Michael Alexander Riegler",
+      "Kabir Manghnani",
+      "Michelle Lin",
+      "Yanan Jiang",
+      "Yilin Huang",
+      "Asaf Yehudai",
+      "Jessica Ji",
+      "Aris Hofmann",
+      "Mubashara Akhtar",
+      "Max Lamparth",
+      "Nuno Moniz",
+      "Yacine Jernite",
+      "Stella Biderman",
+      "Zeerak Talat",
+      "Sanmi Koyejo",
+      "Mykel Kochenderfer",
+      "Irene Solaiman"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2606.09809v2",
+    "version": "2606.09809v2",
+    "submitted": "2026-06-08",
+    "updated": "2026-06-09"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Every Eval Ever: A Unifying Schema and Community Repository for AI Evaluation Results",
+    "authors": [
+      "Jan Batzner",
+      "Sree Harsha Nelaturu",
+      "Damian Stachura",
+      "Anastassia Kornilova",
+      "Jon Crall",
+      "Tommaso Cerruti",
+      "Yanan Long",
+      "Yifan Mai",
+      "Sanchit Ahuja",
+      "Asaf Yehudai",
+      "Marek Šuppa",
+      "John P. Lalor",
+      "Oluwagbemike Olowe",
+      "Jatin Ganhotra",
+      "Brian H. Hu",
+      "Eliya Habba",
+      "Andrew M. Bean",
+      "Chang Liu",
+      "Sander Land",
+      "Steven Dillmann",
+      "Aniketh Garikaparthi",
+      "Elron Bandel",
+      "Saki Imai",
+      "James Edgell",
+      "Wm. Matthew Kennedy",
+      "Jenny Chim",
+      "Patrick Meusling",
+      "Asteria Kaeberlein",
+      "Venkata Ramachandra Karthik Chundi",
+      "Manasi Patwardhan",
+      "Martin Ku",
+      "Austin Meek",
+      "Leon Knauer",
+      "Brian Wingenroth",
+      "Srishti Yadav",
+      "Usman Gohar",
+      "Felix Friedrich",
+      "Michelle Lin",
+      "Jennifer Mickel",
+      "Arman Cohan",
+      "Stella Biderman",
+      "Irene Solaiman",
+      "Zeerak Talat",
+      "Anka Reuel",
+      "Mubashara Akhtar",
+      "Gjergji Kasneci",
+      "Avijit Ghosh",
+      "Leshem Choshen"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2606.14516v1",
+    "version": "2606.14516v1",
+    "submitted": "2026-06-12",
+    "updated": "2026-06-12"
+  },
+  {
+    "kind": "arxiv",
+    "title": "TraceLab: Characterizing Coding Agent Workloads for LLM Serving",
+    "authors": [
+      "Kan Zhu",
+      "Mathew Jacob",
+      "Chenxi Ma",
+      "Yi Pan",
+      "Stephanie Wang",
+      "Arvind Krishnamurthy",
+      "Baris Kasikci"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2606.30560v2",
+    "version": "2606.30560v2",
+    "submitted": "2026-06-29",
+    "updated": "2026-06-30"
+  },
+  {
+    "kind": "arxiv",
+    "title": "From Conversation to Contribution: Characterizing Coding Agent in Open-Source Software",
+    "authors": [
+      "Zihan Fang",
+      "Yueke Zhang",
+      "Ningzhi Tang",
+      "Collin McMillan",
+      "Toby Jia-Jun Li",
+      "Yu Huang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.05677v1",
+    "version": "2607.05677v1",
+    "submitted": "2026-07-06",
+    "updated": "2026-07-06"
+  },
+  {
+    "kind": "arxiv",
+    "title": "ScopeJudge: Cost-Aware Pre-Execution Gating for Offensive Security Agents",
+    "authors": [
+      "Shane Caldwell",
+      "Max Harley",
+      "Ads Dawson",
+      "Michael Kouremetis",
+      "Vincent Abruzzo",
+      "Will Pearce"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.07774v2",
+    "version": "2607.07774v2",
+    "submitted": "2026-07-08",
+    "updated": "2026-07-30"
+  },
+  {
+    "kind": "arxiv",
+    "title": "How Agents Ask for Permission: User Permissions for AI Agents, from Interfaces to Enforcement",
+    "authors": [
+      "Alexandra E. Michael",
+      "Franziska Roesner"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.13718v3",
+    "version": "2607.13718v3",
+    "submitted": "2026-07-15",
+    "updated": "2026-10-15"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives",
+    "authors": [
+      "Sajjad Khan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2607.14166v3",
+    "version": "2607.14166v3",
+    "submitted": "2026-07-15",
+    "updated": "2026-08-08"
+  },
+  {
+    "kind": "arxiv",
+    "title": "The 2026 Singapore Consensus on Global AI Safety Research Priorities",
+    "authors": [
+      "Stephen Casper",
+      "Oskar Galeev",
+      "Yoshua Bengio",
+      "Mohan Kankanhalli",
+      "Lee Wan Sie",
+      "Tegan Maharaj",
+      "Chris Meserole",
+      "Luke Ong",
+      "Stuart Russell",
+      "Dawn Song",
+      "Max Tegmark",
+      "Brian Tse",
+      "Xue Lan",
+      "Andrew Yao",
+      "Zhang Ya-Qin",
+      "Zhou Bowen",
+      "Imane Bello",
+      "Kwan Yee Ng",
+      "Vanessa Wilfred",
+      "Erica Liaw",
+      "Lee Chein Inn",
+      "Lin Wanxuan",
+      "Ng En Qi",
+      "Jonathan Lee",
+      "José Villalobos",
+      "Abhishek Aggarwal",
+      "Adam Gleave",
+      "Alan Chan",
+      "Alex Leung",
+      "Alvin Kwock",
+      "Anthony Tung",
+      "Arisa Siong",
+      "Arthur Tea",
+      "Ben Bucknall",
+      "Benjamin Weinstein-Raun",
+      "He Bing Sheng",
+      "Liu Bo",
+      "Bryan Kian Hsiang Low",
+      "Chris Ngo",
+      "Clement Neo",
+      "Cyrus Hodes",
+      "Dan Hendrycks",
+      "Daniel Ross",
+      "Liu Dapeng",
+      "Denise Wong",
+      "Djordje Zikelic",
+      "Elham Tabassi",
+      "Fabien Le Voyer",
+      "Fazl Barez",
+      "Gabriel Nicholas",
+      "Henry Papadatos",
+      "Jaan Tallinn",
+      "James Petrie",
+      "Xu Jia",
+      "Shao Jing",
+      "Jonathan Barry",
+      "Julia Chen",
+      "Sun Jun",
+      "Karson Elmgren",
+      "Kat Lyness",
+      "Katherine Lee",
+      "Kristy Loke",
+      "Lee Kwee Geak",
+      "Leslie Teo",
+      "Meng Ling Yu",
+      "Lisa Soder",
+      "Madhulika Srikumar",
+      "Malcolm Murray",
+      "Mark Brakel",
+      "Mark Nitzberg",
+      "Mary Phuong",
+      "Matthew Jagielski",
+      "Max Fenkell",
+      "Miro Plueckebaum",
+      "Kim Myuhng Joo",
+      "Hu Naying",
+      "Neil Davison",
+      "Nicolas Miailhe",
+      "Niki Iliadis",
+      "Nur Syahidah Sahrom",
+      "Ong Chen Hui",
+      "Pradeep Varakantham",
+      "Rebecca Finlay",
+      "Renata Dwan",
+      "Robert Opp",
+      "Rumman Chowdhury",
+      "Saad Siddiqui",
+      "Sabina Nong",
+      "Sam Ramadori",
+      "Sami Jawhar",
+      "Samuel Boger",
+      "Sara Hooker",
+      "Ying Shao Wei",
+      "Sebastian Hallensleben",
+      "Shinyuk Kang",
+      "Sophie Toura",
+      "Sreejith Balakrishnan",
+      "Stephanie Kasaon",
+      "Stephen Clare",
+      "Summer Yue",
+      "Sunny Yuqing Sun",
+      "Supheakmungkol Sarin",
+      "Tian Tian",
+      "Tim Schreier",
+      "Tori Westerhoff",
+      "Urvashi Aneja",
+      "Wayne Tee",
+      "Lu Wei",
+      "Xu Wei",
+      "Zhang Wenxuan",
+      "Hu Xia",
+      "Yang Xiaofang",
+      "Pan Xudong",
+      "Xiao Yajun",
+      "Yifan Jia",
+      "Tan Yong Khiam",
+      "Yuejin Du",
+      "Yuma Kurihara",
+      "Tan Zhi Xuan",
+      "Sören Mindermann"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.14611v1",
+    "version": "2608.14611v1",
+    "submitted": "2026-07-09",
+    "updated": "2026-07-09"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach?",
+    "authors": [
+      "Ting Yan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.27443v2",
+    "version": "2608.27443v2",
+    "submitted": "2026-08-27",
+    "updated": "2026-10-30"
+  },
+  {
+    "kind": "arxiv",
+    "title": "AgentLogs: A Dataset for Opening the Black Box of Cloud Agents on GitHub",
+    "authors": [
+      "Jonan Richards",
+      "Kosei Horikawa",
+      "Youmei Fan",
+      "Yutaro Kashiwa",
+      "Mairieli Wessel"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2608.29204v2",
+    "version": "2608.29204v2",
+    "submitted": "2026-08-29",
+    "updated": "2026-10-24"
+  },
+  {
+    "kind": "arxiv",
+    "title": "ResidualAuth: What Authorization State Must Language Agents Preserve under Revocable Delegation?",
+    "authors": [
+      "Moonwon Choi",
+      "Seokho Jeong",
+      "Sian Choi",
+      "Seunggeun Lee"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.08062v2",
+    "version": "2609.08062v2",
+    "submitted": "2026-09-08",
+    "updated": "2026-09-30"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Towards Proactive Detection of User-Side Implicit Conflicts in Human-LLM Dialogue",
+    "authors": [
+      "Jinqiang Wang",
+      "Tao Zhu",
+      "Huansheng Ning"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.19155v1",
+    "version": "2609.19155v1",
+    "submitted": "2026-07-22",
+    "updated": "2026-07-22"
+  },
+  {
+    "kind": "arxiv",
+    "title": "The Work Behind Delegation: A Framework for Supervising AI Coding Agents",
+    "authors": [
+      "Yeon Su Park",
+      "Nadia Arvi",
+      "Hae Ri Lee",
+      "Sehoon Lim",
+      "Qianou Ma",
+      "Juho Kim"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.24234v1",
+    "version": "2609.24234v1",
+    "submitted": "2026-09-21",
+    "updated": "2026-09-21"
+  },
+  {
+    "kind": "arxiv",
+    "title": "TraceDance: An Automated System for Building Agent Behavior Benchmarks from Real-World Agent Deployment Traces",
+    "authors": [
+      "Dehai Min",
+      "Daoan Zhang",
+      "Yiming Zeng",
+      "Huayi Zhang",
+      "Ziyi Chen",
+      "Yan Zhang",
+      "Qinbo Bai",
+      "Mengyuan Chao",
+      "Jing Ning",
+      "Qiyue Hua",
+      "Huiyi Chen",
+      "Hanrong Zhang",
+      "Henry Peng Zou",
+      "Jie Yang",
+      "Wei Xu",
+      "Philip S. Yu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2609.33295v2",
+    "version": "2609.33295v2",
+    "submitted": "2026-09-27",
+    "updated": "2026-11-23"
+  },
+  {
+    "kind": "arxiv",
+    "title": "The First Token Is Not the Verdict: Hidden Costs of Reading LLM Judges Without Generating",
+    "authors": [
+      "Gnaneswar Villuri",
+      "Hashmath Shaik",
+      "Alex Doboli"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.00054v1",
+    "version": "2610.00054v1",
+    "submitted": "2026-09-04",
+    "updated": "2026-09-04"
+  },
+  {
+    "kind": "arxiv",
+    "title": "DelegationBench: Measuring When AI Agents Should Ask Before Acting",
+    "authors": [
+      "Shiva Pochampally"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.05532v1",
+    "version": "2610.05532v1",
+    "submitted": "2026-10-04",
+    "updated": "2026-10-04"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Let the Agent Do It? How Software Practitioners Understand and Make Permission Decisions in Agentic AI Assistants",
+    "authors": [
+      "Larissa Salerno",
+      "Haoyu Gao",
+      "Gregory Gay",
+      "Alexander Serebrenik",
+      "Philipp Leitner"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.06047v1",
+    "version": "2610.06047v1",
+    "submitted": "2026-10-05",
+    "updated": "2026-10-05"
+  },
+  {
+    "kind": "arxiv",
+    "title": "What Did the Agent Actually Do? Evidence-Grounded Oversight for Long-Horizon Agents",
+    "authors": [
+      "Zhongxiang Sun",
+      "Jiahao Yan",
+      "Hongkang Zhao",
+      "Haojie Ding",
+      "Boheng Zhang",
+      "Fan Yang",
+      "Xiao Zhang",
+      "Jun Xu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.06406v1",
+    "version": "2610.06406v1",
+    "submitted": "2026-10-05",
+    "updated": "2026-10-05"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Telling FIBS: Probes Effectively Detect Sabotage and Catch Unverbalized Deception",
+    "authors": [
+      "Oskar J. Hollinsworth",
+      "Alex F. Spies",
+      "Tigist Diriba",
+      "Adam Gleave",
+      "Chris Cundy"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.12445v4",
+    "version": "2610.12445v4",
+    "submitted": "2026-10-08",
+    "updated": "2026-10-20"
+  },
+  {
+    "kind": "arxiv",
+    "title": "AuthGateBench: Benchmarking LLMs as Authorization Gate",
+    "authors": [
+      "Zhixiong Zhuang",
+      "Jin Jia",
+      "Zhiwei Shang",
+      "Ziyu Wang"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.16426v2",
+    "version": "2610.16426v2",
+    "submitted": "2026-10-12",
+    "updated": "2026-11-06"
+  },
+  {
+    "kind": "arxiv",
+    "title": "One Bias Score, Two Factors: How Mitigations Affect Option Bias in Multiple-Choice Evaluation",
+    "authors": [
+      "Hyunjong Ok",
+      "Minjae Park",
+      "Jaeho Lee"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.20993v1",
+    "version": "2610.20993v1",
+    "submitted": "2026-10-14",
+    "updated": "2026-10-14"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Act on Your Behalf, Beyond Your Authorization: Benchmarking LLM Agent Authorization Alignment",
+    "authors": [
+      "Zhiping Zhang",
+      "Franklin Mingzhe Li",
+      "Zihao Huang",
+      "Tianshi Li"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.27548v2",
+    "version": "2610.27548v2",
+    "submitted": "2026-10-20",
+    "updated": "2026-10-21"
+  },
+  {
+    "kind": "arxiv",
+    "title": "LIFT: Scoped Constraints for Evaluating and Training Instruction Following",
+    "authors": [
+      "Eran Goldstein",
+      "Yuval Belfer",
+      "Yonatan Belinkov",
+      "Daniel Gissin"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.28819v1",
+    "version": "2610.28819v1",
+    "submitted": "2026-10-20",
+    "updated": "2026-10-20"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Constrained Decoding: Harmful or Beneficial? Revisiting Its Impact on LLM Performance",
+    "authors": [
+      "Ngoc Trinh Hung Nguyen",
+      "Alonso Silva",
+      "Armen Aghasaryan",
+      "Mehwish Alam"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.35328v2",
+    "version": "2610.35328v2",
+    "submitted": "2026-10-26",
+    "updated": "2026-12-21"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Hidden in Plain Sight: an Empirical Study about The Instruction Stacks of Coding Agents",
+    "authors": [
+      "Felipe de Sant'Anna Paixão",
+      "Dhyego Tavares",
+      "Eduardo Almeida",
+      "Iftekhar Ahmed"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.37332v1",
+    "version": "2610.37332v1",
+    "submitted": "2026-10-27",
+    "updated": "2026-10-27"
+  },
+  {
+    "kind": "arxiv",
+    "title": "A Gated Spec-Driven Workflow: An Audit-Trail Study of Coding-Agent Work",
+    "authors": [
+      "Rodrigo Figueiredo Abdo",
+      "Pedro Carvalho Brom"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.05094v1",
+    "version": "2611.05094v1",
+    "submitted": "2026-11-03",
+    "updated": "2026-11-03"
+  },
+  {
+    "kind": "arxiv",
+    "title": "From Delegation to Action Approval: An Exploratory Study of Developers' Practices in Collaborating with AI Coding Agents",
+    "authors": [
+      "Yinan Wu",
+      "Dominik Wermke",
+      "Ze Shi Li",
+      "Kathryn Thomasset Stolee",
+      "Bowen Xu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.10058v1",
+    "version": "2611.10058v1",
+    "submitted": "2026-11-06",
+    "updated": "2026-11-06"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Auditable Authorization for LLM Agents: Empirical Evidence Across Model, Harness, and Workflow Layers",
+    "authors": [
+      "Bangjie Deng",
+      "Xiaoxuan Lu",
+      "Wenjun Chen",
+      "Chengge Wen",
+      "Yulin Wang",
+      "Jiayue Meng",
+      "Yao Yu",
+      "Liying Liang",
+      "Weijia Han",
+      "Ziwei Hong",
+      "Zidong Yu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.19237v1",
+    "version": "2611.19237v1",
+    "submitted": "2026-11-14",
+    "updated": "2026-11-14"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Probing agent overeagerness in realistic settings with continuation audits",
+    "authors": [
+      "Sean Lim",
+      "Clement Neo"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.24491v2",
+    "version": "2611.24491v2",
+    "submitted": "2026-11-18",
+    "updated": "2026-12-10"
+  },
+  {
+    "kind": "arxiv",
+    "title": "ComplexIF: A Challenging Multi-Turn, Multi-Constraint Instruction-Following Benchmark",
+    "authors": [
+      "Zhichao Xu",
+      "Bingsen Chen",
+      "Yawei Wang",
+      "Tao Li",
+      "Haoyu Wang",
+      "Dan Roth",
+      "Vivek Srikumar"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.29775v1",
+    "version": "2611.29775v1",
+    "submitted": "2026-11-22",
+    "updated": "2026-11-22"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Explicit authorization scope improves LLM-based permission checking in coding agents",
+    "authors": [
+      "Shimeng Yang",
+      "Changjian Zhou",
+      "Chuan Qin",
+      "Junfeng Fang",
+      "Anchen Ni",
+      "Bin Yan",
+      "Senchang Hu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.39420v2",
+    "version": "2611.39420v2",
+    "submitted": "2026-11-29",
+    "updated": "2026-12-17"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Losing and Reclaiming Control: How People Describe Control Breakdowns in Public AI Coding-Agent Incidents",
+    "authors": [
+      "Ting Yan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.40089v1",
+    "version": "2611.40089v1",
+    "submitted": "2026-11-29",
+    "updated": "2026-11-29"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Roller: Agent Trajectory Collection Across Models and Harnesses",
+    "authors": [
+      "Valen Team"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.40591v1",
+    "version": "2611.40591v1",
+    "submitted": "2026-11-30",
+    "updated": "2026-11-30"
+  },
+  {
+    "kind": "arxiv",
+    "title": "The Refusal Loop: When Enforcement Undermines Authorization in LLM Agent",
+    "authors": [
+      "Duo Zhou"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.01151v1",
+    "version": "2612.01151v1",
+    "submitted": "2026-12-01",
+    "updated": "2026-12-01"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Actions Without Reasons: Filling the Reasoning Gap in a Large-Scale Public Dataset of Real Coding-Agent Trajectories",
+    "authors": [
+      "Qin Wang",
+      "Afsoun Owji",
+      "Hang Yin",
+      "Guangyi Liu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.02919v1",
+    "version": "2612.02919v1",
+    "submitted": "2026-12-02",
+    "updated": "2026-12-02"
+  },
+  {
+    "kind": "arxiv",
+    "title": "OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant",
+    "authors": [
+      "Nguyen Tran Thanh Lam"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.04826v4",
+    "version": "2612.04826v4",
+    "submitted": "2026-12-03",
+    "updated": "2026-12-14"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Evaluating Permission Control in LLM Agents: Definitions, Benchmarks, Measurement Validity, and Metrics",
+    "authors": [
+      "Yang Luo",
+      "Wu Xin",
+      "Yahui Zhao",
+      "Zhangti Li",
+      "Jing Fan",
+      "Rui Yang",
+      "Zhonghai Wu"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.08592v1",
+    "version": "2612.08592v1",
+    "submitted": "2026-12-05",
+    "updated": "2026-12-05"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Constraint Lifecycle Tracking for Multi-Turn Instruction Following in Large Language Models",
+    "authors": [
+      "Yujie Feng",
+      "Yueheng Sun",
+      "Wei Yu",
+      "Qiyao Peng"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.12404v2",
+    "version": "2612.12404v2",
+    "submitted": "2026-12-08",
+    "updated": "2026-12-13"
+  },
+  {
+    "kind": "arxiv",
+    "title": "How Many Human Approvals Can an LLM Guardrail Save? A Case Study on Production Agent Logs",
+    "authors": [
+      "Ryoto Miyamoto",
+      "Itsunori Watanabe"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2612.21585v1",
+    "version": "2612.21585v1",
+    "submitted": "2026-12-14",
+    "updated": "2026-12-14"
+  },
+  {
+    "kind": "journal",
+    "title": "Utilitarian welfare and representation guarantees of approval-based multiwinner rules",
+    "authors": [
+      "Martin Lackner",
+      "Piotr Skowron"
+    ],
+    "year": 2020,
+    "url": "https://doi.org/10.1016/j.artint.2020.103366",
+    "doi": "10.1016/j.artint.2020.103366",
+    "venue": "Artificial Intelligence",
+    "pages": "103366",
+    "volume": "288",
+    "alias": "https://www.dbai.tuwien.ac.at/proj/sudema/papers/aij-guarantees.pdf"
+  },
+  {
+    "kind": "journal",
+    "title": "Identification and estimation of statistical functionals using incomplete data",
+    "authors": [
+      "Joel L. Horowitz",
+      "Charles F. Manski"
+    ],
+    "year": 2006,
+    "url": "https://doi.org/10.1016/j.jeconom.2005.02.007",
+    "doi": "10.1016/j.jeconom.2005.02.007",
+    "venue": "Journal of Econometrics",
+    "pages": "445-459",
+    "volume": "132",
+    "issue": "2"
+  },
+  {
+    "kind": "journal",
+    "title": "Within-cluster resampling",
+    "authors": [
+      "E. B. Hoffman",
+      "P. K. Sen",
+      "C. R. Weinberg"
+    ],
+    "year": 2001,
+    "url": "https://doi.org/10.1093/biomet/88.4.1121",
+    "doi": "10.1093/biomet/88.4.1121",
+    "venue": "Biometrika",
+    "pages": "1121-1134",
+    "volume": "88",
+    "issue": "4"
+  },
+  {
+    "kind": "journal",
+    "title": "Marginal Analyses of Clustered Data When Cluster Size Is Informative",
+    "authors": [
+      "John M. Williamson",
+      "Somnath Datta",
+      "Glen A. Satten"
+    ],
+    "year": 2003,
+    "url": "https://doi.org/10.1111/1541-0420.00005",
+    "doi": "10.1111/1541-0420.00005",
+    "venue": "Biometrics",
+    "pages": "36-42",
+    "volume": "59",
+    "issue": "1",
+    "alias": "https://pubmed.ncbi.nlm.nih.gov/12762439/"
+  },
+  {
+    "kind": "journal",
+    "title": "Neyman-Pearson classification algorithms and NP receiver operating characteristics",
+    "authors": [
+      "Xin Tong",
+      "Yang Feng",
+      "Jingyi Jessica Li"
+    ],
+    "year": 2018,
+    "url": "https://doi.org/10.1126/sciadv.aao1659",
+    "doi": "10.1126/sciadv.aao1659",
+    "venue": "Science Advances",
+    "pages": "eaao1659",
+    "volume": "4",
+    "issue": "2",
+    "alias": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5804623/"
+  },
+  {
+    "kind": "journal",
+    "title": "Comparing Top k Lists",
+    "authors": [
+      "Ronald Fagin",
+      "Ravi Kumar",
+      "D. Sivakumar"
+    ],
+    "year": 2003,
+    "url": "https://doi.org/10.1137/S0895480102412856",
+    "doi": "10.1137/S0895480102412856",
+    "venue": "SIAM Journal on Discrete Mathematics",
+    "pages": "134-160",
+    "volume": "17",
+    "issue": "1",
+    "alias": "https://epubs.siam.org/doi/10.1137/S0895480102412856"
+  },
+  {
+    "kind": "conference",
+    "title": "The Format Tax: Separating the Cost of Requesting Structure from the Cost of Enforcing It",
+    "authors": [
+      "Ivan Lee",
+      "Loris D'Antoni",
+      "Taylor Berg-Kirkpatrick"
+    ],
+    "year": 2026,
+    "url": "https://doi.org/10.52202/087202-0695",
+    "doi": "10.52202/087202-0695",
+    "venue": "Third Annual Conference on Language Modeling (COLM 2026)",
+    "pages": "20744-20766",
+    "alternate": "2604.03616",
+    "alias": "https://proceedings.colm.cc/paper_files/paper/2026/file/ccf4d038975434f974374fcc18119e4d-Paper-Conference.pdf"
+  },
+  {
+    "kind": "conference",
+    "title": "What Did You Refer to? Evaluating Co-References in Dialogue",
+    "authors": [
+      "Wei-Nan Zhang",
+      "Yue Zhang",
+      "Hanlin Tang",
+      "Zhengyu Zhao",
+      "Caihai Zhu",
+      "Ting Liu"
+    ],
+    "year": 2021,
+    "url": "https://aclanthology.org/2021.findings-acl.450/",
+    "doi": "10.18653/v1/2021.findings-acl.450",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021",
+    "pages": "5075-5084"
+  },
+  {
+    "kind": "conference",
+    "title": "Let Me Speak Freely? A Study On The Impact Of Format Restrictions On Large Language Model Performance.",
+    "authors": [
+      "Zhi Rui Tam",
+      "Cheng-Kuang Wu",
+      "Yi-Lin Tsai",
+      "Chieh-Yen Lin",
+      "Hung-yi Lee",
+      "Yun-Nung Chen"
+    ],
+    "year": 2024,
+    "url": "https://aclanthology.org/2024.emnlp-industry.91/",
+    "doi": "10.18653/v1/2024.emnlp-industry.91",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track",
+    "pages": "1218-1236"
+  },
+  {
+    "kind": "conference",
+    "title": "CalibraEval: Calibrating Prediction Distribution to Mitigate Selection Bias in LLMs-as-Judges",
+    "authors": [
+      "Haitao Li",
+      "Junjie Chen",
+      "Qingyao Ai",
+      "Zhumin Chu",
+      "Yujia Zhou",
+      "Qian Dong",
+      "Yiqun Liu"
+    ],
+    "year": 2025,
+    "url": "https://aclanthology.org/2025.acl-long.808/",
+    "doi": "10.18653/v1/2025.acl-long.808",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "pages": "16537-16552"
+  },
+  {
+    "kind": "conference",
+    "title": "User Feedback in Human-LLM Dialogues: A Lens to Understand Users But Noisy as a Learning Signal",
+    "authors": [
+      "Yuhan Liu",
+      "Michael JQ Zhang",
+      "Eunsol Choi"
+    ],
+    "year": 2025,
+    "url": "https://aclanthology.org/2025.emnlp-main.133/",
+    "doi": "10.18653/v1/2025.emnlp-main.133",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing",
+    "pages": "2666-2681"
+  },
+  {
+    "kind": "conference",
+    "title": "Evaluation of Attribution Bias in Generator-Aware Retrieval-Augmented Large Language Models",
+    "authors": [
+      "Amin Abolghasemi",
+      "Leif Azzopardi",
+      "Seyyed Hadi Hashemi",
+      "Maarten de Rijke",
+      "Suzan Verberne"
+    ],
+    "year": 2025,
+    "url": "https://aclanthology.org/2025.findings-acl.1087/",
+    "doi": "10.18653/v1/2025.findings-acl.1087",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Findings of the Association for Computational Linguistics: ACL 2025",
+    "pages": "21105-21124"
+  },
+  {
+    "kind": "conference",
+    "title": "Option Symbol Matters: Investigating and Mitigating Multiple-Choice Option Symbol Bias of Large Language Models",
+    "authors": [
+      "Zhen Yang",
+      "Ping Jian (鉴萍)",
+      "Chengzhi Li"
+    ],
+    "year": 2025,
+    "url": "https://aclanthology.org/2025.naacl-long.95/",
+    "doi": "10.18653/v1/2025.naacl-long.95",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)",
+    "pages": "1902-1917"
+  },
+  {
+    "kind": "conference",
+    "title": "WildReward: Learning Reward Models from In-the-Wild Human Interactions",
+    "authors": [
+      "Hao Peng",
+      "Yunjia Qi",
+      "Xiaozhi Wang",
+      "Zijun Yao",
+      "Lei Hou",
+      "Juanzi Li"
+    ],
+    "year": 2026,
+    "url": "https://aclanthology.org/2026.acl-long.864/",
+    "doi": "10.18653/v1/2026.acl-long.864",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "pages": "18932-18948"
+  },
+  {
+    "kind": "conference",
+    "title": "How Coding Agents Fail Their Users: A Large-Scale Analysis of Developer-Agent Misalignment in 20,574 Real-World Sessions",
+    "authors": [
+      "Ningzhi Tang",
+      "Chaoran Chen",
+      "Gelei Xu",
+      "Yiyu Shi",
+      "Yu Huang",
+      "Collin McMillan",
+      "Tao Dong",
+      "Toby Jia-Jun Li"
+    ],
+    "year": 2026,
+    "url": "https://aclanthology.org/2026.emnlp-main.1011/",
+    "doi": "10.18653/2026.emnlp-main.1011",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
+    "pages": "23264-23282",
+    "alternate": "2605.29442"
+  },
+  {
+    "kind": "conference",
+    "title": "Am I More Pointwise or Pairwise? Revealing Position Bias in Rubric-Based LLM-as-a-Judge",
+    "authors": [
+      "Yuzheng Xu",
+      "Tosho Hirasawa",
+      "Tadashi Kozuno",
+      "Yoshitaka Ushiku"
+    ],
+    "year": 2026,
+    "url": "https://aclanthology.org/2026.findings-emnlp.1444/",
+    "doi": "10.18653/2026.findings-emnlp.1444",
+    "publisher": "Association for Computational Linguistics",
+    "venue": "Findings of the Association for Computational Linguistics: EMNLP 2026",
+    "pages": "30797-30812",
+    "alternate": "2602.02219"
+  },
+  {
+    "kind": "conference",
+    "title": "Grammar-Aligned Decoding",
+    "authors": [
+      "Park, Kanghee",
+      "Wang, Jiayu",
+      "Berg-Kirkpatrick, Taylor",
+      "Polikarpova, Nadia",
+      "D'Antoni, Loris"
+    ],
+    "year": 2024,
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/2bdc2267c3d7d01523e2e17ac0a754f3-Abstract-Conference.html",
+    "doi": "10.52202/079017-0774",
+    "volume": "37",
+    "venue": "Advances in Neural Information Processing Systems",
+    "pages": "24547-24568"
+  },
+  {
+    "kind": "conference",
+    "title": "How does information access affect LLM monitors’ ability to detect sabotage?",
+    "authors": [
+      "Rauno Arike",
+      "Raja Mehta Moreno",
+      "Rohan Subramani",
+      "Shubhorup Biswas",
+      "Francis Rhys Ward"
+    ],
+    "year": 2026,
+    "url": "https://proceedings.mlr.press/v306/arike26a.html",
+    "volume": "306",
+    "publisher": "PMLR",
+    "venue": "International Conference on Machine Learning",
+    "pages": "3473-3526"
+  },
+  {
+    "kind": "conference",
+    "title": "AI Control: Improving Safety Despite Intentional Subversion",
+    "authors": [
+      "Ryan Greenblatt",
+      "Buck Shlegeris",
+      "Kshitij Sachan",
+      "Fabien Roger"
+    ],
+    "year": 2024,
+    "url": "https://proceedings.mlr.press/v235/greenblatt24a.html",
+    "volume": "235",
+    "publisher": "PMLR",
+    "venue": "International Conference on Machine Learning",
+    "pages": "16295-16336",
+    "alternate": "2312.06942"
+  },
+  {
+    "kind": "conference",
+    "title": "Monitoring Monitorability",
+    "authors": [
+      "Melody Y. Guan",
+      "Miles Wang",
+      "Micah Carroll",
+      "Zehao Dou",
+      "Annie Y. Wei",
+      "Marcus Williams",
+      "Benjamin Arnav",
+      "Joost Huizinga",
+      "Ian D Kivlichan",
+      "Amelia Glaese",
+      "Jakub Pachocki",
+      "Bowen Baker"
+    ],
+    "year": 2026,
+    "url": "https://proceedings.mlr.press/v306/guan26h.html",
+    "volume": "306",
+    "publisher": "PMLR",
+    "venue": "International Conference on Machine Learning",
+    "pages": "37538-37602"
+  },
+  {
+    "kind": "conference",
+    "title": "Correlated Errors in Large Language Models",
+    "authors": [
+      "Elliot Myunghoon Kim",
+      "Avi Garg",
+      "Kenny Peng",
+      "Nikhil Garg"
+    ],
+    "year": 2025,
+    "url": "https://proceedings.mlr.press/v267/kim25e.html",
+    "volume": "267",
+    "publisher": "PMLR",
+    "venue": "International Conference on Machine Learning",
+    "pages": "30038-30066"
+  },
+  {
+    "kind": "conference",
+    "title": "Precision/Recall on Imbalanced Test Data",
+    "authors": [
+      "Hongwei Shang",
+      "Jean-Marc Langlois",
+      "Kostas Tsioutsiouliklis",
+      "Changsung Kang"
+    ],
+    "year": 2023,
+    "url": "https://proceedings.mlr.press/v206/shang23a.html",
+    "volume": "206",
+    "publisher": "PMLR",
+    "venue": "International Conference on Artificial Intelligence and Statistics",
+    "pages": "9879-9891"
+  },
+  {
+    "kind": "dataset",
+    "title": "CHAIN: A Dataset of Developer–LLM Chat and Agentic Interactions in Public GitHub Repositories",
+    "authors": [
+      "Varriale, Benedetta Gaia",
+      "Improta, Cristina",
+      "Cilardo, Alessandro",
+      "Cotroneo, Domenico",
+      "Compagno, Giancarlo",
+      "Del Vecchio, Massimo"
+    ],
+    "year": 2026,
+    "url": "https://doi.org/10.5281/zenodo.24104601",
+    "publisher": "Zenodo",
+    "doi": "10.5281/zenodo.24104601"
+  },
+  {
+    "kind": "conference",
+    "title": "WildChat: 1M ChatGPT Interaction Logs in the Wild",
+    "authors": [
+      "Wenting Zhao",
+      "Xiang Ren",
+      "Jack Hessel",
+      "Claire Cardie",
+      "Yejin Choi",
+      "Yuntian Deng"
+    ],
+    "year": 2024,
+    "url": "https://openreview.net/forum?id=Bl8u7ZRlbM",
+    "alias": "https://openreview.net/pdf?id=Bl8u7ZRlbM",
+    "venue": "The Twelfth International Conference on Learning Representations",
+    "alternate": "2405.01470"
+  }
+]

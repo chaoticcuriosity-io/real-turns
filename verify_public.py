@@ -4045,6 +4045,8 @@ def main():
     file_mentions()
     import registry
     registry.build(check=True)
+    import bibliography
+    bibliography.build(check=True)
     import catalog
     catalog.build(check=True)
     from review_validation import check_template

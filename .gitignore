@@ -50,3 +50,6 @@ __pycache__/
 !/history.test.cjs
 
 !/FINDINGS.csv
+
+!/references.json
+!/REFERENCES.bib

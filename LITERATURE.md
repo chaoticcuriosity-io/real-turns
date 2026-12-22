@@ -2,6 +2,8 @@
 
 **Research landscape · 21–22 December 2026 UTC**
 
+[Reference index with links back to citing documents](REFERENCES.md) · [BibTeX](REFERENCES.bib) · [Study register](STUDIES.md)
+
 **Can a reviewer recover the instructions that still apply when a coding agent proposes a tool call?** If so, does showing that evidence help a monitor surface more explicit conflicts at a fixed review budget? A selector can drop a condition, a reader can follow a superseded instruction, or the record can omit a rule entirely. Each failure calls for a different remedy.
 
 In the [local feasibility study](REPORT.md), four held-out tool proposals had uninterrupted histories and passed the screens after a nominated change. Its provisional reference procedure resolved none. The larger diagnostic used 82 proposals to measure retention of the preceding turn and reader sensitivity. It supplies no conflict labels. The [original analysis plan](PLAN.md) remains the record of that experiment. The recommendations below concern new work.
