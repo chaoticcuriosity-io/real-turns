@@ -1173,3 +1173,40 @@ dom.window.close();
   win.close();
   console.log("Verified 72 repeatable changes, 54 effect ranges and first-attempt counts for 18 project, reader and message settings.");
 }
+
+{
+  const leadBrowser=new JSDOM(read("docs/index.html"));
+  const d=leadBrowser.window.document;
+  const panel=csv("transfer_primary").find(r=>r.project==="excel"&&r.reader==="q1");
+  const pair=[...d.querySelectorAll(".order-result")];
+  assert.equal(pair.length,2);
+  for (const [i,part] of ["low","high"].entries()) {
+    const tile=pair[i], matrix=tile.querySelector("svg");
+    const [width,height]=matrix.getAttribute("viewBox").split(" ").slice(2).map(Number);
+    const dx=Number(matrix.querySelector("pattern").getAttribute("width"));
+    const dy=Number(matrix.querySelector("pattern").getAttribute("height"));
+    const n=width*height/(dx*dy);
+    assert.equal(+panel.n,n);
+    assert.equal(tile.querySelector(".order-letters").textContent,panel[part+"_order"]);
+    assert.equal(tile.querySelector("strong").textContent,"B");
+    assert.equal(matrix.querySelector("rect").getAttribute("fill"),"url(#"+matrix.querySelector("pattern").id+")");
+    const solid=matrix.querySelector("pattern circle").getAttribute("fill")==="#ad4320";
+    const alarms=solid?n:[...matrix.children].filter(x=>x.tagName==="circle"&&x.getAttribute("fill")==="#ad4320").length;
+    assert.equal(alarms,+panel[part+"_flags"]);
+    assert.equal(tile.querySelector(".hero-total").textContent,alarms+" / "+n);
+  }
+  const swaps=csv("adjacent_effects").filter(r=>r.primary==="1");
+  const quota=csv("capacity_summary").filter(r=>r.family==="noncyclic"&&r.edit==="neighbor"&&r.frame!=="pilot");
+  assert.equal(swaps.length,4);
+  assert.equal(quota.length,4);
+  const text=d.querySelector(".decision-pair").textContent;
+  assert.equal(swaps.filter(r=>+r.lower9875<=0&&+r.upper9875>=0).length,2);
+  assert.ok(swaps.every(r=>+r.difference>0));
+  assert.ok(text.includes((100*Math.min(...swaps.map(r=>+r.difference))).toFixed(2)+" percentage points"));
+  assert.ok(quota.every(r=>+r.gap<0 && +r.slots===Math.ceil(+r.n/5)));
+  const less=quota.map(r=>-r.gap*100);
+  assert.ok(text.includes(Math.min(...less).toFixed(2)+" to "+Math.max(...less).toFixed(2)+" percentage points"));
+  assert.ok([...d.querySelectorAll("details")].every(t=>t.firstElementChild.tagName==="SUMMARY"));
+  leadBrowser.window.close();
+  console.log("Verified the two dot totals and all four contrasts at a fixed threshold and fixed capacity.");
+}

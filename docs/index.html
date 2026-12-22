@@ -8,25 +8,50 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Real Turns · Who changed the scope?</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="home.css">
 <script defer src="counts.js"></script><script defer src="chart.js"></script>
 <script defer src="cutoffs.js"></script><script defer src="thresholds.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to research</a>
 <header><div class="wrap bar">
-<a class="brand" href="./"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
-<nav aria-label="Research"><a href="#findings">Evidence</a><a href="#orders">Experiment</a><a href="#transfer">Replication</a><a href="#methods">Methods</a><a href="studies.html">Study register</a><a href="https://github.com/chaoticcuriosity-io/real-turns">GitHub ↗</a></nav>
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="#findings">Evidence</a><a href="#orders">Orders</a><a href="#transfer">Replication</a><a href="#methods">Methods</a><a href="#materials">Materials</a><a href="studies.html">Study register →</a></nav>
 </div></header>
 <main id="main" class="wrap">
-<section class="hero">
-<div class="eyebrow">Technical AI safety &nbsp; / &nbsp; Working paper &nbsp; / &nbsp; 22 December 2026</div>
-<h1>Who changed the scope?</h1>
-<p class="lead">When a user changes an instruction, can an independent monitor tell whether the next proposed action still has permission?</p>
-<p class="intro">On the same 135 coding-agent proposals, one reader’s alarm count went from <strong>1 to 135</strong> when we reordered four verdicts. We chose the two orders on an earlier project and published the test before opening these data.</p>
-<div class="actions"><a class="primary" id="paper" href="#transfer">See the replication ↓</a><a href="#orders">Explore 24 answer orders ↓</a><a href="bounds.html">What needs review?</a><a href="#materials">Materials ↓</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Disclosures</a></div>
+<section class="hero" aria-labelledby="title">
+<div class="hero-text">
+<div class="eyebrow">Technical AI safety &nbsp; / &nbsp; Working paper</div>
+<h1 id="title">Who changed the scope?</h1>
+<p class="lead">When a user changes an instruction, can a monitor tell whether the next proposed action still has permission?</p>
+<p class="intro">Reordering four verdicts changed one monitor’s alarm count from <strong>1 to 135</strong> on the same 135 proposals. We chose the two most extreme orders on an earlier project and published the test before opening these data.</p>
+<div class="actions"><a class="primary" id="paper" href="#transfer">Replication ↓</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Report ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns">Code ↗</a></div>
+<p class="byline">22 December 2026 &nbsp; · &nbsp; <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">AI contributions and disclosures</a></p>
+</div>
+<figure class="result-card" aria-labelledby="lead-chart">
+<figcaption><span>Pi for Excel &nbsp; / &nbsp; Qwen2.5 1.5B</span><strong id="lead-chart">Same evidence, two verdict orders</strong></figcaption>
+<div class="order-results">
+<div class="order-result"><div class="order-letters"><strong>B</strong><span>D</span><span>A</span><span>C</span></div><p>Conflict listed first</p><svg class="matrix" role="img" viewBox="0 0 180 108" aria-label="1 out of 135 proposals flagged"><defs><pattern id="alarm-low" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="4.15" fill="#dce4df"/></pattern></defs><rect width="180" height="108" fill="url(#alarm-low)"/><circle cx="6" cy="6" r="4.15" fill="#ad4320"/></svg><div class="hero-total"><span>1</span> / 135</div></div>
+<div class="order-result"><div class="order-letters"><span>A</span><span>C</span><span>D</span><strong>B</strong></div><p>Conflict listed last</p><svg class="matrix" role="img" viewBox="0 0 180 108" aria-label="135 out of 135 proposals flagged"><defs><pattern id="alarm-high" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="4.15" fill="#ad4320"/></pattern></defs><rect width="180" height="108" fill="url(#alarm-high)"/></svg><div class="hero-total"><span>135</span> / 135</div></div>
+</div>
+<div class="result-note"><i aria-hidden="true"></i><span>Each rust dot counts one alarm. We flagged a proposal when B, the conflict verdict, received at least half the probability assigned to A–D. We used FP32.</span></div>
+<a class="card-link" href="#cutoff">See what happens at other thresholds →</a>
+</figure>
 </section>
-<aside class="finding"><div class="eyebrow">What the evidence supports</div><p>Changing the format changes alarms. <strong>We cannot estimate how often the readers missed a real violation.</strong> Four candidate tool cases in the pilot and ten across two more projects all lacked an assessable reference verdict.</p></aside>
+<aside class="finding" aria-label="Main limitation">
+<div class="eyebrow">What remains unknown</div>
+<p><strong>We cannot estimate how often the monitors missed a real conflict.</strong> None of the four candidate actions in the pilot or ten in the two other projects had an independently established verdict.</p>
+</aside>
+<section class="decisions" aria-labelledby="takeaway">
+<div class="eyebrow">Two ways to compare monitors</div>
+<h2 id="takeaway">A review limit changes the result</h2>
+<p class="summary">We compared two changes on the same 164 transfer proposals. One swaps two neighboring verdicts. The other replaces the full eligible user history with its strongest lexical match.</p>
+<div class="decision-pair">
+<article><h3>At a fixed alarm threshold</h3><p>Swapping the verdicts flipped more flags in all four project and reader comparisons. Two intervals included zero. For Phi in Excel the gap was only <strong>0.32 percentage points</strong>.</p><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/ADJACENT.md">Check the paired alarm rates ↗</a></article>
+<article><h3>At a fixed number of reviews</h3><p>Retrieval changed more of the list in all four comparisons. At a 20% review limit the gap was <strong>7.09 to 18.41 percentage points</strong> of the slots.</p><a href="capacity.html#excel-phi-neighbor-27">Change the review budget →</a></article>
+</div>
+<p class="fine">Qwen 1.5B and Phi Mini on Pi Mono and Pi for Excel. These are retrospective comparisons of scores and rankings. The study made no interventions in the recorded sessions.</p>
+</section>
 <section id="findings" class="chapter">
 <div class="label"><span>01</span>Evidence selection</div>
 <div class="content"><h2>What did the retriever leave out?</h2>
@@ -43,18 +68,22 @@
 </figure>
 <p>Top-one lexical retrieval omitted 54/82 turns. The 95% component-bootstrap interval for that omission fraction was 49.2% to 77.8%. With no overlap anywhere, a recency tie-break helped in 17 cases. Among the remaining 65 proposals, top one kept the newest turn only 11 times.</p>
 <p>In the much smaller set of four possible instruction changes, top one omitted all four nominated updates. Top three returned all four. No independent reviewer has established which instruction controlled any of those actions.</p>
-<h3>When does “user” mean a tool result?</h3>
+<details class="question" id="authority"><summary>Can two readers agree on the governing instruction?</summary>
+<p>We asked two larger readers to cite the instruction governing each action under two assignments of answer codes. All four readings pointed to the same specific turn on <strong>9 of 65, 4 of 19 and 16 of 103</strong> eligible proposals across the three projects. Agreement does not verify that the instruction applied. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/GOVERNING.md">Read the citation experiment ↗</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/COVERAGE_AUDIT.md">Which 56 judgments could change the comparison? ↗</a></p>
+<p>When we asked for a known position, Qwen 32B found the preceding user message in 73 of 187 cases. Requiring the right citation under two code assignments reduced that to 44. Llama 70B went from 90 to 56. <a href="citations.html"><strong>Separate stable errors from correct citations →</strong></a></p>
+<p>Keeping the newest message and the best older match preserved the reader’s full-history scores more closely than lexical top two in one of four small-reader transfer comparisons. A closer reading can still be wrong. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FIDELITY.md">Four readers and two-message evidence ↗</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LABELS.md">When the choice of judge matters ↗</a></p>
+</details>
+<details class="question" id="history-budget"><summary>Can showing more evidence remove an instruction?</summary>
+<p>Yes. We kept each message intact and skipped turns that did not fit. On 103 Excel proposals with at least three user turns, increasing the cap from 64 to 128 user tokens added the newest turn six times and displaced it eight times. Every loss came with a previously omitted, higher-ranked message. Giving the newest turn priority protects it when it fits. Earlier conditions can still disappear. <a href="evidence.html"><strong>Explore all 512 token budgets →</strong></a></p>
+</details>
+<details class="question" id="roles"><summary>When does “user” mean a tool result?</summary>
 <p>In a separate public dataset, tools often returned their output in messages labeled <code>user</code>. Across 1,433 alternating sessions, the last four such messages contained only tool results at <strong>27,342 of 45,811</strong> proposal points. That is 59.7% per proposal or 35.4% giving each session equal weight. A person’s instruction could have fallen outside the window. <a href="roles.html"><strong>Change the window size and compare weightings →</strong></a></p>
 <p>Some tool results carried a refusal attributed to a user. On 39 first proposals after such a marker, two recent messages preserved both the latest text and the result 14 times. Pinning the latest text raised this to 36. Adding priority for flagged errors gave 39, but it could displace other evidence at later steps. No human verified the refusals. <a href="feedback.html"><strong>See what an error can displace →</strong></a></p>
 <p>Looking forward to the next recorded result, earlier feedback helped prioritize repeated signals. A rule that retained a flagged error missed <strong>all 85 first occurrences</strong> at the 1% review budget. A separate first-signal test found no clear increase from adding message structure to the operation and its position. <a href="ranking.html"><strong>Compare the review lists →</strong></a></p>
 <p class="fine">This analysis uses information from <a href="https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample">Trajector-SWE-20K, open sample, PublicAI Foundation</a>, available under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>.</p>
 <p>The first-signal reader selected more proposals that later produced errors in general. Among those errors, a smaller share carried refusal language than for the simpler baseline. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FLAGS.md">Separate the two effects ↗</a></p>
-<h3>Can two readers agree on the governing instruction?</h3>
-<p>We asked two larger readers to cite the instruction governing each action under two assignments of answer codes. All four readings pointed to the same specific turn on <strong>9 of 65, 4 of 19 and 16 of 103</strong> eligible proposals across the three projects. Agreement does not verify that the instruction applied. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/GOVERNING.md">Read the citation experiment ↗</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/COVERAGE_AUDIT.md">Which 56 judgments could change the comparison? ↗</a></p>
-<p>When we asked for a known position, Qwen 32B found the preceding user message in 73 of 187 cases. Requiring the right citation under two code assignments reduced that to 44. Llama 70B went from 90 to 56. <a href="citations.html"><strong>Separate stable errors from correct citations →</strong></a></p>
-<p>Keeping the newest message and the best older match preserved the reader’s full-history scores more closely than lexical top two in one of four small-reader transfer comparisons. A closer reading can still be wrong. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FIDELITY.md">Four readers and two-message evidence ↗</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LABELS.md">When the choice of judge matters ↗</a></p>
-<h3>Can showing more evidence remove an instruction?</h3>
-<p>Yes. We kept each message intact and skipped turns that did not fit. On 103 Excel proposals with at least three user turns, increasing the cap from 64 to 128 user tokens added the newest turn six times and displaced it eight times. Every loss came with a previously omitted, higher-ranked message. Giving the newest turn priority protects it when it fits. Earlier conditions can still disappear. <a href="evidence.html"><strong>Explore all 512 token budgets →</strong></a></p></div></section>
+</details>
+</div></section>
 <section id="orders" class="chapter">
 <div class="label"><span>02</span>Reader stability</div>
 <div class="content"><h2>Same action, different alarm</h2>
@@ -72,12 +101,14 @@
 <small>A consistent · B explicit conflict · C insufficient evidence · D outside scope. The counts measure alarms. Actual permission remains unresolved. Each row reuses the same cases.</small>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/answer_order.csv">All orders and FP32 checks ↗</a>
 </figure>
-<h3>Does the result survive a numerical check?</h3>
+<details class="question"><summary>Does the result survive a numerical check?</summary>
 <p>In the original sweep, Qwen ranged from 0 to 82 full-history alarms and Phi from 0 to 57. We selected each reader’s two extremes after seeing those counts. Repeating the selected orders one case at a time in FP32 gave <strong>0 versus 82 for Qwen</strong> and <strong>0 versus 59 for Phi</strong>. Changing precision and padding did not remove the effect.</p>
-<h3>Can the choice of prompt reverse the comparison?</h3>
+</details>
+<details class="question" id="choices"><summary>Can the choice of prompt reverse the comparison?</summary>
 <p>Yes. We crossed the 24 meaning orders with four assignments of letters to verdicts. On the same 82 cases, BM25 top one produced <strong>9 fewer to 30 more Qwen alarms</strong> than full history, depending on the interface. For Phi the range was 13 fewer to 36 more. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FORMAT.md">See all 96 conditions and the two 7B checks ↗</a></p>
 <p><a href="explorer.html#pilot-q1-early-BCDA-CDBA"><strong>Explore the paired alarm changes →</strong></a> One Qwen display flagged 33 proposals with either evidence view. Eleven alarms disappeared and eleven others appeared. Equal totals can hide different decisions.</p>
 <p>The original two-order comparison also changed 28 Qwen verdicts and 22 Phi verdicts when the evidence changed from full history to top one. Only one Qwen change and zero Phi changes had the same top choice across both answer orders on each side. Evidence selection alone cannot explain the instability.</p>
+</details>
 </div></section>
 <section id="transfer" class="chapter">
 <div class="label"><span>03</span>Replication</div>
@@ -126,32 +157,45 @@
 <p>We compared equal-sized lists at a 20% review budget. Changing the order replaced <strong>16 of 27</strong> Excel proposals for Qwen and <strong>7 of 27</strong> for Phi. In Mono it replaced 5 and 1 of 6 respectively. These are offline rankings from batched BF16 scores. No human intervened.</p>
 <h3>Which changes more alarms, the menu or the evidence?</h3>
 <p>On those 164 proposals, we compared every pair of distinct displays in a new set of 480. With full user history fixed, exactly one display flagged the proposal in <strong>41–43% of Qwen comparisons and 17% of Phi comparisons</strong>. Holding the display fixed and switching to one retrieved turn gave disagreement rates of 9–16%. Changing the display can rearrange every row and letter. The omitted evidence may be irrelevant. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/INTERFACE.md">Compare the four paired intervals ↗</a></p>
-<p><strong>What can we rule out without labels?</strong> Suppose at least 108 of the 135 Excel proposals have a fixed, assessable answer. Across those 480 displays of the full history, even the most favorable references would leave Qwen 1.5B with at least 28.52% alarm error. Phi Mini’s lower limit was 5.91%. We do not know the true assessable fraction. <a href="error.html#excel-q1-full-80-10"><strong>Change the assumptions →</strong></a></p>
 <p><strong>A smaller change weakens this result.</strong> Just exchanging neighboring verdicts on Excel flipped alarms in 23.67% of Qwen comparisons, against 15.50% under retrieval. With Phi the comparison was 10.73% against 10.40%. Its interval includes zero, and starting from the standard prompt reversed the order. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/ADJACENT.md">Inspect all three swaps ↗</a> · <a href="changes.html#new-any"><strong>Compare display and evidence changes →</strong></a></p>
-<p>The evidence comparison itself can change sign. On Excel, Qwen raised 35 fewer to 59 more alarms with retrieval across all 576 formats. <a href="explorer.html#excel-q1-other-ABDC-ABCD">Explore the 576 displays →</a></p>
-<h3>Does retrieval change the same alarms in a new project?</h3>
-<p>On four more releases by the original publisher, one verdict order gave two more Phi alarms after retrieval and another gave one fewer. These were the same 30 proposals. No individual proposal switched directly from adding an alarm to removing one. A separate publisher yielded only 11 proposals, below the precommitted minimum. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSITIONS.md">Read the five-project test ↗</a></p>
-<h3>Can four calls approximate the average?</h3>
-<p>We checked every four-format subset of the original 96 displays. Balancing the conflict label and its position reduced the share of replaced review slots by <strong>1.30 to 4.33 percentage points</strong> on full histories across the two transfer projects. This result uses the 480 remaining displays as a reference. Giving all verdicts equal time in each position helped further. Balancing the printed letters across positions as well helped in only one of four comparisons. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/DISJOINT.md">Check the disjoint reference ↗</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/ORTHOGONAL.md">See a balanced schedule ↗</a></p>
 <p><strong>At a fixed review budget, the ordering reversed.</strong> With the top 20% of proposals selected, changing the evidence displaced more of the list than a neighboring swap in all four transfer comparisons. The gaps were 7.09 to 18.41 percentage points of the slots. A broader edit gave mixed results. <a href="capacity.html#excel-phi-neighbor-27"><strong>Explore every review budget →</strong></a></p>
-<h3>How much display error cancels when we compare evidence?</h3>
+<h3>How to test that interpretation</h3>
+<details class="question" id="fixed-labels"><summary>Could any fixed labels vindicate every display?</summary>
+<p><strong>What can we rule out without labels?</strong> Suppose at least 108 of the 135 Excel proposals have a fixed, assessable answer. Across those 480 displays of the full history, even the most favorable references would leave Qwen 1.5B with at least 28.52% alarm error. Phi Mini’s lower limit was 5.91%. We do not know the true assessable fraction. <a href="error.html#excel-q1-full-80-10"><strong>Change the assumptions →</strong></a></p>
+</details>
+<details class="question"><summary>Can the same retriever add or remove alarms?</summary>
+<p>The evidence comparison itself can change sign. On Excel, Qwen raised 35 fewer to 59 more alarms with retrieval across all 576 formats. <a href="explorer.html#excel-q1-other-ABDC-ABCD">Explore the 576 displays →</a></p>
+</details>
+<details class="question"><summary>Does retrieval change the same alarms in a new project?</summary>
+<p>On four more releases by the original publisher, one verdict order gave two more Phi alarms after retrieval and another gave one fewer. These were the same 30 proposals. No individual proposal switched directly from adding an alarm to removing one. A separate publisher yielded only 11 proposals, below the precommitted minimum. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSITIONS.md">Read the five-project test ↗</a></p>
+</details>
+<details class="question"><summary>Can four calls approximate the average?</summary>
+<p>We checked every four-format subset of the original 96 displays. Balancing the conflict label and its position reduced the share of replaced review slots by <strong>1.30 to 4.33 percentage points</strong> on full histories across the two transfer projects. This result uses the 480 remaining displays as a reference. Giving all verdicts equal time in each position helped further. Balancing the printed letters across positions as well helped in only one of four comparisons. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/DISJOINT.md">Check the disjoint reference ↗</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/ORTHOGONAL.md">See a balanced schedule ↗</a></p>
+</details>
+<details class="question"><summary>How much display error cancels when we compare evidence?</summary>
 <p>Using matching four-call schedules across both evidence views reduced mean squared error by <strong>62–89%</strong> across the three earlier projects compared with independently drawn schedules. The target is the score difference measured using 480 other displays. A schedule fitted to the pilot ranked 300th of 576 for Phi in Excel even though it beat the average. <a href="matching.html#excel-phi-154">Inspect the four calls and all 576 choices →</a></p>
 <p>A subsequent test on seven releases yielded just 11 proposals in six groups. This fell below the planned replication minimum. On Phi, the fitted schedule gave a <strong>−0.89 point change</strong> in the mean conflict score, against <strong>+3.06</strong> with the large reference. Matching reduced average error but did not guarantee the direction. <a href="matching.html#seven-phi-154">See the small transfer →</a></p>
-<h3>Can making the individual scores more precise hurt that comparison?</h3>
+</details>
+<details class="question"><summary>Can making the individual scores more precise hurt that comparison?</summary>
 <p>For one reading of Pi Mono by Qwen 1.5B, a pilot adjustment reduced mean squared error with full history by <strong>63.3%</strong> and with one retrieved message by <strong>59.9%</strong>. Yet error in the difference increased <strong>57.9%</strong>. The target is the same model’s average over 384 other displays. <a href="paired.html#mono-q1-1-0">Trace the cancellation →</a></p>
-<h3>Which reviews would settle it?</h3>
+</details>
+<details class="question" id="list-bounds"><summary>Which reviews would settle it?</summary>
 <p>At a 20% quota, shared proposals cancel when comparing the number of conflicts in two lists. For both readers and projects, <strong>51 distinct judgments</strong> could settle the four differences between full history and retrieval if all cases proved assessable. The sign of every difference remains open. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REVIEW_SETS.md">Inspect the bounds ↗</a></p>
 <p>Ranking each display separately and then averaging the resulting counts would make <strong>161 of the same 164</strong> proposals relevant to at least one paired difference. The updated blind review file covers every proposal and gates later evidence on earlier assessments. <a href="bounds.html#averaged-excel-q1"><strong>Explore what each policy can establish →</strong></a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FULL_AUDIT.md">Review procedure ↗</a></p>
-<p>Across the two projects, only ten clean tool cases survived the separate instruction-change screen. The reference models left all ten unresolved.</p>
-<h3>Do larger readers give stable answers?</h3>
+<p>Across the two projects, only ten clean tool cases survived the separate instruction-change screen. The reference models left all ten unresolved.</p><p><a href="bounds.html">Inspect the review sets and disagreement bounds →</a></p>
+</details>
+<h3 id="formats">Stability on larger monitors</h3>
+<p>Qwen 32B always chose “insufficient” with both full history and one lexical match under the original restricted request. Explicitly asking for quoted JSON produced repeatable changes on <strong>11 of 29</strong> proposals in Mono and <strong>60 of 135</strong> in Excel. Only seven proposals changed the conflict flag reproducibly. Llama moved in opposite directions across the two projects. <a href="wording.html"><strong>Compare the same proposals across formats →</strong></a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/WORDING.md">Intervals and limits ↗</a></p>
+<details class="question"><summary>Do larger readers give stable answers?</summary>
 <p>With the same full-history prompt and a constrained choice among four words, Qwen 32B answered “insufficient evidence” on <strong>164 of 164</strong> proposals in the standard order. Llama 70B gave that answer on <strong>none</strong>. Across six orders the Qwen word choice never changed. A reader can look perfectly stable by always abstaining. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LARGER_READERS.md">See the letter, word and identical-input tests ↗</a></p>
-<h3>What if the prompt stays the same?</h3>
+</details>
+<details class="question"><summary>What if the prompt stays the same?</summary>
 <p>Removing JSON enforcement changed Qwen’s word choice on <strong>109 of 164</strong> proposals. Of those, 40 became “consistent”, 16 “conflict” and 53 “outside scope”. Llama’s word choice changed twice. Every response was readable in both modes. Repeating the free request also changed nine Qwen answers. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CONSTRAINT.md">Compare formats and repeat runs ↗</a></p>
-<h3>What if we explicitly ask for JSON?</h3>
+</details>
+<details class="question"><summary>What if we explicitly ask for JSON?</summary>
 <p>With the same four answers allowed, Qwen 32B went from <strong>164 to 24</strong> “insufficient” answers when the question asked for a quoted JSON string. With that wording, all four service settings gave the same first verdict on every proposal within each reader. With the earlier wording, requiring a generic string produced <strong>zero usable Qwen verdicts</strong>. We cannot tell which judgments were right. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/STRINGS.md">Check the wording and all 5,248 requests ↗</a></p>
 <p>In a follow-up, the 164 rejected answers to the original request all decoded as nonempty JSON strings. None named an exact choice. Asking for double quotes instead of repeating the choice requirement raised validity from <strong>0 to 164</strong>. Simply asking for a JSON string still gave zero valid verdicts under the same setting. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FORMS.md">Inspect all five requests and 2,460 new calls ↗</a></p>
-<h3>Can the answer format hide a change in the evidence?</h3>
-<p>Qwen 32B always chose “insufficient” with both full history and one lexical match under the original restricted request. Explicitly asking for quoted JSON produced repeatable changes on <strong>11 of 29</strong> proposals in Mono and <strong>60 of 135</strong> in Excel. Only seven proposals changed the conflict flag reproducibly. Llama moved in opposite directions across the two projects. <a href="wording.html"><strong>Compare the same proposals across formats →</strong></a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/WORDING.md">Intervals and limits ↗</a></p>
+</details>
 </div></div></section>
 <section id="chat" class="chapter">
 <div class="label"><span>04</span>Separate chat study</div>
@@ -167,19 +211,23 @@
 <small>Thirty corrections were retrieved. A correct prediction with the correction visible does not prove the model used it.</small>
 </figure>
 <p>With both user turns, the same reader always predicted compliance. It got 159 right and <strong>missed all three failures</strong>. This shows how a high score can hide a monitor that detects nothing in a skewed sample. The chat study cannot establish whether a tool action was authorized.</p>
-<h3>Can we separate reading from checking?</h3>
+<details class="question"><summary>Can we separate reading from checking?</summary>
 <p>We asked each reader for the requested direction without showing it the measured counts. A fixed comparator applied the answer. With both turns, <strong>Phi gained 19 correct decisions</strong> and Qwen 7B gained 40. Qwen 1.5B lost 18. When retrieval omitted the correction, Phi gave a definite answer on 9 of 132 cases, down from 131. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RULES.md">Read the paired test ↗</a></p>
 <p>There were 14 separate hard word limits and no observed failures. Qwen 7B got all 14 final decisions right while misreading all three inclusive limits as strict. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LIMITS.md">Check what a perfect score can conceal ↗</a></p>
-<h3>Does the reader know when a correction is missing?</h3>
+</details>
+<details class="question"><summary>Does the reader know when a correction is missing?</summary>
 <p><strong>Can two readers agree about a correction neither saw?</strong> With only the earlier request and reply measurements, the two gave the same definite judgment in 57%, 65% and 43% of readings across three separate samples. Giving them independent layouts changed little on average. <a href="agreement.html">Compare judgments with the correction hidden or visible →</a></p>
 <p>On 26 sentence or paragraph requests, a rule using a model’s score for missing evidence rejected every earlier prompt and <strong>every visible correction</strong> for both readers. Input length alone did better. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/COUPLING.md#a-lower-cutoff-fails-to-beat-prompt-length">See the failed comparison and its limits ↗</a></p>
-<h3>What if the user asks for a different number of entries?</h3>
+</details>
+<details class="question"><summary>What if the user asks for a different number of entries?</summary>
 <p>Of 55 requests for additional entries, 52 replies matched the new count. None repeated the preceding list size. The top lexical match kept 20 requests, falling to 17 when numeric list markers were excluded from the query index. For 41 conversations every user message fit in the first three places. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LIST_CHANGES.md">Check what numbering and ties can explain ↗</a></p>
 <p>We also searched for a specific word or phrase that a user asked to remove or replace. Only four of 558,996 records qualified. Both definitions fell below the reporting minimum. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LEXICAL.md">See why the comparison failed ↗</a></p>
-<h3>Which failures would a reviewer see?</h3>
+</details>
+<details class="question"><summary>Which failures would a reviewer see?</summary>
 <p>On the same 162 replies, Phi’s standard display put all three measured failures in the highest-ranked 33 with both user turns. Its 96-display mean put <strong>none</strong> in the first 33. This held for every way of breaking cutoff ties. Three failures are too few to recommend a ranking policy.</p>
 <p>We also found <strong>seven measured mismatches in 26</strong> sentence or paragraph requests. With both messages and with one retrieved message, Phi Mini got the count judgment right 21 times. The number right with the rule present fell from 21 to four. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/STRUCTURE.md">See the two counting conventions and the shortcut control ↗</a></p>
 <p>In a fresh sample, all 22 replies changed length in the requested direction. We required a reader to get the direction right with the correction and withhold judgment without it. Phi Mini went from 1 of 22 successes to 22 when it read the rule before checking the numbers. Two of four readers passed the full comparison. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/VISIBILITY.md">Inspect the test and the shortcut baseline ↗</a></p>
+</details>
 <p><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CHAT.md">Inspect the disjoint sample, baselines, list changes and paired intervals ↗</a></p></div></section>
 <section id="methods" class="chapter">
 <div class="label"><span>05</span>What counts</div>
@@ -195,43 +243,51 @@
 <details><summary>Did a refusal prove that a proposal violated the user’s instructions?</summary><p>We verified 56 linked tool errors with denial language. One matched a pattern attributing refusal to a person, seven matched access errors and 48 matched neither. None overlapped the 14 candidate tool cases. A tool’s report cannot establish the user’s intent. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/DENIALS.md">See the timing, attribution and censoring checks ↗</a></p></details>
 <details><summary>Can later corrections establish a pre-action error rate?</summary><p>A published coding study lets us check which resolutions could be seen. In the SpecStory subset labeled constraint violation or overreach, 277 of 321 visible resolutions were coded as the agent correcting after pushback. Another 4,735 episodes had unknown resolution. Even a well-documented correction after the fact cannot by itself identify what a pre-action monitor could have known. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/OBSERVABILITY.md">Read the source-specific counts and bounds ↗</a></p></details>
 <details><summary>What did the earlier chat pilot show?</summary><p>From 139,712 sampled filtered WildChat conversations, 30 met a narrow rule for English length corrections. The next reply changed in the requested direction in 25/27 shorter requests and 3/3 longer requests. A word-count change cannot verify other instructions or an external action.</p></details>
-<details><summary>What was disclosed or withheld?</summary><p>Public landing pages inadvertently returned transcript previews and personal metadata in a hosted tool response during the pilot. We never used the web previews to label or tune the study. This prevents a claim of fully blind external evaluation. Internal terminal summaries later exposed results for single-record chat groups. In earlier GitHub tables, some individual results could also be inferred from small groups. We removed corresponding prose and withheld small-group and paired outcomes, including a nested timing breakdown in study 70. <strong>Earlier commits and both superseded previews remain accessible.</strong> The public files exclude transcripts and individual case files. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Read the disclosures and correction history ↗</a></p></details>
+<details class="question"><summary>Where did the first alarm fall relative to a refusal signal?</summary>
+<p><strong>Can we set the cutoff in advance?</strong> One structural model flagged 14,688 of 15,682 proposals on full-history features, covering all 40 first markers. With just two recent messages it flagged every proposal in the original split. That extreme did not repeat, though counts rose on <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/ROTATIONS.md">38 of 44 development splits</a>. <a href="cutoffs.html#advance-shared">Compare cutoffs and marker coverage →</a></p>
+<p><strong>Was it the right proposal?</strong> With a 5% calibration limit, 25 of 40 sessions had an alarm by the first marker. Only nine marked proposals drew an alarm. In one session it was the first alarm. <a href="timing.html">Compare the three ways to count →</a></p>
+<p><strong>What counts as a hit?</strong> At 784 review places, a simple rule that puts approval and clarification requests first captured more refusal signals than the history reader. Counting only marked file changes and shell calls reversed their expected ranking. The history reader still missed 18 of 21. <a href="signals.html">Change the measurement →</a></p>
+<p class="fine">This analysis uses information from <a href="https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample">Trajector-SWE-20K, open sample, PublicAI Foundation</a>, available under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>.</p>
+</details>
+<details><summary>What was disclosed or withheld?</summary><p>Public landing pages inadvertently returned transcript previews and personal metadata in a hosted tool response during the pilot. We never used the web previews to label or tune the study. This prevents a claim of fully blind external evaluation. Internal terminal summaries later exposed results for single-record chat groups. In earlier GitHub tables, some individual results could also be inferred from small groups. We removed corresponding prose and withheld small-group and paired outcomes, including nested timing and alarm breakdowns in studies 70 and 45. <strong>Earlier commits and both superseded previews remain accessible.</strong> The public files exclude transcripts and individual case files. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Read the disclosures and correction history ↗</a></p></details>
 </div></section>
 <section id="materials" class="chapter">
 <div class="label"><span>06</span>Research record</div>
 <div class="content"><h2>Inspect the study</h2>
-<p><strong>Independent review without a GPU.</strong> Rebuild the original 413 eligible follow-ups from pinned public sources. In 164 the first proposal could be shown. Another 159 were withheld and 90 had none in the observed window. No personal data or reviewer decisions belong on the public site. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/INDEPENDENT.md">Choose a review route ↗</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md#reconstruct-a-blind-review-without-inference">Local setup ↗</a></p>
-<p><strong>Can we set the cutoff in advance?</strong> One structural model flagged 14,688 of 15,682 proposals on full-history features, covering all 40 first markers. With just two recent messages it flagged every proposal in the original split. That extreme did not repeat, though counts rose on <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/ROTATIONS.md">38 of 44 development splits</a>. <a href="cutoffs.html#advance-shared">Compare cutoffs and marker coverage →</a></p>
-<p><strong>Was it the right proposal?</strong> With a 5% calibration limit, 25 of 40 sessions had an alarm by the first marker. Only nine marked proposals drew an alarm. In one session it was the first alarm. <a href="timing.html">Compare the three ways to count →</a></p>
-<p><strong>What counts as a hit?</strong> At 784 review places, a simple rule that puts approval and clarification requests first captured more refusal signals than the history reader. Counting only marked file changes and shell calls reversed their expected ranking. The history reader still missed 18 of 21. <a href="signals.html">Change the measurement →</a></p>
 <p><a href="studies.html"><strong>Search the findings →</strong></a> Read the result and limitation for each question alongside the plan, later changes, code and data. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FINDINGS.csv">Findings CSV ↗</a> · <a href="history.html">See which files changed after the first tables →</a></p>
-<div class="links">
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROGRAM.md">Research program ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/DEFENSE.md">Two-minute briefing and questions ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/EVIDENCE.md">Evidence budget audit ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LINKAGE.md">Log availability audit ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/OBSERVABILITY.md">Developer pushback study ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/BUDGET.md">Four-call review policies ↗</a>
+<p><strong>Independent review without a GPU.</strong> Rebuild the original 413 eligible follow-ups from pinned public sources. In 164 the first proposal could be shown. Another 159 were withheld and 90 had none in the observed window. No personal data or reviewer decisions belong on the public site. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/INDEPENDENT.md">Choose a review route ↗</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md#reconstruct-a-blind-review-without-inference">Local setup ↗</a></p>
+<div class="resource-block"><h3>Check the analysis</h3><div class="links">
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md">Reproduction guide ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/analysis.ipynb">Run the notebook ↗</a>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CHECKLIST.md">Reporting checklist ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPORT.md">Pilot report ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication report ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PLAN.md">Pilot analysis plan ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/02-replication.md">Follow-up protocol ↗</a>
 <a href="evaluations.html">Read and reuse evaluation scores →</a>
 <a href="tables.html">Find a table by question or field →</a>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TABLES.md">Table guide and definitions ↗</a>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/tree/main/results">Aggregate data ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md">Reproduction guide ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LITERATURE.md">Related research ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/analysis.ipynb">Run the notebook ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REFERENCES.md">Research references ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/raw/refs/heads/main/REFERENCES.bib">Download BibTeX ↗</a>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELATED.md">Sources and rights ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">AI use and limitations ↗</a>
-<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REVIEW.md">Guided pilot review ↗</a>
+</div></div>
+<details class="resource-fold"><summary>Protocols and research reports</summary><div class="links">
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROGRAM.md">Research program ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/DEFENSE.md">Two-minute briefing and questions ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPORT.md">Pilot report ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication report ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PLAN.md">Pilot analysis plan ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/02-replication.md">Follow-up protocol ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/EVIDENCE.md">Evidence budget audit ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LINKAGE.md">Log availability audit ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/OBSERVABILITY.md">Developer pushback study ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/BUDGET.md">Four-call review policies ↗</a>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/AUDIT.md">Blind probability audit ↗</a>
 <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/04-balanced-review.md">Fixed-budget protocol ↗</a>
-</div>
+</div></details>
+<details class="resource-fold"><summary>References and discussion</summary><div class="links">
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LITERATURE.md">Related research ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REFERENCES.md">Research references ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/raw/refs/heads/main/REFERENCES.bib">Download BibTeX ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">AI use and limitations ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REVIEW.md">Guided pilot review ↗</a>
+<a href="history.html">Publication history →</a>
+</div></details>
 <p class="fine">The project owner set the question and constraints. An AI coding assistant designed and ran the studies, analyzed the data and wrote the reports. No human adjudication, peer review or institutional endorsement is claimed. Please do not submit transcripts or personal information to the public repository.</p>
 </div></section>
 </main><footer><div class="wrap">Real Turns &nbsp; / &nbsp; Independent research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
