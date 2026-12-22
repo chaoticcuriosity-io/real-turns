@@ -21,7 +21,10 @@ CACHE = Path("private")
 TOTALS = dict(mono=(83,29,16,100), excel=(330,135,42,578))
 FILE_OPS = {"read","edit","write","multiedit","notebookedit","glob","grep","ls","find"}
 SHELL_OPS = {"shell","bash","powershell"}
-PREFIX = re.compile(r"(?<!\w)/(?:Users|home)/[^/\s]+/(?:[\w.-]+/){0,7}pi-extensions/")
+# Study 02 overrides the pilot path rule in events.py for each transfer.
+ROOTS = {"mono":r"(?:pi-mono|pi)", "excel":"pi-for-excel"}
+PREFIX = {k:re.compile(r"(?<!\w)/(?:home|Users)/[^\s/]+/(?:[-.\w]+/){0,7}"+name+"/")
+          for k,name in ROOTS.items()}
 STAGE = "start"
 
 
@@ -61,7 +64,7 @@ def load_recording(source, sid, manifest):
             for line in io.BytesIO(body) if line.strip()]
 
 
-def fields(proposal):
+def fields(proposal,project):
     tool = proposal["name"].lower()
     args = proposal["arguments"] if "arguments" in proposal else proposal.get("input",{})
     assert type(args) is dict
@@ -77,7 +80,7 @@ def fields(proposal):
     assert type(chosen) is str
     if label=="shell":
         chosen = chosen.strip()
-    display = label+" "+PREFIX.sub("./",chosen)
+    display = label+" "+PREFIX[project].sub("./",chosen)
     # Do not inspect, normalize, hash or compare the values of other fields.
     return display, len(args)>int(key is not None)
 
@@ -94,11 +97,22 @@ def graph(rows):
     by_id = {r["id"]:i for i,r in enumerate(rows)}
     assert len(by_id)==len(rows) and None not in by_id
     following = defaultdict(list)
+    roots = []
     for i,r in enumerate(rows):
         p = r.get("parentId")
         if p is not None:
-            assert by_id[p] < i
             following[by_id[p]].append(i)
+        else:
+            roots.append(i)
+    # Parent links can point forward in the file. Traverse from the roots
+    # and reject cycles instead of assuming the file has a topological order.
+    seen = set()
+    while roots:
+        i = roots.pop()
+        assert i not in seen
+        seen.add(i)
+        roots.extend(following[i])
+    assert len(seen)==len(rows)
     return by_id,following
 
 
@@ -153,7 +167,7 @@ def occurrences(rows, following, start, tools, sid):
             assert token==event["call"]
             if event["exclude"]:
                 return stream,"withheld"
-            text,extra = fields(call)
+            text,extra = fields(call,event["source"])
             assert text==event["text"] and event["sid"]==sid
             stream.append((event["id"],text,extra,bundle))
             unique.add(text)
