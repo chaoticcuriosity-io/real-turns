@@ -2,11 +2,11 @@
 
 [Explore the chronology](https://chaoticcuriosity-io.github.io/real-turns/history.html) · [Download events](HISTORY.csv) · [Study register](STUDIES.md) · [Full disclosures](TRANSPARENCY.md)
 
-**88 registered questions** share 84 primary plan files, 17 supplemental protocols and 344 result tables. The covered changes span 21 Dec 2026, 15:55 UTC through 22 Dec 2026, 06:33 UTC. This scope excludes edits to prose reports, software, graphics and other materials.
+**89 registered questions** share 85 primary plan files, 17 supplemental protocols and 349 result tables. The covered changes span 21 Dec 2026, 15:55 UTC through 22 Dec 2026, 06:44 UTC. This scope excludes edits to prose reports, software, graphics and other materials.
 
 | Initial plan compared with the first currently assigned CSV | Questions |
 |---|---:|
-| Plan earlier | 78 |
+| Plan earlier | 79 |
 | Same commit | 2 |
 | No assigned table | 8 |
 

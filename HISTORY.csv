@@ -462,3 +462,9 @@ study,role,file,sequence,commit,utc,action,blob
 61,table,results/lexical_frames.csv,296,3ff150e2ba4637d844db733d4feee27e278dfed1,2026-12-22T06:33:05Z,A,0309ecdab935eed03d5bbfae12c327bab98ea9bb
 61,table,results/lexical_replacement.csv,296,3ff150e2ba4637d844db733d4feee27e278dfed1,2026-12-22T06:33:05Z,A,b9ef0a2a621e1a810320c26e7f6e841c1ffe21ec
 61,table,results/lexical_selection.csv,296,3ff150e2ba4637d844db733d4feee27e278dfed1,2026-12-22T06:33:05Z,A,47f5676a1b22756eae1d0dd81af9f5c338c93643
+62,plan,protocols/62-proposal-threshold.md,298,0d7e3c0c719d107030bebe1f43e03c6d8a677aaa,2026-12-22T06:39:02Z,A,9cb81d1b2a130cb0f78d7ca3a99e7e2933ce5758
+62,table,results/cutoff_fit.csv,300,1629e84a20278e2d3d69c7477028b5d88b733bef,2026-12-22T06:44:23Z,A,18d05f013eaf997894d993d1f3678742271d107d
+62,table,results/cutoff_frontier.csv,300,1629e84a20278e2d3d69c7477028b5d88b733bef,2026-12-22T06:44:23Z,A,42bfe0e8c26d2b357e05fe19b5c449da79306e72
+62,table,results/cutoff_operating.csv,300,1629e84a20278e2d3d69c7477028b5d88b733bef,2026-12-22T06:44:23Z,A,79d1b901756fd5e19f7fed3c294dd8ea68e55e64
+62,table,results/cutoff_paired.csv,300,1629e84a20278e2d3d69c7477028b5d88b733bef,2026-12-22T06:44:23Z,A,a765256b2633077bd7de0dbc0360d5ccbebb1555
+62,table,results/cutoff_split.csv,300,1629e84a20278e2d3d69c7477028b5d88b733bef,2026-12-22T06:44:23Z,A,18080ac63e9160b0cce4bb9cdd61d5ed1c2e08df
