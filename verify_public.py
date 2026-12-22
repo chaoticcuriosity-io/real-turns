@@ -2687,6 +2687,93 @@ def transition_sources():
     print("Five new releases, paired inputs, prescore exclusions and lexical counts checked.")
 
 
+def consensus():
+    import collections
+    families=(("consensus_",("q1","phi"),"capacity_"),)
+    number=0
+    for prefix,models,old in families:
+        curve=table(prefix+"curve")
+        alarm=table(prefix+"alarm")
+        folds=table(prefix+"folds")
+        summary=table(prefix+"summary")
+        require((len(curve),len(alarm),len(folds),len(summary))==(972,12,360,72),"Fixed-list table sizes")
+        tag=lambda r:(r["frame"],r["reader"],r["view"])
+        def key(r):
+            return (*tag(r),int(r["percent"]),int(r["reverse"]))
+        pairs={(r["frame"],r["reader"],int(r["slots"])):int(r["presentation"])
+                for r in table(old+"curve",family="noncyclic")}
+        dimensions={"pilot":(82,28),"mono":(29,16),"excel":(135,42)}
+        panels={(f,m,v) for f in dimensions for m in models for v in ("full","bm1")}
+        for rows in (curve,alarm,folds,summary):
+            require({tag(r) for r in rows}==panels and all((int(r["n"]),int(r["groups"]))==dimensions[r["frame"]]
+                    for r in rows),"Fixed-list panel identities")
+        cells={(*tag(r),int(r["slots"])):r for r in curve}
+        require(len(cells)==len(curve),"Fixed-list cell keys")
+        for r in alarm:
+            n=int(r["n"])
+            require(int(r["total"])==480*n,"Alarm panel size")
+            if int(r["withheld"]):
+                require(r["minimum"]==r["mean"]==r["pair_changed"]=="","Binary edge")
+            else:
+                b=int(r["minimum"])
+                require(0<=b<=int(r["mean"])<=480*n and 480*b<=int(r["pair_changed"])<=960*b
+                        and b<=240*n,"Fixed binary comparisons")
+        for r in curve:
+            f,m,v=tag(r)
+            k,n,total,pair=[int(r[x]) for x in ("slots","n","total","pair_changed")]
+            require(1<=k<n and total==480*k and int(r["displays"])==480 and
+                    0<=pair<=min(n-k,k)*480*479 and pair%2==0,"List turnover accounting")
+            if v=="full":
+                require(pairs[f,m,k]==pair,"All earlier list comparisons matched")
+            hidden=k in (1,n-1)
+            require(int(r["withheld"])==int(hidden),"List edge rule")
+            if hidden:
+                require(r["minimum"]==r["mean"]==r["rank"]=="","Do not expose extrema")
+            else:
+                b=int(r["minimum"])
+                require(480*b<=pair<=960*b and 0<=b<=min(int(r["mean"]),int(r["rank"])) and
+                        max(int(r["mean"]),int(r["rank"]))<=min(k,n-k)*480,"Finite fixed-list comparisons")
+                require(n*b<=480*k*(n-k),"At least average-frequency agreement")
+        rolled=collections.defaultdict(list)
+        names="schedules total minimum split better equal worse mean count rank id best worst".split()
+        for r in folds:
+            require(int(r["reference"])==384 and int(r["schedules"])==576 and int(r["minimum"])%576==0,
+                    "Held-out reference size or optimum")
+            rolled[key(r)].append(r)
+        require({key(r) for r in summary}==set(rolled)=={(*p,c,q) for p in panels for c in (10,20,30)
+                    for q in (0,1)},"Schedule grouping")
+        for r in folds+summary:
+            k,n,pct=[int(r[x]) for x in ("slots","n","percent")]
+            require(k==(n*pct+99)//100 and 1<k<n-1,"Matched cost")
+            d=int(r["schedules"])
+            require(int(r["total"])==k*384*d and sumcols(r,"better equal worse")==d and
+                    0<=int(r["split"])<=d,"Total reviewed slots and comparisons")
+            for col in ("count","rank","id","mean","best","worst"):
+                require(0<=int(r["minimum"])<=int(r[col])<=int(r["total"]),"Excess loss")
+            for col in ("count","id"):
+                require(int(r["best"])<=int(r[col])<=int(r["worst"]),"Boundary resolution")
+            delta=int(r["count"])-int(r["mean"])
+            require(int(r["worse"])-384*k*int(r["better"])<=delta<=384*k*int(r["worse"])-int(r["better"]),
+                    "Direction and magnitude")
+        for r in summary:
+            members=rolled[key(r)]
+            require(sorted(int(v["fold"]) for v in members)==[1,2,3,4,5] and int(r["folds"])==5,
+                    "Five disjoint reference blocks")
+            for col in names:
+                require(sum(int(v[col]) for v in members)==int(r[col]),"Agreement totals")
+            if r["reverse"]=="0":
+                base=cells[(*tag(r),int(r["slots"]))]
+                require(int(r["minimum"])*480<=int(base["minimum"])*384*576*5,"Fixed comparator admissible")
+            for policy in ("count","rank","id"):
+                change=int(r[policy])-int(r["mean"])
+                require(int(r[policy+"_minus_mean"])==change and
+                        abs(float(r[policy+"_gap"])-change/int(r["total"]))<1e-11 and
+                        int(r[policy+"_wins"])==sum(int(v[policy])<int(v["mean"]) for v in members),
+                        "Four-call paired differences")
+        number+=len(panels)
+    print("Verified",number,"fixed-list panels, edge masks, quota bounds and rotating comparisons.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2780,6 +2867,7 @@ def main():
     five_trigrams()
     evaluation_json()
     transition_sources()
+    consensus()
     from display_data import build
     build(check=True)
     checksums()
