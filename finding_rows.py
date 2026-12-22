@@ -753,9 +753,13 @@ ENTRIES = {
         "52",
     ],
     "55B": [
-        "pending",
-        "The reader comparison holds fixed the measured list requests and replies.",
-        "The number of mismatches is small. No reader outcomes are summarized yet.",
+        "missed",
+        "BM25 reduced raw correctness for @ of four direct readers. Qwen 1.5B gained 13 correct answers even as its count requiring the request fell by eight.",
+        "Always answering met was correct 52 of 55 times. Three measured misses cannot establish detection.",
+        "list_reader_pairs",
+        "frame=changed method=direct",
+        "positive:loss",
+        "3",
     ],
     "56": [
         "missed",

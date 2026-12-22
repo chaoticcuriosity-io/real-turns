@@ -4998,6 +4998,95 @@ def routed_positions():
     print("Admissible primary nominations with lower distances out of four",sum(passed))
 
 
+def list_reader_check():
+    """Check the reader arithmetic using the previously published list counts."""
+    import list_release
+    require(__debug__,"Run the disclosure checks without -O")
+    parts="work frames answers pairs missing quota".split()
+    t={k:table("list_reader_"+k) for k in parts}
+    require(list_release.guard(t),"Linked list outcomes")
+    def find(key,**fields):
+        return one("list_reader_"+key,**fields)
+    logical=0
+    complete=True
+    for frame in ("changed","same","bullets"):
+        r=find("frames",frame=frame)
+        base=one("list_change_sample",frame=frame)
+        require(r["submitted"]==base["n"],"Submitted count equals the original list frame")
+        logical+=int(r["submitted"])*2*4*4
+        if r["withheld"]=="0":
+            require(int(r["n"])<=int(base["n"]) and r["always_a"]==r["met"] and
+                    r["literal_latest"]==r["n"],"Literal list count checks")
+            if r["n"]==base["n"]:
+                require(all(r[k]==base[k] for k in ("groups","met","missed")),"Original labels preserved")
+    for m in ("q1","phi","q7","m7"):
+        w=find("work",reader=m)
+        require(int(w["logical"])==logical and 0<=int(w["ties"])<=int(w["scored"]) and
+                int(w["input_tokens"])<=3072*int(w["scored"]) and 0<=float(w["mass"])<=1,
+                "List workload and response accounting")
+        complete=complete and w["overflow"]=="0"
+    b=find("frames",frame="changed")
+    if b["withheld"]=="1":
+        print("Changed count estimates withheld")
+        return
+    n=int(b["n"])
+    require(not complete or n==int(b["submitted"]),"All scored proposals included")
+    direction=[]
+    for m in ("q1","phi","q7","m7"):
+        for method in ("direct","read"):
+            cfg=dict(reader=m,frame="changed",method=method)
+            a={v:find("answers",view=v,**cfg) for v in ("full","bm1","latest","previous")}
+            for v,r in a.items():
+                if int(r["withheld"]):
+                    continue
+                raw,held=int(r["raw"]),int(r["kept"])
+                if n==int(b["submitted"]):
+                    require(held==int(one("list_change_selectors",frame="changed",view=v)["kept"]),
+                            "Observed latest request retention")
+                if r["grounded"]:
+                    require(max(0,raw+held-n)<=int(r["grounded"])<=min(raw,held),"Joint list successes")
+                if r["definite"]:
+                    false_neg=int(b["missed"])-sumcols(r,"flags_missed withheld_missed")
+                    require(0<=false_neg<=int(r["A"]) and
+                            raw==int(r["A"])-false_neg+int(r["flags_missed"]),
+                            "Correct definite answers by observed outcome")
+                    if r["definite_omitted"]:
+                        require(max(0,int(r["definite"])-held)<=int(r["definite_omitted"])<=
+                                min(n-held,int(r["definite"])),"Unsupported count answers")
+                require(bool(r["wrong_number"])==(method=="read"),"Only extraction names a number")
+                if r["right_despite_wrong"]:
+                    require(int(r["right_despite_wrong"])<=min(raw,int(r["wrong_number"])),
+                            "Correct by the binary test despite the wrong number")
+            pair=find("pairs",**cfg)
+            if int(pair["withheld"]):
+                continue
+            full,bm=a["full"],a["bm1"]
+            diff=int(full["raw"])-int(bm["raw"])
+            require(int(pair["positive"])==int(diff>0) and abs(diff)<=int(pair["changed"])<=n,
+                    "Paired raw list direction")
+            if pair["gained"]:
+                require(diff==int(pair["lost"])-int(pair["gained"]) and
+                        sumcols(pair,"gained lost")<=int(pair["changed"]),"Gains and losses fit all verdict changes")
+            if pair["grounded_loss"]:
+                g=int(full["raw"])-int(bm["grounded"])
+                require(g-diff==int(pair["correct_omitted"]) and
+                        abs(g/n-float(pair["grounded_loss"]))<1e-9,"Grounded decomposition")
+            if pair["changed_kept"]:
+                require(0<=int(pair["changed_kept"])<=min(int(pair["changed"]),int(bm["kept"])),
+                        "Changes despite evidence retention")
+            if pair["lower"]:
+                require(method=="direct" and int(b["groups"])>=10 and
+                        -1<=float(pair["lower"])<=float(pair["upper"])<=1,"Paired list interval")
+            if method=="direct":
+                direction.append(diff>0)
+            prior=find("missing",**cfg)
+            if prior["withheld"]=="0":
+                require(int(prior["visible"])<=int(a["latest"]["raw"]) and
+                        int(prior["generous"])-int(prior["strict"])<=
+                        int(prior["earlier_withheld"])-int(prior["earlier_d"]),"Earlier-only joint diagnostic")
+    print("Direct readers with a raw loss and with any estimate out of four",sum(direction),len(direction))
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -5144,6 +5233,7 @@ def main():
     request_visibility()
     selection_positions()
     routed_positions()
+    list_reader_check()
     from display_data import build
     build(check=True)
     checksums()

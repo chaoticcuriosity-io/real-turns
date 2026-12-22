@@ -103,6 +103,20 @@ python -B -S replay_transfer.py --sources-only
 * The runner makes one FP32 call per presentation with TF32 disabled, verifies each decision using both the four-choice probability and log odds, and recomputes the paired changes, group intervals and threshold checks. It compares every numeric field in [the primary table](results/transfer_primary.csv) and [the threshold table](results/transfer_thresholds.csv) at published precision. A failure reports the stage or affected fields without per-case decisions. Different numerical kernels can change even a median probability. A mismatch needs investigation before claiming exact reproduction.
 * Inputs and scores remain local. Temporary files are placed beneath the checkout’s ignored `private` directory and removed on normal completion. An abrupt shutdown can leave sensitive material there. Model files in the Hub cache can persist. The runner prints aggregate diagnostics and never follows recorded links, runs tool calls or submits anything to the project.
 
+### Completed FP32 replay on 22 December 2026 UTC
+
+We used a clean GitHub checkout of [b8b8322](https://github.com/chaoticcuriosity-io/real-turns/tree/b8b8322705aca8162b0685aceca290b442b3e211) with no original case cache. The two pinned sets of weights and the Python environment already existed locally. We pointed the runner at those weights, repeated the public-source acquisition and rebuilt the 164 proposals. Before inference, the two prompt implementations agreed on **all 656 strings**. We then ran the 656 single-presentation calls on the same RTX 3090 Ti used for the first comparison.
+
+All 76 numeric fields across four rows of [primary results](results/transfer_primary.csv) and all 40 across eight rows of [threshold checks](results/transfer_thresholds.csv) matched at published precision. The temporary folder was empty afterward and the checkout remained clean. The recorded run took 192 seconds here, including source, model and prompt checks. Verification calls do not add observations to the sample. They are separate from the retained-study compute ledger.
+
+The replay used the command below in the clean checkout with the local inference environment active. Replace the environment variable with the location of the two pinned weight folders.
+
+```powershell
+python -B replay_transfer.py --reader both --weights "$env:REAL_TURNS_WEIGHTS"
+```
+
+This verifies the main computation on one installation. We reused weights, parts of the cohort construction code and the same hardware. Neither the complete set of other studies nor the environment installation was repeated here. A genuinely independent reproduction would involve another team. The test cannot determine whether the alarms were warranted.
+
 The next sections document the original larger program. Only the selected full-history contrasts have this short path.
 
 ## Resume a private pilot reconstruction

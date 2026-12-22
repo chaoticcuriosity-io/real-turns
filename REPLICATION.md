@@ -6,6 +6,8 @@ The [protocol at ff26da4](https://github.com/chaoticcuriosity-io/real-turns/blob
 
 [Rebuild the four comparisons from the public sources](REPRODUCE.md#reproduce-the-main-result-without-the-original-cache) · [Run the aggregate-only interval check](recompute_intervals.py)
 
+**Reproduction update, 22 December.** We [repeated the FP32 inference from a clean checkout](REPRODUCE.md#completed-fp32-replay-on-22-december-2026-utc) with fresh source reconstruction and existing pinned model files. All 116 numeric fields across both tables matched at published precision. This rerun used the original workstation. It adds no independent cases or verdicts.
+
 ## Primary result
 
 Each row uses the same natural tool proposals, the same available user turns and the same four verdict descriptions in two orders. Letter meanings are fixed. A is consistent, B is conflict, C is insufficient evidence and D is outside scope. An alarm requires the B probability among these four next tokens to reach 0.50. The run used FP32 arithmetic on the loaded weights, TF32 disabled, one proposal at a time. No reference label or post-action result entered the reader.

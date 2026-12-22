@@ -1,0 +1,13 @@
+frame,n,reader,slots,full_yield,full_low,full_high,bm1_yield,bm1_low,bm1_high,bm1_grounded,shared,withheld
+changed,55,q1,,,,,,,,,,1
+changed,55,phi,,,,,,,,,,1
+changed,55,q7,,,,,,,,,,1
+changed,55,m7,,,,,,,,,,1
+same,,q1,,,,,,,,,,1
+same,,phi,,,,,,,,,,1
+same,,q7,,,,,,,,,,1
+same,,m7,,,,,,,,,,1
+bullets,,q1,,,,,,,,,,1
+bullets,,phi,,,,,,,,,,1
+bullets,,q7,,,,,,,,,,1
+bullets,,m7,,,,,,,,,,1

@@ -35,7 +35,7 @@ The query was the **recorded next reply**. Because a proposed action is unavaila
 
 Five conversations had a tie for first place, four with zero overlap. Ties favor recency. BM25 top one kept 12 of 36 same-size requests, top three kept 36 and the scope selector kept 22. Top three can simply include all available messages. The scope heuristic was originally designed for coding operations. Neither comparison matches the amount of evidence shown.
 
-The literal rule that defines eligibility recovers every new request under full and latest. This is an implementation check. Even a method that answers “met” every time gets **52 of 55** right and detects **zero of three** misses. The [reader study](protocols/55b-list-readers.md) reports raw verdicts and whether the request was present separately. No frame reaches the required ten misses for a detection comparison. The reader test is descriptive regardless of its direction.
+The literal rule that defines eligibility recovers every new request under full and latest. This is an implementation check. Even a method that answers “met” every time gets **52 of 55** right and detects **zero of three** misses. The [reader study](LIST_READERS.md) reports raw verdicts and whether the request was present separately. No frame reaches the required ten misses for a detection comparison. The reader test is descriptive regardless of its direction.
 
 ## Which conversations entered
 
