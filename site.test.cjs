@@ -1217,3 +1217,54 @@ dom.window.close();
   leadBrowser.window.close();
   console.log("Verified the two dot totals and all four contrasts at a fixed threshold and fixed capacity.");
 }
+
+{
+  const pairs=csv("requests_joint").filter(r=>r.subset==="all");
+  const effects=csv("requests_effects").filter(r=>r.mode!=="interaction");
+  const page=new JSDOM(read("docs/corrections.html"),{runScripts:"outside-only",url:"https://example.invalid/corrections.html#direction-ll70-enum"});
+  const ctx=page.window, d=ctx.document, node=id=>d.getElementById(id);
+  for(const s of d.querySelectorAll("script")){
+    const f=s.getAttribute("src"); assert.match(f,/^[a-z]+\.js$/);
+    ctx.eval(read("docs/"+f));
+  }
+  assert.equal(node("reader").value,"ll70");
+  assert.ok(node("uncertainty").textContent.includes("includes zero"));
+  assert.equal(effects.length,12);
+  assert.equal(Object.keys(ctx.corrections).length,12);
+  for(const r of effects){
+    const tag=["frame","reader","mode"], id=tag.map(k=>r[k]).join("-");
+    for(const k of tag)node(k).value=r[k];
+    node("mode").dispatchEvent(new ctx.Event("change"));
+    assert.equal(ctx.location.hash,"#"+id);
+    assert.ok(node("pin").href.endsWith("#"+id));
+    const rows=["original","explicit"].map(t=>pairs.find(x=>x.request===t&&tag.every(k=>r[k]===x[k])));
+    assert.ok(rows.every(v=>v.n===r.n));
+    for(const key of ["strict","generous","unsupported"]){
+      const bars=[...node(key).querySelectorAll("meter")],hidden=!rows[0][key];
+      assert.equal(node(key).classList.contains("missing"),hidden);
+      if(hidden){
+        assert.equal(bars.length,0);
+        assert.ok(node(key).textContent.includes("Withheld"));
+        continue;
+      }
+      assert.equal(bars.length,2);
+      for(const [j,bar] of bars.entries()){
+        assert.equal(bar.max,+r.n); assert.equal(bar.value,+rows[j][key]);
+        assert.ok(bar.getAttribute("aria-valuetext").endsWith("out of "+r.n));
+      }
+      const net=+rows[1][key]-Number(rows[0][key]);
+      assert.equal(node(key).querySelector(".difference").firstChild.textContent, net<0?"−"+Math.abs(net):net>0?"+"+net:"0");
+    }
+    const message=node("uncertainty").textContent;
+    assert.equal(message.includes("97.5%"),r.lower!=="");
+    if(r.lower)assert.equal(message.includes("includes zero"),+r.lower<=0&&+r.upper>=0);
+    assert.doesNotMatch(d.body.textContent,/NaN|Infinity|undefined|[^\w]null[^\w]/);
+  }
+  ctx.location.hash="#unknown";
+  ctx.dispatchEvent(new ctx.Event("hashchange"));
+  assert.equal(node("frame").value,"direction");
+  assert.equal(node("reader").value,"q32");
+  assert.equal(node("mode").value,"enum");
+  page.window.close();
+  console.log("Verified every paired count, net change, interval state and withheld correction panel.");
+}

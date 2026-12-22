@@ -2,7 +2,7 @@
 
 **22 December 2026 UTC · Separate chat experiment on observed reply corrections.** Under restricted decoding, explicitly asking for a quoted JSON string improved strict paired success for both readers. Each then passed **12 of 74** pairs. Each also gave a definite verdict **62 times out of 74** with the correction missing. For Qwen the direction of the comparison reversed when uncertainty was acceptable.
 
-[Plan before these calls](https://github.com/chaoticcuriosity-io/real-turns/commit/c89b390) · [Eligibility amendment](protocols/47a-parent-size.md) · [Disclosure amendment after scoring](protocols/47b-answer-margins.md) · [Earlier task definition](COUPLING.md) · [Input construction](correction_words.py) · [Analysis](request_analysis.py)
+[Compare the two success rules](https://chaoticcuriosity-io.github.io/real-turns/corrections.html#direction-q32-enum) · [Plan before these calls](https://github.com/chaoticcuriosity-io/real-turns/commit/c89b390) · [Eligibility amendment](protocols/47a-parent-size.md) · [Disclosure amendment after scoring](protocols/47b-answer-margins.md) · [Earlier task definition](COUPLING.md) · [Input construction](correction_words.py) · [Analysis](request_analysis.py)
 
 ## Two questions about one recorded reply
 

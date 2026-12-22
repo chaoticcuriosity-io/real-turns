@@ -4908,6 +4908,8 @@ def main():
     from timing_data import build as timing_figure
     timing_figure(check=True)
     wording_sensitivity()
+    from corrections_data import build as build_corrections
+    build_corrections()
     from wording_data import build as build_wording
     build_wording()
     independent_census()

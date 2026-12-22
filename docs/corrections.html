@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Compare two answer instructions on the same recorded chat replies. See when success depends on whether uncertainty counts.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Did the reader notice the missing request? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="corrections.css">
+<script defer src="correctionsdata.js"></script><script defer src="corrections.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#chat">← Chat study</a><a href="#method">Methods</a><a href="history.html#study-47">Study history</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REQUESTS.md">Full report ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Study 47 &nbsp; / &nbsp; Chat corrections</div>
+<h1>Did the reader notice the missing request?</h1>
+<p class="intro">We asked a reader whether an assistant followed a correction. Separately we checked what the reader would say with only the preceding user message in view. The same reader could improve on a strict test and give more definite answers when the correction was missing.</p>
+<noscript><p><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REQUESTS.md">Read all 12 comparisons without JavaScript.</a></p></noscript>
+<section id="panel" hidden aria-label="Paired results">
+<div class="filters">
+<label>Request in the chat<select id="frame">
+<option value="direction">Shorter or longer · primary</option><option value="other">Shorter or longer · second sample</option><option value="structure">Sentence or paragraph count</option>
+</select></label>
+<label>Reader<select id="reader"><option value="q32">Qwen 2.5 · 32B</option><option value="ll70">Llama 3.1 · 70B</option></select></label>
+<label>Answer restriction<select id="mode"><option value="enum">Four quoted values</option><option value="free">Free response</option></select></label>
+<a id="pin" href="#direction-q32-enum">Link to this view</a>
+</div>
+<figure aria-labelledby="measure">
+<figcaption>
+<div><strong id="measure">Same replies, two instructions</strong><span id="base"></span></div>
+<div class="key"><span>One word</span><span>One word as JSON</span></div>
+</figcaption>
+<div id="chart"></div>
+<div id="interpret" aria-live="polite" aria-atomic="true">
+<p id="summary"></p><p id="uncertainty"></p>
+</div>
+<p id="suppression" hidden>Withheld cells protect small subgroups. A blank is never counted as zero.</p>
+</figure>
+</section>
+<section id="method" class="chapter">
+<div class="label">Reading the chart</div>
+<div class="content">
+<h2>Two views of one reply</h2>
+<p>The reader saw measured properties of recorded replies and either the latest request or just the user message before it. It did not see the assistant’s actual words. Each paired success needs a correct definite judgment with the request in view. The other requirement concerns the answer when that request is absent.</p>
+<ul>
+<li><b>Strict</b> requires the reader to say that the request is absent.</li>
+<li><b>Relaxed</b> also accepts uncertainty. Both rules require a correct definite answer in the first view.</li>
+<li><b>Definite without the request</b> counts a yes or no in the second view, regardless of the first answer. The earlier message might still contain an implicit cue.</li>
+</ul>
+<p>Counts can overlap. Each row compares the same conversations under the two instructions. The difference in counts is the second instruction minus the first. A change in the total does not show which conversations changed.</p>
+</div></section>
+<section class="chapter">
+<div class="label">Design</div>
+<div class="content">
+<h2>One line was different</h2>
+<p>The original instruction was “Answer with one word only.” The explicit one was “Answer with one word only, encoded as a JSON string in double quotes.” In restricted mode the service already constrained both outputs to four quoted values. In free mode the service did not enforce the choice. Invalid answers cannot contribute a strict success.</p>
+<p>The primary comparison used the 74 direction requests under the four-value restriction. There were 73 measured matches and one miss. The decision required a strict improvement even allowing for invalid answers, with no decrease in correct definite answers when the correction was visible. Both readers passed this operational rule. The descriptive intervals are a separate test of sensitivity to resampling the 69 storage groups.</p>
+<p>These are recorded <a href="https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1">WildChat-1M conversations from Ai2</a>. We cannot use the small number of measured misses to estimate failure detection. No external action, permission decision or reviewer intervention was observed in this comparison.</p>
+<div class="links">
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REQUESTS.md">Analysis and limitations ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/47b-answer-margins.md">Disclosure changes ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/requests_joint.csv">Released paired counts ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/requests_effects.csv">Differences and intervals ↗</a>
+<a href="wording.html">Wording on tool proposals →</a><a href="studies.html">All studies →</a>
+</div>
+</div></section>
+</main><footer><div class="wrap">Real Turns · All comparisons run in this page. No tracking or message text.</div></footer>
+</body>
+</html>
