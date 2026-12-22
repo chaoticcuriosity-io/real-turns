@@ -205,6 +205,8 @@ def offline():
     step("capacity.py")
     step("alarm_volume.py","--write")
     step("capacity_policy.py")
+    step("reader_transfer.py","--earlier")
+    step("reader_transfer.py")
     step("review_sets.py")
     step("node","audit.test.cjs","--lists")
     step("test_review_sets.py")
@@ -265,6 +267,13 @@ if __name__=="__main__":
         step("small_transfer.py","--analyze")
         step("check_pairing.py","--new")
         step("schedule_rank.py","--new")
+    elif flags==["--review-readers"]:
+        step("review_readers.py","--plan")
+        step("reader_transfer.py","--earlier")
+        for block in range(1,6):
+            for model in ("q7","m7"):
+                step("review_readers.py",model,str(block))
+        step("reader_transfer.py")
     elif flags==["--matched-chat"]:
         step("matched_chat.py","--plan")
         step("matched_chat.py","--compute")
@@ -282,4 +291,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --binding, --completed, --seven, --matched-chat, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --completed, --seven, --matched-chat, --review-readers, --selections, --records or --offline.")

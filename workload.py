@@ -103,6 +103,9 @@ def collect():
         files=sorted(PHASE.glob(f"pilot_{m}_0_????.json"))
         assert len(files)==5 and all(f.stem[-4:] in ORDERS for f in files)
         add("pilot_five",m,files)
+        for project,distinct in (("pilot",147),("mono",58),("excel",264)):
+            extra=[PHASE/"menu"/f"{project}_{m}_{a}_{o}.json" for a in EXTRA for o in ORDERS]
+            add(project+"_reader_transfer",m,extra,expected=480*distinct)
     for m in CHAT:
         add("direction_direct",m,[BASE/"direction"/f"{m}_cache.json"])
     for m in BIG:
