@@ -137,12 +137,54 @@ def main_results(pdf, pages):
     print("Both plots, paired rates, intervals, review sizes, reader transfers and schedule errors checked.")
 
 
+def talk(files, compare_build=False):
+    from research_talk import build, sections
+    build(True)
+    f = PdfReader(ROOT/"docs"/"talk.pdf", strict=True)
+    check(len(f.pages) == 13 and not f.attachments, "Talk PDF")
+    pages = []
+    for j,(item,page) in enumerate(zip(sections(),f.pages,strict=True),1):
+        key,title = item[:2]
+        check(abs(page.mediabox.width/page.mediabox.height-16/9)<.001,"Talk aspect ratio")
+        text = " ".join(page.extract_text().split())
+        check(title in text and (j == 1 or text.endswith(f"{j:02}")), ("Talk page", j))
+        check("file:" not in text and "\ufffd" not in text and "Speaker notes" not in text, key)
+        ref, = page["/Annots"]
+        action = ref.get_object()["/A"]
+        check(action["/S"] == "/URI" and action["/URI"] == SITE+"talk.html#"+key, key)
+        file_links(action["/URI"],files)
+        pages.append(text.replace("−","-"))
+    if compare_build:
+        other = PdfReader(ROOT/"output"/"pdf"/"talk.pdf", strict=True)
+        check([" ".join(p.extract_text().split()).replace("−","-") for p in other.pages] == pages,
+              "Displayed slide text changed. Check the browser version, fonts and page breaks.")
+    check("Total 413 90 159 164" in pages[4],"Missing action flow")
+    for r in tables("transfer_primary"):
+        f,m = r["project"], r["reader"]
+        check(f"{r['low_flags']} to {r['high_flags']} of {r['n']}" in pages[3],"Paired alarms")
+        a = row("adjacent_effects", project=f, reader=m, family="new", part="any")
+        check(f"{float(a['swap_fraction']):.2%} {float(a['evidence_fraction']):.2%}" in pages[6], "Cutoff")
+        b = row("capacity_summary",frame=f,reader=m,family="noncyclic",edit="neighbor")
+        check(f"{float(b['share']):.1%} to {float(b['evidence_share']):.1%}" in pages[7],"List")
+        c = row("paired_moments",frame=f,reader=m,unit="proposal",design="balanced")
+        check(f"{float(c['relative']):.1%}" in pages[9],"Matched layouts")
+    for r in tables("readers_alarms"):
+        if r["frame"] not in ("mono","excel"):
+            continue
+        z = row("readers_summary",frame=r["frame"],reader=r["reader"],family="noncyclic",edit="neighbor")
+        check((f"{100*float(r['adjacent_gap']):+.2f} {100*float(r['lower9875']):+.2f} to "
+               f"{100*float(r['upper9875']):+.2f} {100*float(z['gap']):+.2f}") in pages[8],"7B")
+    print("13 slides, links to sources and selected numbers checked.")
+
+
 def main():
     files = set(subprocess.check_output(["git","ls-files"],cwd=ROOT,text=True).splitlines())
     # Worktrees can be tested before adding the freshly built reports.
     files.update("docs/"+p.name for p in (ROOT/"docs").glob("*.pdf"))
     brief, text = read_pdf("brief.pdf", 8, files)
     main_results(brief, text)
+    import sys
+    talk(files,"--slides" in sys.argv)
 
 
 if __name__ == "__main__":

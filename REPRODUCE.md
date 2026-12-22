@@ -17,6 +17,14 @@ python -m venv .pdf
 
 `--draft` keeps the new file under `output/pdf` for comparison. [The check](report_test.py) reads the written document, checks the page count and navigation, validates link types and repository paths, and compares table entries to the CSVs. It measures the two charts directly from the drawn coordinates against their axes. It does not contact any link target or verify all numerical statements in the prose. The [broader arithmetic checks](#verify-public-results-without-reconstructing-conversations) and the separate model replays below address different questions.
 
+## Present or rebuild the talk
+
+Use the [web talk](https://chaoticcuriosity-io.github.io/real-turns/talk.html) or open `talk.html` in the offline folder. The arrow keys change slides. Press N for notes and links to the underlying evidence. F enters full screen. [The slide PDF](docs/talk.pdf) omits the notes and links back to each screen. Presenting the work requires checking its claims. The owner supplied the research question and constraints. AI assistants designed and ran the analyses and wrote the talk.
+
+Edit [the talk text and links](research_talk.py) in `sections()`. The public CSVs supply the charts and tables. Run `python -S research_talk.py` to write `docs/talk.html`, or use `--check` to compare the current file without changing it. The [styles](docs/talk.css) and [controls](docs/talk.js) have no runtime dependencies. Static mode shows all slides with their notes.
+
+For the PDF, run `python talk_print.py` with Playwright 1.66.1 for Python and Chromium installed. The [print test](talk_print.py) opens the local page offline at twelve sizes and with scripts disabled. It saves `output/pdf/talk.pdf`. With the PDF environment above, run `python report_test.py --slides` to check the printed text against the published talk in addition to the ordinary checks. Chromium includes render dates. Platforms and fonts can change pagination or encoding. Compare the pages and data instead of expecting identical browser PDF bytes.
+
 ## Read the project offline
 
 Both early preview archives are superseded. Use the commands below in a new clone of the current branch to build `output/real-turns-reader.zip` locally. Extract the complete folder and open `index.html` in a browser. Use `studies.html` to look up a comparison, its limitations, plan and analysis. Open `tables.html` to browse the aggregate files. `read/analysis.ipynb.html` displays the saved notebook results. The ZIP includes the original notebook and CSV files. Local interactive figures use JavaScript. The rendered articles, source listings and tables work without it. Original repositories, external publications and historical commits still require a connection.

@@ -5378,6 +5378,8 @@ def main():
     import review_kit
     review_kit.verify()
     frame_extension()
+    import research_talk
+    research_talk.build(True)
     from display_data import build
     build(check=True)
     checksums()
