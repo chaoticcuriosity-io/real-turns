@@ -530,3 +530,8 @@ study,role,file,sequence,commit,utc,action,blob
 45,table,results/wording_selection.csv,354,ea34302df135edcdb1f2785c9731805226f82b25,2026-12-22T10:40:42Z,A,b235fe842a0462d31606328bc652de40ac960d52
 45,table,results/wording_sensitivity.csv,354,ea34302df135edcdb1f2785c9731805226f82b25,2026-12-22T10:40:42Z,A,ab15dfd968d2ce42f37e71ff0a93d44ba9dc4856
 45,table,results/wording_work.csv,354,ea34302df135edcdb1f2785c9731805226f82b25,2026-12-22T10:40:42Z,A,9b066eb9886c0a0e58a5a13a0a1be9bbefc9f6e9
+71,plan,protocols/71-independent-review.md,356,6c54c06604e0949d7de737d94f4da2c8d89f0e88,2026-12-22T10:44:19Z,A,d0e6ebadb67b58900e6cd11b92201560d75fac97
+71,table,results/review_census_frames.csv,357,6fa2442a49b39a3edf8d4feffa50bd51637fd6b4,2026-12-22T10:54:00Z,A,b828aaccb784adf3c6e0ca2bb2f15e7eecd2e3bb
+71,table,results/review_census_order.csv,357,6fa2442a49b39a3edf8d4feffa50bd51637fd6b4,2026-12-22T10:54:00Z,A,f52156889d71294f8ad2cdfe60a46e110793c7be
+71,table,results/review_census_overlap.csv,357,6fa2442a49b39a3edf8d4feffa50bd51637fd6b4,2026-12-22T10:54:00Z,A,57dbaec88ac3e56b840af1ebb68ae40f53e8aef0
+71,table,results/review_census_requires.csv,357,6fa2442a49b39a3edf8d4feffa50bd51637fd6b4,2026-12-22T10:54:00Z,A,dfa458d8b0241182d3aac609691c0ece2966b944
