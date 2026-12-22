@@ -1,6 +1,6 @@
 # Research transparency
 
-[Explore dates and corrections](https://chaoticcuriosity-io.github.io/real-turns/history.html) · [Reproduce the Git history check](HISTORY.md) · [Download event metadata](HISTORY.csv)
+[Read the short disclosure report](https://chaoticcuriosity-io.github.io/real-turns/disclosures.html) · [Explore dates and corrections](https://chaoticcuriosity-io.github.io/real-turns/history.html) · [Reproduce the Git history check](HISTORY.md) · [Download event metadata](HISTORY.csv)
 
 ## Who did what
 
