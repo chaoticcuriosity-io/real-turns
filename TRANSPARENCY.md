@@ -620,3 +620,9 @@ The grouped procedure [added with the analysis code](https://github.com/chaoticc
 ### Separating position from authority
 
 We report [60](POSITION_LABELS.md) against a fresh repeat of the original form. We had seen the earlier baseline before choosing the intervention. The new baseline differs from the earlier one. With explicit position labels and matching wording, both readers found the last and preceding positions throughout the main set. The criterion for the governing question failed. Pooling three projects in the prose is a descriptive summary chosen after computation. All six original comparisons remain distinct in the tables. The [disclosure change](protocols/60a-position-release.md) was made after scoring began and before viewing those results.
+
+### Checking withheld fields in the screen comparison
+
+On 22 December 2026 UTC, after the 63 answers were collected, the [first analysis](https://github.com/chaoticcuriosity-io/real-turns/blob/740482c/screen_agreement.py) stopped in the internal disclosure guard. The program constructed a dictionary of checks for all table types at once. This looked up a column called `numerator` even when checking a different table that lacks it. No tables had been written. We inspected the exception type, stack location and code, without displaying outcomes.
+
+We restricted that lookup to its table and tested that the resulting field list is nonempty. The required blank fields, linked disclosure checks, restoration tests, measurements and decision rules are unchanged. The next run uses the original saved responses.

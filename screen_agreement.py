@@ -415,10 +415,15 @@ def guard(t):
             if not hidden:
                 assert int(r["sessions"]) >= 2 and int(r["groups"]) >= 2
             if hidden:
-                fields = {"checks": "presence new gains losses", "bounds": "fixed missing known radius lower upper",
-                          "nominations": "old retained gained lost",
-                          "contrasts": " ".join(keys[keys.index("numerator"):-1])}[stem]
-                assert all(r[f] in ("", None) for f in fields.split())
+                # The numerator column exists only in the contrasts table.
+                if stem == "contrasts":
+                    assert keys[-1] == "withheld"
+                    fields = keys[keys.index("numerator"):-1]
+                else:
+                    fields = {"checks": "presence new gains losses",
+                              "bounds": "fixed missing known radius lower upper",
+                              "nominations": "old retained gained lost"}[stem].split()
+                assert fields and all(r[f] in ("", None) for f in fields)
             if stem == "counts":
                 assert int(r["agree"]) == int(r["neither"]) + int(r["both"])
                 assert int(r["total"]) == int(r["n"])*int(r["pairs"])
