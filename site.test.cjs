@@ -375,6 +375,27 @@ dom.window.close();
     assert.match(name,/^[a-z]+\.js$/); win.eval(read("docs/"+name));
   }
   assert.equal(get("experiment").hidden,false);
+  const maRows=[...d.querySelectorAll(".ma-row")];
+  const fromCounts=["any","neighbor"].flatMap(edit=>csv("menu_bounds").filter(r=>r.edit===edit && r.project!=="pilot"));
+  assert.equal(maRows.length,8);
+  assert.equal(fromCounts.length,8);
+  for (let i=0;i<8;i++){
+    const row=maRows[i], ref=fromCounts[i];
+    const label=(ref.project==="mono"?"Mono":"Excel")+" · "+(ref.reader==="phi"?"Phi Mini":"Qwen 1.5B");
+    assert.equal(row.firstElementChild.textContent,label);
+    const pct=k=>100*Number(ref[k])/Number(ref.display_pairs);
+    const signed=x=>x<0?"−"+(-x).toFixed(2):"+"+x.toFixed(2);
+    for(const [s,a,b] of [["only","gap_low","gap_high"],["pairs","paired_low","paired_high"],["observed","gap_paired","gap_paired"]]){
+      const el=row.querySelector("svg g.totals-"+s+" line");
+      const text=row.querySelector("strong .totals-"+s).textContent;
+      const low=pct(a), high=pct(b);
+      assert.equal(text,a===b?signed(low):signed(low)+" to "+signed(high));
+      assert.ok(Math.abs((Number(el.getAttribute("x1"))/5-20)-low)<.000002);
+      assert.ok(Math.abs((Number(el.getAttribute("x2"))/5-20)-high)<.000002);
+      assert.equal(el.parentNode.classList.contains("open"),low<=0 && high>=0);
+    }
+  }
+  console.log("Checked the three release levels against eight comparisons and 48 plotted endpoints.");
   assert.equal(get("edit").value,"moves");
   assert.equal(get("start").value,"all");
   const choose=(id,v)=>{get(id).value=v;get(id).dispatchEvent(new win.Event("change"));};

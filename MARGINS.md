@@ -2,7 +2,7 @@
 
 **On Qwen 1.5B, the alarm counts alone establish that switching to a uniformly drawn different display flips more alarms on average than retrieving one user message.** Even the smallest possible gap consistent with those counts is +10.02 percentage points in Mono and +9.00 in Excel. No one needs to see an individual decision or trust a cross-display join to check that direction. Phi Mini requires more information.
 
-[Calculation fixed before computing these limits](https://github.com/chaoticcuriosity-io/real-turns/commit/29a82af) · [Code](menu_bounds.py) · [Integer results](results/menu_bounds.csv) · [Original comparison](INTERFACE.md) · [Neighboring swaps](ADJACENT.md)
+[See how the ranges shrink](https://chaoticcuriosity-io.github.io/real-turns/changes.html#totals) · [Calculation fixed before computing these limits](https://github.com/chaoticcuriosity-io/real-turns/commit/29a82af) · [Code](menu_bounds.py) · [Integer results](results/menu_bounds.csv) · [Original comparison](INTERFACE.md) · [Neighboring swaps](ADJACENT.md)
 
 This is a retrospective audit. We knew the fully paired results. We asked how much of each result a reader could verify from less data. We added no observations. No analysis of the counts alone can establish whether a flag was justified.
 

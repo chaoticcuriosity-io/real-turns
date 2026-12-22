@@ -5440,6 +5440,8 @@ def main():
     import research_talk
     research_talk.build(True)
     aggregate_margins()
+    import margins_figure
+    margins_figure.build(True)
     from display_data import build
     build(check=True)
     checksums()
