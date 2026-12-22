@@ -2468,6 +2468,40 @@ def check_branch_replay():
     print("Reconstructed structure counts and branch sensitivity bounds checked.")
 
 
+def representative_results():
+    sizes={}
+    for prefix,readers in (("representatives_",("q1","phi")),):
+        for table_name,num in (("alarms",16),("lists",32)):
+            require(len(table(prefix+table_name))==num,"All linked-group treatments present")
+        for f,n in (("mono",29),("excel",135)):
+            for m in readers:
+                for mode in ("original","action","request","either"):
+                    key=dict(frame=f,reader=m,grouping=mode)
+                    alarm=one(prefix+"alarms",**key)
+                    panels=[one(prefix+"lists",tie=t,**key) for t in ("asc","desc")]
+                    size=one("threshold_grouping",project=f,reader="q1",grouping=mode)
+                    g=int(size["components"])
+                    geometry=f,mode
+                    for r in (alarm,*panels):
+                        require((int(r["n"]),int(r["groups"]),r["largest"],int(r["slots"]))==
+                                (n,g,size["largest"],(g+4)//5),"Same components and 20 percent budget")
+                        m_all=int(r["choices"])
+                        require(m_all==sizes.setdefault(geometry,m_all) and m_all>1,"One proposal per group")
+                        a,b,d=(round(1000*float(r[k])) for k in ("swap","evidence","gap"))
+                        require(0<=a<=1000 and 0<=b<=1000 and abs(a-b-d)<=1,"Rounded replacement difference")
+                        z=int(r["sign"])
+                        require(z in (-1,0,1) and (not d or z==((d>0)-(d<0))),"Exact sign before rounding")
+                    lo,hi=float(alarm["low"]),float(alarm["high"])
+                    require(-1<=lo<=float(alarm["gap"])<=hi<=1,"Range of possible paired alarm changes")
+                    require((lo>=0 if int(alarm["strictly_positive"]) else lo<=0)
+                            and (hi<=0 if int(alarm["strictly_negative"]) else hi>=0),"Worst-case signs")
+    require(sizes=={("mono","original"):480,("mono","request"):480,
+            ("mono","action"):352,("mono","either"):352,
+            ("excel","original"):10618827964416000,("excel","request"):78382080000,
+            ("excel","action"):6233407488,("excel","either"):12337920},"Representative counts")
+    print("One-per-group sensitivity, reported directions and component sizes checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2555,6 +2589,7 @@ def main():
     check_one_word()
     check_small_frame()
     check_branch_replay()
+    representative_results()
     from display_data import build
     build(check=True)
     checksums()

@@ -107,6 +107,7 @@ RULES="""
 48 - positions_*
 48B - positions_quota positions_lists
 49 - branch_*
+50 - representatives_*
 All workload compute_ledger
 """.strip()
 
