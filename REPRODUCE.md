@@ -2,6 +2,21 @@
 
 Read [REPORT.md](REPORT.md) for findings, [REVIEW.md](REVIEW.md) for the 20-minute walkthrough, and [PLAN.md](PLAN.md) for the locked protocol. The private compiled viewer (`private/review.html`) is local to this workstation. See [RELATED.md](RELATED.md) for provenance, public sources, limitations and the landing-page preview incident.
 
+## Rebuild the short technical report
+
+[Read the eight-page draft](docs/brief.pdf). The footer identifies the public revision used for its results. The linked files point to that revision. The site and the full register can change as later analyses finish.
+
+Run from a public Git checkout with CPython 3.12. The builder uses local aggregate tables and public text only. In a fresh environment on Windows x64 the following commands reproduced the exact PDF bytes. Other platforms can differ in compression or layout. Replace `Scripts` with `bin` and use forward slashes on Unix.
+
+```powershell
+python -m venv .pdf
+.\.pdf\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: -r paper-requirements.txt
+.\.pdf\Scripts\python.exe brief.py --draft
+.\.pdf\Scripts\python.exe report_test.py
+```
+
+`--draft` keeps the new file under `output/pdf` for comparison. [The check](report_test.py) reads the written document, checks the page count and navigation, validates link types and repository paths, and compares table entries to the CSVs. It measures the two charts directly from the drawn coordinates against their axes. It does not contact any link target or verify all numerical statements in the prose. The [broader arithmetic checks](#verify-public-results-without-reconstructing-conversations) and the separate model replays below address different questions.
+
 ## Read the project offline
 
 Both early preview archives are superseded. Use the commands below in a new clone of the current branch to build `output/real-turns-reader.zip` locally. Extract the complete folder and open `index.html` in a browser. Use `studies.html` to look up a comparison, its limitations, plan and analysis. Open `tables.html` to browse the aggregate files. `read/analysis.ipynb.html` displays the saved notebook results. The ZIP includes the original notebook and CSV files. Local interactive figures use JavaScript. The rendered articles, source listings and tables work without it. Original repositories, external publications and historical commits still require a connection.

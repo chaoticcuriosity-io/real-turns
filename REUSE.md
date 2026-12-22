@@ -8,6 +8,8 @@ This release supplies no general project license. The metadata links here to rec
 
 When reporting a result, cite the Real Turns project, the version or commit, the specific table, the protocol, the comparison and the evidence unit. Credit the underlying publishers and authors separately. Use [the source register](SOURCE_REGISTER.md), [data notes](RELATED.md), [references](REFERENCES.md) and the individual [protocols](STUDIES.md) for the relevant sources. A license on a compilation may not cover each included work. No endorsement or coauthorship by the publishers is implied.
 
+The PDF reports embed subsets of Bitstream Vera from ReportLab. Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc. Each PDF carries the accompanying copyright, permission and warranty notice in its XML rights metadata. It applies only to the typefaces.
+
 ## Appropriate use
 
 * Inspect the numerical evidence for a stated comparison. Start with the [public notebook](analysis.ipynb) or [independent arithmetic checks](REPRODUCE.md#verify-public-results-without-reconstructing-conversations).
