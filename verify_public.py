@@ -3791,6 +3791,73 @@ def proposal_cutoff():
     print("62 • Checked all split totals, six calibrated policies, paired differences and hindsight limits.")
 
 
+def response_forms():
+    answers=table("forms_returns")
+    pairs=table("forms_paired")
+    require(len(answers)==30 and len(pairs)==58 and sum(int(r["n"]) for r in answers)==2460,
+            "Qwen form inventory")
+    shape="bare blank exact empty normalized other_string non_string malformed"
+    fields=shape+" unmatched_string A B C D"
+    requests=("original","choices","quotes","json","explicit")
+    modes=("free","string","enum")
+    for frame,n in (("mono",29),("excel",135)):
+        views={}
+        for w in requests:
+            for mode in modes:
+                r=one("forms_returns",frame=frame,wording=w,mode=mode)
+                v=int(r["valid"])
+                require(int(r["n"])==n==v+int(r["invalid"]) and 0<=v<=n,"Qwen form total")
+                if 1 in (v,n-v):
+                    require(r["withheld"]=="1" and all(not r[k] for k in fields.split()),"Qwen form disclosure")
+                else:
+                    require(r["withheld"]=="0" and sumcols(r,shape)==n and
+                            sumcols(r,"A B C D")==v<=sumcols(r,"bare exact") and
+                            sumcols(r,"empty normalized other_string")==int(r["unmatched_string"])<=n-v,
+                            "Qwen shape partition")
+                    require(0<=sumcols(r,"bare exact")-v<=sumcols(r,"unfinished length"),"Qwen eligibility")
+                views[w,mode]=r
+        specs=[("validity","string","choices","quotes")]
+        specs.extend(("mode",w,"free",m) for w in requests for m in modes[1:])
+        specs.extend(("request",m,"original",w) for m in modes for w in requests[1:])
+        specs.extend(("earlier",m,w,w) for m in modes for w in ("original","explicit"))
+        for k,q,i,j in specs:
+            row=one("forms_paired",frame=frame,contrast=k,fixed=q,first=i,second=j)
+            if k=="mode":
+                left,right=views[q,i],views[q,j]
+            else:
+                left=(one("strings_returns",project=frame,reader="q32",request=i,mode=q,repeat=0)
+                      if k=="earlier" else views[i,q])
+                right=views[j,q]
+            a,b=n-int(left["invalid"]),n-int(right["invalid"])
+            m,g,l,d=(int(row[t]) for t in "paired gain_valid lose_valid both_invalid".split())
+            require(int(row["n"])==n==m+g+l+d and min(m,g,l,d)>=0 and a==m+l and b==m+g,
+                    "Qwen paired validity")
+            diff=(b-a)/n
+            require(abs(float(row["validity"])-diff)<1e-8,"Qwen form shift")
+            if k=="validity" and int(row["groups"])>=10:
+                require(-1<=float(row["lower"])<=float(row["upper"])<=1,"Qwen form interval")
+            else:
+                require(not row["lower"] and not row["upper"],"Qwen interval condition")
+            if int(row["withheld"]):
+                require(all(not row[t] for t in list(row)[list(row).index("changed"):-1]),"Qwen pairing mask")
+                continue
+            changed=int(row["changed"])
+            require(1 not in (a,b,n-a,n-b,m,n-m,g,l,changed,m-changed),"Qwen conditional disclosure")
+            pre,post,inc,dec=(int(row[t]) for t in ("first_C","second_C","into_C","from_C"))
+            require(0<=inc+dec<=changed<=m and pre+inc==post+dec and 0<=pre-dec<=m-changed,
+                    "Qwen paired insufficient verdicts")
+            if m:
+                require(abs(float(row["delta_C"])-(post-pre)/m)<1e-8,"Qwen paired C shift")
+            else:
+                require(not row["delta_C"],"Qwen absent pair")
+            if left["C"] and right["C"]:
+                x,y=int(left["C"]),int(right["C"])
+                require(0<=x-pre<=l and 0<=y-post<=g,"Qwen paired C margins")
+                require(abs(float(row["C_min"])-(y-x-(n-a))/n)<1e-8 and
+                        abs(float(row["C_max"])-(y-x+n-b)/n)<1e-8,"Qwen bounds")
+    print("20B • Verified 2,460 response forms, strict validity, paired choices, masks and bounds.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3906,6 +3973,7 @@ def main():
     citation_figure(check=True)
     lexical_changes()
     proposal_cutoff()
+    response_forms()
     from display_data import build
     build(check=True)
     checksums()

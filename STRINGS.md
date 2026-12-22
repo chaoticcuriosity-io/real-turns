@@ -60,3 +60,7 @@ Among jointly valid identical pairs with released change counts, Qwen changed 2/
 We release the full denominator, invalids and coverage. The [public log](TRANSPARENCY.md) explains omitted transition matrices, linked string fields and repeat comparisons. The release rules were strengthened after looking at general counts and disclosure risks. Some judgments can be inferred from extreme margins. No individual record or identifier is part of the release. See the [offline checks](verify_public.py) and [local reconstruction steps](REPRODUCE.md).
 
 **Practical implication.** Specify both what the reader is asked to produce and what the decoder permits. Test the prompt and constraint together. Report whether a valid answer was returned before computing class rates. Stable outputs under a particular wording can still be wrong.
+
+## Follow-up on the failed parser
+
+In [2,460 new Qwen calls](FORMS.md), the original wording with a generic string schema again yielded no usable decisions. The strings all decoded. None matched an allowed word, even after the diagnostic normalization. A double-quote request changed validity from zero to 164 out of 164 compared with a reminder of the choices. Merely requesting a JSON string did not have that effect.
