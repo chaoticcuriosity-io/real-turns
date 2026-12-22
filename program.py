@@ -239,6 +239,8 @@ def offline():
     step("review_overlap.py")
     step("node","chronology.test.cjs","--union")
     step("union_ratings.py","--check")
+    step("policy_bounds.py","--earlier")
+    step("policy_bounds.py","--additional")
     step("limit_analysis.py")
     step("rule_analysis.py")
     step("prior_analysis.py")
