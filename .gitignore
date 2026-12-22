@@ -48,3 +48,5 @@ __pycache__/
 
 !/HISTORY.csv
 !/history.test.cjs
+
+!/FINDINGS.csv

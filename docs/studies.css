@@ -22,3 +22,36 @@ aside{border-left:3px solid var(--accent);background:var(--soft);font-size:15px;
 @media(max-width:1010px){article{grid-template-columns:44px 1fr;gap:12px}.docs{grid-column:2;justify-content:flex-start}main{padding-top:40px}#topics{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:620px){#topics{grid-template-columns:1fr}article{grid-template-columns:35px minmax(0,1fr);gap:9px;padding-inline:0}.docs{column-gap:.9rem}.docs a{padding:4px 0;line-height:1.6}main{padding-top:24px}aside{padding:8px 16px}}
 @media print{.up,#topics,nav{display:none}article{break-inside:avoid}main{padding-top:12px}article h3{font-size:11pt}article p,.docs a{font-size:9pt}section h2{break-after:avoid}}
+
+/* Filters are optional. The whole register works without JavaScript. */
+[hidden]{display:none!important}
+#refine{margin:2rem 0 0}
+.controls{display:grid;grid-template-columns:1fr 1fr 16rem auto;align-items:end;gap:.9rem}
+.controls label{display:grid;gap:.45rem;color:var(--muted);font-size:14px;font-weight:600;min-width:0}
+.controls input,.controls select,.controls button{min-width:0;width:100%;height:45px;border:1px solid #95a6a4;
+  border-radius:4px;padding:0 .65rem;color:var(--ink);background:#fff;font:normal 16px system-ui,sans-serif}
+.controls button{background:var(--accent);color:white;font-weight:620;cursor:pointer;padding:0 1rem;border-color:var(--accent)}
+.controls button:hover{background:#004e44}
+.controls input:focus-visible{outline:3px solid #cd7f21;outline-offset:4px}
+#matches{margin:.75rem 0 0}
+#topics{margin-top:14px}
+article{grid-template-columns:48px minmax(0,1fr) minmax(238px,26%);align-items:baseline;padding-block:25px}
+article .number{text-decoration-color:var(--line)}
+.summary{overflow-wrap:anywhere}
+article .design{font-size:13px;margin-top:3px}
+article .result{margin:.66rem 0 .37rem;font-size:16px;color:var(--ink)}
+article .result strong{display:block;color:var(--accent);font-size:14px;margin-bottom:.14rem}
+article[data-status=missed] .result strong,article[data-status=open] .result strong{color:var(--warm)}
+article[data-status=pending] .result strong{color:var(--muted)}
+article details{background:transparent;border:0;padding:0;margin-top:.7rem;font-size:13px}
+article details[open]{border-left:2px solid var(--line);padding-left:.8rem}
+article summary{font-size:13px;cursor:pointer;display:list-item;color:var(--accent);font-weight:620}
+article details p{font-size:13px}
+article code{font-family:var(--mono)}
+@media(max-width:1050px){
+  .controls{grid-template-columns:1fr 1fr}
+}
+@media(max-width:1010px){article{grid-template-columns:44px minmax(0,1fr)}}
+@media(max-width:700px){.controls{grid-template-columns:1fr}}
+@media(max-width:620px){article{grid-template-columns:35px minmax(0,1fr)}article .result{font-size:15px}}
+@media print{#refine,article details{display:none}article .result{font-size:10pt}}

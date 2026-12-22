@@ -1,6 +1,7 @@
 """Generate an audit trail from public paths only. No Git or network access required."""
 from html import escape
 from pathlib import Path
+from findings import collect, LABELS
 import sys
 
 ROOT=Path(__file__).resolve().parent
@@ -167,34 +168,65 @@ def contents():
     header=base[base.index('<body>'):base.index('<nav aria-label="Research">')]
     page=[pre.rstrip(),'<meta name="description" content="Audit the experimental sequence in Real Turns, from the pilot to the follow-up checks.">',meta.rstrip(),"""<title>Study register · Real Turns</title>
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studies.css">
+<script defer src="studies.js"></script>
 </head>""",header.rstrip(),f"""<nav aria-label="Research"><a href="index.html">← Main study</a>
 <a href="history.html">Version history</a><a href="{MAIN}TRANSPARENCY.md">Disclosures ↗</a><a href="tables.html">Find a table</a>
 <a href="{MAIN}REPRODUCE.md">Reproduce ↗</a></nav></div></header>
 <main id="main" class="wrap">
 <div class="eyebrow">Research record &nbsp; / &nbsp; Methods and results</div>
-<h1>Study register</h1><p class="intro">{INTRO}</p>
+<h1>Study register</h1><p class="intro">Find a result, see its limits and check the plan against the analysis. Several questions reuse the same decisions.</p>
 <p class="fine">First record opens the earliest public version. Changes are linked with each plan. Data opens a key table. See <a href="{MAIN}SOURCE_REGISTER.md">source reuse and model revisions</a> before comparing studies.</p>"""]
+    # Group checked findings by scientific topic
+    records, findings_csv = collect(GROUPS)
+    measured = sum(bool(r["source_table"]) for r in records.values())
+    note = (f"{measured} of {len(records)} questions have results. "
+            "For each published result the build checks one number against public data. "
+            "AI wrote these summaries after seeing the results. The status describes each finding, "
+            "without scoring the research program as a whole.")
+    counts = {status: sum(r["status"] == status for r in records.values()) for status in LABELS}
+    options = "".join(f'<option value="{status}">{name} ({counts[status]})</option>'
+                      for status, name in LABELS.items() if counts[status])
+    topics = "".join(f'<option value="{tag}">{title}</option>' for tag, title, _ in GROUPS)
+    page.append(f"""<p class="fine">{note} <a href="{REPO}/raw/refs/heads/main/FINDINGS.csv">Download findings CSV</a> · <a href="{MAIN}REPRODUCE.md#study-register">Check a number</a></p>
+<div id="refine" hidden>
+<div class="controls">
+<label>Find a question or result<input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Try BM25 or 02"></label>
+<label>Topic<select id="topic"><option value="">All topics</option>{topics}</select></label>
+<label>Finding<select id="status"><option value="">All findings</option>{options}</select></label>
+<button type="button" id="reset">Reset</button></div>
+<p class="fine" role="status" id="matches"></p></div>""")
     page.append('<nav id="topics" aria-label="Sections">'+"".join(f'<a href="#{tag}">{title}</a>' for tag,title,_ in GROUPS)+'</nav>')
-    md=["# Study register","",INTRO,"",
+    md=["# Study register","",INTRO,"",note,"",
+        "[Search the findings](https://chaoticcuriosity-io.github.io/real-turns/studies.html) · [Download findings CSV](FINDINGS.csv) · [Check a number](REPRODUCE.md#study-register)","",
         "First record opens the first public version. Changes are linked with each plan. Data opens one key table. See the [decision log](TRANSPARENCY.md), [commit history](HISTORY.md), [searchable table index](https://chaoticcuriosity-io.github.io/real-turns/tables.html), [field guide](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md)."]
-    seen=set()
     for tag,title,items in GROUPS:
         page.append(f'<section id="{tag}"><h2>{title}</h2>')
-        md.extend(["","## "+title,"","| Study | Question | Design | Materials |","|---|---|---|---|"])
+        md.extend(["","## "+title,"","| Study | Question and design | Finding and limitation | Materials |","|---|---|---|---|"])
         for code,sha,plan,prog,rep,table,scope,q in items:
-            assert code not in seen
-            seen.add(code)
+            r = records[code]
+            status = r["status"]
+            label = LABELS[status]
+            answer, limit = r["summary"], r["limitation"]
             paths=list(links(code,sha,plan,prog,rep,table))
-            extra="" if paths[-1][0]=="Data" else " · Results pending"
-            hlinks="".join(f'<a href="{href if href.startswith("https:") else MAIN+href}">{label}</a>' for label,href in paths)
-            if not extra:
+            hlinks="".join(f'<a href="{href if href.startswith("https:") else MAIN+href}">{name}</a>' for name,href in paths)
+            check=""
+            if r["source_table"]:
                 hlinks+=f'<a href="tables.html#study-{code}">All tables</a>'
-            mlinks=" · ".join(f"[{label}]({href})" for label,href in paths)
-            md.append(f"| {code} | {q} | {scope}{extra} | {mlinks} |")
-            page.append(f'<article id="study-{code}"><span class="number">{code}</span>'
-                f'<div><h3>{escape(q)}</h3><p>{escape(scope+extra)}</p></div>'
+                filt = r["row_filter"] or "all rows"
+                check = (f'<details><summary>Checked value · {r["checked_value"]}</summary>'
+                         f'<p><a href="{MAIN}{r["source_table"]}">{r["source_table"]}</a></p>'
+                         f'<p>Filter <code>{escape(filt)}</code> · Rows used {r["rows_used"]}</p>'
+                         f'<p>Operation <code>{escape(r["operation"])}</code> · '
+                         f'<a href="{MAIN}REPRODUCE.md#study-register">How to check</a></p></details>')
+            mlinks=" · ".join(f"[{name}]({href})" for name,href in paths)
+            md.append(f"| [{code}](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-{code}) | **{q}**<br>{scope} | **{label}**<br>{answer}<br><em>{limit}</em> | {mlinks} |")
+            page.append(f'<article id="study-{code}" data-status="{status}"><a class="number" href="#study-{code}" aria-label="Study {code}">{code}</a>'
+                f'<div class="summary"><h3>{escape(q)}</h3><p class="design">{escape(scope)}</p>'
+                f'<p class="result"><strong>{label}</strong> {escape(answer)}</p>'
+                f'<p class="limit">{escape(limit)}</p>{check}</div>'
                 f'<div class="docs" role="group" aria-label="Study {code} materials">{hlinks}</div></article>')
         page.append('<a class="up" href="#topics">Back to sections ↑</a></section>')
+
     md.extend(["","## Reading the record","",NOTE,"",
         "The OpenHands [field mapping](protocols/04-openhands-mapping.md) and [correction](protocols/04-adapter-note.md) preserve both zero-yield screens. The [source ledger](RELATED.md) covers rights and exclusions."])
     page.append(f"""<aside><p>{NOTE}</p><p>For OpenHands read the
@@ -203,7 +235,7 @@ def contents():
 <a href="{MAIN}RELATED.md">source ledger</a> covers rights and exclusions.</p></aside>
 </main><footer><div class="wrap">Real Turns &nbsp; / &nbsp; Independent technical AI safety research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
 </body></html>""")
-    return {"STUDIES.md":"\n".join(md)+"\n","docs/studies.html":"\n".join(page)+"\n"}
+    return {"FINDINGS.csv":findings_csv,"STUDIES.md":"\n".join(md)+"\n","docs/studies.html":"\n".join(page)+"\n"}
 
 
 def build(check):

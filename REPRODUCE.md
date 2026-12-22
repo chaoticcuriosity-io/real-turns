@@ -348,7 +348,19 @@ Use `python file_mentions.py --counts` to generate role-specific file mention co
 
 ## Study register
 
-Run `python registry.py` to rebuild [the index of plans, code and results](STUDIES.md) and its [web version](https://chaoticcuriosity-io.github.io/real-turns/studies.html). The builder uses public filenames and a versioned crosswalk. `python registry.py --check` checks both copies without writing. This check is included in the public verifier.
+Run `python -S registry.py --check` to check the [static register](STUDIES.md), [searchable version](https://chaoticcuriosity-io.github.io/real-turns/studies.html) and [findings CSV](FINDINGS.csv) without writing. The public verifier includes this check. Run `python -S registry.py` to regenerate all three. Import the study identifier as text to preserve leading zeroes. The report links, amendments and date of first publication matter when interpreting the result.
+
+Each published entry has one numerical check. Read the source table as CSV, keep rows meeting all space-separated conditions in `row_filter` and accept any comma-separated value for that field. A blank filter keeps every row. The retained count must equal `rows_used`. Use the named column in `operation`. For study 02 keep Excel and reader q1 in the transfer table. The single remaining row has 135 high-order flags. The second reader and intervals require additional rows.
+
+| Operation | Computation |
+|---|---|
+| one, sum, max | Read one cell, sum the cells or take the maximum |
+| count, positive, negative | Count all rows, strictly positive values or strictly negative values |
+| onepct, minpct | Scale one value or the minimum by 100 and round to one decimal |
+| round2 | Read one value and round to two decimals |
+| complement | Subtract the indicated fraction from one, multiply by 100 and round to one decimal |
+
+[findings.py](findings.py) reads the tables and requires the formatted value to equal the one specified in [finding_rows.py](finding_rows.py) before inserting it into the sentence. The check establishes agreement with an aggregate. It cannot validate the interpretation, the other numbers in the prose, the original data or a claim of independent replication. The status is an editorial guide to the result the summary highlights. A measured result may have additional criteria in its report. An open question lacks enough observations or evidence. Mixed results depend on the panel or metric. Some planned experiments have no results yet. The fields for their numerical checks are blank.
 
 ## Main contrast sensitivity
 

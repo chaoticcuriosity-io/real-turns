@@ -893,3 +893,63 @@ dom.window.close();
   win.close();
   console.log("Checked all 10 threshold views, ranges, plotted values, deep links and fallbacks.");
 }
+
+// Every question stays readable with scripting disabled. Checked values refer to aggregate cells.
+{
+  const d=new JSDOM(read("docs/studies.html"),{runScripts:"outside-only",url:"https://example.invalid/studies.html#study-02"});
+  const win=d.window, doc=win.document, get=id=>doc.getElementById(id);
+  const items=[...doc.querySelectorAll("main article")];
+  const visible=()=>items.filter(x=>!x.hidden);
+  const csvLines=read("FINDINGS.csv").trim().split(/\r?\n/);
+  assert.equal(items.length,csvLines.length-1);
+  assert.equal(visible().length,items.length);
+  assert.ok(get("refine").hidden);
+  for(const [i,item] of items.entries()){
+    const key=item.id.slice(6);
+    assert.ok(csvLines[i+1].startsWith(key+","));
+    assert.ok(item.querySelector(".result").textContent.trim().length>24);
+    assert.ok(item.querySelector(".limit").textContent.trim().length>20);
+    const detail=item.querySelector("details");
+    assert.equal(!!detail,item.dataset.status!=="pending");
+    if(detail){
+      assert.ok(fs.existsSync(detail.querySelector("a").textContent));
+      assert.ok(detail.querySelector("summary").textContent.includes("Checked value"));
+    }
+  }
+  win.eval(read("docs/studies.js"));
+  assert.ok(!get("refine").hidden);
+  const change=(id,value)=>{
+    get(id).value=value;
+    get(id).dispatchEvent(new win.Event(id==="search"?"input":"change"));
+  };
+  for(const topic of [...get("topic").options]){
+    change("topic",topic.value);
+    for(const status of [...get("status").options]){
+      change("status",status.value);
+      const expected=items.filter(article=>(!topic.value||article.parentNode.id===topic.value)&&
+        (!status.value||article.dataset.status===status.value));
+      assert.deepEqual(visible().map(x=>x.id),expected.map(x=>x.id));
+      for (const a of doc.querySelectorAll("#topics a")) {
+        const target=get(a.getAttribute("href").slice(1));
+        assert.equal(a.hidden,target.hidden);
+        assert.equal(!target.hidden,expected.some(x=>x.parentNode===target));
+      }
+    }
+  }
+  get("reset").click();
+  assert.equal(visible().length,items.length);
+  change("search","  02b  ");
+  assert.deepEqual(visible().map(x=>x.id),["study-02B"]);
+  change("search","bm25 correction");
+  assert.ok(visible().length>0);
+  change("search","<img src=x>");
+  assert.equal(visible().length,0);
+  assert.equal(doc.querySelectorAll("article img").length,0);
+  assert.ok(get("matches").textContent.includes("No questions"));
+  win.location.hash="#study-41";
+  win.dispatchEvent(new win.Event("hashchange"));
+  assert.equal(visible().length,items.length);
+  assert.ok(!get("study-41").hidden);
+  win.close();
+  console.log("Checked",items.length,"questions, aggregate links, filter combinations and direct navigation.");
+}
