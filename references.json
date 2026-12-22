@@ -1914,5 +1914,68 @@
     "publisher": "MIT Press",
     "doi": "10.1162/tacl_a_00595",
     "pages": "1114-1131"
+  },
+  {
+    "kind": "arxiv",
+    "title": "AIDev: Studying AI Coding Agents on GitHub",
+    "authors": [
+      "Hao Li",
+      "Haoxiang Zhang",
+      "Ahmed E. Hassan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2602.09185v1",
+    "version": "2602.09185v1",
+    "submitted": "2026-02-09",
+    "updated": "2026-02-09"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study",
+    "authors": [
+      "Sien Reeve O. Peralta",
+      "Fumika Hoshi",
+      "Hironori Washizaki",
+      "Naoyasu Ubayashi",
+      "Inase Kondo",
+      "Yoshiki Higo",
+      "Hiroki Mukai",
+      "Norihiro Yoshida",
+      "Kazuki Kusama",
+      "Hidetake Tanaka",
+      "Youmei Fan"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2605.22534v1",
+    "version": "2605.22534v1",
+    "submitted": "2026-05-21",
+    "updated": "2026-05-21"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Who Approved This? Coding Agents, Human Accounts, and Merge-Gate Evidence at a Fintech Startup",
+    "authors": [
+      "Adam Manji"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.28683v1",
+    "version": "2610.28683v1",
+    "submitted": "2026-10-19",
+    "updated": "2026-10-19"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Large-Scale Study of GitHub Copilot Trajectories",
+    "authors": [
+      "Izah Sohail",
+      "Yerdanat Kurmantayev",
+      "May Mahmoud",
+      "Sarah Nadi"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.32313v1",
+    "version": "2610.32313v1",
+    "submitted": "2026-10-23",
+    "updated": "2026-10-23"
   }
 ]
