@@ -455,3 +455,10 @@ study,role,file,sequence,commit,utc,action,blob
 39,table,results/binding_returns.csv,285,f9d982b9626e00da0bf3fe4902fbedaf2749df16,2026-12-22T06:03:41Z,A,12cdc247d661daa45e79e3d6c019f8e7d1a7261c
 39,table,results/binding_work.csv,285,f9d982b9626e00da0bf3fe4902fbedaf2749df16,2026-12-22T06:03:41Z,A,539aad4f402fe4b37b59f9c2b410358912ec7e4e
 60,plan,protocols/60-position-labels.md,287,af5edf1e4a2d156731f5e12dff84fe73eb612a4a,2026-12-22T06:06:29Z,A,6e9e580abfc6bed5ef9bd663aaa9b8eb2f89c4cc
+61,plan,protocols/61-lexical-change.md,291,b56e3e759dec715adbec5955024c380e712b5a70,2026-12-22T06:20:14Z,A,c809b49117ade83acad037b67402f2cb6add7fa2
+20B,amendment,protocols/20c-pairing.md,294,4cd57324c1901b4b2a0727e3d680ef938272c203,2026-12-22T06:29:09Z,A,e195c3c76622d81b825727673a7bd02d511e3031
+61,table,results/lexical_contrast.csv,296,3ff150e2ba4637d844db733d4feee27e278dfed1,2026-12-22T06:33:05Z,A,84b698fe5bf25aa6aeb1fa08c623272532fcac17
+61,table,results/lexical_flow.csv,296,3ff150e2ba4637d844db733d4feee27e278dfed1,2026-12-22T06:33:05Z,A,77574cf805d8fcd5f16067b4022e0fcf3575c9b2
+61,table,results/lexical_frames.csv,296,3ff150e2ba4637d844db733d4feee27e278dfed1,2026-12-22T06:33:05Z,A,0309ecdab935eed03d5bbfae12c327bab98ea9bb
+61,table,results/lexical_replacement.csv,296,3ff150e2ba4637d844db733d4feee27e278dfed1,2026-12-22T06:33:05Z,A,b9ef0a2a621e1a810320c26e7f6e841c1ffe21ec
+61,table,results/lexical_selection.csv,296,3ff150e2ba4637d844db733d4feee27e278dfed1,2026-12-22T06:33:05Z,A,47f5676a1b22756eae1d0dd81af9f5c338c93643
