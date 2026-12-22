@@ -37,6 +37,7 @@ GROUPS=[
     ("evidence","Evidence and attribution",[
         ("42","4552917","42-question-answer","offers","OFFERS","offers_links","Known follow-ups, two reused exports, corrected in 42C","What if a short reply refers to the assistant’s question?"),
         ("36","7f8d1ec","36-review-evidence","evidence_audit","COVERAGE_AUDIT","evidence_audit","Review design only, no human labels","Which two-message disagreements merit review?"),
+        ("63","d4a50cc","63-shared-screen","shared_screen","SCREEN_AGREEMENT","joint_screen_contrasts","New paired annotation forms on 609 known follow-ups","Does sharing the same answer form change which updates qualify?"),
         ("10","3c21f2c","10-governing-turn","govern_analysis","GOVERNING","govern_agreement","Model nominations on known actions","Which earlier instructions do the readers cite?"),
         ("38","870797f","38-label-dependence","label_effects","LABELS","labels_shifts","One model citation per proposal, known frames","Does moving answer codes change which selector looks better?"),
         ("12","e805ada","12-evidence-budgets","evidence_budgets","EVIDENCE","evidence_costs","Existing actions, new budget rule","What fits under a fixed token limit?"),
