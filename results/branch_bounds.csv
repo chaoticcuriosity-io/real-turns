@@ -1,0 +1,9 @@
+project,reader,rule,n,kept,removed,added,lost,lower,upper,guaranteed,withheld
+mono,q1,unique,29,25,4,29,0,25,25,1,0
+mono,q1,strict,29,25,4,29,0,25,25,1,0
+mono,phi,unique,29,25,4,24,0,20,24,1,0
+mono,phi,strict,29,25,4,24,0,20,24,1,0
+excel,q1,unique,135,120,15,134,0,119,120,1,0
+excel,q1,strict,135,120,15,134,0,119,120,1,0
+excel,phi,unique,135,120,15,101,0,86,101,1,0
+excel,phi,strict,135,120,15,101,0,86,101,1,0

@@ -1,0 +1,4 @@
+source,followups,sessions,groups,tool_absent,first_excluded,first_retained,rows_competing,first_bundle,record_order_diff,multiple_selected,bundled_selected,intervening_assistant,fork_on_path,later,same_time,inversion,unknown,linked_result,unique,strict,text_stratum,extra_nominations
+pi,196,44,42,53,61,82,0,16,0,0,6,0,0,82,0,0,0,82,76,76,19,0
+mono,83,32,32,37,17,29,0,8,0,0,4,0,0,29,0,0,0,29,25,25,9,0
+excel,330,74,68,53,142,135,0,34,0,0,15,0,0,135,0,0,0,135,120,120,50,2

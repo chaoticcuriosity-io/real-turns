@@ -1,0 +1,5 @@
+source,inventory,verified,bytes,checks,same_bytes,same_fields
+pi,132,132,61629396,7,7,7
+tc,30,30,57228063,6,6,6
+mono,150,150,60568262,6,6,6
+excel,215,210,365891581,6,6,6

@@ -2428,6 +2428,46 @@ def check_small_frame():
     print("Seven additional sources, six linked groups and eleven proposals checked.")
 
 
+def check_branch_replay():
+    from replay_branches import guard,limits
+    t={k:table("branch_"+k) for k in ("reload","paths","bounds")}
+    guard(t)
+    require(len(t["bounds"])==8 and len(t["paths"])==3 and len(t["reload"])==4,
+            "Four source replays and three paths")
+    for f,n,m in (("pi",132,132),("tc",30,30),("mono",150,150),("excel",215,210)):
+        r=one("branch_reload",source=f)
+        require((int(r["inventory"]),int(r["verified"]))==(n,m) and int(r["bytes"])>0,
+                "Raw input counts")
+        require(int(r["checks"])==int(r["same_fields"])==6+(f=="pi") and
+                0<=int(r["same_bytes"])<=int(r["checks"]),"Fresh reconstruction comparisons")
+    for f,n,h in (("pi",82,196),("mono",29,83),("excel",135,330)):
+        r=one("branch_paths",source=f)
+        require(int(r["first_retained"])==n and int(r["followups"])==h and
+                sumcols(r,"tool_absent first_excluded first_retained")==h and
+                sumcols(r,"later same_time inversion unknown")==n,"Original child graph and clock order")
+        require(int(r["rows_competing"])>=int(r["multiple_selected"]) and
+                int(r["first_bundle"])>=int(r["bundled_selected"]) and int(r["linked_result"])<=n,
+                "Multiple continuations, bundles and results")
+        require(0<=int(r["strict"])<=int(r["unique"])<=n-max(int(r[c]) for c in
+                 ("multiple_selected","bundled_selected")),"Uniqueness conditions")
+        if f=="pi":
+            continue
+        for m in ("q1","phi"):
+            e=one("transfer_primary",project=f,reader=m)
+            for key in ("unique","strict"):
+                b=one("branch_bounds",project=f,reader=m,rule=key)
+                k=int(r[key])
+                require(sumcols(b,"kept removed")==int(b["n"])==n and k==int(b["kept"]) and
+                        (e["added"],e["lost"])==(b["added"],b["lost"]),"Branch removal accounting")
+                if k<2 or n-k==1:
+                    require(b["withheld"]=="1" and not b["lower"] and not b["upper"],"Masked subgroup")
+                else:
+                    lo,hi=limits(n,int(e["added"]),int(e["lost"]),k)
+                    require(int(b["lower"])==lo and int(b["upper"])==hi and
+                            int(b["guaranteed"])==int(lo>0),"Sharp conditional count bounds")
+    print("Reconstructed structure counts and branch sensitivity bounds checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2512,6 +2552,7 @@ def main():
     check_completed_verdicts()
     check_one_word()
     check_small_frame()
+    check_branch_replay()
     from display_data import build
     build(check=True)
     checksums()
