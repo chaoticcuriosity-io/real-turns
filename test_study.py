@@ -169,8 +169,25 @@ class Study(unittest.TestCase):
    if f.suffix=='.svg':ElementTree.fromstring(raw)
    else:
     with open(f,encoding='utf8') as src:
-     for cells in csv.reader(src):
-      self.assertTrue(all(re.fullmatch(r'(?:[a-zA-Z_][a-zA-Z_0-9]*|-?\d+(?:\.\d+)?|)',v) for v in cells))
+     reader=csv.reader(src)
+     header=next(reader)
+     self.assertTrue(len(header)==len(set(header)) and bool(header))
+     self.assertTrue(all(re.fullmatch(r'[a-zA-Z_][a-zA-Z_0-9]*',v) for v in header))
+     # Only the six later adjustment tables use 15-place mantissas.
+     exact={
+      'moments':'full bm1 change midpoint product mean_product covariance full_bias bm1_bias',
+      'projection':'full_gain bm1_gain full_vs_separate bm1_vs_separate',
+      'scores':'mean_error mse'}
+     kind=re.fullmatch(r'adjustment_(?:extra_)?(moments|projection|scores)',f.stem)
+     scientific=set(exact[kind[1]].split()) if kind else set()
+     self.assertTrue(scientific.issubset(header))
+     for cells in reader:
+      self.assertTrue(len(cells)==len(header))
+      for k,v in zip(header,cells,strict=True):
+       if k in scientific:
+        self.assertTrue(re.fullmatch(r'-?[0-9]\.[0-9]{15}e[+-][0-9]{2}',v) and abs(float(v))<=4)
+       else:
+        self.assertTrue(re.fullmatch(r'(?:[a-zA-Z_][a-zA-Z_0-9]*|-?\d+(?:\.\d+)?|)',v))
   root=Path.cwd().as_posix()
   files=subprocess.check_output(['git','-c','safe.directory='+root,'ls-files']).decode().splitlines()
   self.assertFalse(any(f.startswith(('private/','.venv/','node_modules/')) for f in files))
