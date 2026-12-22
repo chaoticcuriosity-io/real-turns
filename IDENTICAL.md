@@ -23,7 +23,20 @@ The pilot Phi panel failed our joint disclosure test. We withheld its entire dec
 
 ## Additional readers
 
-The primary test requires a positive minimum on Extensions and Excel for each of the two additional readers. Their [scoring](protocols/44-reader-transfer.md) was in progress when the analysis was specified. We have not used partial results.
+**All four primary minima were positive.** We specified this test during the [7B scoring](protocols/44-reader-transfer.md), before examining any of the new results. A minimum above zero on Extensions and Excel for each reader was required. Mono has no repeated retrieved prompt and serves as a check.
+
+| Project · reader | Observed differences | Minimum | Forced fraction | Displays affected | Smallest minimum after deleting a group |
+|---|---:|---:|---:|---:|---:|
+| Extensions · Qwen 7B | 1,264 | 231 | 18.28% | 131 | 55 |
+| Extensions · Mistral 7B | 684 | 39 | 5.70% | 16 | 17 |
+| Mono · Qwen 7B | 417 | 0 | 0.00% | 0 | 0 |
+| Mono · Mistral 7B | 245 | 0 | 0.00% | 0 | 0 |
+| Excel · Qwen 7B | 2,455 | 139 | 5.66% | 76 | 12 |
+| Excel · Mistral 7B | 2,133 | 75 | 3.52% | 40 | 0 |
+
+The Mistral result on Excel could disappear under one linked-group deletion. All other positive minima stayed positive. For squared score differences, repetition forced at least 10.32% and 1.72% of the total on Extensions for Qwen and Mistral, and 2.02% and 1.08% on Excel. Telling the reader whether retrieval found the newest message reduced the forced alarm counts on Extensions to 179 and 35, leaving both Excel minima unchanged. Allowing access to the newest message itself brought every additional-reader lower limit to zero. A real reader might still fail to use it.
+
+[Additional alarms](results/identical_extra_alarms.csv) · [Additional score decompositions](results/identical_extra_scores.csv)
 
 ## What would distinguish the histories?
 

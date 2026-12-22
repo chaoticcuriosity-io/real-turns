@@ -146,7 +146,7 @@ ADDITIONS={
     "42":(("Syntax screen","42a-record-integrity"),("Source counts","42b-export-counts"),
           ("Correction","42c-prior-use")),
     "72":(("Previous nominations and disclosure","72a-prior-nominations"),),
-    "47":(("Privacy amendment","47a-parent-size"),)
+    "47":(("Privacy amendment","47a-parent-size"),("Post-score release check","47b-answer-margins"))
 }
 
 

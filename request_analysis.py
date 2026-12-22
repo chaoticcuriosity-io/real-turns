@@ -215,7 +215,11 @@ def main():
             assert min(count,100)==len(obs)
         frame(task,count,obs,out,caches)
     guard(out)
-    for key,table in out.items():
+    from request_release import project,restored_fields
+    safe=project(out)
+    count=restored_fields(out,safe)
+    print("Single-field restorations rejected",count,flush=True)
+    for key,table in safe.items():
         with Path("results","requests_"+key+".csv").open("w",encoding="utf8",newline="") as dst:
             w=csv.DictWriter(dst,fieldnames=list(table[0]))
             w.writeheader()

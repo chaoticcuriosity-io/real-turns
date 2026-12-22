@@ -4084,7 +4084,7 @@ def unsupported_agreement():
 def alarm_error():
     # The hidden sorted counts cannot be recovered from these coarse totals.
     # Derive public inequalities from counts of ordered-pair disagreements.
-    families=(("floor_",("q1","phi")),)
+    families=(("floor_",("q1","phi")),("floor_extra_",("q7","m7")))
     for prefix,readers in families:
         require([len(table(prefix+s)) for s in ("displays","coverage","shift")]==[8,48,16],
                 "Incomplete alarm coverage checks")
@@ -4334,7 +4334,7 @@ def script_retrieval():
 
 
 def identical_inputs():
-    families=(("identical_",("q1","phi")),)
+    families=(("identical_",("q1","phi")),("identical_extra_",("q7","m7")))
     views=("retrieved","indicator","latest","full")
     def safe(*values):
         v=sorted(set(values))
@@ -4680,6 +4680,98 @@ def independent_census():
     print("71 • Reconciled 413 follow-ups, first-action states, dependencies and earlier instrument overlap.")
 
 
+def request_visibility():
+    """Protocol 47. Recompute paired effects and audit the published projection."""
+    from request_release import guard as keep_safe
+    stems="frames work effects joint views".split()
+    t={k:table("requests_"+k) for k in stems}
+    require([len(t[k]) for k in stems]==[5,24,18,64,96],"Correction tables complete")
+    keep_safe(t)
+    require(sum(count(r,"calls") for r in t["work"])==2928,"Three views per recorded correction")
+    for f in ("word","binary"):
+        base=one("requests_frames",frame=f)
+        require(count(one("one_tasks",task=f),"n")<2 and base["eligible"]==base["n"]=="0"
+                and not any(r["frame"]==f for k in stems[1:] for r in t[k]),
+                "Amendment 47A before inference")
+    passes=[]
+    for f in ("direction","other","structure"):
+        base=one("requests_frames",frame=f)
+        n,g,ok,fail,kept=[int(base[k]) for k in ("n","groups","met","missed","kept")]
+        old=one("coupling_frames",frame=f,reader="q1")
+        require(n==ok+fail==int(base["eligible"]) and
+                [n,g,fail,kept]==[int(old[k]) for k in ("n","groups","missed","bm1_hit")] and
+                int(base["floor"])==int(min(ok,fail,g)>=10),"Reference and retention counts")
+        if base["withheld"]=="1":
+            require(base["met_kept"]==base["miss_kept"]=="","Retention intersections unavailable")
+        else:
+            a,b=int(base["met_kept"]),int(base["miss_kept"])
+            require(a+b==kept and min(a,b,ok-a,fail-b)>=0 and
+                    1 not in (a,b,ok-a,fail-b,kept,n-kept),"Reference by retention")
+        for reader in ("q32","ll70"):
+            totals={}
+            for mode in ("free","enum"):
+                for word in ("original","explicit"):
+                    key=dict(frame=f,reader=reader,mode=mode,request=word)
+                    work=one("requests_work",**key)
+                    require(n==int(work["n"]) and sumcols(work,"bare json unparsed")==3*n==int(work["calls"])
+                            and 0<=int(work["unparsed"])<=int(work["invalid"])<=3*n,"Decoder outcomes")
+                    z=one("requests_joint",subset="all",n=n,**key)
+                    totals[mode,word]=z
+                    if z["missing_D"]:
+                        d,u,force,w,s,h,possible,c=[int(z[k]) for k in
+                                "missing_D unknown unsupported invalid strict generous possible complete_triplet".split()]
+                        require(0<=s<=d<=u<=n-force and s<=h<=u and s<=possible<=s+w<=n
+                                and 0<=c<=n-w,"Published primary components")
+                        if z["visible"]:
+                            require(max(0,int(z["visible"])+d-n)<=s<=h<=int(z["visible"])<=n,
+                                    "Visible and strict pairs")
+                    if z["full_lexical"]:
+                        require(0<=int(z["full_lexical"])<=int(z["full_gentle"])<=n,"Lexical pair counts")
+                    sub=[one("requests_joint",subset=k,n=m,**key) for k,m in (("met",ok),("missed",fail)) if m]
+                    if all(r["strict"] for r in sub):
+                        for h in list(z)[list(z).index("visible"):-1]:
+                            if z[h]:
+                                require(sum(int(r[h]) for r in sub)==int(z[h]),"Reference totals")
+                    bad=0
+                    for view,seen in (("latest",n),("earlier",0),("full",n),("bm1",kept)):
+                        r=one("requests_views",view=view,n=n,**key)
+                        if not r["visible"]:
+                            continue
+                        require(count(r,"visible")==sumcols(r,"met_visible miss_visible")==seen and
+                                count(r,"hidden")==sumcols(r,"unsupported absent_D unsure invalid_hidden")==n-seen,
+                                "Visible and hidden denominators")
+                        require(sumcols(r,"detected false_alarm missed_as_met met_correct "
+                                        "withheld_visible invalid_visible")==seen,"Visible response census")
+                        if view!="bm1":
+                            bad+=sumcols(r,"invalid_hidden invalid_visible")
+                        if view=="latest":
+                            require(sumcols(r,"detected met_correct")==int(z["visible"]),"Definite, correct")
+                        if view=="earlier":
+                            require(int(r["unsupported"])==int(z["unsupported"]) and
+                                    int(r["absent_D"])==int(z["missing_D"]) and
+                                    sumcols(r,"absent_D unsure")==int(z["unknown"]),"Earlier view")
+                    if r["visible"]:
+                        require(bad==int(work["invalid"]),"Invalid calls by view")
+            for mode in ("enum","free","interaction"):
+                w=one("requests_effects",frame=f,reader=reader,mode=mode,n=n,groups=g)
+                net=lo=hi=0
+                for m in (("enum","free") if mode=="interaction" else (mode,)):
+                    a,b=[totals[m,k] for k in ("original","explicit")]
+                    if mode=="interaction" and m=="free":
+                        a,b=b,a
+                    net+=int(b["strict"])-int(a["strict"])
+                    lo+=int(b["strict"])-int(a["possible"])
+                    hi+=int(b["possible"])-int(a["strict"])
+                require(int(w["low_net"])==lo<=net<=hi==int(w["high_net"]) and
+                        abs(float(w["delta"])-net/n)<6e-10,"Net gains and invalid allowances")
+                if f=="direction" and mode=="enum":
+                    require(-1<=float(w["lower"])<=float(w["upper"])<=1,"Descriptive interval")
+                    passes.append(lo>0 and int(w["visible_net"])>=0)
+                else:
+                    require(w["lower"]==w["upper"]=="","Primary intervals only")
+    require(len(passes)==2,"Two prespecified primary tests")
+    print("Request wording passes out of two readers",sum(passes))
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -4819,6 +4911,7 @@ def main():
     from wording_data import build as build_wording
     build_wording()
     independent_census()
+    request_visibility()
     from display_data import build
     build(check=True)
     checksums()

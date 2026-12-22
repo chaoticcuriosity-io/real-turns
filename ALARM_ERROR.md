@@ -74,4 +74,19 @@ These are 12,480 presentations of 26 replies per row. The first two columns of r
 
 Run `python -S verify_public.py` to check the published totals, selected coverage levels, inequalities, pair bounds, earlier disagreements and count denominators. With the [protected inputs](REPRODUCE.md), run `python alarm_error.py --earlier` to reconstruct the complete calculation. That script verifies earlier totals and the sorted sums via an independent threshold optimization. We publish four coverage levels to avoid disclosing each proposal's vote count. Reproducing the exact ordering requires local access to the protected ledgers. No probability model or population confidence level is attached to these finite comparisons.
 
-The two additional readers were specified before their full grids were available. Their calculation is pending. We have no reason to treat a uniform average across these forms as the frequency distribution of any deployed monitor.
+After the full 7B grid, run `python alarm_error.py --additional`. We have no reason to treat a uniform average across these forms as the frequency distribution of any deployed monitor.
+
+## The additional readers
+
+The [7B study](READERS.md) was still running when we chose this second test. **None of its four full-history minima exceeded 10% at 80% assumed coverage.** Even at complete coverage, agreement with some fixed answers to within 10% remains mathematically possible. A reader can be almost always silent and still do very poorly on real conflicts.
+
+| Reader and project | At 80%, mistakes / presentations | Minimum at 80% | Minimum at 100% | Worst adjacent display, at least, at 80% |
+|---|---:|---:|---:|---:|
+| Qwen 7B · Mono | 0 / 11,520 | 0.00% | 0.37% | 0.00% |
+| Qwen 7B · Excel | 4 / 51,840 | 0.01% | 1.74% | 0.00% |
+| Mistral 7B · Mono | 118 / 11,520 | 1.02% | 2.26% | 20.83% |
+| Mistral 7B · Excel | 740 / 51,840 | 1.43% | 4.26% | 16.67% |
+
+The final column is a different quantity from the average. On Mono two neighboring displays of Mistral disagreed on 15 of 29 actions. Excluding five unresolved actions still leaves at least ten contradictions. At least one of those displays must therefore disagree with the fixed answers on five of 24 assessable actions, even though the average lower limit is only 1.02%. We cannot identify the wrong display. A zero bound provides no accuracy guarantee.
+
+[Explore the Mistral panel](https://chaoticcuriosity-io.github.io/real-turns/error.html#mono-m7-full-80-10) · [All coverage points](results/floor_extra_coverage.csv) · [Diameters](results/floor_extra_displays.csv) · [Paired shifts](results/floor_extra_shift.csv)
