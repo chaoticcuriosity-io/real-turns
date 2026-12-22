@@ -1,0 +1,7 @@
+frame,readers,n,policy,required,prior,same,beyond,packet,in_packet,outside
+mono,earlier,29,a,10,10,10,0,28,10,0
+mono,earlier,29,b,29,10,10,19,28,28,1
+mono,earlier,29,both,29,10,10,19,28,28,1
+excel,earlier,135,a,41,41,41,0,113,41,0
+excel,earlier,135,b,132,41,41,91,113,111,21
+excel,earlier,135,both,132,41,41,91,113,111,21

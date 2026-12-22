@@ -1,0 +1,5 @@
+frame,reader,n,positions,n_a,total_a,old_a,left_a,width_a,n_b,total_b,old_b,left_b,width_b
+mono,q1,29,10,6,6,6,0,0,28,1454,10,18,495
+mono,phi,29,10,4,4,4,0,0,25,1768,9,16,648
+excel,q1,135,41,26,26,26,0,0,132,8946,41,91,4153
+excel,phi,135,41,22,22,22,0,0,110,8738,40,70,2614

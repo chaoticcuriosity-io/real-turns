@@ -42,3 +42,5 @@ python review_bounds.py --reviewer audit private-audit-tool.json private-addendu
 ```
 
 A second `--reviewer` in the same command combines separate judgments conservatively, preserving conflicts between reviewers as unresolved. The result is written to `private/phase2/review_bounds_private.json`. The program cannot determine whether reviewers were independent. No automatic public upload occurs. [Validation and missing-outcome rules](protocols/17-review-differences.md)
+
+The [joint analysis](YIELD.md) revisits these 51 cases. Averaging the counts across individual displays instead of ranking the average changes the number of relevant proposals to 161. The two policies imply different review requirements.

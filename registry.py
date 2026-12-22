@@ -68,6 +68,7 @@ GROUPS=[
         ("50B","29fa3cf","50b-three-or-four","mono_slots","REPRESENTATIVES","mono_slots_cells","After a reversal on Mono","Did the number of slots or the change of grouping matter?"),
         ("53","e7dd866","53-votes-and-ranks","consensus","CONSENSUS","consensus_summary","Known smaller readers, new 7B grids","Which fixed review list overlaps the most individual displays?"),
         ("43B","212d54a","43b-counts-and-ranks","capacity_policy","VOLUME","capacity_rules","Post hoc response to four ranking reversals","What if review numbers come from the pilot?"),
+        ("56","e97143b","56-review-bounds","policy_bounds","YIELD","yield_bounds","Earlier marginals known, new joint comparison","Can a gain on one review policy guarantee a gain on the other?"),
         ("17","980984a","17-review-differences","review_sets","REVIEW_SETS","review_joint","Bounds without human judgments","Which proposals could change the winner at a fixed quota?")
     ]),
     ("records","Record quality and external checks",[

@@ -3199,6 +3199,72 @@ def reply_index():
     print("Verified query timing, marker indexing, inclusion and tie bounds.")
 
 
+def yield_checks():
+    families=(("yield_","earlier",("q1","phi"),"capacity_"),)
+    seen={}
+    for stem,which,readers,base in families:
+        sizes=table(stem+"sets")
+        require(len(sizes)==(6 if which=="earlier" else 12),"Number of joint panels")
+        require(len(table(stem+"bounds"))==8 and len(table(stem+"widths"))==4,"Number of reader panels")
+        for f,n,k,old in (("mono",29,6,10),("excel",135,27,41)):
+            for m in readers:
+                tag=dict(frame=f,reader=m)
+                data=one(base+"summary",**tag,family="noncyclic",edit="neighbor")
+                w=one(stem+"widths",**tag)
+                require(count(w,"positions")==old and count(w,"n")==n,"Original 51")
+                x,y=[one(stem+"bounds",**tag,order=t) for t in ("original","reverse")]
+                require(count(x,"max_b")==round(480*float(data["bound"])) and x["replacements"]==data["evidence"] and w["n_b"]==data["active"],"Separate bounds reproduced")
+                require(count(x,"m")*2==count(w,"n_a")==count(w,"total_a") and 2*count(x,"max_b")==count(w,"total_b"),"Unconditional widths")
+                require(x["allowance"]==y["allowance"] and abs(count(x,"max_b")-count(y,"max_b"))<=count(x,"allowance"),"Sensitivity to tie resolution")
+                if sumcols(x,"full_tie bm1_tie")==0:
+                    require(x["m"]==y["m"],"Identical mean-score memberships")
+                    if x["withheld"]==y["withheld"]=="0":
+                        for key in ("lower","reverse_limit"):
+                            require(abs(count(x,key)-count(y,key))<=count(x,"allowance"),"Conditional tie envelope")
+                if which=="earlier":
+                    p=one("review_sets",project=f,model=m,family="noncyclic")
+                    require(x["m"]==p["full_only"]==p["top_only"] and count(w,"left_a")==0,"Exclusive cases from study 17")
+                for target in ("a","b"):
+                    match,rest,active,full=(count(w,key+"_"+target) for key in ("old","left","n","total"))
+                    require(match+rest==active<=n and match<=old and rest<=n-old,"Unresolved coverage")
+                    value=w["width_"+target]
+                    if 1 in (match,rest):
+                        require(not value,"Suppressed one-item frequency")
+                    if value:
+                        units=1 if target=="a" else 480
+                        require(rest<=int(value)<=units*rest and match<=full-int(value)<=units*match,"Absolute coefficient mass")
+                for r in (x,y):
+                    a,b,penalty=(count(r,key) for key in ("m","max_b","allowance"))
+                    require(count(r,"n")==n and count(r,"slots")==k and count(r,"displays")==480,"Paired budgets")
+                    require(0<=a<=k and 0<=b<=count(r,"replacements")<=480*k,"Extrema below turnover")
+                    if count(r,"withheld"):
+                        require(a<2 and not any(r[z] for z in ("lower","reverse_limit","threshold","no_guarantee","sign","tie_check")),"Withheld small panel")
+                        continue
+                    lo=count(r,"lower")
+                    require(-b<=lo<=b and max(0,-lo)<=count(r,"reverse_limit")<=b,"Sharp-bound ordering")
+                    require((r["threshold"]=="" if lo<=0 else 1<=int(r["threshold"])<=a)
+                            and count(r,"no_guarantee")==int(lo<=0),"Strict implication")
+                    sign="negative" if lo<0 else "zero" if lo==0 else "positive"
+                    result=("mean_tie" if sumcols(r,"full_tie bm1_tie") else "holds" if lo+penalty<=0 else
+                            "fails" if lo-penalty>0 else "unresolved")
+                    require(r["sign"]==sign and r["tie_check"]==result,"Tie-robust conclusion")
+            for cohort in ([which] if which=="earlier" else [which,"all"]):
+                p,q,t=[one(stem+"sets",frame=f,readers=cohort,policy=policy) for policy in ("a","b","both")]
+                for z in (p,q,t):
+                    require(count(z,"n")==n and count(z,"prior")==old and count(z,"packet")<=n,"Census denominator")
+                    require(sumcols(z,"same beyond")==count(z,"required")==sumcols(z,"in_packet outside") and
+                            count(z,"same")<=old<=count(z,"packet"),"List union count")
+                    require(count(z,"same")<=count(z,"in_packet")<=count(z,"packet") and count(z,"outside")<=n-count(z,"packet"),"Union overlaps")
+                for key in ("required","same","beyond","in_packet","outside"):
+                    require(max(count(p,key),count(q,key))<=count(t,key)<=count(p,key)+count(q,key),"Policies as sets")
+                    for policy,r in zip(("a","b","both"),(p,q,t)):
+                        if cohort=="all":
+                            u,v=(seen[f,e,policy,key] for e in ("earlier","added"))
+                            require(max(u,v)<=count(r,key)<=u+v,"Readers as sets")
+                        seen[f,cohort,policy,key]=count(r,key)
+    print("Verified fixed and display-averaged list widths, unions and tie envelopes.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3300,6 +3366,7 @@ def main():
     review_overlap()
     observed_lists()
     reply_index()
+    yield_checks()
     from display_data import build
     build(check=True)
     checksums()
