@@ -468,3 +468,5 @@ study,role,file,sequence,commit,utc,action,blob
 62,table,results/cutoff_operating.csv,300,1629e84a20278e2d3d69c7477028b5d88b733bef,2026-12-22T06:44:23Z,A,79d1b901756fd5e19f7fed3c294dd8ea68e55e64
 62,table,results/cutoff_paired.csv,300,1629e84a20278e2d3d69c7477028b5d88b733bef,2026-12-22T06:44:23Z,A,a765256b2633077bd7de0dbc0360d5ccbebb1555
 62,table,results/cutoff_split.csv,300,1629e84a20278e2d3d69c7477028b5d88b733bef,2026-12-22T06:44:23Z,A,18080ac63e9160b0cce4bb9cdd61d5ed1c2e08df
+20B,table,results/forms_paired.csv,302,b17407dccd1fd52898ca619147e596ce6b43f5ec,2026-12-22T06:49:10Z,A,d38f1afaf59452d52a47de56608ec521262f5085
+20B,table,results/forms_returns.csv,302,b17407dccd1fd52898ca619147e596ce6b43f5ec,2026-12-22T06:49:10Z,A,2da9d9c28255b3dd12ff692da87868a690056b36
