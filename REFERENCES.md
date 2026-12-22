@@ -2,13 +2,13 @@
 
 [Download BibTeX](REFERENCES.bib) · [Bibliographic records](references.json) · [Literature review](LITERATURE.md) · [Source permissions](RELATED.md) · [Study register](STUDIES.md)
 
-The export groups 99 records into **94 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
+The export groups 103 records into **98 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
 
 Scope is the linked research papers and DOI records in public Markdown reports and protocols. The [source register](SOURCE_REGISTER.md) tracks data releases and model revisions. Web reports, research agendas, licenses, product manuals and software are linked in the documents that use them. This is a project bibliography, with no claim of systematic coverage.
 
 The arXiv revisions reflect the metadata available on 22 December 2026. A later revision can differ from the version consulted in a protocol. An archive listing indicates the edition cited here. It does not rule out a separate publication. For the research context and the specific claims see the [literature review](LITERATURE.md).
 
-## Conference proceedings (17)
+## Conference proceedings (18)
 
 | Work | Source | Cited in |
 |---|---|---|
@@ -20,6 +20,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [The Format Tax: Separating the Cost of Requesting Structure from the Cost of Enforcing It](https://doi.org/10.52202/087202-0695)<br>Ivan Lee et al. (2026) | Third Annual Conference on Language Modeling (COLM 2026)<br>[arXiv 2604.03616v1](https://arxiv.org/abs/2604.03616v1) | [LITERATURE](LITERATURE.md) · [20-json-strings](protocols/20-json-strings.md) · [45-wording-and-retrieval](protocols/45-wording-and-retrieval.md) |
 | [CalibraEval: Calibrating Prediction Distribution to Mitigate Selection Bias in LLMs-as-Judges](https://aclanthology.org/2025.acl-long.808/)<br>Haitao Li et al. (2025) | Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) | [ADJUSTMENT](ADJUSTMENT.md) · [58-display-adjustment](protocols/58-display-adjustment.md) |
 | [User Feedback in Human-LLM Dialogues: A Lens to Understand Users But Noisy as a Learning Signal](https://aclanthology.org/2025.emnlp-main.133/)<br>Yuhan Liu et al. (2025) | Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing | [LITERATURE](LITERATURE.md) · [59-after-correction](protocols/59-after-correction.md) |
+| [Co-Validation: Using Model Disagreement on Unlabeled Data to Validate Classification Algorithms](https://proceedings.neurips.cc/paper/2004/hash/92f54963fc39a9d87c2253186808ea61-Abstract.html)<br>Omid Madani et al. (2004) | Advances in Neural Information Processing Systems | [65-alarm-error](protocols/65-alarm-error.md) |
 | [Grammar-Aligned Decoding](https://proceedings.neurips.cc/paper_files/paper/2024/hash/2bdc2267c3d7d01523e2e17ac0a754f3-Abstract-Conference.html)<br>Park, Kanghee et al. (2024) | Advances in Neural Information Processing Systems | [LITERATURE](LITERATURE.md) · [45-wording-and-retrieval](protocols/45-wording-and-retrieval.md) |
 | [WildReward: Learning Reward Models from In-the-Wild Human Interactions](https://aclanthology.org/2026.acl-long.864/)<br>Hao Peng et al. (2026) | Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) | [LITERATURE](LITERATURE.md) · [59-after-correction](protocols/59-after-correction.md) |
 | [Precision/Recall on Imbalanced Test Data](https://proceedings.mlr.press/v206/shang23a.html)<br>Hongwei Shang et al. (2023) | International Conference on Artificial Intelligence and Statistics | [LITERATURE](LITERATURE.md) |
@@ -41,7 +42,7 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Neyman-Pearson classification algorithms and NP receiver operating characteristics](https://doi.org/10.1126/sciadv.aao1659)<br>Xin Tong et al. (2018) | Science Advances | [CUTOFF](CUTOFF.md) · [LITERATURE](LITERATURE.md) · [62-proposal-threshold](protocols/62-proposal-threshold.md) |
 | [Marginal Analyses of Clustered Data When Cluster Size Is Informative](https://doi.org/10.1111/1541-0420.00005)<br>John M. Williamson et al. (2003) | Biometrics | [REPRESENTATIVES](REPRESENTATIVES.md) · [50-representatives](protocols/50-representatives.md) |
 
-## Archive editions (70)
+## Archive editions (73)
 
 | Work | Source | Cited in |
 |---|---|---|
@@ -64,8 +65,11 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Constraint Lifecycle Tracking for Multi-Turn Instruction Following in Large Language Models](https://arxiv.org/abs/2612.12404v2)<br>Yujie Feng et al. (2026) | [arXiv 2612.12404v2](https://arxiv.org/abs/2612.12404v2) | [LITERATURE](LITERATURE.md) · [RELATED](RELATED.md) |
 | [Evaluation Cards: An Interpretive Layer for AI Evaluation Reporting](https://arxiv.org/abs/2606.09809v2)<br>Avijit Ghosh et al. (2026) | [arXiv 2606.09809v2](https://arxiv.org/abs/2606.09809v2) | [EVALUATIONS](EVALUATIONS.md) |
 | [LIFT: Scoped Constraints for Evaluating and Training Instruction Following](https://arxiv.org/abs/2610.28819v1)<br>Eran Goldstein et al. (2026) | [arXiv 2610.28819v1](https://arxiv.org/abs/2610.28819v1) | [LITERATURE](LITERATURE.md) · [55-list-changes](protocols/55-list-changes.md) |
+| [Which Answers Agree? Evaluating Self-Consistency from Incomplete Logs](https://arxiv.org/abs/2610.25752v2)<br>Zhengtao Gui et al. (2026) | [arXiv 2610.25752v2](https://arxiv.org/abs/2610.25752v2) | [65-alarm-error](protocols/65-alarm-error.md) |
 | [Telling FIBS: Probes Effectively Detect Sabotage and Catch Unverbalized Deception](https://arxiv.org/abs/2610.12445v4)<br>Oskar J. Hollinsworth et al. (2026) | [arXiv 2610.12445v4](https://arxiv.org/abs/2610.12445v4) | [LITERATURE](LITERATURE.md) |
+| [Assessing Generalization of SGD via Disagreement](https://arxiv.org/abs/2106.13799v2)<br>Yiding Jiang et al. (2022) | [arXiv 2106.13799v2](https://arxiv.org/abs/2106.13799v2) | [65-alarm-error](protocols/65-alarm-error.md) |
 | [Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives](https://arxiv.org/abs/2607.14166v3)<br>Sajjad Khan (2026) | [arXiv 2607.14166v3](https://arxiv.org/abs/2607.14166v3) | [LITERATURE](LITERATURE.md) |
+| [A Note on "Assessing Generalization of SGD via Disagreement"](https://arxiv.org/abs/2202.01851v2)<br>Andreas Kirsch et al. (2022) | [arXiv 2202.01851v2](https://arxiv.org/abs/2202.01851v2) | [65-alarm-error](protocols/65-alarm-error.md) |
 | [Nine Judges, Two Effective Votes: Correlated Errors Undermine LLM Evaluation Panels](https://arxiv.org/abs/2605.29800v1)<br>Guneet Kohli (2026) | [arXiv 2605.29800v1](https://arxiv.org/abs/2605.29800v1) | [LITERATURE](LITERATURE.md) |
 | [OverReach: Permitted MCP Tool Calls That Reach Beyond the Grant](https://arxiv.org/abs/2612.04826v4)<br>Nguyen Tran Thanh Lam (2026) | [arXiv 2612.04826v4](https://arxiv.org/abs/2612.04826v4) | [LITERATURE](LITERATURE.md) |
 | [Probing agent overeagerness in realistic settings with continuation audits](https://arxiv.org/abs/2611.24491v2)<br>Sean Lim et al. (2026) | [arXiv 2611.24491v2](https://arxiv.org/abs/2611.24491v2) | [LITERATURE](LITERATURE.md) |

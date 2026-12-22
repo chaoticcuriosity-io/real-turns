@@ -1806,5 +1806,60 @@
     "alias": "https://openreview.net/pdf?id=Bl8u7ZRlbM",
     "venue": "The Twelfth International Conference on Learning Representations",
     "alternate": "2405.01470"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Assessing Generalization of SGD via Disagreement",
+    "authors": [
+      "Yiding Jiang",
+      "Vaishnavh Nagarajan",
+      "Christina Baek",
+      "J. Zico Kolter"
+    ],
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2106.13799v2",
+    "version": "2106.13799v2",
+    "submitted": "2021-06-25",
+    "updated": "2022-05-15"
+  },
+  {
+    "kind": "arxiv",
+    "title": "A Note on \"Assessing Generalization of SGD via Disagreement\"",
+    "authors": [
+      "Andreas Kirsch",
+      "Yarin Gal"
+    ],
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2202.01851v2",
+    "version": "2202.01851v2",
+    "submitted": "2022-02-03",
+    "updated": "2022-11-06"
+  },
+  {
+    "kind": "arxiv",
+    "title": "Which Answers Agree? Evaluating Self-Consistency from Incomplete Logs",
+    "authors": [
+      "Zhengtao Gui",
+      "Zexi Chen",
+      "Weining Shen"
+    ],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2610.25752v2",
+    "version": "2610.25752v2",
+    "submitted": "2026-10-19",
+    "updated": "2026-10-28"
+  },
+  {
+    "kind": "conference",
+    "title": "Co-Validation: Using Model Disagreement on Unlabeled Data to Validate Classification Algorithms",
+    "authors": [
+      "Omid Madani",
+      "David M. Pennock",
+      "Gary W. Flake"
+    ],
+    "year": 2004,
+    "url": "https://proceedings.neurips.cc/paper/2004/hash/92f54963fc39a9d87c2253186808ea61-Abstract.html",
+    "volume": "17",
+    "venue": "Advances in Neural Information Processing Systems"
   }
 ]
