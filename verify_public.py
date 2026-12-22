@@ -3778,6 +3778,8 @@ def main():
     paired_figure(check=True)
     check_followup()
     check_binding()
+    from citation_data import build as citation_figure
+    citation_figure(check=True)
     from display_data import build
     build(check=True)
     checksums()

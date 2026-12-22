@@ -678,3 +678,7 @@ The [report](ADJUSTMENT.md) gives the units. In the list tables, `total_single` 
 ## Explicit position labels
 
 After [39](BINDING.md), use `python position_codes.py --plan` and `python position_code_analysis.py --earlier` to check all 9,840 planned requests and the old position counts without inference. Per reader the program checks each of 1,122 common original-layout prompts against 39, and 246 original governing requests against 10. Some of these checks concern the same original prompt. The [plan](protocols/60-position-labels.md) requires new responses even for old requests. Use `python program.py --position-codes` for the complete model and analysis pass. The same local Spark setup as 39 is needed, with no other inference on that service. Run `python position_code_analysis.py` on complete caches to rebuild the four outputs without a network. A changed or inadmissible payload stops the run.
+
+## Citation figure
+
+Run `python -S citation_data.py --check` to compare the six constrained position panels and the combined records with [the citation figure](https://chaoticcuriosity-io.github.io/real-turns/citations.html). Omit `--check` to regenerate the public counts. For the previous-turn control, correct twice equals valid pairs minus changes minus stable errors. Every attempt in the displayed conditions was valid. The builder stops if a required count is withheld. The website test checks every numerator, plot width, reader and project in counts and percentages.

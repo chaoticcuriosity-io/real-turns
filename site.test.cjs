@@ -758,3 +758,55 @@ dom.window.close();
   paired.window.close();
   console.log("Verified all",data.length,"paired error panels against the published moments.");
 }
+
+{
+  const browser=new JSDOM(read("docs/citations.html"),{runScripts:"outside-only",url:"https://example.invalid/citations.html#pi-rates"});
+  const w=browser.window;
+  const get=id=>w.document.getElementById(id);
+  w.eval(read("docs/citationdata.js"));
+  w.eval(read("docs/citations.js"));
+  assert.equal(get("project").value,"pi");
+  assert.equal(get("rates").getAttribute("aria-pressed"),"true");
+  const returns=csv("binding_returns");
+  const pairs=csv("binding_pairs");
+  for (const k of ["pi","mono","excel","all"]) for (const mode of ["counts","rates"]) {
+    get("project").value=k;
+    get("project").dispatchEvent(new w.Event("change"));
+    get(mode).click();
+    assert.equal(get("explore").hidden,false);
+    assert.equal(w.location.hash,"#"+k+"-"+mode);
+    ["q32","ll70"].forEach((m,j)=>{
+      function total(source,question,fields,out) {
+        const z=source.filter(r=>r.mode==="enum" && (r.project===k || k==="all") && r.reader===m &&
+          r.question===question && Object.keys(fields).every(key=>r[key]===fields[key]));
+        assert.equal(z.length,k==="all"?3:1);
+        assert.ok(z.every(r=>r[out]!=="" && r.invalid==="0"));
+        return z.reduce((s,r)=>s+Number(r[out]),0);
+      }
+      const value=(q,key,choice="original")=>total(returns,q,{assignment:choice},key);
+      const previous=f=>total(pairs,"previous",{pair:"joint"},f);
+      const n=previous("n");
+      const changed=previous("changes"), wrong=previous("stable_wrong");
+      const expected=[
+        [value("latest","correct"),value("previous","correct")],
+        [n-wrong-changed,changed,wrong],
+        ["other_message","citation_status","noncitations"].map(f=>total(pairs,"governing",{pair:"joint"},f))
+      ];
+      for (let i=0;i<3;i++) {
+        const card=get(["positions","stability","authority"][i]).querySelectorAll("article")[j];
+        const texts=[...card.querySelectorAll("b")].map(x=>x.textContent);
+        assert.deepEqual(texts,expected[i].map(v=>mode==="counts"?v+" / "+n:(v*100/n).toFixed(1)+"%"));
+        const widths=[...card.querySelectorAll("svg rect:not(.track)")].map(r=>Number(r.getAttribute("width")));
+        assert.deepEqual(widths,expected[i]);
+      }
+      assert.equal(w.citationCounts[k][j][3],value("previous","correct","both"));
+      assert.equal(w.citationCounts[k][j][7],total(pairs,"previous",{pair:"repeat"},"changes"));
+    });
+  }
+  w.location.hash="#unrecognized";
+  w.dispatchEvent(new w.Event("hashchange"));
+  assert.equal(get("project").value,"all");
+  assert.equal(get("counts").getAttribute("aria-pressed"),"true");
+  browser.window.close();
+  console.log("Verified known-position, stable-error and governing comparisons in every view.");
+}

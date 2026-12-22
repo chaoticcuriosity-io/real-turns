@@ -6,6 +6,8 @@
 
 When we exchanged codes, both readers changed their answers more often on the question of authority than on the **average** of these two position controls in all three projects. Neither reader changed its governing choice as often as its previous-turn choice on the pilot project. The average conceals how difficult the second control was.
 
+[Compare stable mistakes and correct citations for each project](https://chaoticcuriosity-io.github.io/real-turns/citations.html#all-counts). A descriptive calculation after the main result subtracts changed choices and identical wrong choices from the 187 valid pairs. Only **44 Qwen and 56 Llama** previous-turn choices were right under both mappings.
+
 ## Keep the proposal and messages fixed
 
 In the [original study](GOVERNING.md), rotating all the permitted two-digit response codes often changed which instruction a reader cited. To check whether the reader could follow a code attached to a particular message, we returned to the 187 proposals with at least three eligible message positions. The unit is a real proposed tool call after a follow-up. We showed the same original user messages in the same order with the same action. No later outcomes, model verdicts or proposed edits to an instruction were included.
