@@ -90,6 +90,7 @@ RULES="""
 37 - completed_*
 38 - labels_*
 39 - binding_*
+60 - index_*
 40 - paired_budget paired_effects paired_fit paired_fixed paired_moments paired_samples paired_signs
 40B small_sources paired_sources
 40B - paired_new_*

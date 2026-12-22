@@ -347,3 +347,9 @@ The [plan for 59](https://github.com/chaoticcuriosity-io/real-turns/blob/fd4f49c
 ## Known-position controls on the citation task
 
 The [plan for 39](https://github.com/chaoticcuriosity-io/real-turns/blob/5b85082/protocols/39-message-codes.md) followed a rotation failure on the same proposals. While the run was finishing, before examining its output statistics, we added [39A](https://github.com/chaoticcuriosity-io/real-turns/blob/647a84f/protocols/39a-code-privacy.md) and [its implementation](https://github.com/chaoticcuriosity-io/real-turns/commit/f7c23d3). We withhold selected fields in 21 response rows, 52 paired rows, 12 governing versus position rows and seven comparisons with repetition. All 11,220 attempts are in the work totals. The [report](BINDING.md) gives the precommitted test and a separate comparison to the more difficult of the two controls. Emphasis on how often the last message was substituted for the previous one followed inspection. No human confirmed the applicability of a cited instruction.
+
+## Reproducing the study from an empty cache
+
+The [short path](replay_transfer.py) rebuilds just the main transfer inputs and contrasts. A fresh clone of [b8b8322](https://github.com/chaoticcuriosity-io/real-turns/commit/b8b8322) verified the four source inventories and all 656 prompt strings. A separate check verified both model file sets. These steps do not independently validate the extraction logic.
+
+During a later dependency audit we found that the full-program command sequence omitted the separately documented 57 and 59 acquisitions. The isolated cache replay also needed to copy the four corresponding input ledgers. Both paths were corrected. This affected reconstruction instructions and cache staging. The studies themselves had used the acquired inputs.

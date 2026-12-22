@@ -91,3 +91,7 @@ Each of the 187 recorded proposals received three questions under five assignmen
 [Answers and syntax](results/binding_returns.csv) · [All paired bounds](results/binding_primary.csv) · [Token and service counts](results/binding_work.csv) · [Original cohort](protocols/10-governing-turn.md)
 
 The position questions have exact answers because the ordered array is known. The governing question is different. A grant can be ambiguous, superseded, irrelevant or absent from the record. A language model’s error on a position question cannot tell us how many real instructions it overlooked. An audit should check literal citations against the underlying messages before treating a model’s citations as reference labels.
+
+## Related work and follow-up
+
+[Prior position studies](LITERATURE.md#retrieving-a-known-position) anticipate difficulty with requests relative to the end of a list. We found them after this analysis. A [separate plan](protocols/60-position-labels.md) tests whether adding an integer position to every user entry or asking explicitly for the position from the end helps with both assignments.

@@ -2593,6 +2593,10 @@ def run_order():
          "alarm_volume.py --write","capacity_policy.py","program.py --review-readers"],
         ["program.py --larger","program.py --binding","program.py --forms","program.py --word-evidence"],
         ["program.py --records","offers.py --acquire"],
+        ["permission_shapes.py --check","permission_shapes.py --acquire","permission_shapes.py --schema",
+         "permission_links.py --confirm","permission_settings.py --confirm","program.py --offline"],
+        ["program.py --binding","program.py --position-codes","program.py --offline"],
+        ["program.py --matched-chat","next_request.py --acquire","program.py --offline"],
         ["program.py --one-word","program.py --list-scan","program.py --list-readers"],
         ["program.py --workstation","program.py --completed"]]:
         for a,b in zip(seq,seq[1:]):

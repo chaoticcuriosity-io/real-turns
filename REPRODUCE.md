@@ -228,6 +228,11 @@ The records stage retrieves structural, categorical and bounded error-marker dat
 
 ```powershell
 .\.venv\Scripts\python.exe program.py --records
+.\.venv\Scripts\python.exe -S permission_shapes.py --check
+.\.venv\Scripts\python.exe -S permission_shapes.py --acquire
+.\.venv\Scripts\python.exe -S permission_shapes.py --schema
+.\.venv\Scripts\python.exe -S permission_links.py --confirm
+.\.venv\Scripts\python.exe -S permission_settings.py --confirm
 .\.venv\Scripts\python.exe program.py --larger
 .\.venv\Scripts\python.exe program.py --workstation
 .\.venv\Scripts\python.exe offers.py --acquire
@@ -258,7 +263,7 @@ The pilot schedule must be fitted before the seven-project scoring. The first re
 
 ### 4. Further inference and measurement
 
-The first three commands send only the study's minimized prompts to the owner-controlled Spark. The single-word screen reuses the original chat draw. The matched-display stage reopens verified chat offsets, computes the two workstation grids and records only measurements and prompt references. The following correction-format test needs those references for both readers and uses the dedicated Spark. The large grids and list-reader calls use the workstation and must run separately. The list scan can run on CPU after the single-word search. No preliminary result from a partial grid belongs in the comparison.
+The first three commands send only the study's minimized prompts to the owner-controlled Spark. The single-word screen reuses the original chat draw. The matched-display stage reopens verified chat offsets, computes the two workstation grids and records only measurements and prompt references. The following correction-format test needs those references for both readers and uses the dedicated Spark. The position-label test also uses the Spark, after matching the 39 controls. The adjacent-slot count uses only the CPU and the earlier sampling plans. The large grids and list-reader calls use the workstation and must run separately. The list scan can run on CPU after the single-word search. No preliminary result from a partial grid belongs in the comparison.
 
 ```powershell
 .\.venv\Scripts\python.exe program.py --binding
@@ -268,6 +273,8 @@ The first three commands send only the study's minimized prompts to the owner-co
 .\.venv\Scripts\python.exe program.py --matched-chat
 .\.venv\Scripts\python.exe correction_words.py --verify-source
 .\.venv\Scripts\python.exe program.py --correction-words
+.\.venv\Scripts\python.exe program.py --position-codes
+.\.venv\Scripts\python.exe next_request.py --acquire
 .\.venv\Scripts\python.exe program.py --review-readers
 .\.venv\Scripts\python.exe program.py --positions
 .\.venv\Scripts\python.exe program.py --list-scan
@@ -667,3 +674,7 @@ The [report](ADJUSTMENT.md) gives the units. In the list tables, `total_single` 
 ## Immediate follow-up requests
 
 [Study 59](AFTER.md) needs the pinned WildChat plans and the observation files from [05](CHAT.md), [23](VISIBILITY.md) and [35](STRUCTURE.md). The common loader checks separation of all three sets. The new measurement uses only the direction cases of 05 and 23. From that local reconstruction, after the usual source checks, run `python next_request.py --verify-source` for a network comparison in a clone containing both published tables. The command requires the current source metadata, the earlier plan digests, exact agreement with the earlier prefix fields and the same aggregate outputs. It also creates or compares a private categorical cache. For a rebuild with empty output files use `python next_request.py --acquire`. The no-argument command and `python program.py --offline` use only the cache and earlier files. No model, generation, human ratings or retained follow-up text is required for this step. No shell or network action is derived from a message.
+
+## Explicit position labels
+
+After [39](BINDING.md), use `python position_codes.py --plan` and `python position_code_analysis.py --earlier` to check all 9,840 planned requests and the old position counts without inference. Per reader the program checks each of 1,122 common original-layout prompts against 39, and 246 original governing requests against 10. Some of these checks concern the same original prompt. The [plan](protocols/60-position-labels.md) requires new responses even for old requests. Use `python program.py --position-codes` for the complete model and analysis pass. The same local Spark setup as 39 is needed, with no other inference on that service. Run `python position_code_analysis.py` on complete caches to rebuild the four outputs without a network. A changed or inadmissible payload stops the run.

@@ -21,6 +21,7 @@ SAVED=("chat","direction","earlier","fidelity","governing","limit","linkage",
 MODEL=("q1","q7","m7","phi")
 # Ignore local HTML, exports, external reviews, model weights and worker logs.
 ROOT_INPUTS=set("""branch_replay chat_cases collection_discovery cutoffs
+next_request permission_shapes permission_audit permission_settings
 m7_verified observability_counts order_phi order_phi_cache order_q1 order_q1_cache phi_verified
 precision_phi precision_q1 q1_verified q7_verified structure wc_files""".split())
 for prefix in RAW+("mcp","auto","computer","nes","queue","hud","symphony","kobold","slides","tui","glass","pinet"):
@@ -69,7 +70,7 @@ def local_inputs(root,folder):
                 continue
             if src.name in ("prior_counts_private.json","visibility_counts_private.json","blind_packet.json","chronology.json",
                              "union_tool.json","union_text.json","audit_tool.json","audit_text.json",
-                             "evidence_audit.json"):
+                             "evidence_audit.json","position_codes_tables.json","binding_original.json"):
                 continue
             if group in RAW:
                 if src.suffix:
