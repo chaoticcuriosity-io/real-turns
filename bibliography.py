@@ -16,7 +16,7 @@ TARGETS = ("REFERENCES.bib","REFERENCES.md")
 DOMAINS = {"arxiv.org", "aclanthology.org", "proceedings.mlr.press",
            "proceedings.colm.cc", "proceedings.iclr.cc", "proceedings.neurips.cc", "doi.org",
            "openreview.net", "epubs.siam.org", "www.dbai.tuwien.ac.at",
-           "pubmed.ncbi.nlm.nih.gov", "pmc.ncbi.nlm.nih.gov"}
+           "www.stat.cmu.edu", "pubmed.ncbi.nlm.nih.gov", "pmc.ncbi.nlm.nih.gov"}
 
 
 def require(ok, why):
@@ -70,7 +70,7 @@ def collect():
     uses = cited()
     found, merged = set(), {}
     for r in records:
-        require(r["kind"] in {"conference","journal","arxiv","dataset"} and r["authors"] and r["title"],
+        require(r["kind"] in {"conference","journal","chapter","arxiv","dataset"} and r["authors"] and r["title"],
                 "Incomplete citation")
         require(r["url"].startswith("https://") and all(a.strip() and " and " not in a for a in r["authors"]), "Record URL")
         if "version" in r:
@@ -103,16 +103,19 @@ def tex(s):
 
 
 def bibtex(tag, record, related, paths):
-    kind = {"conference":"inproceedings", "journal":"article"}.get(record["kind"], "misc")
+    kind = {"conference":"inproceedings", "chapter":"incollection", "journal":"article"}.get(record["kind"], "misc")
     authors = " and ".join("{" + name + "}" if name == "Valen Team" else tex(name)
                            for name in record["authors"])
     items={"author":authors, "title":"{"+tex(record["title"])+"}", "year":str(record["year"])}
     if record.get("venue"):
-        items["booktitle" if kind=="inproceedings" else "journal"]=tex(record["venue"])
+        items["booktitle" if kind in ("inproceedings","incollection") else "journal"]=tex(record["venue"])
     for k, field in (("publisher","publisher"), ("volume","volume"), ("issue","number"),
                      ("pages","pages"), ("doi","doi")):
         if k in record:
             items[field] = tex(record[k]).replace("-", "--") if k=="pages" else tex(record[k])
+    if kind=="incollection":
+        items["editor"]=" and ".join(tex(x) for x in record["editors"])
+        items["series"]=tex(record["series"])
     if record.get("publisher")=="PMLR":
         items["series"]="Proceedings of Machine Learning Research"
     if record["kind"]=="dataset":
@@ -144,7 +147,7 @@ def markdown(entries, total, paired):
           "An archive listing indicates the edition cited here. It does not rule out a separate publication. "
           "For the research context and the specific claims see the [literature review](LITERATURE.md).",""]
     for kind, title in (("conference","Conference proceedings"),("journal","Journal articles"),
-                        ("arxiv","Archive editions"),("dataset","Dataset DOI")):
+                        ("chapter","Book chapters"),("arxiv","Archive editions"),("dataset","Dataset DOI")):
         subset = [(tag, value) for tag,value in entries.items() if value["record"]["kind"]==kind]
         md.extend([f"## {title} ({len(subset)})","",
                    "| Work | Source | Cited in |","|---|---|---|"])

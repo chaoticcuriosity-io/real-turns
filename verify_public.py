@@ -5224,6 +5224,65 @@ def frame_extension():
     print("02, 02B and 71 • Reconstructed limits on 323 observed first requests.")
 
 
+def aggregate_margins():
+    """Independent checks on the counts-only display and retrieval intervals."""
+    from itertools import combinations
+    summary=table("menu_bounds")
+    require(len(summary)==12, "Twelve comparisons")
+    wins=[0,0]
+    for f,n in (("pilot",82),("mono",29),("excel",135)):
+        for m in ("q1","phi"):
+            where=dict(project=f,reader=m)
+            def counts(view):
+                return {(r["assignment"],r["meanings"]):int(r["alarms"])
+                        for r in table("menu_conditions",view=view,cyclic="0",**where)}
+            a,b=counts("full"),counts("bm1")
+            size=len(a)
+            require(size==480 and a.keys()==b.keys(),"Per-display totals")
+            min_ret=sum(a[k]+b[k]-2*min(a[k],b[k]) for k in a)
+            max_ret=sum(a[k]+b[k]-2*max(a[k]+b[k]-n,0) for k in a)
+            old=one("variation_fractions",family="new",view="full",**where)
+            observed=int(old["evidence_changes"])
+            total=sum(a.values())
+            # Count separated ordered pairs at each integer cut in alarm totals.
+            boundaries=[sum(x>=k for x in a.values()) for k in range(1,n+1)]
+            low=2*sum(t*(size-t) for t in boundaries)
+            # Sum squared counts cannot be below the evenly rounded solution.
+            rem=total%n
+            square=(total*total+rem*(n-rem))//n
+            high=2*(size*total-square)
+            left=right=edges=0
+            for u,v in combinations(sorted(a),2):
+                if u[0]!=v[0]:
+                    continue
+                at=[j for j in range(4) if u[1][j]!=v[1][j]]
+                if len(at)!=2 or at[1]-at[0]!=1:
+                    continue
+                z=a[u]+a[v]
+                left+=2*(z-2*min(a[u],a[v]))
+                right+=2*(z-2*max(z-n,0))
+                edges+=2
+            require(edges==1440,"Number of adjacent pairs")
+            adjacent=one("adjacent_effects",family="new",part="any",**where)
+            require(int(adjacent["evidence_changes"])==3*observed,"Retrieval scaling")
+            for edit,s,x,y,p in (("any",479,low,high,int(old["display_changes"])),
+                                 ("neighbor",3,left,right,int(adjacent["swap_changes"]))):
+                z=one("menu_bounds",edit=edit,**where)
+                expected=(n,size,s,n*size,min_ret,max_ret,observed,n*size*s,x,y,
+                          x-s*max_ret,y-s*min_ret,x-s*observed,y-s*observed,p,p-s*observed)
+                fields=("n starts per_start retrieval_pairs retrieval_low retrieval_high retrieval_paired "
+                        "display_pairs display_low display_high gap_low gap_high paired_low paired_high "
+                        "display_paired gap_paired")
+                require(tuple(int(z[k]) for k in fields.split())==expected, "Reduced information limits")
+                require(min_ret<=observed<=max_ret and x<=p<=y, "Earlier paired results")
+                for i,(name,lo,hi) in enumerate((("counts_only",x-s*max_ret,y-s*min_ret),
+                                                ("with_retrieval",x-s*observed,y-s*observed))):
+                    require(z[name]==("display" if lo>0 else "retrieval" if hi<0 else "open"),name)
+                    wins[i]+=int(f!="pilot" and lo>0)
+    require(wins==[2,7],"Strict margins on transfer projects")
+    print("Display limits from public counts and paired retrieval totals checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -5380,6 +5439,7 @@ def main():
     frame_extension()
     import research_talk
     research_talk.build(True)
+    aggregate_margins()
     from display_data import build
     build(check=True)
     checksums()

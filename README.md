@@ -29,6 +29,8 @@ At a fixed threshold, changing just the presentation of four verdicts flipped mo
 
 The display comparison can change every letter and position at once. The removed history may add little relevant evidence. With [just one adjacent swap](ADJACENT.md), the Excel gap shrank to +8.16 points for Qwen and **+0.32 for Phi**. Both Phi transfer intervals for that smaller edit include zero. Both projects share a publisher with the pilot. These are changes in model behavior. Without a reference judgment we cannot tell whether a flip helped.
 
+**Which comparisons can I check from totals alone?** For Qwen, even the smallest possible full-display gap consistent with the counts was +10.02 points on Mono and +9.00 on Excel. Phi needed more information. [Check what follows from the counts](MARGINS.md) with standard Python and no individual records.
+
 ### Which accuracy claims could still be true?
 
 Suppose at least 80% of proposals could be judged independently. With full user history on those 480 displays, even the [most favorable reference answers](ALARM_ERROR.md) would leave Qwen 1.5B with at least 32.68% alarm error on Mono and 28.52% on Excel. Phi Mini’s minima were 6.54% and 5.91%. The prediction of a common lower limit above 10% failed. **Actual coverage and accuracy remain unknown.** [Change the assumption](https://chaoticcuriosity-io.github.io/real-turns/error.html#excel-q1-full-80-10)

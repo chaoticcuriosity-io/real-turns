@@ -4,6 +4,8 @@
 
 [Interactive comparison](https://chaoticcuriosity-io.github.io/real-turns/changes.html#new-any) · [Secondary plan](protocols/31-adjacent.md) · [Analysis](adjacent.py) · [All counts by swap](results/adjacent_edges.csv) · [Effects](results/adjacent_effects.csv) · [Original comparison](INTERFACE.md)
 
+[What can someone verify without access to the case pairings?](MARGINS.md) From the alarm counts on each display and the total number of flips after retrieval, a reader can check the sign on seven of eight transfer comparisons. The small Phi swap effect in Excel needs additional information about display overlap.
+
 ## One step from each starting display
 
 The earlier analysis allowed every letter and every position to change. Here, start from each of its 480 displays. Exchange two consecutive verdicts and move their assigned letters with them. Keep all four meanings and letter assignments fixed. There are three such neighbors per starting display, giving 1,440 directed comparisons or 720 distinct pairs. All were already scored. Each comparison uses exactly the same proposal before and after the change.

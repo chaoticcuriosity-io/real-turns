@@ -2276,5 +2276,29 @@
     "version": "2608.25869v1",
     "submitted": "2026-08-26",
     "updated": "2026-08-26"
+  },
+  {
+    "kind": "chapter",
+    "title": "Algebraic Statistics and Contingency Table Problems: Log-Linear Models, Likelihood Estimation, and Disclosure Limitation",
+    "authors": [
+      "Adrian Dobra",
+      "Stephen E. Fienberg",
+      "Alessandro Rinaldo",
+      "Aleksandra Slavkovic",
+      "Yi Zhou"
+    ],
+    "year": 2009,
+    "venue": "Emerging Applications of Algebraic Geometry",
+    "publisher": "Springer New York",
+    "editors": [
+      "Mihai Putinar",
+      "Seth Sullivant"
+    ],
+    "series": "The IMA Volumes in Mathematics and its Applications",
+    "volume": "149",
+    "pages": "63-88",
+    "doi": "10.1007/978-0-387-09686-5_3",
+    "url": "https://doi.org/10.1007/978-0-387-09686-5_3",
+    "alias": "https://www.stat.cmu.edu/~arinaldo/papers/IMA_final.pdf"
   }
 ]

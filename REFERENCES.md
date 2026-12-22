@@ -2,7 +2,7 @@
 
 [Download BibTeX](REFERENCES.bib) · [Bibliographic records](references.json) · [Literature review](LITERATURE.md) · [Source permissions](RELATED.md) · [Study register](STUDIES.md)
 
-The export groups 129 records into **124 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
+The export groups 130 records into **125 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
 
 Scope is the linked research papers and DOI records in public Markdown reports and protocols. The [source register](SOURCE_REGISTER.md) tracks data releases and model revisions. Web reports, research agendas, licenses, product manuals and software are linked in the documents that use them. This is a project bibliography, with no claim of systematic coverage.
 
@@ -50,6 +50,12 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [Neyman-Pearson classification algorithms and NP receiver operating characteristics](https://doi.org/10.1126/sciadv.aao1659)<br>Xin Tong et al. (2018) | Science Advances | [CUTOFF](CUTOFF.md) · [LITERATURE](LITERATURE.md) · [62-proposal-threshold](protocols/62-proposal-threshold.md) |
 | [Marginal Analyses of Clustered Data When Cluster Size Is Informative](https://doi.org/10.1111/1541-0420.00005)<br>John M. Williamson et al. (2003) | Biometrics | [REPRESENTATIVES](REPRESENTATIVES.md) · [50-representatives](protocols/50-representatives.md) |
 | [MIRACL: A Multilingual Retrieval Dataset Covering 18 Diverse Languages](https://aclanthology.org/2023.tacl-1.63/)<br>Xinyu Zhang et al. (2023) | Transactions of the Association for Computational Linguistics | [67-script-retrieval](protocols/67-script-retrieval.md) |
+
+## Book chapters (1)
+
+| Work | Source | Cited in |
+|---|---|---|
+| [Algebraic Statistics and Contingency Table Problems: Log-Linear Models, Likelihood Estimation, and Disclosure Limitation](https://doi.org/10.1007/978-0-387-09686-5_3)<br>Adrian Dobra et al. (2009) | Emerging Applications of Algebraic Geometry | [MARGINS](MARGINS.md) |
 
 ## Archive editions (90)
 

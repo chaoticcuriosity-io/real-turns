@@ -4,6 +4,8 @@
 
 [Compare the edits interactively](https://chaoticcuriosity-io.github.io/real-turns/changes.html#new-wide) · [Analysis commitment](https://github.com/chaoticcuriosity-io/real-turns/commit/08b665b) · [Detailed design](protocols/11-interface-vs-evidence.md) · [Computation](interface_effects.py) · [All results](results/variation_fractions.csv) · [Explore individual display counts](https://chaoticcuriosity-io.github.io/real-turns/explorer.html#excel-q1-other-ABDC-ABCD)
 
+[What can someone verify without access to the case pairings?](MARGINS.md) From the alarm counts on each display and the total number of flips after retrieval, a reader can check the sign on seven of eight transfer comparisons. The small Phi swap effect in Excel needs additional information about display overlap.
+
 ## One proposal, two comparisons
 
 Keep the pre-action record, reader, four meanings and threshold fixed. Weight every complete proposal equally within a reader and project. For each one, measure two disagreement fractions.

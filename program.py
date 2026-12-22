@@ -240,6 +240,7 @@ def offline():
     step("interface_effects.py")
     step("orthogonal.py")
     step("adjacent.py")
+    step("menu_bounds.py","--build")
     step("capacity.py")
     step("alarm_volume.py","--write")
     step("capacity_policy.py")

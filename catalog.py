@@ -51,6 +51,7 @@ RULES="""
 09C - linkage_alternative linkage_role
 10 - govern_*
 11 - variation_*
+11 menu_bounds menu_bounds
 12 - evidence_costs evidence_paired evidence_bounds
 12B - nest_*
 13 - observability_*
