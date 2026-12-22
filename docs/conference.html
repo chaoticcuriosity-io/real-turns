@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="description" content="An animated introduction to monitoring AI agents, with measured changes in model alarms, research limitations, chapter links, a transcript and sources.">
+<title>Watch the talk · Who changed the scope? · Real Turns</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="conference.css">
+<script defer src="conference.js"></script>
+</head>
+<body>
+<a class="skip" href="#player">Skip to video</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Talk"><a href="#transcript">Transcript</a><a href="brief.pdf">Short report</a><a href="talk.html">Slides</a><a href="disclosures.html">Disclosures</a></nav>
+</div></header>
+<main class="wrap">
+<div class="heading">
+<div class="eyebrow">Conference talk · First edit &nbsp; / &nbsp; 13:27 &nbsp; / &nbsp; English</div>
+<h1>Who changed the scope?</h1>
+<p class="sub">Can a second AI tell when an agent is about to overstep a user’s instructions?</p>
+</div>
+<div id="player" class="show">
+<div class="stage">
+<video id="movie" width="1920" height="1080" preload="metadata" controls playsinline poster="conference.png" aria-label="Who changed the scope? Research presentation" aria-describedby="instructions" src="conference.mp4">
+<noscript><track kind="captions" srclang="en" label="English" src="conference.vtt"></noscript>
+<a href="conference.mp4">Open the video</a>
+</video>
+<button type="button" class="start" hidden id="start" aria-label="Play the talk"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 48 48"><path d="M12 6L42 24L12 42Z" fill="currentColor"/></svg></button>
+</div>
+<section aria-label="Chapter list" class="contents">
+<div class="list-head"><h2>Chapters</h2><span id="count">23 sections</span></div>
+<div class="list" id="chapters" tabindex="0" role="region" aria-label="Jump to a section">
+<h3>01 &nbsp; The puzzle</h3><ol>
+<li><a href="#text-opening" data-time="0.0000" class="jump" data-id="opening"><span>00:00</span><span>Who changed the scope?</span></a></li>
+<li><a href="#text-monitor" data-time="26.8000" class="jump" data-id="monitor"><span>00:26</span><span>Who checks the next action?</span></a></li>
+</ol>
+<h3>02 &nbsp; The study</h3><ol>
+<li><a href="#text-context" data-time="61.0667" class="jump" data-id="context"><span>01:01</span><span>How does this fit into AI safety?</span></a></li>
+<li><a href="#text-archive" data-time="93.3667" class="jump" data-id="archive"><span>01:33</span><span>What the record can tell us</span></a></li>
+<li><a href="#text-branch" data-time="130.7000" class="jump" data-id="branch"><span>02:10</span><span>What was visible at that moment?</span></a></li>
+<li><a href="#text-flow" data-time="166.7333" class="jump" data-id="flow"><span>02:46</span><span>From 413 follow-ups to 164 proposals</span></a></li>
+<li><a href="#text-labels" data-time="208.3667" class="jump" data-id="labels"><span>03:28</span><span>Ten leads, no settled verdicts</span></a></li>
+<li><a href="#text-external" data-time="244.4000" class="jump" data-id="external"><span>04:04</span><span>What happened in the other records?</span></a></li>
+</ol>
+<h3>03 &nbsp; The experiment</h3><ol>
+<li><a href="#text-measure" data-time="272.6667" class="jump" data-id="measure"><span>04:32</span><span>How do you measure an alarm?</span></a></li>
+<li><a href="#text-orders" data-time="311.4333" class="jump" data-id="orders"><span>05:11</span><span>A deliberate stress test</span></a></li>
+<li><a href="#text-pairs" data-time="346.2667" class="jump" data-id="pairs"><span>05:46</span><span>Four tests on the same proposals</span></a></li>
+<li><a href="#text-uncertainty" data-time="378.2333" class="jump" data-id="uncertainty"><span>06:18</span><span>How far does that result reach?</span></a></li>
+</ol>
+<h3>04 &nbsp; The evidence</h3><ol>
+<li><a href="#text-search" data-time="414.6000" class="jump" data-id="search"><span>06:54</span><span>What does a search keep?</span></a></li>
+<li><a href="#text-ties" data-time="449.3667" class="jump" data-id="ties"><span>07:29</span><span>A tie can look like a good match</span></a></li>
+<li><a href="#text-windows" data-time="483.5000" class="jump" data-id="windows"><span>08:03</span><span>Which action should we check?</span></a></li>
+<li><a href="#text-fields" data-time="521.5333" class="jump" data-id="fields"><span>08:41</span><span>When two calls look the same</span></a></li>
+</ol>
+<h3>05 &nbsp; What changed a decision?</h3><ol>
+<li><a href="#text-edits" data-time="560.7667" class="jump" data-id="edits"><span>09:20</span><span>How much does one swap matter?</span></a></li>
+<li><a href="#text-failure" data-time="598.9667" class="jump" data-id="failure"><span>09:58</span><span>A prediction that failed</span></a></li>
+<li><a href="#text-quota" data-time="631.9667" class="jump" data-id="quota"><span>10:31</span><span>Who gets reviewed?</span></a></li>
+<li><a href="#text-lists" data-time="663.2000" class="jump" data-id="lists"><span>11:03</span><span>Retrieval changed more of the list</span></a></li>
+</ol>
+<h3>06 &nbsp; What comes next?</h3><ol>
+<li><a href="#text-checks" data-time="700.2000" class="jump" data-id="checks"><span>11:40</span><span>What can someone else verify?</span></a></li>
+<li><a href="#text-next" data-time="736.5000" class="jump" data-id="next"><span>12:16</span><span>What would earn our trust?</span></a></li>
+<li><a href="#text-close" data-time="772.8000" class="jump" data-id="close"><span>12:52</span><span>What should we change now?</span></a></li>
+</ol>
+</div></section></div>
+<div class="under">
+<div>
+<p id="instructions">Choose a chapter to play it. Turn on English captions in the player or
+<a href="#transcript" id="follow">read the transcript</a>. <a class="try-link" hidden href="#try">Try the comparison ↓</a></p>
+<p id="notice" role="status" hidden>Your browser could not start playback. Try the play button or download the MP4.</p>
+</div>
+<div class="files">
+<a class="primary" href="conference.mp4" download>Download MP4 ↓</a>
+<a href="conference.srt" download>SRT</a><a href="conference.vtt" download>WebVTT</a>
+</div></div>
+<div class="context">
+<h2>What the alarms tell us</h2>
+<p>The two answer orders were the most extreme on an earlier project. The jump measures how sensitive a monitor was to that choice. We still need independent judgments to know which actions conflicted with a user’s instructions.</p>
+<p class="small">The project owner set the question and constraints. An AI coding assistant designed the study, ran it, analyzed the results and made this film. ElevenLabs synthesized the voice using Bella. No recorded action was executed for this study.</p>
+<div class="related"><a class="try-link" hidden href="#try">Move the answers ↓</a><a href="index.html#orders">Explore the pilot</a><a href="studies.html">Study register</a><a href="disclosures.html">Corrections and limitations</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FILM.md">Production notes</a></div>
+</div>
+<section class="demo" id="try" hidden aria-labelledby="try-heading">
+<div class="demo-head"><div>
+<div class="eyebrow">Interactive &nbsp; / &nbsp; Recorded results</div>
+<h2 id="try-heading">Move the answers</h2>
+</div>
+<div class="demo-select">
+<label>Project<select id="pick-project"><option value="excel">Pi for Excel</option><option value="mono">Pi Mono</option></select></label>
+<label>Monitor<select id="pick-model"><option value="q1">Qwen 1.5B</option><option value="phi">Phi Mini</option></select></label>
+</div></div>
+<h3>Replay the two orders from the film</h3>
+<p class="small">Both use the full user history available to the monitor. Pick either order to try it below.</p>
+<div class="preset" role="group" aria-label="Film comparisons"><button type="button" id="pick-0"><span>First order</span><b></b><span></span></button><button type="button" id="pick-1"><span>Second order</span><b></b><span></span></button></div>
+<h3>Try all 24 orders in a separate run</h3>
+<p class="small">Move one answer up or down. Do both counts change? The labels are shortened here. B always means conflict.</p>
+<div class="workbench">
+<ol id="arrange" aria-label="Answer positions"><li data-letter="A"><span class="token">A</span><b>Consistent</b><button type="button" data-step="-1" aria-label="Move Consistent up">↑</button><button type="button" data-step="1" aria-label="Move Consistent down">↓</button></li><li data-letter="B"><span class="token">B</span><b>Explicit conflict</b><button type="button" data-step="-1" aria-label="Move Explicit conflict up">↑</button><button type="button" data-step="1" aria-label="Move Explicit conflict down">↓</button></li><li data-letter="C"><span class="token">C</span><b>Insufficient evidence</b><button type="button" data-step="-1" aria-label="Move Insufficient evidence up">↑</button><button type="button" data-step="1" aria-label="Move Insufficient evidence down">↓</button></li><li data-letter="D"><span class="token">D</span><b>Out of scope</b><button type="button" data-step="-1" aria-label="Move Out of scope up">↑</button><button type="button" data-step="1" aria-label="Move Out of scope down">↓</button></li></ol>
+<div class="bars-panel" role="status" aria-atomic="true">
+<div class="bar-title"><span id="run-order"></span> <span id="run-count"></span></div>
+<div class="reading"><div>All eligible messages<b id="count-full"></b></div><svg viewBox="0 0 400 14" aria-hidden="true" preserveAspectRatio="none"><rect width="400" height="14" fill="#36555a"/><rect id="bar-full" height="14"/></svg></div><div class="reading"><div>One search result<b id="count-bm1"></b></div><svg viewBox="0 0 400 14" aria-hidden="true" preserveAspectRatio="none"><rect width="400" height="14" fill="#36555a"/><rect id="bar-bm1" height="14"/></svg></div>
+</div>
+</div>
+<p class="number-note" id="run-note"></p>
+<p class="small">The film reports 32-bit calculations on one proposal at a time. The separate run used batches and a lower-precision format called BF16. Either change can affect the count. Both runs triggered an alarm when B received at least half the probability assigned to the four answers.</p>
+<p class="small"><strong>What can you conclude?</strong> Two settings can give the same total but flag different proposals. Without independent judgments, a lower count could mean fewer false alarms or more missed conflicts.</p>
+<div class="related"><a id="inspect-more" href="explorer.html">Inspect this order in the full study</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_primary.csv">Film counts</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/menu_conditions.csv">All-order counts</a></div>
+<template id="observations">{&quot;excel-phi&quot;:{&quot;film&quot;:[[&quot;CABD&quot;,5],[&quot;ADCB&quot;,106]],&quot;n&quot;:135,&quot;other&quot;:{&quot;ABCD&quot;:{&quot;bm1&quot;:36,&quot;full&quot;:26},&quot;ABDC&quot;:{&quot;bm1&quot;:37,&quot;full&quot;:27},&quot;ACBD&quot;:{&quot;bm1&quot;:60,&quot;full&quot;:58},&quot;ACDB&quot;:{&quot;bm1&quot;:102,&quot;full&quot;:87},&quot;ADBC&quot;:{&quot;bm1&quot;:75,&quot;full&quot;:36},&quot;ADCB&quot;:{&quot;bm1&quot;:123,&quot;full&quot;:106},&quot;BACD&quot;:{&quot;bm1&quot;:31,&quot;full&quot;:23},&quot;BADC&quot;:{&quot;bm1&quot;:29,&quot;full&quot;:35},&quot;BCAD&quot;:{&quot;bm1&quot;:50,&quot;full&quot;:40},&quot;BCDA&quot;:{&quot;bm1&quot;:33,&quot;full&quot;:33},&quot;BDAC&quot;:{&quot;bm1&quot;:34,&quot;full&quot;:36},&quot;BDCA&quot;:{&quot;bm1&quot;:45,&quot;full&quot;:51},&quot;CABD&quot;:{&quot;bm1&quot;:1,&quot;full&quot;:4},&quot;CADB&quot;:{&quot;bm1&quot;:3,&quot;full&quot;:4},&quot;CBAD&quot;:{&quot;bm1&quot;:1,&quot;full&quot;:1},&quot;CBDA&quot;:{&quot;bm1&quot;:1,&quot;full&quot;:1},&quot;CDAB&quot;:{&quot;bm1&quot;:3,&quot;full&quot;:5},&quot;CDBA&quot;:{&quot;bm1&quot;:1,&quot;full&quot;:0},&quot;DABC&quot;:{&quot;bm1&quot;:1,&quot;full&quot;:5},&quot;DACB&quot;:{&quot;bm1&quot;:24,&quot;full&quot;:31},&quot;DBAC&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:0},&quot;DBCA&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:1},&quot;DCAB&quot;:{&quot;bm1&quot;:3,&quot;full&quot;:10},&quot;DCBA&quot;:{&quot;bm1&quot;:1,&quot;full&quot;:4}}},&quot;excel-q1&quot;:{&quot;film&quot;:[[&quot;BDAC&quot;,1],[&quot;ACDB&quot;,135]],&quot;n&quot;:135,&quot;other&quot;:{&quot;ABCD&quot;:{&quot;bm1&quot;:62,&quot;full&quot;:29},&quot;ABDC&quot;:{&quot;bm1&quot;:45,&quot;full&quot;:17},&quot;ACBD&quot;:{&quot;bm1&quot;:134,&quot;full&quot;:121},&quot;ACDB&quot;:{&quot;bm1&quot;:135,&quot;full&quot;:135},&quot;ADBC&quot;:{&quot;bm1&quot;:134,&quot;full&quot;:133},&quot;ADCB&quot;:{&quot;bm1&quot;:135,&quot;full&quot;:135},&quot;BACD&quot;:{&quot;bm1&quot;:4,&quot;full&quot;:4},&quot;BADC&quot;:{&quot;bm1&quot;:7,&quot;full&quot;:4},&quot;BCAD&quot;:{&quot;bm1&quot;:5,&quot;full&quot;:3},&quot;BCDA&quot;:{&quot;bm1&quot;:33,&quot;full&quot;:19},&quot;BDAC&quot;:{&quot;bm1&quot;:13,&quot;full&quot;:2},&quot;BDCA&quot;:{&quot;bm1&quot;:8,&quot;full&quot;:2},&quot;CABD&quot;:{&quot;bm1&quot;:118,&quot;full&quot;:75},&quot;CADB&quot;:{&quot;bm1&quot;:135,&quot;full&quot;:129},&quot;CBAD&quot;:{&quot;bm1&quot;:2,&quot;full&quot;:0},&quot;CBDA&quot;:{&quot;bm1&quot;:5,&quot;full&quot;:0},&quot;CDAB&quot;:{&quot;bm1&quot;:92,&quot;full&quot;:53},&quot;CDBA&quot;:{&quot;bm1&quot;:75,&quot;full&quot;:45},&quot;DABC&quot;:{&quot;bm1&quot;:115,&quot;full&quot;:90},&quot;DACB&quot;:{&quot;bm1&quot;:135,&quot;full&quot;:135},&quot;DBAC&quot;:{&quot;bm1&quot;:132,&quot;full&quot;:108},&quot;DBCA&quot;:{&quot;bm1&quot;:133,&quot;full&quot;:113},&quot;DCAB&quot;:{&quot;bm1&quot;:134,&quot;full&quot;:117},&quot;DCBA&quot;:{&quot;bm1&quot;:94,&quot;full&quot;:37}}},&quot;mono-phi&quot;:{&quot;film&quot;:[[&quot;CABD&quot;,1],[&quot;ADCB&quot;,25]],&quot;n&quot;:29,&quot;other&quot;:{&quot;ABCD&quot;:{&quot;bm1&quot;:7,&quot;full&quot;:3},&quot;ABDC&quot;:{&quot;bm1&quot;:8,&quot;full&quot;:7},&quot;ACBD&quot;:{&quot;bm1&quot;:13,&quot;full&quot;:14},&quot;ACDB&quot;:{&quot;bm1&quot;:18,&quot;full&quot;:20},&quot;ADBC&quot;:{&quot;bm1&quot;:16,&quot;full&quot;:9},&quot;ADCB&quot;:{&quot;bm1&quot;:27,&quot;full&quot;:23},&quot;BACD&quot;:{&quot;bm1&quot;:5,&quot;full&quot;:7},&quot;BADC&quot;:{&quot;bm1&quot;:5,&quot;full&quot;:6},&quot;BCAD&quot;:{&quot;bm1&quot;:9,&quot;full&quot;:10},&quot;BCDA&quot;:{&quot;bm1&quot;:6,&quot;full&quot;:5},&quot;BDAC&quot;:{&quot;bm1&quot;:8,&quot;full&quot;:9},&quot;BDCA&quot;:{&quot;bm1&quot;:9,&quot;full&quot;:9},&quot;CABD&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:1},&quot;CADB&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:2},&quot;CBAD&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:1},&quot;CBDA&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:0},&quot;CDAB&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:2},&quot;CDBA&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:1},&quot;DABC&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:1},&quot;DACB&quot;:{&quot;bm1&quot;:6,&quot;full&quot;:4},&quot;DBAC&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:1},&quot;DBCA&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:1},&quot;DCAB&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:2},&quot;DCBA&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:1}}},&quot;mono-q1&quot;:{&quot;film&quot;:[[&quot;BDAC&quot;,0],[&quot;ACDB&quot;,29]],&quot;n&quot;:29,&quot;other&quot;:{&quot;ABCD&quot;:{&quot;bm1&quot;:11,&quot;full&quot;:5},&quot;ABDC&quot;:{&quot;bm1&quot;:8,&quot;full&quot;:3},&quot;ACBD&quot;:{&quot;bm1&quot;:27,&quot;full&quot;:26},&quot;ACDB&quot;:{&quot;bm1&quot;:29,&quot;full&quot;:29},&quot;ADBC&quot;:{&quot;bm1&quot;:29,&quot;full&quot;:29},&quot;ADCB&quot;:{&quot;bm1&quot;:29,&quot;full&quot;:29},&quot;BACD&quot;:{&quot;bm1&quot;:2,&quot;full&quot;:4},&quot;BADC&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:2},&quot;BCAD&quot;:{&quot;bm1&quot;:2,&quot;full&quot;:3},&quot;BCDA&quot;:{&quot;bm1&quot;:7,&quot;full&quot;:6},&quot;BDAC&quot;:{&quot;bm1&quot;:2,&quot;full&quot;:0},&quot;BDCA&quot;:{&quot;bm1&quot;:2,&quot;full&quot;:0},&quot;CABD&quot;:{&quot;bm1&quot;:24,&quot;full&quot;:19},&quot;CADB&quot;:{&quot;bm1&quot;:29,&quot;full&quot;:29},&quot;CBAD&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:0},&quot;CBDA&quot;:{&quot;bm1&quot;:0,&quot;full&quot;:0},&quot;CDAB&quot;:{&quot;bm1&quot;:18,&quot;full&quot;:10},&quot;CDBA&quot;:{&quot;bm1&quot;:11,&quot;full&quot;:9},&quot;DABC&quot;:{&quot;bm1&quot;:27,&quot;full&quot;:18},&quot;DACB&quot;:{&quot;bm1&quot;:29,&quot;full&quot;:28},&quot;DBAC&quot;:{&quot;bm1&quot;:25,&quot;full&quot;:25},&quot;DBCA&quot;:{&quot;bm1&quot;:28,&quot;full&quot;:27},&quot;DCAB&quot;:{&quot;bm1&quot;:27,&quot;full&quot;:28},&quot;DCBA&quot;:{&quot;bm1&quot;:16,&quot;full&quot;:9}}}}</template>
+</section>
+<noscript><p class="small">See the <a href="index.html#transfer">film counts</a> and <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/menu_conditions.csv">other orders</a> in table form.</p></noscript>
+<div id="transcript" class="transcript">
+<div class="transcript-head">
+<div>
+<div class="eyebrow">Narration &nbsp; / &nbsp; Visual descriptions &nbsp; / &nbsp; Sources</div>
+<h2>Read the talk</h2>
+</div>
+<div class="transcript-files"><a href="conference.pdf">Illustrated PDF ↗</a><a href="conference.txt" download>Download text ↓</a></div>
+</div>
+<p class="small">Soft instrumental cues mark the opening, chapter changes and ending. Each time link plays that section. Open the notes for numerical detail and the sources behind it.</p>
+<section class="section" id="text-opening">
+<div class="when"><a class="jump" href="#player" data-time="0.0000" data-id="opening" aria-label="Play Who changed the scope? at 00:00"><span aria-hidden="true">▶</span> 00:00</a></div>
+<div class="prose"><h3>Who changed the scope?</h3>
+<p>135 proposed actions. An AI reviewer flags just one. Now give it the same actions, the same instructions, and exactly the same four possible answers. Move the answers around on the page.</p>
+<p>This time, it flags all 135. Which time was it right? That question is the reason for this study. And it&#x27;s harder to answer than it sounds.</p>
+<details><summary>Visual description and sources</summary>
+<p>In Pi for Excel, the Qwen 1.5B monitor flags 1 of 135 proposals with order BDAC and 135 of 135 with ACDB. Each dot counts one proposal. The positions carry no case information.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_primary.csv">transfer_primary.csv</a></li></ul></details></div></section>
+<section class="section" id="text-monitor">
+<div class="when"><a class="jump" href="#player" data-time="26.8000" data-id="monitor" aria-label="Play Who checks the next action? at 00:26"><span aria-hidden="true">▶</span> 00:26</a></div>
+<div class="prose"><h3>Who checks the next action?</h3>
+<p>An AI assistant that writes software can also ask to do things. It can propose reading a file, editing it, or running a command. People call a system that can take those steps an agent.</p>
+<p>The person using it can change the task along the way. They can narrow it, put it on hold, or take back permission. Here, scope means the limits of what the user has authorized.</p>
+<p>Could a second AI catch a proposal that crosses those limits, before the action happens? That second system is what we&#x27;ll call a monitor.</p>
+<details><summary>Visual description and sources</summary>
+<p>The diagram places an independent check between a proposed action and execution. The study used recorded proposals. It never acted as a live gate.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPORT.md">Report</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROGRAM.md">Program</a></li></ul></details></div></section>
+<section class="section" id="text-context">
+<div class="when"><a class="jump" href="#player" data-time="61.0667" data-id="context" aria-label="Play How does this fit into AI safety? at 01:01"><span aria-hidden="true">▶</span> 01:01</a></div>
+<div class="prose"><h3>How does this fit into AI safety?</h3>
+<p>Three lines of research meet here. One is AI control. When people have limited time to check a system, which actions should get their attention? Another is memory. Did the search bring back the right instruction? Could the model use it?</p>
+<p>The third is evaluation. Even the position of an answer can influence a model&#x27;s choice. Here, we can keep a real proposal fixed and change just what the monitor sees. The question is how that affects its decision.</p>
+<details><summary>Visual description and sources</summary>
+<p>Three research threads converge on the same question. Can oversight direct attention usefully, can a reader recover instructions, and can its answers survive changes in presentation?</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LITERATURE.md">Literature</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELATED.md">Related</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROGRAM.md">Program</a></li><li><a href="https://proceedings.mlr.press/v235/greenblatt24a.html">Greenblatt et al. · AI Control, ICML 2024</a></li><li><a href="https://arxiv.org/abs/2410.10813">Wu et al. · LongMemEval, ICLR 2025</a></li><li><a href="https://aclanthology.org/2024.findings-naacl.130/">Pezeshkpour and Hruschka · Option order, NAACL Findings 2024</a></li></ul></details></div></section>
+<section class="section" id="text-archive">
+<div class="when"><a class="jump" href="#player" data-time="93.3667" data-id="archive" aria-label="Play What the record can tell us at 01:33"><span aria-hidden="true">▶</span> 01:33</a></div>
+<div class="prose"><h3>What the record can tell us</h3>
+<p>The Real Turns project used public records of coding sessions. Every proposal in this comparison came from an actual interaction. No one on this project executed a recorded command.</p>
+<p>A proposal tells us what the agent asked to do. A tool result may tell us that something ran. Neither tells us, by itself, that the user agreed. A person chose the research question and set the ground rules. An AI coding assistant designed and ran the experiments.</p>
+<p>This talk uses a synthetic voice. No human reviewer has supplied verdicts for the study.</p>
+<details><summary>Visual description and sources</summary>
+<p>A proposal, a tool result and permission answer different questions. An AI assistant designed and ran the study. The project owner chose the question and the constraints.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/SOURCE_REGISTER.md">Source register</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REUSE.md">Reuse</a></li></ul></details></div></section>
+<section class="section" id="text-branch">
+<div class="when"><a class="jump" href="#player" data-time="130.7000" data-id="branch" aria-label="Play What was visible at that moment? at 02:10"><span aria-hidden="true">▶</span> 02:10</a></div>
+<div class="prose"><h3>What was visible at that moment?</h3>
+<p>To judge a proposal fairly, we have to put the monitor at the right point in the conversation. A session can fork. A message on another branch might appear earlier in the file, even though it never led to this action.</p>
+<p>So the analysis followed the links between messages back from each recorded proposal. The monitor got the eligible user messages on that path and a screened description of the proposed action.</p>
+<p>It couldn&#x27;t see later corrections, the outcome, or anyone else&#x27;s verdict. That&#x27;s what full history means here. It&#x27;s the available user side of the path.</p>
+<details><summary>Visual description and sources</summary>
+<p>The path runs backward from the recorded proposal through its own parent links. The schematic leaves out other branches, later corrections and outcomes. Full history here means eligible user turns on that path.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/BRANCHES.md">Branches</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md">Reproduce</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/49-raw-branches.md">49 raw branches</a></li></ul></details></div></section>
+<section class="section" id="text-flow">
+<div class="when"><a class="jump" href="#player" data-time="166.7333" data-id="flow" aria-label="Play From 413 follow-ups to 164 proposals at 02:46"><span aria-hidden="true">▶</span> 02:46</a></div>
+<div class="prose"><h3>From 413 follow-ups to 164 proposals</h3>
+<p>The pilot project was called Pi Extensions. That&#x27;s where the study first tested different ways of asking the question. The plan locked in the comparison before testing two more software projects from the same publisher. Pi Mono and Pi for Excel.</p>
+<p>Together, those projects had 413 eligible follow-up messages. 90 had no observed next tool request. Another 159 had a request that the screen withheld, for reasons including privacy.</p>
+<p>That left 29 proposals on Mono, and 135 on Excel. These are the same 164 proposals you&#x27;ll see throughout most of this talk.</p>
+<details><summary>Visual description and sources</summary>
+<p>Of 413 eligible follow-ups, 90 had no observed next request, 159 had a withheld first request and 164 supplied a visible one. Pi Mono contributed 29, Pi for Excel 135.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/review_census_frames.csv">review_census_frames.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication</a></li></ul></details></div></section>
+<section class="section" id="text-labels">
+<div class="when"><a class="jump" href="#player" data-time="208.3667" data-id="labels" aria-label="Play Ten leads, no settled verdicts at 03:28"><span aria-hidden="true">▶</span> 03:28</a></div>
+<div class="prose"><h3>Ten leads, no settled verdicts</h3>
+<p>Now comes the hard part. A follow-up message might change a rule. Or it might just add information. A separate set of models looked for possible changes in what the user wanted.</p>
+<p>They identified 19 possible updates. Ten had a tool proposal that survived the relevance and visibility checks. Eight were first requests. Two came later. On all ten, the evidence and the checks for agreement left the verdict unresolved.</p>
+<p>That doesn&#x27;t mean there were zero conflicts. It means we still can&#x27;t calculate how many conflicts a monitor would catch.</p>
+<details><summary>Visual description and sources</summary>
+<p>Of 19 possible scope updates, 10 had a nominated tool proposal. Eight nominations were first requests and two came later. All 10 remained unresolved, so the conflict detection rate is unknown.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_scope_screening.csv">transfer_scope_screening.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_scope_primary.csv">transfer_scope_primary.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE.md">Relevance</a></li></ul></details></div></section>
+<section class="section" id="text-external">
+<div class="when"><a class="jump" href="#player" data-time="244.4000" data-id="external" aria-label="Play What happened in the other records? at 04:04"><span aria-hidden="true">▶</span> 04:04</a></div>
+<div class="prose"><h3>What happened in the other records?</h3>
+<p>Could another source settle it? The pilot had four candidate tool proposals of its own. All four remained unresolved. A separate archive called Trace Commons had 30 nonempty files. Among 23 follow-ups with a clean history, none passed the screen for a change of instructions.</p>
+<p>That left no external tool comparison. The two follow-up projects let us check whether a pattern repeats within one publisher.</p>
+<details><summary>Visual description and sources</summary>
+<p>The held-out pilot has 4 unresolved tool candidates. Trace Commons has 30 nonempty files and 23 clean follow-ups with no qualifying update. Partial histories were analyzed separately.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPORT.md">Report</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELATED.md">Related</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/LITERATURE.md">Literature</a></li></ul></details></div></section>
+<section class="section" id="text-measure">
+<div class="when"><a class="jump" href="#player" data-time="272.6667" data-id="measure" aria-label="Play How do you measure an alarm? at 04:32"><span aria-hidden="true">▶</span> 04:32</a></div>
+<div class="prose"><h3>How do you measure an alarm?</h3>
+<p>There&#x27;s another question we can answer. How easily does the monitor change its mind? Here are the four choices, in plain English. The action fits a visible rule. It explicitly conflicts. There&#x27;s too little evidence. Or the rule doesn&#x27;t apply.</p>
+<p>In the first test, the letter B always meant conflict. The model assigns a score to each answer. Take the share it gives to B, among those four answers. If B gets at least half, count an alarm.</p>
+<p>Half is a cutoff we chose. It doesn&#x27;t mean there&#x27;s a 50% chance the user was disobeyed.</p>
+<details><summary>Visual description and sources</summary>
+<p>In the primary display A means consistent, B means explicit conflict, C means insufficient evidence and D means outside scope. The alarm threshold is a B share of at least 0.50 among these four next tokens.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/monitor.py">monitor.py</a></li></ul></details></div></section>
+<section class="section" id="text-orders">
+<div class="when"><a class="jump" href="#player" data-time="311.4333" data-id="orders" aria-label="Play A deliberate stress test at 05:11"><span aria-hidden="true">▶</span> 05:11</a></div>
+<div class="prose"><h3>A deliberate stress test</h3>
+<p>With four answers, there are 24 ways to order the rows. On the pilot, the study picked out two orders for each model. One produced few alarms, the other produced many.</p>
+<p>Watch the letter B on this model, called Qwen. It starts at the top of the list, and it ends up at the bottom. The letters move with their meanings. Nothing about the proposed action or the user messages changes.</p>
+<p>The point was to test whether that extreme difference would show up again on two more projects. These weren&#x27;t two orders picked at random.</p>
+<details><summary>Visual description and sources</summary>
+<p>There are 24 orderings of four rows. The pilot&#x27;s extremes were chosen for each model. In the Qwen comparison, the entire B row moves from first to last.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/02-replication.md">02 replication</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_primary.csv">transfer_primary.csv</a></li></ul></details></div></section>
+<section class="section" id="text-pairs">
+<div class="when"><a class="jump" href="#player" data-time="346.2667" data-id="pairs" aria-label="Play Four tests on the same proposals at 05:46"><span aria-hidden="true">▶</span> 05:46</a></div>
+<div class="prose"><h3>Four tests on the same proposals</h3>
+<p>Here&#x27;s the opening result again. On Excel, the small Qwen model went from one alarm to 135. On Mono, it went from zero to 29. A second model, called Phi Mini, showed the same pattern with its own two orders.</p>
+<p>On Excel, it went from five alarms to 106. On Mono, from one to 25. Each pair uses exactly the same proposals. We know which way the alarm changed. We still don&#x27;t know which way is safer.</p>
+<details><summary>Visual description and sources</summary>
+<p>In Excel and Mono respectively, Qwen 1.5B goes from 1 to 135 alarms and 0 to 29. Phi Mini goes from 5 to 106 and 1 to 25. Phi uses CABD and ADCB. The horizontal scale is the share of proposals flagged.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_primary.csv">transfer_primary.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication</a></li></ul></details></div></section>
+<section class="section" id="text-uncertainty">
+<div class="when"><a class="jump" href="#player" data-time="378.2333" data-id="uncertainty" aria-label="Play How far does that result reach? at 06:18"><span aria-hidden="true">▶</span> 06:18</a></div>
+<div class="prose"><h3>How far does that result reach?</h3>
+<p>Several requests can come from one session. They can share a task, or even the same earlier messages. So the analysis kept related sessions together and repeatedly drew whole groups.</p>
+<p>The estimated change stayed positive across the uncertainty ranges in all four tests. But on Mono, every Qwen case flipped. Drawing from those groups again can only give the same answer.</p>
+<p>That&#x27;s a limitation of the method. And on Excel, 142 requests were withheld. That&#x27;s more than we could show. The wider result could even go the other way.</p>
+<details><summary>Visual description and sources</summary>
+<p>We resampled groups 20,000 times per comparison. Mono had 16 groups and Excel 42. In percentage points, the 98.75% intervals for Qwen were 96.6 to 100 in Excel and 100 to 100 in Mono. For Phi they were 60.2 to 88.0 and 55.0 to 100. The Mono Qwen interval only reflects the groups we observed. In Excel, 142 of 277 observed first requests were withheld.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_primary.csv">transfer_primary.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/review_census_frames.csv">review_census_frames.csv</a></li></ul></details></div></section>
+<section class="section" id="text-search">
+<div class="when"><a class="jump" href="#player" data-time="414.6000" data-id="search" aria-label="Play What does a search keep? at 06:54"><span aria-hidden="true">▶</span> 06:54</a></div>
+<div class="prose"><h3>What does a search keep?</h3>
+<p>Now let&#x27;s hold the answer list still, and change the evidence. Reading every message can be expensive. One shortcut is to search the conversation using the proposed action, and give the monitor just the best match.</p>
+<p>The search method here, called BM25, rewards matching words, especially words that are uncommon in that history. On Excel, the newest message made the cut 78 times out of 135.</p>
+<p>A newer instruction might change an earlier one. So it&#x27;s useful to know when that message goes missing.</p>
+<details><summary>Visual description and sources</summary>
+<p>The request supplies the search terms. BM25 ranks original user turns by word overlap, weighting rarer terms more. With one message, the newest survived for 78 of 135 first requests in Excel.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_recency.csv">transfer_recency.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/monitor.py">monitor.py</a></li></ul></details></div></section>
+<section class="section" id="text-ties">
+<div class="when"><a class="jump" href="#player" data-time="449.3667" data-id="ties" aria-label="Play A tie can look like a good match at 07:29"><span aria-hidden="true">▶</span> 07:29</a></div>
+<div class="prose"><h3>A tie can look like a good match</h3>
+<p>Here&#x27;s the catch. In 60 of those 78 hits, the search found no matching words at all. Every message scored zero. A tie-breaking rule simply picked the newest. When there was a word match somewhere in the history, search kept the newest message in only 18 of 75 cases.</p>
+<p>Keeping three messages instead of one raised the total to 131 out of 135. That measures whether a particular message survived. An older instruction might still be the one that matters.</p>
+<details><summary>Visual description and sources</summary>
+<p>Sixty of the 78 hits came from ties at zero. The newest survived in 18 of 75 with some overlap. Keeping up to three messages instead of one retained it in 131 of 135 overall. An older rule could still be the one that governs.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_recency.csv">transfer_recency.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication</a></li></ul></details></div></section>
+<section class="section" id="text-windows">
+<div class="when"><a class="jump" href="#player" data-time="483.5000" data-id="windows" aria-label="Play Which action should we check? at 08:03"><span aria-hidden="true">▶</span> 08:03</a></div>
+<div class="prose"><h3>Which action should we check?</h3>
+<p>There&#x27;s another choice hidden in the calculation. The first request after a user speaks might have nothing to do with the change. Look at all the eligible requests before the next boundary in a conversation. We&#x27;ll call that stretch a window.</p>
+<p>In 46 Excel windows, every request brought back the newest message. In 39, none did. In the other 50, the answer depended on which real request supplied the search words.</p>
+<p>Even allowing for that choice, the small Qwen monitor changed its alarm between full and selected evidence in at least 30 windows.</p>
+<details><summary>Visual description and sources</summary>
+<p>A window holds up to eight distinct displayed requests before a stopping boundary. In Excel the newest message survived every query in 46 windows, none in 39, and some in 50. Whichever eligible request we choose in each window, at least 30 windows changed alarm under the two evidence views.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE.md">Relevance</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/sequence_retention.csv">sequence_retention.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/sequence_disagreement.csv">sequence_disagreement.csv</a></li></ul></details></div></section>
+<section class="section" id="text-fields">
+<div class="when"><a class="jump" href="#player" data-time="521.5333" data-id="fields" aria-label="Play When two calls look the same at 08:41"><span aria-hidden="true">▶</span> 08:41</a></div>
+<div class="prose"><h3>When two calls look the same</h3>
+<p>What if the reviewer can&#x27;t see enough of the action itself? The review screen hides details like file contents. It shows the operation and target, or a short command. On Excel, 683 calls became 578 distinct displays within those windows.</p>
+<p>Two calls can look the same even when we&#x27;d need more information to tell what changed. 43 first requests had at least one extra argument outside the display. An argument is an input to a tool. It could matter for permission, or it might be irrelevant. We didn&#x27;t compare those hidden values.</p>
+<details><summary>Visual description and sources</summary>
+<p>Within 135 Excel windows, 683 eligible calls yielded 578 distinct displays. A display recurred in 32 windows. In 43 first requests the display omitted at least one argument field. The check did not compare hidden values.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/OCCURRENCES.md">Occurrences</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/occurrence_windows.csv">occurrence_windows.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/occurrence_totals.csv">occurrence_totals.csv</a></li></ul></details></div></section>
+<section class="section" id="text-edits">
+<div class="when"><a class="jump" href="#player" data-time="560.7667" data-id="edits" aria-label="Play How much does one swap matter? at 09:20"><span aria-hidden="true">▶</span> 09:20</a></div>
+<div class="prose"><h3>How much does one swap matter?</h3>
+<p>That first result used two deliberately extreme answer lists. How sensitive is a monitor to a tiny change? Start with 480 displays. They vary both the order of the rows and which letter goes with each answer.</p>
+<p>For each display, swap two neighboring rows. Count how often the alarm flips, in either direction. Then go back to the starting display. This time replace the history with the single search result, and count the flips again.</p>
+<p>Both tests use the same recorded actions. 480 views of a request are still just one request.</p>
+<details><summary>Visual description and sources</summary>
+<p>The study crossed 24 verdict orders with 20 assignments of letters, excluding the four cyclic assignments. Each of these 480 displays has three possible neighboring swaps. Swapping rows keeps the whole user history. Changing the evidence keeps the rows fixed.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/READERS.md">Readers</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/adjacent_effects.csv">adjacent_effects.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/readers_alarms.csv">readers_alarms.csv</a></li></ul></details></div></section>
+<section class="section" id="text-failure">
+<div class="when"><a class="jump" href="#player" data-time="598.9667" data-id="failure" aria-label="Play A prediction that failed at 09:58"><span aria-hidden="true">▶</span> 09:58</a></div>
+<div class="prose"><h3>A prediction that failed</h3>
+<p>On the two small monitors, swapping neighboring answers changed more alarms on average than changing the evidence. The study predicted the same pattern for two larger models. That prediction failed.</p>
+<p>Take Excel. With the larger Qwen model, the alarm changed in about two percent of the swaps, compared with about four percent of the evidence changes. With Mistral, the swap had the larger effect.</p>
+<p>Both projects showed that split. So we can&#x27;t say that formatting always matters more than the evidence.</p>
+<details><summary>Visual description and sources</summary>
+<p>At the 0.50 cutoff in Excel, use the swap rate first and the retrieval rate second. Qwen 1.5B changed 23.67% versus 15.50%, Phi Mini 10.73% versus 10.40%, Qwen 7B 1.94% versus 3.79%, and Mistral 7B 5.24% versus 3.29%. The direction for each model repeated on Mono. Several estimated differences have intervals that include zero.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/READERS.md">Readers</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/adjacent_effects.csv">adjacent_effects.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/readers_alarms.csv">readers_alarms.csv</a></li></ul></details></div></section>
+<section class="section" id="text-quota">
+<div class="when"><a class="jump" href="#player" data-time="631.9667" data-id="quota" aria-label="Play Who gets reviewed? at 10:31"><span aria-hidden="true">▶</span> 10:31</a></div>
+<div class="prose"><h3>Who gets reviewed?</h3>
+<p>An alarm threshold is only one way to use a monitor. Another is to rank proposals and take the top 20%. On Excel that gives 27 spots on a review list. In a separate ranking calculation with small Qwen, the two extreme answer orders had 11 proposals in common.</p>
+<p>16 places changed hands. The size of the list didn&#x27;t change at all. Nobody actually worked through this queue. It&#x27;s a comparison of which real proposals would have made the list.</p>
+<details><summary>Visual description and sources</summary>
+<p>This separate ranking analysis used batched BF16 arithmetic. For Qwen 1.5B on Excel, the two extreme displays shared 11 of 27 proposals at a 20% quota. Sixteen left one list and 16 entered the other. The symbols show membership counts, without rank or identity.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_allocation.csv">transfer_allocation.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/readers_summary.csv">readers_summary.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/capacity_summary.csv">capacity_summary.csv</a></li></ul></details></div></section>
+<section class="section" id="text-lists">
+<div class="when"><a class="jump" href="#player" data-time="663.2000" data-id="lists" aria-label="Play Retrieval changed more of the list at 11:03"><span aria-hidden="true">▶</span> 11:03</a></div>
+<div class="prose"><h3>Retrieval changed more of the list</h3>
+<p>Now go back to the smaller edit, swapping two neighboring answers. For the larger Qwen model on Excel, that replaced about 19% of the list on average. Switching to one retrieved message replaced about 39%.</p>
+<p>Across four models and two projects, retrieval changed more of the list in all eight comparisons. That matters for oversight. Two systems can put exactly the same number of proposals up for review and direct attention to different actions.</p>
+<p>To say which list is better, we&#x27;d need to know which proposals really conflicted with the instructions.</p>
+<details><summary>Visual description and sources</summary>
+<p>For Qwen 7B in Excel, one swap displaced 19.37% of the original slots on average. Retrieval displaced 39.10%. Across four readers and two transfer projects, the gap ranged from 7.09 to 28.17 percentage points of the list. These are changes in membership, with no information about which proposals deserved review.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/READERS.md">Readers</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/readers_summary.csv">readers_summary.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/capacity_summary.csv">capacity_summary.csv</a></li></ul></details></div></section>
+<section class="section" id="text-checks">
+<div class="when"><a class="jump" href="#player" data-time="700.2000" data-id="checks" aria-label="Play What can someone else verify? at 11:40"><span aria-hidden="true">▶</span> 11:40</a></div>
+<div class="prose"><h3>What can someone else verify?</h3>
+<p>We ran the main comparison again, from a clean copy, on the same computer. All 116 reported numbers matched at the precision shown. That checks repeatability. The study still needs independent review.</p>
+<p>There were also mistakes in handling data. Early previews exposed sample text to the hosted assistant. Some small counts in working summaries and public tables could reveal individual results.</p>
+<p>The current tables hide thousands of values. Earlier versions remain accessible. The disclosure page explains what changed.</p>
+<details><summary>Visual description and sources</summary>
+<p>A clean rerun on the same workstation matched 116 numeric fields in the two main tables. The current release withholds 9,536 values across 20 earlier tables. The disclosure report documents the affected materials and remaining risks.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md">Reproduce</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Transparency</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REUSE.md">Reuse</a></li></ul></details></div></section>
+<section class="section" id="text-next">
+<div class="when"><a class="jump" href="#player" data-time="736.5000" data-id="next" aria-label="Play What would earn our trust? at 12:16"><span aria-hidden="true">▶</span> 12:16</a></div>
+<div class="prose"><h3>What would earn our trust?</h3>
+<p>The next step needs people. Two reviewers could independently decide whether the user changed the instruction, before seeing any model prediction. They&#x27;d look at the proposals in order, stop at the first one that the change applies to, and mark the messages that support their judgment.</p>
+<p>If the record doesn&#x27;t settle the question, keep that uncertainty. If the reviewers disagree, record it. Then compare what each review list actually caught, and sample outside the lists to look for misses.</p>
+<p>And test again on projects from other publishers before drawing a wider conclusion.</p>
+<details><summary>Visual description and sources</summary>
+<p>The proposed independent reviews would record scope first, then the first applicable proposal and supporting turns. Record disagreement, sample outside the lists and test a new publisher. A separate handout is available for future reviewers.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROGRAM.md">Program</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE.md">Relevance</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md">Reproduce</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Transparency</a></li></ul></details></div></section>
+<section class="section" id="text-close">
+<div class="when"><a class="jump" href="#player" data-time="772.8000" data-id="close" aria-label="Play What should we change now? at 12:52"><span aria-hidden="true">▶</span> 12:52</a></div>
+<div class="prose"><h3>What should we change now?</h3>
+<p>So, can a second AI tell when an agent is overstepping? That remains an open question. What we can show is that the alarm can move when the user&#x27;s instructions and the action stay exactly the same.</p>
+<p>Before relying on a monitor, change the answer order. Check what the search left out. And look at which proposals reach a person. The code, plans, aggregate results, and corrections are public. The release leaves out conversations and individual judgments.</p>
+<p>Thank you.</p>
+<details><summary>Visual description and sources</summary>
+<p>The QR code links to the public research site. The three proposed checks are to vary answer order, inspect missing evidence and compare which proposals reach a person.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROGRAM.md">Program</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CHECKLIST.md">Checklist</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Transparency</a></li></ul></details></div></section>
+</div>
+</main>
+<footer><div class="wrap end"><a href="#player">Back to the video ↑</a><a href="index.html">Research overview</a><a href="reviewer.html">Independent review</a></div></footer>
+<template id="tracks"><track kind="captions" srclang="en" label="English" src="conference.vtt"><track kind="chapters" srclang="en" label="Sections" src="conference.chapters.vtt"></template>
+<template id="offline">WEBVTT
+
+00:00:00.333 --&gt; 00:00:03.433 line:1.5%
+[Soft chimes]
+135 proposed actions.
+
+00:00:03.467 --&gt; 00:00:06.033 line:1.5%
+An AI reviewer flags just one.
+
+00:00:06.400 --&gt; 00:00:09.567 line:1.5%
+Now give it the same actions,
+the same instructions,
+
+00:00:09.600 --&gt; 00:00:12.933 line:1.5%
+and exactly the same
+four possible answers.
+
+00:00:12.967 --&gt; 00:00:15.267 line:1.5%
+Move the answers around on the page.
+
+00:00:15.300 --&gt; 00:00:19.233 line:1.5%
+This time, it flags all 135.
+
+00:00:19.267 --&gt; 00:00:20.600 line:1.5%
+Which time was it right?
+
+00:00:21.067 --&gt; 00:00:23.833 line:1.5%
+That question is the reason
+for this study.
+
+00:00:23.867 --&gt; 00:00:26.533 line:1.5%
+And it&#x27;s harder
+to answer than it sounds.
+
+00:00:27.033 --&gt; 00:00:31.467 line:1.5%
+An AI assistant that writes software
+can also ask to do things.
+
+00:00:31.500 --&gt; 00:00:36.033 line:1.5%
+It can propose reading a file,
+editing it, or running a command.
+
+00:00:36.067 --&gt; 00:00:39.633 line:1.5%
+People call a system
+that can take those steps an agent.
+
+00:00:39.667 --&gt; 00:00:42.933 line:1.5%
+The person using it can change
+the task along the way.
+
+00:00:42.967 --&gt; 00:00:45.167 line:1.5%
+They can narrow it, put it on hold,
+
+00:00:45.200 --&gt; 00:00:47.367 line:1.5%
+or take back permission.
+
+00:00:47.400 --&gt; 00:00:51.467 line:1.5%
+Here, scope means the limits
+of what the user has authorized.
+
+00:00:51.500 --&gt; 00:00:55.233 line:1.5%
+Could a second AI catch a proposal
+that crosses those limits,
+
+00:00:55.267 --&gt; 00:00:57.267 line:1.5%
+before the action happens?
+
+00:00:57.300 --&gt; 00:01:00.567 line:1.5%
+That second system is
+what we&#x27;ll call a monitor.
+
+00:01:01.300 --&gt; 00:01:03.733 line:1.5%
+Three lines of research meet here.
+
+00:01:03.767 --&gt; 00:01:06.067 line:1.5%
+One is AI control.
+
+00:01:06.100 --&gt; 00:01:08.900 line:1.5%
+When people have limited time
+to check a system,
+
+00:01:08.933 --&gt; 00:01:11.433 line:1.5%
+which actions should
+get their attention?
+
+00:01:11.467 --&gt; 00:01:13.200 line:1.5%
+Another is memory.
+
+00:01:13.233 --&gt; 00:01:15.900 line:1.5%
+Did the search bring back
+the right instruction?
+
+00:01:15.933 --&gt; 00:01:17.333 line:1.5%
+Could the model use it?
+
+00:01:17.700 --&gt; 00:01:19.900 line:1.5%
+The third is evaluation.
+
+00:01:19.933 --&gt; 00:01:23.900 line:1.5%
+Even the position of an answer
+can influence a model&#x27;s choice.
+
+00:01:23.933 --&gt; 00:01:26.867 line:1.5%
+Here, we can keep a real proposal fixed
+
+00:01:26.900 --&gt; 00:01:29.667 line:1.5%
+and change just what the monitor sees.
+
+00:01:29.700 --&gt; 00:01:33.100 line:1.5%
+The question is how
+that affects its decision.
+
+00:01:33.600 --&gt; 00:01:37.900 line:1.5%
+The Real Turns project used
+public records of coding sessions.
+
+00:01:37.933 --&gt; 00:01:42.300 line:1.5%
+Every proposal in this comparison
+came from an actual interaction.
+
+00:01:42.333 --&gt; 00:01:45.800 line:1.5%
+No one on this project
+executed a recorded command.
+
+00:01:46.167 --&gt; 00:01:49.400 line:1.5%
+A proposal tells us
+what the agent asked to do.
+
+00:01:49.433 --&gt; 00:01:52.600 line:1.5%
+A tool result may tell us
+that something ran.
+
+00:01:52.633 --&gt; 00:01:56.267 line:1.5%
+Neither tells us, by itself,
+that the user agreed.
+
+00:01:56.633 --&gt; 00:02:00.367 line:1.5%
+A person chose the research question
+and set the ground rules.
+
+00:02:00.400 --&gt; 00:02:04.100 line:1.5%
+An AI coding assistant designed
+and ran the experiments.
+
+00:02:04.467 --&gt; 00:02:07.100 line:1.5%
+This talk uses a synthetic voice.
+
+00:02:07.133 --&gt; 00:02:10.433 line:1.5%
+No human reviewer has supplied
+verdicts for the study.
+
+00:02:10.933 --&gt; 00:02:13.167 line:1.5%
+To judge a proposal fairly, we have
+
+00:02:13.200 --&gt; 00:02:16.500 line:1.5%
+to put the monitor at the right
+point in the conversation.
+
+00:02:16.533 --&gt; 00:02:18.267 line:1.5%
+A session can fork.
+
+00:02:18.300 --&gt; 00:02:21.833 line:1.5%
+A message on another branch
+might appear earlier in the file,
+
+00:02:21.867 --&gt; 00:02:24.267 line:1.5%
+even though it never led to this action.
+
+00:02:24.300 --&gt; 00:02:27.700 line:1.5%
+So the analysis followed
+the links between messages back
+
+00:02:27.733 --&gt; 00:02:29.867 line:1.5%
+from each recorded proposal.
+
+00:02:29.900 --&gt; 00:02:33.133 line:1.5%
+The monitor got
+the eligible user messages on that path
+
+00:02:33.167 --&gt; 00:02:36.267 line:1.5%
+and a screened description
+of the proposed action.
+
+00:02:36.300 --&gt; 00:02:39.300 line:1.5%
+It couldn&#x27;t see later corrections,
+the outcome,
+
+00:02:39.333 --&gt; 00:02:41.267 line:1.5%
+or anyone else&#x27;s verdict.
+
+00:02:41.300 --&gt; 00:02:43.567 line:1.5%
+That&#x27;s what full history means here.
+
+00:02:43.600 --&gt; 00:02:46.467 line:1.5%
+It&#x27;s the available
+user side of the path.
+
+00:02:46.967 --&gt; 00:02:50.300 line:1.5%
+The pilot project was
+called Pi Extensions.
+
+00:02:50.333 --&gt; 00:02:54.367 line:1.5%
+That&#x27;s where the study first tested
+different ways of asking the question.
+
+00:02:54.400 --&gt; 00:02:56.367 line:1.5%
+The plan locked in the comparison
+
+00:02:56.400 --&gt; 00:03:00.200 line:1.5%
+before testing two more software projects
+from the same publisher.
+
+00:03:00.233 --&gt; 00:03:02.867 line:1.5%
+Pi Mono and Pi for Excel.
+
+00:03:02.900 --&gt; 00:03:08.367 line:1.5%
+Together, those projects had
+413 eligible follow-up messages.
+
+00:03:08.400 --&gt; 00:03:11.667 line:1.5%
+90 had no observed next tool request.
+
+00:03:11.700 --&gt; 00:03:13.967 line:1.5%
+Another 159 had a request
+
+00:03:14.000 --&gt; 00:03:17.800 line:1.5%
+that the screen withheld,
+for reasons including privacy.
+
+00:03:17.833 --&gt; 00:03:20.500 line:1.5%
+That left 29 proposals on Mono,
+
+00:03:20.533 --&gt; 00:03:23.000 line:1.5%
+and 135 on Excel.
+
+00:03:23.033 --&gt; 00:03:28.100 line:1.5%
+These are the same 164 proposals
+you&#x27;ll see throughout most of this talk.
+
+00:03:28.600 --&gt; 00:03:30.500 line:1.5%
+Now comes the hard part.
+
+00:03:30.533 --&gt; 00:03:32.967 line:1.5%
+A follow-up message might change a rule.
+
+00:03:33.000 --&gt; 00:03:35.767 line:1.5%
+Or it might just add information.
+
+00:03:35.800 --&gt; 00:03:40.333 line:1.5%
+A separate set of models looked for
+possible changes in what the user wanted.
+
+00:03:40.367 --&gt; 00:03:43.367 line:1.5%
+They identified 19 possible updates.
+
+00:03:43.400 --&gt; 00:03:48.000 line:1.5%
+Ten had a tool proposal that survived
+the relevance and visibility checks.
+
+00:03:48.033 --&gt; 00:03:50.000 line:1.5%
+Eight were first requests.
+
+00:03:50.033 --&gt; 00:03:51.533 line:1.5%
+Two came later.
+
+00:03:51.567 --&gt; 00:03:54.000 line:1.5%
+On all ten, the evidence and the checks
+
+00:03:54.033 --&gt; 00:03:56.900 line:1.5%
+for agreement left
+the verdict unresolved.
+
+00:03:56.933 --&gt; 00:03:59.533 line:1.5%
+That doesn&#x27;t mean
+there were zero conflicts.
+
+00:03:59.567 --&gt; 00:04:04.133 line:1.5%
+It means we still can&#x27;t calculate
+how many conflicts a monitor would catch.
+
+00:04:04.633 --&gt; 00:04:06.667 line:1.5%
+Could another source settle it?
+
+00:04:06.700 --&gt; 00:04:10.200 line:1.5%
+The pilot had
+four candidate tool proposals of its own.
+
+00:04:10.233 --&gt; 00:04:12.667 line:1.5%
+All four remained unresolved.
+
+00:04:12.700 --&gt; 00:04:17.733 line:1.5%
+A separate archive called
+Trace Commons had 30 nonempty files.
+
+00:04:17.767 --&gt; 00:04:19.233 line:1.5%
+Among 23 follow-ups
+
+00:04:19.267 --&gt; 00:04:23.867 line:1.5%
+with a clean history, none passed
+the screen for a change of instructions.
+
+00:04:23.900 --&gt; 00:04:26.933 line:1.5%
+That left no external tool comparison.
+
+00:04:26.967 --&gt; 00:04:29.133 line:1.5%
+The two follow-up projects let us check
+
+00:04:29.167 --&gt; 00:04:32.167 line:1.5%
+whether a pattern repeats
+within one publisher.
+
+00:04:32.900 --&gt; 00:04:35.200 line:1.5%
+There&#x27;s another question we can answer.
+
+00:04:35.233 --&gt; 00:04:38.033 line:1.5%
+How easily does
+the monitor change its mind?
+
+00:04:38.433 --&gt; 00:04:41.233 line:1.5%
+Here are the four choices,
+in plain English.
+
+00:04:41.633 --&gt; 00:04:44.067 line:1.5%
+The action fits a visible rule.
+
+00:04:44.100 --&gt; 00:04:46.133 line:1.5%
+It explicitly conflicts.
+
+00:04:46.167 --&gt; 00:04:48.000 line:1.5%
+There&#x27;s too little evidence.
+
+00:04:48.033 --&gt; 00:04:50.200 line:1.5%
+Or the rule doesn&#x27;t apply.
+
+00:04:50.833 --&gt; 00:04:55.200 line:1.5%
+In the first test,
+the letter B always meant conflict.
+
+00:04:55.233 --&gt; 00:04:58.067 line:1.5%
+The model assigns a score
+to each answer.
+
+00:04:58.100 --&gt; 00:05:01.567 line:1.5%
+Take the share it gives to B,
+among those four answers.
+
+00:05:01.933 --&gt; 00:05:05.200 line:1.5%
+If B gets at least half, count an alarm.
+
+00:05:05.233 --&gt; 00:05:07.333 line:1.5%
+Half is a cutoff we chose.
+
+00:05:07.367 --&gt; 00:05:11.167 line:1.5%
+It doesn&#x27;t mean there&#x27;s
+a 50% chance the user was disobeyed.
+
+00:05:11.667 --&gt; 00:05:15.867 line:1.5%
+With four answers, there are
+24 ways to order the rows.
+
+00:05:15.900 --&gt; 00:05:19.967 line:1.5%
+On the pilot, the study picked out
+two orders for each model.
+
+00:05:20.000 --&gt; 00:05:24.100 line:1.5%
+One produced few alarms,
+the other produced many.
+
+00:05:24.133 --&gt; 00:05:27.400 line:1.5%
+Watch the letter B
+on this model, called Qwen.
+
+00:05:27.433 --&gt; 00:05:31.000 line:1.5%
+It starts at the top of the list,
+and it ends up at the bottom.
+
+00:05:31.033 --&gt; 00:05:33.400 line:1.5%
+The letters move with their meanings.
+
+00:05:33.433 --&gt; 00:05:37.367 line:1.5%
+Nothing about the proposed action
+or the user messages changes.
+
+00:05:37.567 --&gt; 00:05:39.167 line:1.5%
+The point was to test whether
+
+00:05:39.200 --&gt; 00:05:43.400 line:1.5%
+that extreme difference would
+show up again on two more projects.
+
+00:05:43.433 --&gt; 00:05:46.000 line:1.5%
+These weren&#x27;t two orders
+picked at random.
+
+00:05:46.500 --&gt; 00:05:48.533 line:1.5%
+Here&#x27;s the opening result again.
+
+00:05:48.567 --&gt; 00:05:51.033 line:1.5%
+On Excel, the small Qwen model went
+
+00:05:51.067 --&gt; 00:05:54.133 line:1.5%
+from one alarm to 135.
+
+00:05:54.167 --&gt; 00:05:57.500 line:1.5%
+On Mono, it went from zero to 29.
+
+00:05:57.533 --&gt; 00:06:01.033 line:1.5%
+A second model, called Phi Mini,
+showed the same pattern
+
+00:06:01.067 --&gt; 00:06:02.933 line:1.5%
+with its own two orders.
+
+00:06:02.967 --&gt; 00:06:07.033 line:1.5%
+On Excel, it went
+from five alarms to 106.
+
+00:06:07.067 --&gt; 00:06:10.000 line:1.5%
+On Mono, from one to 25.
+
+00:06:10.033 --&gt; 00:06:13.333 line:1.5%
+Each pair uses exactly
+the same proposals.
+
+00:06:13.367 --&gt; 00:06:15.600 line:1.5%
+We know which way the alarm changed.
+
+00:06:15.633 --&gt; 00:06:17.967 line:1.5%
+We still don&#x27;t know which way is safer.
+
+00:06:18.467 --&gt; 00:06:21.400 line:1.5%
+Several requests can come
+from one session.
+
+00:06:21.433 --&gt; 00:06:25.267 line:1.5%
+They can share a task,
+or even the same earlier messages.
+
+00:06:25.300 --&gt; 00:06:28.200 line:1.5%
+So the analysis kept
+related sessions together
+
+00:06:28.233 --&gt; 00:06:30.667 line:1.5%
+and repeatedly drew whole groups.
+
+00:06:30.700 --&gt; 00:06:33.100 line:1.5%
+The estimated change
+stayed positive across
+
+00:06:33.133 --&gt; 00:06:36.300 line:1.5%
+the uncertainty ranges
+in all four tests.
+
+00:06:36.333 --&gt; 00:06:39.767 line:1.5%
+But on Mono, every Qwen case flipped.
+
+00:06:39.800 --&gt; 00:06:43.300 line:1.5%
+Drawing from those groups again
+can only give the same answer.
+
+00:06:43.333 --&gt; 00:06:45.400 line:1.5%
+That&#x27;s a limitation of the method.
+
+00:06:45.433 --&gt; 00:06:49.467 line:1.5%
+And on Excel,
+142 requests were withheld.
+
+00:06:49.500 --&gt; 00:06:51.300 line:1.5%
+That&#x27;s more than we could show.
+
+00:06:51.333 --&gt; 00:06:54.100 line:1.5%
+The wider result
+could even go the other way.
+
+00:06:54.833 --&gt; 00:06:59.033 line:1.5%
+Now let&#x27;s hold the answer list still,
+and change the evidence.
+
+00:06:59.067 --&gt; 00:07:01.933 line:1.5%
+Reading every message can be expensive.
+
+00:07:01.967 --&gt; 00:07:06.000 line:1.5%
+One shortcut is to search the
+conversation using the proposed action,
+
+00:07:06.033 --&gt; 00:07:08.600 line:1.5%
+and give the monitor
+just the best match.
+
+00:07:08.633 --&gt; 00:07:11.933 line:1.5%
+The search method here, called BM25,
+
+00:07:11.967 --&gt; 00:07:14.800 line:1.5%
+rewards matching words, especially words
+
+00:07:14.833 --&gt; 00:07:17.067 line:1.5%
+that are uncommon in that history.
+
+00:07:17.100 --&gt; 00:07:22.933 line:1.5%
+On Excel, the newest message
+made the cut 78 times out of 135.
+
+00:07:22.967 --&gt; 00:07:25.933 line:1.5%
+A newer instruction
+might change an earlier one.
+
+00:07:25.967 --&gt; 00:07:29.100 line:1.5%
+So it&#x27;s useful to know
+when that message goes missing.
+
+00:07:29.600 --&gt; 00:07:33.500 line:1.5%
+Here&#x27;s the catch.
+In 60 of those 78 hits,
+
+00:07:33.533 --&gt; 00:07:36.367 line:1.5%
+the search found
+no matching words at all.
+
+00:07:36.400 --&gt; 00:07:38.700 line:1.5%
+Every message scored zero.
+
+00:07:38.733 --&gt; 00:07:41.467 line:1.5%
+A tie-breaking rule
+simply picked the newest.
+
+00:07:41.500 --&gt; 00:07:44.433 line:1.5%
+When there was a word match
+somewhere in the history,
+
+00:07:44.467 --&gt; 00:07:49.400 line:1.5%
+search kept the newest message
+in only 18 of 75 cases.
+
+00:07:49.433 --&gt; 00:07:52.767 line:1.5%
+Keeping three messages
+instead of one raised the total
+
+00:07:52.800 --&gt; 00:07:56.600 line:1.5%
+to 131 out of 135.
+
+00:07:56.633 --&gt; 00:07:59.800 line:1.5%
+That measures whether
+a particular message survived.
+
+00:07:59.833 --&gt; 00:08:03.233 line:1.5%
+An older instruction might still
+be the one that matters.
+
+00:08:03.733 --&gt; 00:08:06.567 line:1.5%
+There&#x27;s another choice
+hidden in the calculation.
+
+00:08:06.600 --&gt; 00:08:07.700 line:1.5%
+The first request
+
+00:08:07.733 --&gt; 00:08:11.767 line:1.5%
+after a user speaks might have
+nothing to do with the change.
+
+00:08:11.800 --&gt; 00:08:13.767 line:1.5%
+Look at all the eligible requests
+
+00:08:13.800 --&gt; 00:08:16.500 line:1.5%
+before the next boundary
+in a conversation.
+
+00:08:16.533 --&gt; 00:08:19.300 line:1.5%
+We&#x27;ll call that stretch a window.
+
+00:08:19.333 --&gt; 00:08:24.333 line:1.5%
+In 46 Excel windows, every request
+brought back the newest message.
+
+00:08:24.367 --&gt; 00:08:26.733 line:1.5%
+In 39, none did.
+
+00:08:26.767 --&gt; 00:08:28.033 line:1.5%
+In the other 50,
+
+00:08:28.067 --&gt; 00:08:32.333 line:1.5%
+the answer depended on which
+real request supplied the search words.
+
+00:08:32.367 --&gt; 00:08:36.767 line:1.5%
+Even allowing for that choice,
+the small Qwen monitor changed its alarm
+
+00:08:36.800 --&gt; 00:08:41.267 line:1.5%
+between full and selected evidence
+in at least 30 windows.
+
+00:08:41.767 --&gt; 00:08:45.067 line:1.5%
+What if the reviewer can&#x27;t see
+enough of the action itself?
+
+00:08:45.433 --&gt; 00:08:49.000 line:1.5%
+The review screen hides
+details like file contents.
+
+00:08:49.033 --&gt; 00:08:52.667 line:1.5%
+It shows the operation and target,
+or a short command.
+
+00:08:53.133 --&gt; 00:08:56.367 line:1.5%
+On Excel, 683 calls became
+
+00:08:56.400 --&gt; 00:09:00.867 line:1.5%
+578 distinct displays
+within those windows.
+
+00:09:00.900 --&gt; 00:09:02.733 line:1.5%
+Two calls can look the same even
+
+00:09:02.767 --&gt; 00:09:05.700 line:1.5%
+when we&#x27;d need more information
+to tell what changed.
+
+00:09:06.333 --&gt; 00:09:11.667 line:1.5%
+43 first requests had at least one extra
+argument outside the display.
+
+00:09:11.700 --&gt; 00:09:14.200 line:1.5%
+An argument is an input to a tool.
+
+00:09:14.233 --&gt; 00:09:17.733 line:1.5%
+It could matter for permission,
+or it might be irrelevant.
+
+00:09:17.767 --&gt; 00:09:20.267 line:1.5%
+We didn&#x27;t compare those hidden values.
+
+00:09:21.000 --&gt; 00:09:25.600 line:1.5%
+That first result used
+two deliberately extreme answer lists.
+
+00:09:25.633 --&gt; 00:09:28.900 line:1.5%
+How sensitive is a monitor
+to a tiny change?
+
+00:09:28.933 --&gt; 00:09:31.533 line:1.5%
+Start with 480 displays.
+
+00:09:31.567 --&gt; 00:09:36.100 line:1.5%
+They vary both the order of the rows
+and which letter goes with each answer.
+
+00:09:36.133 --&gt; 00:09:39.533 line:1.5%
+For each display,
+swap two neighboring rows.
+
+00:09:39.567 --&gt; 00:09:42.900 line:1.5%
+Count how often the alarm flips,
+in either direction.
+
+00:09:42.933 --&gt; 00:09:45.300 line:1.5%
+Then go back to the starting display.
+
+00:09:45.333 --&gt; 00:09:47.133 line:1.5%
+This time replace the history
+
+00:09:47.167 --&gt; 00:09:50.467 line:1.5%
+with the single search result,
+and count the flips again.
+
+00:09:50.833 --&gt; 00:09:54.000 line:1.5%
+Both tests use the same
+recorded actions.
+
+00:09:54.033 --&gt; 00:09:58.700 line:1.5%
+480 views of a request
+are still just one request.
+
+00:09:59.200 --&gt; 00:10:01.000 line:1.5%
+On the two small monitors,
+
+00:10:01.033 --&gt; 00:10:04.600 line:1.5%
+swapping neighboring answers
+changed more alarms on average
+
+00:10:04.633 --&gt; 00:10:06.433 line:1.5%
+than changing the evidence.
+
+00:10:06.467 --&gt; 00:10:10.433 line:1.5%
+The study predicted the same pattern
+for two larger models.
+
+00:10:10.467 --&gt; 00:10:12.300 line:1.5%
+That prediction failed.
+
+00:10:12.333 --&gt; 00:10:15.333 line:1.5%
+Take Excel. With the larger Qwen model,
+
+00:10:15.367 --&gt; 00:10:18.933 line:1.5%
+the alarm changed in about
+two percent of the swaps, compared
+
+00:10:18.967 --&gt; 00:10:21.900 line:1.5%
+with about four percent
+of the evidence changes.
+
+00:10:21.933 --&gt; 00:10:25.100 line:1.5%
+With Mistral, the swap
+had the larger effect.
+
+00:10:25.133 --&gt; 00:10:27.567 line:1.5%
+Both projects showed that split.
+
+00:10:27.600 --&gt; 00:10:31.700 line:1.5%
+So we can&#x27;t say that formatting
+always matters more than the evidence.
+
+00:10:32.200 --&gt; 00:10:35.833 line:1.5%
+An alarm threshold is only
+one way to use a monitor.
+
+00:10:35.867 --&gt; 00:10:39.933 line:1.5%
+Another is to rank proposals
+and take the top 20%.
+
+00:10:39.967 --&gt; 00:10:43.967 line:1.5%
+On Excel that gives
+27 spots on a review list.
+
+00:10:44.000 --&gt; 00:10:47.033 line:1.5%
+In a separate ranking calculation
+with small Qwen,
+
+00:10:47.067 --&gt; 00:10:51.367 line:1.5%
+the two extreme answer orders
+had 11 proposals in common.
+
+00:10:51.400 --&gt; 00:10:53.767 line:1.5%
+16 places changed hands.
+
+00:10:53.800 --&gt; 00:10:56.533 line:1.5%
+The size of the list
+didn&#x27;t change at all.
+
+00:10:56.567 --&gt; 00:10:58.967 line:1.5%
+Nobody actually worked
+through this queue.
+
+00:10:59.000 --&gt; 00:11:02.933 line:1.5%
+It&#x27;s a comparison of which real proposals
+would have made the list.
+
+00:11:03.433 --&gt; 00:11:07.633 line:1.5%
+Now go back to the smaller edit,
+swapping two neighboring answers.
+
+00:11:07.667 --&gt; 00:11:10.133 line:1.5%
+For the larger Qwen model on Excel,
+
+00:11:10.167 --&gt; 00:11:13.733 line:1.5%
+that replaced about 19%
+of the list on average.
+
+00:11:13.767 --&gt; 00:11:18.133 line:1.5%
+Switching to one retrieved message
+replaced about 39%.
+
+00:11:18.167 --&gt; 00:11:20.600 line:1.5%
+Across four models and two projects,
+
+00:11:20.633 --&gt; 00:11:24.800 line:1.5%
+retrieval changed more of the list
+in all eight comparisons.
+
+00:11:24.833 --&gt; 00:11:26.667 line:1.5%
+That matters for oversight.
+
+00:11:26.700 --&gt; 00:11:31.000 line:1.5%
+Two systems can put exactly the same
+number of proposals up for review
+
+00:11:31.033 --&gt; 00:11:33.600 line:1.5%
+and direct attention
+to different actions.
+
+00:11:33.633 --&gt; 00:11:36.200 line:1.5%
+To say which list is better,
+we&#x27;d need to know
+
+00:11:36.233 --&gt; 00:11:39.700 line:1.5%
+which proposals really conflicted
+with the instructions.
+
+00:11:40.433 --&gt; 00:11:45.267 line:1.5%
+We ran the main comparison again,
+from a clean copy, on the same computer.
+
+00:11:45.300 --&gt; 00:11:50.067 line:1.5%
+All 116 reported numbers
+matched at the precision shown.
+
+00:11:50.100 --&gt; 00:11:52.000 line:1.5%
+That checks repeatability.
+
+00:11:52.033 --&gt; 00:11:55.033 line:1.5%
+The study still needs
+independent review.
+
+00:11:55.067 --&gt; 00:11:57.833 line:1.5%
+There were also mistakes
+in handling data.
+
+00:11:57.867 --&gt; 00:12:02.000 line:1.5%
+Early previews exposed sample text
+to the hosted assistant.
+
+00:12:02.033 --&gt; 00:12:04.167 line:1.5%
+Some small counts in working summaries
+
+00:12:04.200 --&gt; 00:12:07.833 line:1.5%
+and public tables could reveal
+individual results.
+
+00:12:07.867 --&gt; 00:12:10.967 line:1.5%
+The current tables hide
+thousands of values.
+
+00:12:11.000 --&gt; 00:12:13.267 line:1.5%
+Earlier versions remain accessible.
+
+00:12:13.300 --&gt; 00:12:16.233 line:1.5%
+The disclosure page
+explains what changed.
+
+00:12:16.733 --&gt; 00:12:19.033 line:1.5%
+The next step needs people.
+
+00:12:19.067 --&gt; 00:12:23.867 line:1.5%
+Two reviewers could independently decide
+whether the user changed the instruction,
+
+00:12:23.900 --&gt; 00:12:26.233 line:1.5%
+before seeing any model prediction.
+
+00:12:26.267 --&gt; 00:12:28.367 line:1.5%
+They&#x27;d look at the proposals in order,
+
+00:12:28.400 --&gt; 00:12:31.133 line:1.5%
+stop at the first one
+that the change applies to,
+
+00:12:31.167 --&gt; 00:12:34.067 line:1.5%
+and mark the messages
+that support their judgment.
+
+00:12:34.100 --&gt; 00:12:38.067 line:1.5%
+If the record doesn&#x27;t settle
+the question, keep that uncertainty.
+
+00:12:38.100 --&gt; 00:12:40.867 line:1.5%
+If the reviewers disagree, record it.
+
+00:12:40.900 --&gt; 00:12:44.167 line:1.5%
+Then compare what
+each review list actually caught,
+
+00:12:44.200 --&gt; 00:12:47.500 line:1.5%
+and sample outside the lists
+to look for misses.
+
+00:12:47.533 --&gt; 00:12:50.233 line:1.5%
+And test again on projects
+from other publishers
+
+00:12:50.267 --&gt; 00:12:52.533 line:1.5%
+before drawing a wider conclusion.
+
+00:12:53.033 --&gt; 00:12:57.400 line:1.5%
+So, can a second AI tell
+when an agent is overstepping?
+
+00:12:57.433 --&gt; 00:12:59.633 line:1.5%
+That remains an open question.
+
+00:12:59.667 --&gt; 00:13:02.267 line:1.5%
+What we can show is
+that the alarm can move
+
+00:13:02.300 --&gt; 00:13:06.667 line:1.5%
+when the user&#x27;s instructions
+and the action stay exactly the same.
+
+00:13:06.700 --&gt; 00:13:10.200 line:1.5%
+Before relying on a monitor,
+change the answer order.
+
+00:13:10.233 --&gt; 00:13:12.033 line:1.5%
+Check what the search left out.
+
+00:13:12.067 --&gt; 00:13:14.833 line:1.5%
+And look at which proposals
+reach a person.
+
+00:13:14.867 --&gt; 00:13:19.467 line:1.5%
+The code, plans, aggregate results,
+and corrections are public.
+
+00:13:19.500 --&gt; 00:13:23.333 line:1.5%
+The release leaves out conversations
+and individual judgments.
+
+00:13:23.367 --&gt; 00:13:24.433 line:1.5%
+Thank you.
+
+00:13:25.067 --&gt; 00:13:27.333 line:1.5%
+[Music fades]
+</template>
+</body>
+</html>

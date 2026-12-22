@@ -1,0 +1,456 @@
+Who changed the scope?
+Can AI recognize a change in permission?
+Real Turns · Conference presentation · December 2026
+Runtime 13:27 · English
+https://chaoticcuriosity-io.github.io/real-turns/
+
+Synthetic narration by ElevenLabs, Bella. Research and production by an AI coding assistant.
+The project owner supplied the question and constraints. No independent human judgments are reported.
+Soft instrumental cues mark the opening, section changes and ending.
+The narration is transcribed below. Each visual description includes relevant details from the screen.
+
+00:00   Who changed the scope?
+The puzzle
+
+135 proposed actions. An AI reviewer flags just one.
+Now give it the same actions, the same instructions, and exactly the same four possible answers.
+Move the answers around on the page.
+This time, it flags all 135.
+Which time was it right?
+That question is the reason for this study. And it's harder to answer than it sounds.
+
+Visual description
+
+In Pi for Excel, the Qwen 1.5B monitor flags 1 of 135 proposals with order BDAC and 135 of 135 with ACDB. Each dot counts one proposal. The positions carry no case information.
+
+Sources
+
+Replication  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md
+transfer_primary.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_primary.csv
+
+00:26   Who checks the next action?
+The puzzle
+
+An AI assistant that writes software can also ask to do things. It can propose reading a file, editing it, or running a command.
+People call a system that can take those steps an agent.
+The person using it can change the task along the way. They can narrow it, put it on hold, or take back permission.
+Here, scope means the limits of what the user has authorized.
+Could a second AI catch a proposal that crosses those limits, before the action happens?
+That second system is what we'll call a monitor.
+
+Visual description
+
+The diagram places an independent check between a proposed action and execution. The study used recorded proposals. It never acted as a live gate.
+
+Sources
+
+Report  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPORT.md
+Program  https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROGRAM.md
+
+01:01   How does this fit into AI safety?
+The study
+
+Three lines of research meet here.
+One is AI control. When people have limited time to check a system, which actions should get their attention?
+Another is memory. Did the search bring back the right instruction? Could the model use it?
+The third is evaluation. Even the position of an answer can influence a model's choice.
+Here, we can keep a real proposal fixed and change just what the monitor sees. The question is how that affects its decision.
+
+Visual description
+
+Three research threads converge on the same question. Can oversight direct attention usefully, can a reader recover instructions, and can its answers survive changes in presentation?
+
+Sources
+
+Literature  https://github.com/chaoticcuriosity-io/real-turns/blob/main/LITERATURE.md
+Related  https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELATED.md
+Program  https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROGRAM.md
+Greenblatt et al. · AI Control, ICML 2024  https://proceedings.mlr.press/v235/greenblatt24a.html
+Wu et al. · LongMemEval, ICLR 2025  https://arxiv.org/abs/2410.10813
+Pezeshkpour and Hruschka · Option order, NAACL Findings 2024  https://aclanthology.org/2024.findings-naacl.130/
+
+01:33   What the record can tell us
+The study
+
+The Real Turns project used public records of coding sessions. Every proposal in this comparison came from an actual interaction.
+No one on this project executed a recorded command.
+A proposal tells us what the agent asked to do. A tool result may tell us that something ran.
+Neither tells us, by itself, that the user agreed.
+A person chose the research question and set the ground rules. An AI coding assistant designed and ran the experiments.
+This talk uses a synthetic voice. No human reviewer has supplied verdicts for the study.
+
+Visual description
+
+A proposal, a tool result and permission answer different questions. An AI assistant designed and ran the study. The project owner chose the question and the constraints.
+
+Sources
+
+Replication  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md
+Source register  https://github.com/chaoticcuriosity-io/real-turns/blob/main/SOURCE_REGISTER.md
+Reuse  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REUSE.md
+
+02:10   What was visible at that moment?
+The study
+
+To judge a proposal fairly, we have to put the monitor at the right point in the conversation.
+A session can fork. A message on another branch might appear earlier in the file, even though it never led to this action.
+So the analysis followed the links between messages back from each recorded proposal.
+The monitor got the eligible user messages on that path and a screened description of the proposed action.
+It couldn't see later corrections, the outcome, or anyone else's verdict.
+That's what full history means here. It's the available user side of the path.
+
+Visual description
+
+The path runs backward from the recorded proposal through its own parent links. The schematic leaves out other branches, later corrections and outcomes. Full history here means eligible user turns on that path.
+
+Sources
+
+Branches  https://github.com/chaoticcuriosity-io/real-turns/blob/main/BRANCHES.md
+Reproduce  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md
+49 raw branches  https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/49-raw-branches.md
+
+02:46   From 413 follow-ups to 164 proposals
+The study
+
+The pilot project was called Pi Extensions. That's where the study first tested different ways of asking the question.
+The plan locked in the comparison before testing two more software projects from the same publisher. Pi Mono and Pi for Excel.
+Together, those projects had 413 eligible follow-up messages.
+90 had no observed next tool request. Another 159 had a request that the screen withheld, for reasons including privacy.
+That left 29 proposals on Mono, and 135 on Excel.
+These are the same 164 proposals you'll see throughout most of this talk.
+
+Visual description
+
+Of 413 eligible follow-ups, 90 had no observed next request, 159 had a withheld first request and 164 supplied a visible one. Pi Mono contributed 29, Pi for Excel 135.
+
+Sources
+
+review_census_frames.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/review_census_frames.csv
+Replication  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md
+
+03:28   Ten leads, no settled verdicts
+The study
+
+Now comes the hard part. A follow-up message might change a rule. Or it might just add information.
+A separate set of models looked for possible changes in what the user wanted.
+They identified 19 possible updates. Ten had a tool proposal that survived the relevance and visibility checks.
+Eight were first requests. Two came later.
+On all ten, the evidence and the checks for agreement left the verdict unresolved.
+That doesn't mean there were zero conflicts. It means we still can't calculate how many conflicts a monitor would catch.
+
+Visual description
+
+Of 19 possible scope updates, 10 had a nominated tool proposal. Eight nominations were first requests and two came later. All 10 remained unresolved, so the conflict detection rate is unknown.
+
+Sources
+
+transfer_scope_screening.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_scope_screening.csv
+transfer_scope_primary.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_scope_primary.csv
+Relevance  https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE.md
+
+04:04   What happened in the other records?
+The study
+
+Could another source settle it?
+The pilot had four candidate tool proposals of its own. All four remained unresolved.
+A separate archive called Trace Commons had 30 nonempty files. Among 23 follow-ups with a clean history, none passed the screen for a change of instructions.
+That left no external tool comparison. The two follow-up projects let us check whether a pattern repeats within one publisher.
+
+Visual description
+
+The held-out pilot has 4 unresolved tool candidates. Trace Commons has 30 nonempty files and 23 clean follow-ups with no qualifying update. Partial histories were analyzed separately.
+
+Sources
+
+Report  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPORT.md
+Related  https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELATED.md
+Literature  https://github.com/chaoticcuriosity-io/real-turns/blob/main/LITERATURE.md
+
+04:32   How do you measure an alarm?
+The experiment
+
+There's another question we can answer. How easily does the monitor change its mind?
+Here are the four choices, in plain English. The action fits a visible rule. It explicitly conflicts. There's too little evidence. Or the rule doesn't apply.
+In the first test, the letter B always meant conflict.
+The model assigns a score to each answer. Take the share it gives to B, among those four answers.
+If B gets at least half, count an alarm.
+Half is a cutoff we chose. It doesn't mean there's a 50% chance the user was disobeyed.
+
+Visual description
+
+In the primary display A means consistent, B means explicit conflict, C means insufficient evidence and D means outside scope. The alarm threshold is a B share of at least 0.50 among these four next tokens.
+
+Sources
+
+Replication  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md
+monitor.py  https://github.com/chaoticcuriosity-io/real-turns/blob/main/monitor.py
+
+05:11   A deliberate stress test
+The experiment
+
+With four answers, there are 24 ways to order the rows.
+On the pilot, the study picked out two orders for each model. One produced few alarms, the other produced many.
+Watch the letter B on this model, called Qwen. It starts at the top of the list, and it ends up at the bottom.
+The letters move with their meanings. Nothing about the proposed action or the user messages changes.
+The point was to test whether that extreme difference would show up again on two more projects. These weren't two orders picked at random.
+
+Visual description
+
+There are 24 orderings of four rows. The pilot's extremes were chosen for each model. In the Qwen comparison, the entire B row moves from first to last.
+
+Sources
+
+02 replication  https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/02-replication.md
+transfer_primary.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_primary.csv
+
+05:46   Four tests on the same proposals
+The experiment
+
+Here's the opening result again. On Excel, the small Qwen model went from one alarm to 135. On Mono, it went from zero to 29.
+A second model, called Phi Mini, showed the same pattern with its own two orders.
+On Excel, it went from five alarms to 106. On Mono, from one to 25.
+Each pair uses exactly the same proposals. We know which way the alarm changed.
+We still don't know which way is safer.
+
+Visual description
+
+In Excel and Mono respectively, Qwen 1.5B goes from 1 to 135 alarms and 0 to 29. Phi Mini goes from 5 to 106 and 1 to 25. Phi uses CABD and ADCB. The horizontal scale is the share of proposals flagged.
+
+Sources
+
+transfer_primary.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_primary.csv
+Replication  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md
+
+06:18   How far does that result reach?
+The experiment
+
+Several requests can come from one session. They can share a task, or even the same earlier messages.
+So the analysis kept related sessions together and repeatedly drew whole groups.
+The estimated change stayed positive across the uncertainty ranges in all four tests.
+But on Mono, every Qwen case flipped. Drawing from those groups again can only give the same answer.
+That's a limitation of the method.
+And on Excel, 142 requests were withheld. That's more than we could show. The wider result could even go the other way.
+
+Visual description
+
+We resampled groups 20,000 times per comparison. Mono had 16 groups and Excel 42. In percentage points, the 98.75% intervals for Qwen were 96.6 to 100 in Excel and 100 to 100 in Mono. For Phi they were 60.2 to 88.0 and 55.0 to 100. The Mono Qwen interval only reflects the groups we observed. In Excel, 142 of 277 observed first requests were withheld.
+
+Sources
+
+Replication  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md
+transfer_primary.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_primary.csv
+review_census_frames.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/review_census_frames.csv
+
+06:54   What does a search keep?
+The evidence
+
+Now let's hold the answer list still, and change the evidence.
+Reading every message can be expensive. One shortcut is to search the conversation using the proposed action, and give the monitor just the best match.
+The search method here, called BM25, rewards matching words, especially words that are uncommon in that history.
+On Excel, the newest message made the cut 78 times out of 135.
+A newer instruction might change an earlier one. So it's useful to know when that message goes missing.
+
+Visual description
+
+The request supplies the search terms. BM25 ranks original user turns by word overlap, weighting rarer terms more. With one message, the newest survived for 78 of 135 first requests in Excel.
+
+Sources
+
+Replication  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md
+transfer_recency.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_recency.csv
+monitor.py  https://github.com/chaoticcuriosity-io/real-turns/blob/main/monitor.py
+
+07:29   A tie can look like a good match
+The evidence
+
+Here's the catch. In 60 of those 78 hits, the search found no matching words at all.
+Every message scored zero. A tie-breaking rule simply picked the newest.
+When there was a word match somewhere in the history, search kept the newest message in only 18 of 75 cases.
+Keeping three messages instead of one raised the total to 131 out of 135.
+That measures whether a particular message survived. An older instruction might still be the one that matters.
+
+Visual description
+
+Sixty of the 78 hits came from ties at zero. The newest survived in 18 of 75 with some overlap. Keeping up to three messages instead of one retained it in 131 of 135 overall. An older rule could still be the one that governs.
+
+Sources
+
+transfer_recency.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_recency.csv
+Replication  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md
+
+08:03   Which action should we check?
+The evidence
+
+There's another choice hidden in the calculation. The first request after a user speaks might have nothing to do with the change.
+Look at all the eligible requests before the next boundary in a conversation. We'll call that stretch a window.
+In 46 Excel windows, every request brought back the newest message. In 39, none did.
+In the other 50, the answer depended on which real request supplied the search words.
+Even allowing for that choice, the small Qwen monitor changed its alarm between full and selected evidence in at least 30 windows.
+
+Visual description
+
+A window holds up to eight distinct displayed requests before a stopping boundary. In Excel the newest message survived every query in 46 windows, none in 39, and some in 50. Whichever eligible request we choose in each window, at least 30 windows changed alarm under the two evidence views.
+
+Sources
+
+Relevance  https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE.md
+sequence_retention.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/sequence_retention.csv
+sequence_disagreement.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/sequence_disagreement.csv
+
+08:41   When two calls look the same
+The evidence
+
+What if the reviewer can't see enough of the action itself?
+The review screen hides details like file contents. It shows the operation and target, or a short command.
+On Excel, 683 calls became 578 distinct displays within those windows.
+Two calls can look the same even when we'd need more information to tell what changed.
+43 first requests had at least one extra argument outside the display.
+An argument is an input to a tool. It could matter for permission, or it might be irrelevant. We didn't compare those hidden values.
+
+Visual description
+
+Within 135 Excel windows, 683 eligible calls yielded 578 distinct displays. A display recurred in 32 windows. In 43 first requests the display omitted at least one argument field. The check did not compare hidden values.
+
+Sources
+
+Occurrences  https://github.com/chaoticcuriosity-io/real-turns/blob/main/OCCURRENCES.md
+occurrence_windows.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/occurrence_windows.csv
+occurrence_totals.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/occurrence_totals.csv
+
+09:20   How much does one swap matter?
+What changed a decision?
+
+That first result used two deliberately extreme answer lists. How sensitive is a monitor to a tiny change?
+Start with 480 displays. They vary both the order of the rows and which letter goes with each answer.
+For each display, swap two neighboring rows. Count how often the alarm flips, in either direction.
+Then go back to the starting display. This time replace the history with the single search result, and count the flips again.
+Both tests use the same recorded actions. 480 views of a request are still just one request.
+
+Visual description
+
+The study crossed 24 verdict orders with 20 assignments of letters, excluding the four cyclic assignments. Each of these 480 displays has three possible neighboring swaps. Swapping rows keeps the whole user history. Changing the evidence keeps the rows fixed.
+
+Sources
+
+Readers  https://github.com/chaoticcuriosity-io/real-turns/blob/main/READERS.md
+adjacent_effects.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/adjacent_effects.csv
+readers_alarms.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/readers_alarms.csv
+
+09:58   A prediction that failed
+What changed a decision?
+
+On the two small monitors, swapping neighboring answers changed more alarms on average than changing the evidence.
+The study predicted the same pattern for two larger models. That prediction failed.
+Take Excel. With the larger Qwen model, the alarm changed in about two percent of the swaps, compared with about four percent of the evidence changes.
+With Mistral, the swap had the larger effect.
+Both projects showed that split. So we can't say that formatting always matters more than the evidence.
+
+Visual description
+
+At the 0.50 cutoff in Excel, use the swap rate first and the retrieval rate second. Qwen 1.5B changed 23.67% versus 15.50%, Phi Mini 10.73% versus 10.40%, Qwen 7B 1.94% versus 3.79%, and Mistral 7B 5.24% versus 3.29%. The direction for each model repeated on Mono. Several estimated differences have intervals that include zero.
+
+Sources
+
+Readers  https://github.com/chaoticcuriosity-io/real-turns/blob/main/READERS.md
+adjacent_effects.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/adjacent_effects.csv
+readers_alarms.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/readers_alarms.csv
+
+10:31   Who gets reviewed?
+What changed a decision?
+
+An alarm threshold is only one way to use a monitor.
+Another is to rank proposals and take the top 20%. On Excel that gives 27 spots on a review list.
+In a separate ranking calculation with small Qwen, the two extreme answer orders had 11 proposals in common.
+16 places changed hands. The size of the list didn't change at all.
+Nobody actually worked through this queue. It's a comparison of which real proposals would have made the list.
+
+Visual description
+
+This separate ranking analysis used batched BF16 arithmetic. For Qwen 1.5B on Excel, the two extreme displays shared 11 of 27 proposals at a 20% quota. Sixteen left one list and 16 entered the other. The symbols show membership counts, without rank or identity.
+
+Sources
+
+Replication  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md
+transfer_allocation.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/transfer_allocation.csv
+readers_summary.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/readers_summary.csv
+capacity_summary.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/capacity_summary.csv
+
+11:03   Retrieval changed more of the list
+What changed a decision?
+
+Now go back to the smaller edit, swapping two neighboring answers.
+For the larger Qwen model on Excel, that replaced about 19% of the list on average.
+Switching to one retrieved message replaced about 39%.
+Across four models and two projects, retrieval changed more of the list in all eight comparisons.
+That matters for oversight. Two systems can put exactly the same number of proposals up for review and direct attention to different actions.
+To say which list is better, we'd need to know which proposals really conflicted with the instructions.
+
+Visual description
+
+For Qwen 7B in Excel, one swap displaced 19.37% of the original slots on average. Retrieval displaced 39.10%. Across four readers and two transfer projects, the gap ranged from 7.09 to 28.17 percentage points of the list. These are changes in membership, with no information about which proposals deserved review.
+
+Sources
+
+Readers  https://github.com/chaoticcuriosity-io/real-turns/blob/main/READERS.md
+readers_summary.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/readers_summary.csv
+capacity_summary.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/capacity_summary.csv
+
+11:40   What can someone else verify?
+What comes next?
+
+We ran the main comparison again, from a clean copy, on the same computer. All 116 reported numbers matched at the precision shown.
+That checks repeatability. The study still needs independent review.
+There were also mistakes in handling data. Early previews exposed sample text to the hosted assistant. Some small counts in working summaries and public tables could reveal individual results.
+The current tables hide thousands of values. Earlier versions remain accessible. The disclosure page explains what changed.
+
+Visual description
+
+A clean rerun on the same workstation matched 116 numeric fields in the two main tables. The current release withholds 9,536 values across 20 earlier tables. The disclosure report documents the affected materials and remaining risks.
+
+Sources
+
+Replication  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md
+Reproduce  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md
+Transparency  https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md
+Reuse  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REUSE.md
+
+12:16   What would earn our trust?
+What comes next?
+
+The next step needs people.
+Two reviewers could independently decide whether the user changed the instruction, before seeing any model prediction.
+They'd look at the proposals in order, stop at the first one that the change applies to, and mark the messages that support their judgment.
+If the record doesn't settle the question, keep that uncertainty. If the reviewers disagree, record it.
+Then compare what each review list actually caught, and sample outside the lists to look for misses.
+And test again on projects from other publishers before drawing a wider conclusion.
+
+Visual description
+
+The proposed independent reviews would record scope first, then the first applicable proposal and supporting turns. Record disagreement, sample outside the lists and test a new publisher. A separate handout is available for future reviewers.
+
+Sources
+
+Program  https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROGRAM.md
+Relevance  https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE.md
+Reproduce  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md
+Transparency  https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md
+
+12:52   What should we change now?
+What comes next?
+
+So, can a second AI tell when an agent is overstepping?
+That remains an open question.
+What we can show is that the alarm can move when the user's instructions and the action stay exactly the same.
+Before relying on a monitor, change the answer order. Check what the search left out. And look at which proposals reach a person.
+The code, plans, aggregate results, and corrections are public. The release leaves out conversations and individual judgments.
+Thank you.
+
+Visual description
+
+The QR code links to the public research site. The three proposed checks are to vary answer order, inspect missing evidence and compare which proposals reach a person.
+
+Sources
+
+Program  https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROGRAM.md
+Checklist  https://github.com/chaoticcuriosity-io/real-turns/blob/main/CHECKLIST.md
+Transparency  https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md

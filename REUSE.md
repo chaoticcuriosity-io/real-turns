@@ -10,6 +10,8 @@ When reporting a result, cite the Real Turns project, the version or commit, the
 
 The PDF reports embed subsets of Bitstream Vera from ReportLab. Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc. Each PDF carries the accompanying copyright, permission and warranty notice in its XML rights metadata. It applies only to the typefaces.
 
+The [film](FILM.md) includes synthetic ElevenLabs narration. The illustrated transcript includes stills from that film and embedded subsets of DM Sans, Source Serif 4 and IBM Plex Mono. Its XML rights metadata carries the accompanying notices for those fonts. The [font preparation script](film_fonts.py) retrieves the upstream license texts with digest checks. The appearance of the voice, music or typography in the film conveys no rights to a voice model, an identity or any unrelated use. See the [provider’s terms](https://elevenlabs.io/terms-of-use).
+
 ## Appropriate use
 
 * Inspect the numerical evidence for a stated comparison. Start with the [public notebook](analysis.ipynb) or [independent arithmetic checks](REPRODUCE.md#verify-public-results-without-reconstructing-conversations).

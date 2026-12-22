@@ -160,7 +160,12 @@ def audit():
                 local_table|=(name=="croissant_export" and s==
                               "https://raw.githubusercontent.com/chaoticcuriosity-io/real-turns/")
                 notice_endpoint=(name=="notice_snapshot" and s=="https://huggingface.co/api/datasets/")
-                require(name in owners or name=="review_readers" or local_table or notice_endpoint or
+                # These two constants are a production dependency. No font is
+                # a model or a source of recorded interactions.
+                film_typeface=(name=="film_fonts" and s in (
+                    "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9",
+                    "https://raw.githubusercontent.com/google/fonts/"))
+                require(name in owners or name=="review_readers" or local_table or notice_endpoint or film_typeface or
                         (name=="restore_latest" and s in repeat_pins) or
                         (name=="monitor_states" and s in state_pins.values()) or
                         (name=="evaluation_export" and s in published),

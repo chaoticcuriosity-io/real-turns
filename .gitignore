@@ -3,6 +3,14 @@
 !.gitattributes
 !/site.test.cjs
 !/paper-requirements.txt
+!/video-requirements.txt
+!/docs/conference.srt
+!/docs/conference.vtt
+!/docs/conference.chapters.vtt
+!/docs/conference.png
+!/docs/conference.txt
+!/docs/conference.mp4
+!/data/video_cues.json
 !/reader-requirements.txt
 !/metadata-requirements.txt
 !/croissant.json

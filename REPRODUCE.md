@@ -30,6 +30,10 @@ Edit [the talk text and links](research_talk.py) in `sections()`. The public CSV
 
 For the PDF, run `python talk_print.py` with Playwright 1.66.1 for Python and Chromium installed. The [print test](talk_print.py) opens the local page offline at twelve sizes and with scripts disabled. It saves `output/pdf/talk.pdf`. With the PDF environment above, run `python report_test.py --slides` to check the printed text against the published talk in addition to the ordinary checks. Chromium includes render dates. Platforms and fonts can change pagination or encoding. Compare the pages and data instead of expecting identical browser PDF bytes.
 
+## Check the narrated research talk
+
+Use [the production and verification instructions](FILM.md) for the animated talk and illustrated transcript. Run `python -S film_check.py` to compare the displayed figures with the public tables and regenerate the captions and transcript in memory. The [cue sheet](data/video_cues.json) contains presentation text and timing only. The existing video supplies the soundtrack for a new visual render. No voice account is necessary.
+
 ## Read the project offline
 
 Both early preview archives are superseded. Use the commands below in a new clone of the current branch to build `output/real-turns-reader.zip` locally. Extract the complete folder and open `index.html` in a browser. Use `studies.html` to look up a comparison, its limitations, plan and analysis. Open `tables.html` to browse the aggregate files. `read/analysis.ipynb.html` displays the saved notebook results. The ZIP includes the original notebook and CSV files. Local interactive figures use JavaScript. The rendered articles, source listings and tables work without it. Original repositories, external publications and historical commits still require a connection.

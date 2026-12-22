@@ -29,6 +29,7 @@ SITE = "https://chaoticcuriosity-io.github.io/real-turns/"
 OUTPUT = ROOT / "output" / "real-turns-reader.zip"
 CONTENT = re.compile(
     r"(?:docs/review-kit\.zip|docs/[a-z0-9_.-]+\.(?:css|html|js|pdf|svg)"
+    r"|docs/conference\.(?:mp4|png|srt|txt|vtt|chapters\.vtt)|data/video_cues\.json"
     r"|(?:protocols/)?[A-Za-z0-9_.-]+\.md"
     r"|[A-Za-z0-9_.-]+\.py|(?:results/)?[A-Za-z0-9_.-]+\.csv"
     r"|(?:review|audit|relevance)\.html|(?:chronology|relevance)\.js"
@@ -249,7 +250,7 @@ def make(sha, files):
     for src, raw in sorted(files.items()):
         dest = target(src)
         require(dest not in result, "Duplicate target "+dest)
-        if src.endswith((".pdf",".svg",".zip")):
+        if src.endswith((".pdf",".svg",".zip",".mp4",".png")):
             result[dest] = raw
             continue
         text = raw.decode("utf-8-sig")
@@ -276,9 +277,13 @@ Use studies.html to find a finding, its limitations, protocol and analysis.
 Use tables.html for downloadable counts and associated reports.
 Use read/analysis.ipynb.html to read the notebook and saved outputs.
 The unmodified notebook is analysis.ipynb in the top folder.
-The eight-page working report is brief.pdf. In-PDF links use online references.
+The eight-page report is brief.pdf. In-PDF links use online references.
 Open talk.html for the seminar. N opens the notes, F enters full screen.
 The slide PDF is talk.pdf. Open poster.pdf for the A0 conference poster.
+The full paper with its supplement is real-turns.pdf.
+For the film, open conference.html or play conference.mp4.
+The illustrated transcript, glossary and discussion guide are in conference.pdf.
+The matching text and English subtitles are conference.txt, .srt and .vtt.
 For offline links to the analyses, start from index.html or studies.html.
 
 Local figures use JavaScript and work offline. The rendered articles, code
@@ -318,7 +323,7 @@ class Inventory(HTMLParser):
         require(tag not in ("iframe","object","embed","base"),"Embedded document")
         if tag=="script":
             require(a.get("src","").endswith(".js") and "/" not in self.name,"Unexpected script")
-        for attr in ("src","href"):
+        for attr in ("src","href","poster"):
             if attr not in a:
                 continue
             url = urlsplit(a[attr])

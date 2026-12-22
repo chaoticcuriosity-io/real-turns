@@ -5824,8 +5824,9 @@ def main():
     import review_kit
     review_kit.verify()
     frame_extension()
-    import research_talk
+    import research_talk, film_check
     research_talk.build(True)
+    film_check.check()
     aggregate_margins()
     import margins_figure
     margins_figure.build(True)

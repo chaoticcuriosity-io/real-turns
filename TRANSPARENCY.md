@@ -8,6 +8,10 @@ The project owner supplied the research question, constraints and prior fictiona
 
 The recorded experiments used the owner’s local hardware. The AI assistant did not purchase inference or rent compute. Total costs, subscriptions, funding and possible personal or organizational interests have not been independently verified. The release makes no declaration on anyone’s behalf. See [the reporting checklist](CHECKLIST.md#transparency-and-remaining-declarations) and [scope and rights statement](REUSE.md).
 
+## Presentation production
+
+The owner authorized synthetic narration and public release of the findings. The coding assistant chose the story, wrote the script and committed the selected results, timing, diagrams, captions and production code. We used an existing ElevenLabs subscription with paid overage disabled. Only the written talk based on public methods and aggregate findings went to that service. Local tools generated the visuals and original music and checked the audio. No research inference moved to the narration service. [Production details](FILM.md) · [Illustrated transcript](docs/conference.pdf)
+
 ## Sequence and commitments
 
 1. A prior fictional purchasing pilot motivated the question. None of its observations enter this study. The first real-trace study ran locally, beginning at approximately 05:57 UTC on 21 December 2026. The local [lock](lock.json) records the plan and file digests before test inference, after exploratory development work. These are retrospective public disclosures of a local lock. They are not an independent registration.

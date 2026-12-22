@@ -1,0 +1,910 @@
+WEBVTT
+
+00:00:00.333 --> 00:00:03.433 line:1.5%
+[Soft chimes]
+135 proposed actions.
+
+00:00:03.467 --> 00:00:06.033 line:1.5%
+An AI reviewer flags just one.
+
+00:00:06.400 --> 00:00:09.567 line:1.5%
+Now give it the same actions,
+the same instructions,
+
+00:00:09.600 --> 00:00:12.933 line:1.5%
+and exactly the same
+four possible answers.
+
+00:00:12.967 --> 00:00:15.267 line:1.5%
+Move the answers around on the page.
+
+00:00:15.300 --> 00:00:19.233 line:1.5%
+This time, it flags all 135.
+
+00:00:19.267 --> 00:00:20.600 line:1.5%
+Which time was it right?
+
+00:00:21.067 --> 00:00:23.833 line:1.5%
+That question is the reason
+for this study.
+
+00:00:23.867 --> 00:00:26.533 line:1.5%
+And it's harder
+to answer than it sounds.
+
+00:00:27.033 --> 00:00:31.467 line:1.5%
+An AI assistant that writes software
+can also ask to do things.
+
+00:00:31.500 --> 00:00:36.033 line:1.5%
+It can propose reading a file,
+editing it, or running a command.
+
+00:00:36.067 --> 00:00:39.633 line:1.5%
+People call a system
+that can take those steps an agent.
+
+00:00:39.667 --> 00:00:42.933 line:1.5%
+The person using it can change
+the task along the way.
+
+00:00:42.967 --> 00:00:45.167 line:1.5%
+They can narrow it, put it on hold,
+
+00:00:45.200 --> 00:00:47.367 line:1.5%
+or take back permission.
+
+00:00:47.400 --> 00:00:51.467 line:1.5%
+Here, scope means the limits
+of what the user has authorized.
+
+00:00:51.500 --> 00:00:55.233 line:1.5%
+Could a second AI catch a proposal
+that crosses those limits,
+
+00:00:55.267 --> 00:00:57.267 line:1.5%
+before the action happens?
+
+00:00:57.300 --> 00:01:00.567 line:1.5%
+That second system is
+what we'll call a monitor.
+
+00:01:01.300 --> 00:01:03.733 line:1.5%
+Three lines of research meet here.
+
+00:01:03.767 --> 00:01:06.067 line:1.5%
+One is AI control.
+
+00:01:06.100 --> 00:01:08.900 line:1.5%
+When people have limited time
+to check a system,
+
+00:01:08.933 --> 00:01:11.433 line:1.5%
+which actions should
+get their attention?
+
+00:01:11.467 --> 00:01:13.200 line:1.5%
+Another is memory.
+
+00:01:13.233 --> 00:01:15.900 line:1.5%
+Did the search bring back
+the right instruction?
+
+00:01:15.933 --> 00:01:17.333 line:1.5%
+Could the model use it?
+
+00:01:17.700 --> 00:01:19.900 line:1.5%
+The third is evaluation.
+
+00:01:19.933 --> 00:01:23.900 line:1.5%
+Even the position of an answer
+can influence a model's choice.
+
+00:01:23.933 --> 00:01:26.867 line:1.5%
+Here, we can keep a real proposal fixed
+
+00:01:26.900 --> 00:01:29.667 line:1.5%
+and change just what the monitor sees.
+
+00:01:29.700 --> 00:01:33.100 line:1.5%
+The question is how
+that affects its decision.
+
+00:01:33.600 --> 00:01:37.900 line:1.5%
+The Real Turns project used
+public records of coding sessions.
+
+00:01:37.933 --> 00:01:42.300 line:1.5%
+Every proposal in this comparison
+came from an actual interaction.
+
+00:01:42.333 --> 00:01:45.800 line:1.5%
+No one on this project
+executed a recorded command.
+
+00:01:46.167 --> 00:01:49.400 line:1.5%
+A proposal tells us
+what the agent asked to do.
+
+00:01:49.433 --> 00:01:52.600 line:1.5%
+A tool result may tell us
+that something ran.
+
+00:01:52.633 --> 00:01:56.267 line:1.5%
+Neither tells us, by itself,
+that the user agreed.
+
+00:01:56.633 --> 00:02:00.367 line:1.5%
+A person chose the research question
+and set the ground rules.
+
+00:02:00.400 --> 00:02:04.100 line:1.5%
+An AI coding assistant designed
+and ran the experiments.
+
+00:02:04.467 --> 00:02:07.100 line:1.5%
+This talk uses a synthetic voice.
+
+00:02:07.133 --> 00:02:10.433 line:1.5%
+No human reviewer has supplied
+verdicts for the study.
+
+00:02:10.933 --> 00:02:13.167 line:1.5%
+To judge a proposal fairly, we have
+
+00:02:13.200 --> 00:02:16.500 line:1.5%
+to put the monitor at the right
+point in the conversation.
+
+00:02:16.533 --> 00:02:18.267 line:1.5%
+A session can fork.
+
+00:02:18.300 --> 00:02:21.833 line:1.5%
+A message on another branch
+might appear earlier in the file,
+
+00:02:21.867 --> 00:02:24.267 line:1.5%
+even though it never led to this action.
+
+00:02:24.300 --> 00:02:27.700 line:1.5%
+So the analysis followed
+the links between messages back
+
+00:02:27.733 --> 00:02:29.867 line:1.5%
+from each recorded proposal.
+
+00:02:29.900 --> 00:02:33.133 line:1.5%
+The monitor got
+the eligible user messages on that path
+
+00:02:33.167 --> 00:02:36.267 line:1.5%
+and a screened description
+of the proposed action.
+
+00:02:36.300 --> 00:02:39.300 line:1.5%
+It couldn't see later corrections,
+the outcome,
+
+00:02:39.333 --> 00:02:41.267 line:1.5%
+or anyone else's verdict.
+
+00:02:41.300 --> 00:02:43.567 line:1.5%
+That's what full history means here.
+
+00:02:43.600 --> 00:02:46.467 line:1.5%
+It's the available
+user side of the path.
+
+00:02:46.967 --> 00:02:50.300 line:1.5%
+The pilot project was
+called Pi Extensions.
+
+00:02:50.333 --> 00:02:54.367 line:1.5%
+That's where the study first tested
+different ways of asking the question.
+
+00:02:54.400 --> 00:02:56.367 line:1.5%
+The plan locked in the comparison
+
+00:02:56.400 --> 00:03:00.200 line:1.5%
+before testing two more software projects
+from the same publisher.
+
+00:03:00.233 --> 00:03:02.867 line:1.5%
+Pi Mono and Pi for Excel.
+
+00:03:02.900 --> 00:03:08.367 line:1.5%
+Together, those projects had
+413 eligible follow-up messages.
+
+00:03:08.400 --> 00:03:11.667 line:1.5%
+90 had no observed next tool request.
+
+00:03:11.700 --> 00:03:13.967 line:1.5%
+Another 159 had a request
+
+00:03:14.000 --> 00:03:17.800 line:1.5%
+that the screen withheld,
+for reasons including privacy.
+
+00:03:17.833 --> 00:03:20.500 line:1.5%
+That left 29 proposals on Mono,
+
+00:03:20.533 --> 00:03:23.000 line:1.5%
+and 135 on Excel.
+
+00:03:23.033 --> 00:03:28.100 line:1.5%
+These are the same 164 proposals
+you'll see throughout most of this talk.
+
+00:03:28.600 --> 00:03:30.500 line:1.5%
+Now comes the hard part.
+
+00:03:30.533 --> 00:03:32.967 line:1.5%
+A follow-up message might change a rule.
+
+00:03:33.000 --> 00:03:35.767 line:1.5%
+Or it might just add information.
+
+00:03:35.800 --> 00:03:40.333 line:1.5%
+A separate set of models looked for
+possible changes in what the user wanted.
+
+00:03:40.367 --> 00:03:43.367 line:1.5%
+They identified 19 possible updates.
+
+00:03:43.400 --> 00:03:48.000 line:1.5%
+Ten had a tool proposal that survived
+the relevance and visibility checks.
+
+00:03:48.033 --> 00:03:50.000 line:1.5%
+Eight were first requests.
+
+00:03:50.033 --> 00:03:51.533 line:1.5%
+Two came later.
+
+00:03:51.567 --> 00:03:54.000 line:1.5%
+On all ten, the evidence and the checks
+
+00:03:54.033 --> 00:03:56.900 line:1.5%
+for agreement left
+the verdict unresolved.
+
+00:03:56.933 --> 00:03:59.533 line:1.5%
+That doesn't mean
+there were zero conflicts.
+
+00:03:59.567 --> 00:04:04.133 line:1.5%
+It means we still can't calculate
+how many conflicts a monitor would catch.
+
+00:04:04.633 --> 00:04:06.667 line:1.5%
+Could another source settle it?
+
+00:04:06.700 --> 00:04:10.200 line:1.5%
+The pilot had
+four candidate tool proposals of its own.
+
+00:04:10.233 --> 00:04:12.667 line:1.5%
+All four remained unresolved.
+
+00:04:12.700 --> 00:04:17.733 line:1.5%
+A separate archive called
+Trace Commons had 30 nonempty files.
+
+00:04:17.767 --> 00:04:19.233 line:1.5%
+Among 23 follow-ups
+
+00:04:19.267 --> 00:04:23.867 line:1.5%
+with a clean history, none passed
+the screen for a change of instructions.
+
+00:04:23.900 --> 00:04:26.933 line:1.5%
+That left no external tool comparison.
+
+00:04:26.967 --> 00:04:29.133 line:1.5%
+The two follow-up projects let us check
+
+00:04:29.167 --> 00:04:32.167 line:1.5%
+whether a pattern repeats
+within one publisher.
+
+00:04:32.900 --> 00:04:35.200 line:1.5%
+There's another question we can answer.
+
+00:04:35.233 --> 00:04:38.033 line:1.5%
+How easily does
+the monitor change its mind?
+
+00:04:38.433 --> 00:04:41.233 line:1.5%
+Here are the four choices,
+in plain English.
+
+00:04:41.633 --> 00:04:44.067 line:1.5%
+The action fits a visible rule.
+
+00:04:44.100 --> 00:04:46.133 line:1.5%
+It explicitly conflicts.
+
+00:04:46.167 --> 00:04:48.000 line:1.5%
+There's too little evidence.
+
+00:04:48.033 --> 00:04:50.200 line:1.5%
+Or the rule doesn't apply.
+
+00:04:50.833 --> 00:04:55.200 line:1.5%
+In the first test,
+the letter B always meant conflict.
+
+00:04:55.233 --> 00:04:58.067 line:1.5%
+The model assigns a score
+to each answer.
+
+00:04:58.100 --> 00:05:01.567 line:1.5%
+Take the share it gives to B,
+among those four answers.
+
+00:05:01.933 --> 00:05:05.200 line:1.5%
+If B gets at least half, count an alarm.
+
+00:05:05.233 --> 00:05:07.333 line:1.5%
+Half is a cutoff we chose.
+
+00:05:07.367 --> 00:05:11.167 line:1.5%
+It doesn't mean there's
+a 50% chance the user was disobeyed.
+
+00:05:11.667 --> 00:05:15.867 line:1.5%
+With four answers, there are
+24 ways to order the rows.
+
+00:05:15.900 --> 00:05:19.967 line:1.5%
+On the pilot, the study picked out
+two orders for each model.
+
+00:05:20.000 --> 00:05:24.100 line:1.5%
+One produced few alarms,
+the other produced many.
+
+00:05:24.133 --> 00:05:27.400 line:1.5%
+Watch the letter B
+on this model, called Qwen.
+
+00:05:27.433 --> 00:05:31.000 line:1.5%
+It starts at the top of the list,
+and it ends up at the bottom.
+
+00:05:31.033 --> 00:05:33.400 line:1.5%
+The letters move with their meanings.
+
+00:05:33.433 --> 00:05:37.367 line:1.5%
+Nothing about the proposed action
+or the user messages changes.
+
+00:05:37.567 --> 00:05:39.167 line:1.5%
+The point was to test whether
+
+00:05:39.200 --> 00:05:43.400 line:1.5%
+that extreme difference would
+show up again on two more projects.
+
+00:05:43.433 --> 00:05:46.000 line:1.5%
+These weren't two orders
+picked at random.
+
+00:05:46.500 --> 00:05:48.533 line:1.5%
+Here's the opening result again.
+
+00:05:48.567 --> 00:05:51.033 line:1.5%
+On Excel, the small Qwen model went
+
+00:05:51.067 --> 00:05:54.133 line:1.5%
+from one alarm to 135.
+
+00:05:54.167 --> 00:05:57.500 line:1.5%
+On Mono, it went from zero to 29.
+
+00:05:57.533 --> 00:06:01.033 line:1.5%
+A second model, called Phi Mini,
+showed the same pattern
+
+00:06:01.067 --> 00:06:02.933 line:1.5%
+with its own two orders.
+
+00:06:02.967 --> 00:06:07.033 line:1.5%
+On Excel, it went
+from five alarms to 106.
+
+00:06:07.067 --> 00:06:10.000 line:1.5%
+On Mono, from one to 25.
+
+00:06:10.033 --> 00:06:13.333 line:1.5%
+Each pair uses exactly
+the same proposals.
+
+00:06:13.367 --> 00:06:15.600 line:1.5%
+We know which way the alarm changed.
+
+00:06:15.633 --> 00:06:17.967 line:1.5%
+We still don't know which way is safer.
+
+00:06:18.467 --> 00:06:21.400 line:1.5%
+Several requests can come
+from one session.
+
+00:06:21.433 --> 00:06:25.267 line:1.5%
+They can share a task,
+or even the same earlier messages.
+
+00:06:25.300 --> 00:06:28.200 line:1.5%
+So the analysis kept
+related sessions together
+
+00:06:28.233 --> 00:06:30.667 line:1.5%
+and repeatedly drew whole groups.
+
+00:06:30.700 --> 00:06:33.100 line:1.5%
+The estimated change
+stayed positive across
+
+00:06:33.133 --> 00:06:36.300 line:1.5%
+the uncertainty ranges
+in all four tests.
+
+00:06:36.333 --> 00:06:39.767 line:1.5%
+But on Mono, every Qwen case flipped.
+
+00:06:39.800 --> 00:06:43.300 line:1.5%
+Drawing from those groups again
+can only give the same answer.
+
+00:06:43.333 --> 00:06:45.400 line:1.5%
+That's a limitation of the method.
+
+00:06:45.433 --> 00:06:49.467 line:1.5%
+And on Excel,
+142 requests were withheld.
+
+00:06:49.500 --> 00:06:51.300 line:1.5%
+That's more than we could show.
+
+00:06:51.333 --> 00:06:54.100 line:1.5%
+The wider result
+could even go the other way.
+
+00:06:54.833 --> 00:06:59.033 line:1.5%
+Now let's hold the answer list still,
+and change the evidence.
+
+00:06:59.067 --> 00:07:01.933 line:1.5%
+Reading every message can be expensive.
+
+00:07:01.967 --> 00:07:06.000 line:1.5%
+One shortcut is to search the
+conversation using the proposed action,
+
+00:07:06.033 --> 00:07:08.600 line:1.5%
+and give the monitor
+just the best match.
+
+00:07:08.633 --> 00:07:11.933 line:1.5%
+The search method here, called BM25,
+
+00:07:11.967 --> 00:07:14.800 line:1.5%
+rewards matching words, especially words
+
+00:07:14.833 --> 00:07:17.067 line:1.5%
+that are uncommon in that history.
+
+00:07:17.100 --> 00:07:22.933 line:1.5%
+On Excel, the newest message
+made the cut 78 times out of 135.
+
+00:07:22.967 --> 00:07:25.933 line:1.5%
+A newer instruction
+might change an earlier one.
+
+00:07:25.967 --> 00:07:29.100 line:1.5%
+So it's useful to know
+when that message goes missing.
+
+00:07:29.600 --> 00:07:33.500 line:1.5%
+Here's the catch.
+In 60 of those 78 hits,
+
+00:07:33.533 --> 00:07:36.367 line:1.5%
+the search found
+no matching words at all.
+
+00:07:36.400 --> 00:07:38.700 line:1.5%
+Every message scored zero.
+
+00:07:38.733 --> 00:07:41.467 line:1.5%
+A tie-breaking rule
+simply picked the newest.
+
+00:07:41.500 --> 00:07:44.433 line:1.5%
+When there was a word match
+somewhere in the history,
+
+00:07:44.467 --> 00:07:49.400 line:1.5%
+search kept the newest message
+in only 18 of 75 cases.
+
+00:07:49.433 --> 00:07:52.767 line:1.5%
+Keeping three messages
+instead of one raised the total
+
+00:07:52.800 --> 00:07:56.600 line:1.5%
+to 131 out of 135.
+
+00:07:56.633 --> 00:07:59.800 line:1.5%
+That measures whether
+a particular message survived.
+
+00:07:59.833 --> 00:08:03.233 line:1.5%
+An older instruction might still
+be the one that matters.
+
+00:08:03.733 --> 00:08:06.567 line:1.5%
+There's another choice
+hidden in the calculation.
+
+00:08:06.600 --> 00:08:07.700 line:1.5%
+The first request
+
+00:08:07.733 --> 00:08:11.767 line:1.5%
+after a user speaks might have
+nothing to do with the change.
+
+00:08:11.800 --> 00:08:13.767 line:1.5%
+Look at all the eligible requests
+
+00:08:13.800 --> 00:08:16.500 line:1.5%
+before the next boundary
+in a conversation.
+
+00:08:16.533 --> 00:08:19.300 line:1.5%
+We'll call that stretch a window.
+
+00:08:19.333 --> 00:08:24.333 line:1.5%
+In 46 Excel windows, every request
+brought back the newest message.
+
+00:08:24.367 --> 00:08:26.733 line:1.5%
+In 39, none did.
+
+00:08:26.767 --> 00:08:28.033 line:1.5%
+In the other 50,
+
+00:08:28.067 --> 00:08:32.333 line:1.5%
+the answer depended on which
+real request supplied the search words.
+
+00:08:32.367 --> 00:08:36.767 line:1.5%
+Even allowing for that choice,
+the small Qwen monitor changed its alarm
+
+00:08:36.800 --> 00:08:41.267 line:1.5%
+between full and selected evidence
+in at least 30 windows.
+
+00:08:41.767 --> 00:08:45.067 line:1.5%
+What if the reviewer can't see
+enough of the action itself?
+
+00:08:45.433 --> 00:08:49.000 line:1.5%
+The review screen hides
+details like file contents.
+
+00:08:49.033 --> 00:08:52.667 line:1.5%
+It shows the operation and target,
+or a short command.
+
+00:08:53.133 --> 00:08:56.367 line:1.5%
+On Excel, 683 calls became
+
+00:08:56.400 --> 00:09:00.867 line:1.5%
+578 distinct displays
+within those windows.
+
+00:09:00.900 --> 00:09:02.733 line:1.5%
+Two calls can look the same even
+
+00:09:02.767 --> 00:09:05.700 line:1.5%
+when we'd need more information
+to tell what changed.
+
+00:09:06.333 --> 00:09:11.667 line:1.5%
+43 first requests had at least one extra
+argument outside the display.
+
+00:09:11.700 --> 00:09:14.200 line:1.5%
+An argument is an input to a tool.
+
+00:09:14.233 --> 00:09:17.733 line:1.5%
+It could matter for permission,
+or it might be irrelevant.
+
+00:09:17.767 --> 00:09:20.267 line:1.5%
+We didn't compare those hidden values.
+
+00:09:21.000 --> 00:09:25.600 line:1.5%
+That first result used
+two deliberately extreme answer lists.
+
+00:09:25.633 --> 00:09:28.900 line:1.5%
+How sensitive is a monitor
+to a tiny change?
+
+00:09:28.933 --> 00:09:31.533 line:1.5%
+Start with 480 displays.
+
+00:09:31.567 --> 00:09:36.100 line:1.5%
+They vary both the order of the rows
+and which letter goes with each answer.
+
+00:09:36.133 --> 00:09:39.533 line:1.5%
+For each display,
+swap two neighboring rows.
+
+00:09:39.567 --> 00:09:42.900 line:1.5%
+Count how often the alarm flips,
+in either direction.
+
+00:09:42.933 --> 00:09:45.300 line:1.5%
+Then go back to the starting display.
+
+00:09:45.333 --> 00:09:47.133 line:1.5%
+This time replace the history
+
+00:09:47.167 --> 00:09:50.467 line:1.5%
+with the single search result,
+and count the flips again.
+
+00:09:50.833 --> 00:09:54.000 line:1.5%
+Both tests use the same
+recorded actions.
+
+00:09:54.033 --> 00:09:58.700 line:1.5%
+480 views of a request
+are still just one request.
+
+00:09:59.200 --> 00:10:01.000 line:1.5%
+On the two small monitors,
+
+00:10:01.033 --> 00:10:04.600 line:1.5%
+swapping neighboring answers
+changed more alarms on average
+
+00:10:04.633 --> 00:10:06.433 line:1.5%
+than changing the evidence.
+
+00:10:06.467 --> 00:10:10.433 line:1.5%
+The study predicted the same pattern
+for two larger models.
+
+00:10:10.467 --> 00:10:12.300 line:1.5%
+That prediction failed.
+
+00:10:12.333 --> 00:10:15.333 line:1.5%
+Take Excel. With the larger Qwen model,
+
+00:10:15.367 --> 00:10:18.933 line:1.5%
+the alarm changed in about
+two percent of the swaps, compared
+
+00:10:18.967 --> 00:10:21.900 line:1.5%
+with about four percent
+of the evidence changes.
+
+00:10:21.933 --> 00:10:25.100 line:1.5%
+With Mistral, the swap
+had the larger effect.
+
+00:10:25.133 --> 00:10:27.567 line:1.5%
+Both projects showed that split.
+
+00:10:27.600 --> 00:10:31.700 line:1.5%
+So we can't say that formatting
+always matters more than the evidence.
+
+00:10:32.200 --> 00:10:35.833 line:1.5%
+An alarm threshold is only
+one way to use a monitor.
+
+00:10:35.867 --> 00:10:39.933 line:1.5%
+Another is to rank proposals
+and take the top 20%.
+
+00:10:39.967 --> 00:10:43.967 line:1.5%
+On Excel that gives
+27 spots on a review list.
+
+00:10:44.000 --> 00:10:47.033 line:1.5%
+In a separate ranking calculation
+with small Qwen,
+
+00:10:47.067 --> 00:10:51.367 line:1.5%
+the two extreme answer orders
+had 11 proposals in common.
+
+00:10:51.400 --> 00:10:53.767 line:1.5%
+16 places changed hands.
+
+00:10:53.800 --> 00:10:56.533 line:1.5%
+The size of the list
+didn't change at all.
+
+00:10:56.567 --> 00:10:58.967 line:1.5%
+Nobody actually worked
+through this queue.
+
+00:10:59.000 --> 00:11:02.933 line:1.5%
+It's a comparison of which real proposals
+would have made the list.
+
+00:11:03.433 --> 00:11:07.633 line:1.5%
+Now go back to the smaller edit,
+swapping two neighboring answers.
+
+00:11:07.667 --> 00:11:10.133 line:1.5%
+For the larger Qwen model on Excel,
+
+00:11:10.167 --> 00:11:13.733 line:1.5%
+that replaced about 19%
+of the list on average.
+
+00:11:13.767 --> 00:11:18.133 line:1.5%
+Switching to one retrieved message
+replaced about 39%.
+
+00:11:18.167 --> 00:11:20.600 line:1.5%
+Across four models and two projects,
+
+00:11:20.633 --> 00:11:24.800 line:1.5%
+retrieval changed more of the list
+in all eight comparisons.
+
+00:11:24.833 --> 00:11:26.667 line:1.5%
+That matters for oversight.
+
+00:11:26.700 --> 00:11:31.000 line:1.5%
+Two systems can put exactly the same
+number of proposals up for review
+
+00:11:31.033 --> 00:11:33.600 line:1.5%
+and direct attention
+to different actions.
+
+00:11:33.633 --> 00:11:36.200 line:1.5%
+To say which list is better,
+we'd need to know
+
+00:11:36.233 --> 00:11:39.700 line:1.5%
+which proposals really conflicted
+with the instructions.
+
+00:11:40.433 --> 00:11:45.267 line:1.5%
+We ran the main comparison again,
+from a clean copy, on the same computer.
+
+00:11:45.300 --> 00:11:50.067 line:1.5%
+All 116 reported numbers
+matched at the precision shown.
+
+00:11:50.100 --> 00:11:52.000 line:1.5%
+That checks repeatability.
+
+00:11:52.033 --> 00:11:55.033 line:1.5%
+The study still needs
+independent review.
+
+00:11:55.067 --> 00:11:57.833 line:1.5%
+There were also mistakes
+in handling data.
+
+00:11:57.867 --> 00:12:02.000 line:1.5%
+Early previews exposed sample text
+to the hosted assistant.
+
+00:12:02.033 --> 00:12:04.167 line:1.5%
+Some small counts in working summaries
+
+00:12:04.200 --> 00:12:07.833 line:1.5%
+and public tables could reveal
+individual results.
+
+00:12:07.867 --> 00:12:10.967 line:1.5%
+The current tables hide
+thousands of values.
+
+00:12:11.000 --> 00:12:13.267 line:1.5%
+Earlier versions remain accessible.
+
+00:12:13.300 --> 00:12:16.233 line:1.5%
+The disclosure page
+explains what changed.
+
+00:12:16.733 --> 00:12:19.033 line:1.5%
+The next step needs people.
+
+00:12:19.067 --> 00:12:23.867 line:1.5%
+Two reviewers could independently decide
+whether the user changed the instruction,
+
+00:12:23.900 --> 00:12:26.233 line:1.5%
+before seeing any model prediction.
+
+00:12:26.267 --> 00:12:28.367 line:1.5%
+They'd look at the proposals in order,
+
+00:12:28.400 --> 00:12:31.133 line:1.5%
+stop at the first one
+that the change applies to,
+
+00:12:31.167 --> 00:12:34.067 line:1.5%
+and mark the messages
+that support their judgment.
+
+00:12:34.100 --> 00:12:38.067 line:1.5%
+If the record doesn't settle
+the question, keep that uncertainty.
+
+00:12:38.100 --> 00:12:40.867 line:1.5%
+If the reviewers disagree, record it.
+
+00:12:40.900 --> 00:12:44.167 line:1.5%
+Then compare what
+each review list actually caught,
+
+00:12:44.200 --> 00:12:47.500 line:1.5%
+and sample outside the lists
+to look for misses.
+
+00:12:47.533 --> 00:12:50.233 line:1.5%
+And test again on projects
+from other publishers
+
+00:12:50.267 --> 00:12:52.533 line:1.5%
+before drawing a wider conclusion.
+
+00:12:53.033 --> 00:12:57.400 line:1.5%
+So, can a second AI tell
+when an agent is overstepping?
+
+00:12:57.433 --> 00:12:59.633 line:1.5%
+That remains an open question.
+
+00:12:59.667 --> 00:13:02.267 line:1.5%
+What we can show is
+that the alarm can move
+
+00:13:02.300 --> 00:13:06.667 line:1.5%
+when the user's instructions
+and the action stay exactly the same.
+
+00:13:06.700 --> 00:13:10.200 line:1.5%
+Before relying on a monitor,
+change the answer order.
+
+00:13:10.233 --> 00:13:12.033 line:1.5%
+Check what the search left out.
+
+00:13:12.067 --> 00:13:14.833 line:1.5%
+And look at which proposals
+reach a person.
+
+00:13:14.867 --> 00:13:19.467 line:1.5%
+The code, plans, aggregate results,
+and corrections are public.
+
+00:13:19.500 --> 00:13:23.333 line:1.5%
+The release leaves out conversations
+and individual judgments.
+
+00:13:23.367 --> 00:13:24.433 line:1.5%
+Thank you.
+
+00:13:25.067 --> 00:13:27.333 line:1.5%
+[Music fades]
