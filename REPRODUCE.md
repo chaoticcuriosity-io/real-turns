@@ -1134,3 +1134,20 @@ From the protected root, first run `python action_order.py --inputs` in a **sepa
 On 22 December 2026 UTC all four input inventories passed [after correcting a digest representation](TRANSPARENCY.md#comparing-two-recorded-proposals-under-one-user-history). The 15,144 primary presentations per reader used 4,337,736 unpadded tokens for each Qwen reader, 4,400,544 for Phi and 4,363,848 for Mistral. Maximum lengths were 627, 673 and 672 respectively. The separate 1,262 repeats per reader use the same ABCD and DCBA inputs. These are preflight counts, not measured model calls.
 
 After building the 74 materials and original 31 tables, run `python program.py --action-order`. The command repeats the input checks and the test of all swap edges against study 31. It then runs one local reader at a time in the order Qwen 1.5B, Phi Mini, Qwen 7B, Mistral 7B. Partial windows are never used for the results. Resume with the same command. A window file is kept only after all its outputs in that pass validate. A crash mid-window can require extra work. A completed grid is required before a reader's two new control presentations per proposal. The [analysis](action_analysis.py) verifies the input bindings on both passes. It starts reporting only after every reader completes. Run `python action_analysis.py --build` for offline regeneration or `--check` to compare. The [release checks](action_release.py) apply before any new table is written. The analysis excludes all reviewer exports.
+
+## Check navigation and page structure
+
+[site_access.py](site_access.py) checks each published HTML page in its initial state at 360 and 1,380 pixels using a local Chromium session with networking off. It restricts its input pages to the public site, checks the SHA-256 digest of the accessibility engine, reports its rule findings and lists checks that still need human inspection. It also checks horizontal page overflow and unexpected script errors. The test does not read a review packet, open external links or record a real user. An automated pass cannot certify accessibility.
+
+The commands below require Python, Node and npm. Install the dependencies once in a separate directory with network access. Use a trusted public checkout.
+
+```powershell
+python -m venv .access
+.\.access\Scripts\python.exe -m pip install playwright==1.66.1
+$env:PLAYWRIGHT_BROWSERS_PATH = (Join-Path (Get-Location) ".access\browser")
+.\.access\Scripts\python.exe -m playwright install chromium --only-shell
+npm.cmd install --prefix .access --ignore-scripts --no-fund --no-audit --no-save axe-core@4.10.3
+.\.access\Scripts\python.exe site_access.py .access\node_modules\axe-core\axe.min.js
+```
+
+For further checks, navigate with a keyboard alone. Follow a study link back to its evidence, use the controls on a graph and check that the reported count updates. Check that a screen reader announces the question, current selection and results in order. Repeat with zoom or a narrow window. Use the public handout for an external reviewer. Never upload a populated viewer or private evidence to a testing service.
