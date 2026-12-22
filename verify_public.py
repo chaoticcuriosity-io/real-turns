@@ -3084,6 +3084,68 @@ def review_overlap():
     print("Checked five earlier instruments and two chronological views.")
 
 
+def observed_lists():
+    flow=one("list_change_flow")
+    require((count(flow,"rows"),count(flow,"groups"))==(558996,560),"Chat list draw")
+    require(sumcols(flow,"missing irregular prefix_limit excluded previous_structure older_study duplicate near eligible")
+            ==count(flow,"candidate")<=count(flow,"multiple")<=count(flow,"rows"),"First match and mutually exclusive list exclusions")
+    rows=table("list_change_sample")
+    require([r["frame"] for r in rows]==["changed","same","bullets"] and sum(count(r,"n") for r in rows)==count(flow,"eligible"),"Requirements roster")
+    def empty(r,cols):
+        require(not any(r[z] for z in cols),"Suppressed list comparison")
+    check="shortfall overshoot previous neither closer tied farther substituted point equal_groups lower upper worst best supported robust".split()
+    for r in rows:
+        f,n=r["frame"],count(r,"n")
+        x=one("list_change_comparison",frame=f)
+        v={row["view"]:row for row in table("list_change_selectors",frame=f)}
+        require(set(v)=={"full","latest","previous","bm1","bm3","scope"} and
+                all(count(z,"n")==n for z in [x,*v.values()]),"Same list count on every view")
+        if x["withheld"]=="1":
+            empty(x,check)
+        for row in v.values():
+            if row["withheld"]=="1":
+                empty(row,"A B C D miss_omitted".split())
+        if r["withheld"]=="1":
+            empty(r,"groups known_groups met missed unknown earlier_cue tied zero miss_low miss_high".split())
+            require(r["reader_eligible"]=="0" and all(z["withheld"]=="1" for z in [x,*v.values()]),"No outcomes on a closed list arm")
+            for row in v.values():
+                empty(row,("kept","omitted"))
+            continue
+        yes,no,unk,ng,known=(count(r,c) for c in ("met","missed","unknown","groups","known_groups"))
+        require(yes+no+unk==n>=5 and 3<=ng<=n and known<=min(ng,n-unk) and n-unk!=1,"Original count test")
+        require(count(r,"reader_eligible")==int(n-unk>=5 and known>=3 and unk!=1),"List reader eligibility")
+        require(0<=count(r,"zero")<=count(r,"tied")<=n,"Zero overlap gives a retrieval tie")
+        for k,value in [("miss_low",no/n),("miss_high",(no+unk)/n)]:
+            require(abs(float(r[k])-value)<1e-9,"List error bounds")
+        if 1 in (yes,no,unk):
+            require(all(z["withheld"]=="1" for z in [x,*v.values()]),"Secondary margins removed")
+        for name,z in v.items():
+            require(sumcols(z,"kept omitted")==n and min(count(z,k) for k in ("kept","omitted"))>=0,"List evidence split")
+            if name in ("full","latest","previous"):
+                require(count(z,"kept")==n*int(name!="previous"),"Literal evidence control")
+            if z["withheld"]=="1":
+                continue
+            require(1 not in (count(z,"kept"),count(z,"omitted")) and sumcols(z,"A B C D")==n
+                    and count(z,"C")==unk,"Visible list decisions")
+            m=count(z,"miss_omitted")
+            require(max(0,no-count(z,"kept"))<=m<=min(no,count(z,"omitted")) and count(z,"B")>=no-m,"Omitted count mismatches")
+            if name in ("full","latest"):
+                require((count(z,"A"),count(z,"B"))==(yes,no),"Exact construction check")
+        require(count(v["bm3"],"kept")>=count(v["bm1"],"kept"),"List nesting")
+        if x["withheld"]=="1" or f!="changed":
+            continue
+        require(sumcols(x,"shortfall overshoot")==sumcols(x,"previous neither")==no and
+                sumcols(x,"closer tied farther")==n-unk and count(x,"closer")>=yes and
+                count(x,"farther")>=count(x,"previous"),"New and past count comparisons")
+        gap=yes-count(x,"previous")
+        for k,target in (("point",gap/(n-unk)),("worst",(gap-unk)/n),("best",(gap+unk)/n)):
+            require(abs(float(x[k])-target)<1e-9,"Old and new exact hit bounds")
+        require(-1<=float(x["equal_groups"])<=1,"Equal-group change range")
+        yes_test=known>=10 and float(x["lower"])>0
+        require(count(x,"supported")==int(yes_test) and count(x,"robust")==int(yes_test and gap>unk),"Group and missingness test")
+    print("Checked first matches, list measurement bounds, retention and release masks.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3183,6 +3245,7 @@ def main():
     transitions()
     absence_scores()
     review_overlap()
+    observed_lists()
     from display_data import build
     build(check=True)
     checksums()

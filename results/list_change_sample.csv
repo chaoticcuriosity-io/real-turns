@@ -1,0 +1,4 @@
+frame,n,groups,known_groups,met,missed,unknown,earlier_cue,tied,zero,miss_low,miss_high,reader_eligible,withheld
+changed,55,43,43,52,3,0,12,5,4,0.0545454545,0.0545454545,1,0
+same,36,33,33,35,1,0,12,4,4,0.0277777778,0.0277777778,1,0
+bullets,0,,,,,,,,,,,0,1

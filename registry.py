@@ -96,6 +96,8 @@ GROUPS=[
         ("46","357dbbd","46-one-word","one_word","ONE_WORD","one_flow","One eligible case, outcome withheld","Did a corrected reply stay within a single word?"),
         ("47","c89b390","47-request-and-visibility","request_analysis","REQUESTS","requests_effects","Format transfer on measured replies","Does asking for JSON help identify absent corrections?"),
         ("41","6203c06","41-matched-visibility","matched_chat_analysis","COUPLING","coupling_joint","Same recorded replies, new independent display reference","Do matched displays improve both score precision and evidence use?"),
+        ("55","bcbb3f2","55-list-changes","list_counts","LIST_CHANGES","list_change_sample","Earlier chat groups, new list search","Does the reply follow a changed list requirement?"),
+        ("55B","bcbb3f2","55b-list-readers","list_readers","LIST_READERS","list_reader_pairs","Before the new list search and reader inference","Can a reader verify the changed list size?"),
         ("35B","f60974d","35b-shape-controls","shape_controls","STRUCTURE","shape_rank","Follow-up on seven measured mismatches","Can reply counts alone fill the review list?"),
         ("15","99b90be","15-read-then-check","rule_analysis","RULES","reading_paired","New interpretation method on both chat tasks","What if the model reads the rule without the counts?")
     ])

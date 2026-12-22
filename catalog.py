@@ -115,6 +115,8 @@ RULES="""
 53 - consensus_*
 54 - census_context
 54B - packets_*
+55 - list_change_*
+55B - list_reader_*
 All workload compute_ledger
 """.strip()
 
