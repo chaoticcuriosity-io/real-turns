@@ -94,6 +94,7 @@ RULES="""
 39 - binding_*
 60 - index_*
 63 screen_agreement joint_screen_*
+64 - unsupported_*
 40 - paired_budget paired_effects paired_fit paired_fixed paired_moments paired_samples paired_signs
 40B small_sources paired_sources
 40B - paired_new_*

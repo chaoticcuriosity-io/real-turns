@@ -792,4 +792,9 @@ ENTRIES = {
         "The new comparison pairs the same two readers’ decisions with shared and independently selected forms.",
         "The earlier follow-ups and original screen are known. Agreement cannot validate a change in authority.",
     ],
+    "64": [
+        "pending",
+        "The same two readers judge the same visible reply measurements with the correction absent.",
+        "The measurements and earlier within-reader analyses were known before the cross-reader comparison.",
+    ],
 }

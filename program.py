@@ -268,6 +268,7 @@ def offline():
     step("matched_chat_analysis.py")
     step("next_request.py")
     step("check_coupling.py")
+    step("unsupported_agreement.py")
     step("absence_scores.py")
     step("check_absence.py")
     step("offers.py","--offline")
@@ -364,6 +365,7 @@ if __name__=="__main__":
         step("matched_chat.py","--compute")
         step("matched_chat_analysis.py")
         step("check_coupling.py")
+        step("unsupported_agreement.py")
     elif flags==["--completed"]:
         completed_verdicts()
     elif flags==["--transitions"]:

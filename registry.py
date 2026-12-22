@@ -104,6 +104,7 @@ GROUPS=[
         ("35","8606358","35-structure","structure_analysis","STRUCTURE","structure_paired","New count definitions on reused chat groups","Which sentence and paragraph requests can a reader check?"),
         ("46","357dbbd","46-one-word","one_word","ONE_WORD","one_flow","One eligible case, outcome withheld","Did a corrected reply stay within a single word?"),
         ("47","c89b390","47-request-and-visibility","request_analysis","REQUESTS","requests_effects","Format transfer on measured replies","Does asking for JSON help identify absent corrections?"),
+        ("64","eecabaf","64-shared-absence","unsupported_agreement","UNSUPPORTED","unsupported_contrasts","Earlier within-reader results known, new cross-reader test","Do both readers endorse a judgment without the correction?"),
         ("41","6203c06","41-matched-visibility","matched_chat_analysis","COUPLING","coupling_joint","Same recorded replies, new independent display reference","Do matched displays improve both score precision and evidence use?"),
         ("61","b56e3e7","61-lexical-change","lexical_analysis","LEXICAL","lexical_frames","Earlier chat groups, new wording search","Does wording persist after a request to remove or replace it?"),
         ("59","fd4f49c","59-after-correction","next_request","AFTER","next_request_flow","Known earlier replies, new adjacent slot measurement","Can the same request follow a measurable change?"),
