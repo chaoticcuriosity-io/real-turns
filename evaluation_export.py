@@ -26,6 +26,7 @@ FRIENDLY={"q1":"Qwen2.5 1.5B","q7":"Qwen2.5 7B","m7":"Mistral 7B v0.3","phi":"Ph
 DISPLAY={"orders":"Selected orders","lists":"Display and evidence sensitivity","corrections":"Count corrections"}
 DESIGN_LINKS={"orders":"REPLICATION.md","lists":"CAPACITY.md","corrections":"CHAT.md"}
 # Creation times describe extraction of these aggregate records, never the model call.
+EXTENSION="11b4f96664f0bdecb001054004091cbd7285cbe5"
 BUILT=[
     ("orders","q1",BASE,"1797907111","670cb329-0b3c-49e8-8987-6e5918417fb2"),
     ("orders","phi",BASE,"1797907111","840485b0-a682-48da-becb-e02e5e5776fc"),
@@ -35,6 +36,8 @@ BUILT=[
     ("corrections","phi",BASE,"1797907111","9b8c01b5-3954-496a-9b2c-88e390e4f558"),
     ("corrections","q7",BASE,"1797907111","f29fb3de-1274-4c35-8571-0098c571b6ae"),
     ("corrections","m7",BASE,"1797907111","08b2302d-9789-430f-b8f4-2cd9e5b67e5b"),
+    ("lists","q7",EXTENSION,"1797939026","644a53f3-d929-4c42-a640-dfd1052696d0"),
+    ("lists","m7",EXTENSION,"1797939026","ff9141f7-95dc-420e-8523-607d728464f8"),
 ]
 
 
@@ -51,6 +54,7 @@ def text_fields(**kw):
 
 
 def record(collection,model,commit,stamp):
+    design="READERS.md" if collection=="lists" and model in ("q7","m7") else DESIGN_LINKS[collection]
     uid="real-turns-"+collection
     key=uid+"/"+EXPECTED[model][0].split("/")[1]+"/"+stamp
     model_id,revision=EXPECTED[model]
@@ -59,7 +63,7 @@ def record(collection,model,commit,stamp):
             source_type="documentation",source_organization_name="Real Turns project",
             source_organization_url=SITE,evaluator_relationship="third_party",
             additional_details=dict(repository=GH,aggregate_revision=commit,
-                design=GH+"/blob/"+commit+"/"+DESIGN_LINKS[collection],
+                design=GH+"/blob/"+commit+"/"+design,
                 disclosures=GH+"/blob/"+commit+"/TRANSPARENCY.md",
                 roles="AI-led analysis under owner direction. No independent human adjudication.",
                 relationship="Third party relative to the model providers. No outside replication claimed.",
@@ -149,7 +153,7 @@ def lists(log,m):
     original=m in ("q1","phi")
     prefix="capacity_" if original else "readers_"
     paper="CAPACITY.md" if original else "READERS.md"
-    code="complete_menu.py"
+    code="complete_menu.py" if original else "review_readers.py"
     for f in ("pilot","mono","excel"):
         where=dict(frame=f,reader=m,family="noncyclic")
         small=row(prefix+"summary",edit="neighbor",**where)

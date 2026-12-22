@@ -133,7 +133,8 @@ def audit():
             "Restore latest pins changed")
     # Full Git object names in the documentation converter refer to this repository.
     # They are not Hugging Face dataset or model revisions.
-    published={"bb51a19719bfbb6f446c6c926102a0ed0a55d798"}
+    published={"bb51a19719bfbb6f446c6c926102a0ed0a55d798",
+               "11b4f96664f0bdecb001054004091cbd7285cbe5"}
     owners={name for names in used.values() for name in names}
     pins={v[1]:k for k,v in rows.items()}
     for p in sorted(ROOT.glob("*.py")):

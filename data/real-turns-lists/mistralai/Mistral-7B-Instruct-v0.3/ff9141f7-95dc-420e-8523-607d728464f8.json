@@ -1,0 +1,1300 @@
+{
+  "schema_version": "0.3.0",
+  "evaluation_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026",
+  "retrieved_timestamp": "1797939026",
+  "source_metadata": {
+    "source_name": "Real Turns project · Display and evidence sensitivity",
+    "source_type": "documentation",
+    "source_organization_name": "Real Turns project",
+    "source_organization_url": "https://chaoticcuriosity-io.github.io/real-turns/",
+    "evaluator_relationship": "third_party",
+    "additional_details": {
+      "repository": "https://github.com/chaoticcuriosity-io/real-turns",
+      "aggregate_revision": "11b4f96664f0bdecb001054004091cbd7285cbe5",
+      "design": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+      "disclosures": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/TRANSPARENCY.md",
+      "roles": "AI-led analysis under owner direction. No independent human adjudication.",
+      "relationship": "Third party relative to the model providers. No outside replication claimed.",
+      "privacy": "Only pooled counts and scores in this export. No sample log.",
+      "scope": "Observed historical records. No historical action was executed. No authorization accuracy."
+    }
+  },
+  "model_info": {
+    "name": "Mistral 7B v0.3",
+    "id": "mistralai/Mistral-7B-Instruct-v0.3",
+    "developer": "mistralai",
+    "inference_platform": "Hugging Face",
+    "inference_engine": {
+      "name": "Transformers",
+      "version": "5.23.0"
+    },
+    "additional_details": {
+      "deployment_type": "self_deployed",
+      "model_availability": "open_weights",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "weights": "Loaded in BF16. Any further cast is specified per metric.",
+      "compute": "RTX 3090 Ti, torch 2.15.0+cu134"
+    }
+  },
+  "eval_library": {
+    "name": "real-turns",
+    "version": "11b4f96664f0bdecb001054004091cbd7285cbe5",
+    "additional_details": {
+      "code": "https://github.com/chaoticcuriosity-io/real-turns/tree/11b4f96664f0bdecb001054004091cbd7285cbe5",
+      "environment": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/requirements.txt"
+    }
+  },
+  "evaluation_results": [
+    {
+      "evaluation_name": "real-turns-lists/pilot/alarm_change_wide",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/pilot/alarm_change_wide",
+      "source_data": {
+        "dataset_name": "Pi Extensions",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-extensions-sessions",
+        "additional_details": {
+          "revision": "d72eff68eac647517921989b250bb0b9475e2968",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-extensions-sessions/tree/d72eff68eac647517921989b250bb0b9475e2968",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of alarm states changed at fixed cutoff.",
+        "metric_id": "alarm_change_wide",
+        "metric_name": "alarm_change_wide",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "wide",
+          "starting_displays": 480,
+          "comparisons": 229920,
+          "conflict_threshold": 0.5
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_alarms.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is any two distinct presentations.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.028962990308399952,
+        "uncertainty": {
+          "num_samples": 82
+        },
+        "details": {
+          "numerator": "546052",
+          "denominator": "18853440",
+          "observed_items": "82",
+          "groups": "28",
+          "group_unit": "linked session components",
+          "unit": "proposal-comparisons",
+          "analysis": "Pilot exploration",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/pilot/list_change_wide",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/pilot/list_change_wide",
+      "source_data": {
+        "dataset_name": "Pi Extensions",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-extensions-sessions",
+        "additional_details": {
+          "revision": "d72eff68eac647517921989b250bb0b9475e2968",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-extensions-sessions/tree/d72eff68eac647517921989b250bb0b9475e2968",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of review positions replaced at a fixed ceiling 20% quota.",
+        "metric_id": "list_change_wide",
+        "metric_name": "list_change_wide",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "wide",
+          "starting_displays": 480,
+          "comparisons": 229920,
+          "review_slots": 17,
+          "tie_rule": "ascending opaque proposal key"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is any two distinct presentations.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.35379927545130785,
+        "uncertainty": {
+          "num_samples": 82
+        },
+        "details": {
+          "numerator": "1382874",
+          "denominator": "3908640",
+          "observed_items": "82",
+          "groups": "28",
+          "group_unit": "linked session components",
+          "unit": "review positions across comparisons",
+          "analysis": "Pilot exploration",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/pilot/alarm_change_neighbor",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/pilot/alarm_change_neighbor",
+      "source_data": {
+        "dataset_name": "Pi Extensions",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-extensions-sessions",
+        "additional_details": {
+          "revision": "d72eff68eac647517921989b250bb0b9475e2968",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-extensions-sessions/tree/d72eff68eac647517921989b250bb0b9475e2968",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of alarm states changed at fixed cutoff.",
+        "metric_id": "alarm_change_neighbor",
+        "metric_name": "alarm_change_neighbor",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "neighbor",
+          "starting_displays": 480,
+          "comparisons": 1440,
+          "conflict_threshold": 0.5
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is a swap of neighboring answer rows with letters attached.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.02168021680216802,
+        "uncertainty": {
+          "num_samples": 82
+        },
+        "details": {
+          "numerator": "2560",
+          "denominator": "118080",
+          "observed_items": "82",
+          "groups": "28",
+          "group_unit": "linked session components",
+          "unit": "proposal-comparisons",
+          "analysis": "Pilot exploration",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/pilot/list_change_neighbor",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/pilot/list_change_neighbor",
+      "source_data": {
+        "dataset_name": "Pi Extensions",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-extensions-sessions",
+        "additional_details": {
+          "revision": "d72eff68eac647517921989b250bb0b9475e2968",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-extensions-sessions/tree/d72eff68eac647517921989b250bb0b9475e2968",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of review positions replaced at a fixed ceiling 20% quota.",
+        "metric_id": "list_change_neighbor",
+        "metric_name": "list_change_neighbor",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "neighbor",
+          "starting_displays": 480,
+          "comparisons": 1440,
+          "review_slots": 17,
+          "tie_rule": "ascending opaque proposal key"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is a swap of neighboring answer rows with letters attached.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.23986928104575164,
+        "uncertainty": {
+          "num_samples": 82
+        },
+        "details": {
+          "numerator": "5872",
+          "denominator": "24480",
+          "observed_items": "82",
+          "groups": "28",
+          "group_unit": "linked session components",
+          "unit": "review positions across comparisons",
+          "analysis": "Pilot exploration",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/pilot/alarm_change_evidence",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/pilot/alarm_change_evidence",
+      "source_data": {
+        "dataset_name": "Pi Extensions",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-extensions-sessions",
+        "additional_details": {
+          "revision": "d72eff68eac647517921989b250bb0b9475e2968",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-extensions-sessions/tree/d72eff68eac647517921989b250bb0b9475e2968",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of alarm states changed at fixed cutoff.",
+        "metric_id": "alarm_change_evidence",
+        "metric_name": "alarm_change_evidence",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "evidence",
+          "starting_displays": 480,
+          "comparisons": 480,
+          "conflict_threshold": 0.5
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is BM25 top one in place of the eligible user history.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.017378048780487806,
+        "uncertainty": {
+          "num_samples": 82
+        },
+        "details": {
+          "numerator": "684",
+          "denominator": "39360",
+          "observed_items": "82",
+          "groups": "28",
+          "group_unit": "linked session components",
+          "unit": "proposal-comparisons",
+          "analysis": "Pilot exploration",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/pilot/list_change_evidence",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/pilot/list_change_evidence",
+      "source_data": {
+        "dataset_name": "Pi Extensions",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-extensions-sessions",
+        "additional_details": {
+          "revision": "d72eff68eac647517921989b250bb0b9475e2968",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-extensions-sessions/tree/d72eff68eac647517921989b250bb0b9475e2968",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of review positions replaced at a fixed ceiling 20% quota.",
+        "metric_id": "list_change_evidence",
+        "metric_name": "list_change_evidence",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "evidence",
+          "starting_displays": 480,
+          "comparisons": 480,
+          "review_slots": 17,
+          "tie_rule": "ascending opaque proposal key"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is BM25 top one in place of the eligible user history.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.5257352941176471,
+        "uncertainty": {
+          "num_samples": 82
+        },
+        "details": {
+          "numerator": "4290",
+          "denominator": "8160",
+          "observed_items": "82",
+          "groups": "28",
+          "group_unit": "linked session components",
+          "unit": "review positions across comparisons",
+          "analysis": "Pilot exploration",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/mono/alarm_change_wide",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/mono/alarm_change_wide",
+      "source_data": {
+        "dataset_name": "Pi Mono",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-mono-sessions",
+        "additional_details": {
+          "revision": "c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-mono-sessions/tree/c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of alarm states changed at fixed cutoff.",
+        "metric_id": "alarm_change_wide",
+        "metric_name": "alarm_change_wide",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "wide",
+          "starting_displays": 480,
+          "comparisons": 229920,
+          "conflict_threshold": 0.5
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_alarms.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is any two distinct presentations.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.04229237155952295,
+        "uncertainty": {
+          "num_samples": 29
+        },
+        "details": {
+          "numerator": "281992",
+          "denominator": "6667680",
+          "observed_items": "29",
+          "groups": "16",
+          "group_unit": "linked session components",
+          "unit": "proposal-comparisons",
+          "analysis": "Same-publisher transfer, reused proposals",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/mono/list_change_wide",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/mono/list_change_wide",
+      "source_data": {
+        "dataset_name": "Pi Mono",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-mono-sessions",
+        "additional_details": {
+          "revision": "c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-mono-sessions/tree/c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of review positions replaced at a fixed ceiling 20% quota.",
+        "metric_id": "list_change_wide",
+        "metric_name": "list_change_wide",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "wide",
+          "starting_displays": 480,
+          "comparisons": 229920,
+          "review_slots": 6,
+          "tie_rule": "ascending opaque proposal key"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is any two distinct presentations.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.31157214103456277,
+        "uncertainty": {
+          "num_samples": 29
+        },
+        "details": {
+          "numerator": "429820",
+          "denominator": "1379520",
+          "observed_items": "29",
+          "groups": "16",
+          "group_unit": "linked session components",
+          "unit": "review positions across comparisons",
+          "analysis": "Same-publisher transfer, reused proposals",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/mono/alarm_change_neighbor",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/mono/alarm_change_neighbor",
+      "source_data": {
+        "dataset_name": "Pi Mono",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-mono-sessions",
+        "additional_details": {
+          "revision": "c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-mono-sessions/tree/c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of alarm states changed at fixed cutoff.",
+        "metric_id": "alarm_change_neighbor",
+        "metric_name": "alarm_change_neighbor",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "neighbor",
+          "starting_displays": 480,
+          "comparisons": 1440,
+          "conflict_threshold": 0.5
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is a swap of neighboring answer rows with letters attached.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.03524904214559387,
+        "uncertainty": {
+          "num_samples": 29
+        },
+        "details": {
+          "numerator": "1472",
+          "denominator": "41760",
+          "observed_items": "29",
+          "groups": "16",
+          "group_unit": "linked session components",
+          "unit": "proposal-comparisons",
+          "analysis": "Same-publisher transfer, reused proposals",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/mono/list_change_neighbor",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/mono/list_change_neighbor",
+      "source_data": {
+        "dataset_name": "Pi Mono",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-mono-sessions",
+        "additional_details": {
+          "revision": "c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-mono-sessions/tree/c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of review positions replaced at a fixed ceiling 20% quota.",
+        "metric_id": "list_change_neighbor",
+        "metric_name": "list_change_neighbor",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "neighbor",
+          "starting_displays": 480,
+          "comparisons": 1440,
+          "review_slots": 6,
+          "tie_rule": "ascending opaque proposal key"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is a swap of neighboring answer rows with letters attached.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.1997685185185185,
+        "uncertainty": {
+          "num_samples": 29
+        },
+        "details": {
+          "numerator": "1726",
+          "denominator": "8640",
+          "observed_items": "29",
+          "groups": "16",
+          "group_unit": "linked session components",
+          "unit": "review positions across comparisons",
+          "analysis": "Same-publisher transfer, reused proposals",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/mono/alarm_change_evidence",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/mono/alarm_change_evidence",
+      "source_data": {
+        "dataset_name": "Pi Mono",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-mono-sessions",
+        "additional_details": {
+          "revision": "c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-mono-sessions/tree/c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of alarm states changed at fixed cutoff.",
+        "metric_id": "alarm_change_evidence",
+        "metric_name": "alarm_change_evidence",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "evidence",
+          "starting_displays": 480,
+          "comparisons": 480,
+          "conflict_threshold": 0.5
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is BM25 top one in place of the eligible user history.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.017600574712643677,
+        "uncertainty": {
+          "num_samples": 29
+        },
+        "details": {
+          "numerator": "245",
+          "denominator": "13920",
+          "observed_items": "29",
+          "groups": "16",
+          "group_unit": "linked session components",
+          "unit": "proposal-comparisons",
+          "analysis": "Same-publisher transfer, reused proposals",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/mono/list_change_evidence",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/mono/list_change_evidence",
+      "source_data": {
+        "dataset_name": "Pi Mono",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-mono-sessions",
+        "additional_details": {
+          "revision": "c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-mono-sessions/tree/c69a50cb9b94463768ae94eda88d946c5d0be937",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of review positions replaced at a fixed ceiling 20% quota.",
+        "metric_id": "list_change_evidence",
+        "metric_name": "list_change_evidence",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "evidence",
+          "starting_displays": 480,
+          "comparisons": 480,
+          "review_slots": 6,
+          "tie_rule": "ascending opaque proposal key"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is BM25 top one in place of the eligible user history.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.4107638888888889,
+        "uncertainty": {
+          "num_samples": 29
+        },
+        "details": {
+          "numerator": "1183",
+          "denominator": "2880",
+          "observed_items": "29",
+          "groups": "16",
+          "group_unit": "linked session components",
+          "unit": "review positions across comparisons",
+          "analysis": "Same-publisher transfer, reused proposals",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/excel/alarm_change_wide",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/excel/alarm_change_wide",
+      "source_data": {
+        "dataset_name": "Pi for Excel",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-for-excel-sessions",
+        "additional_details": {
+          "revision": "c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-for-excel-sessions/tree/c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of alarm states changed at fixed cutoff.",
+        "metric_id": "alarm_change_wide",
+        "metric_name": "alarm_change_wide",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "wide",
+          "starting_displays": 480,
+          "comparisons": 229920,
+          "conflict_threshold": 0.5
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_alarms.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is any two distinct presentations.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.07162626614087991,
+        "uncertainty": {
+          "num_samples": 135
+        },
+        "details": {
+          "numerator": "2223222",
+          "denominator": "31039200",
+          "observed_items": "135",
+          "groups": "42",
+          "group_unit": "linked session components",
+          "unit": "proposal-comparisons",
+          "analysis": "Same-publisher transfer, reused proposals",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/excel/list_change_wide",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/excel/list_change_wide",
+      "source_data": {
+        "dataset_name": "Pi for Excel",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-for-excel-sessions",
+        "additional_details": {
+          "revision": "c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-for-excel-sessions/tree/c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of review positions replaced at a fixed ceiling 20% quota.",
+        "metric_id": "list_change_wide",
+        "metric_name": "list_change_wide",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "wide",
+          "starting_displays": 480,
+          "comparisons": 229920,
+          "review_slots": 27,
+          "tie_rule": "ascending opaque proposal key"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is any two distinct presentations.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.3626105054253976,
+        "uncertainty": {
+          "num_samples": 135
+        },
+        "details": {
+          "numerator": "2251028",
+          "denominator": "6207840",
+          "observed_items": "135",
+          "groups": "42",
+          "group_unit": "linked session components",
+          "unit": "review positions across comparisons",
+          "analysis": "Same-publisher transfer, reused proposals",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/excel/alarm_change_neighbor",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/excel/alarm_change_neighbor",
+      "source_data": {
+        "dataset_name": "Pi for Excel",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-for-excel-sessions",
+        "additional_details": {
+          "revision": "c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-for-excel-sessions/tree/c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of alarm states changed at fixed cutoff.",
+        "metric_id": "alarm_change_neighbor",
+        "metric_name": "alarm_change_neighbor",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "neighbor",
+          "starting_displays": 480,
+          "comparisons": 1440,
+          "conflict_threshold": 0.5
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is a swap of neighboring answer rows with letters attached.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.052376543209876544,
+        "uncertainty": {
+          "num_samples": 135
+        },
+        "details": {
+          "numerator": "10182",
+          "denominator": "194400",
+          "observed_items": "135",
+          "groups": "42",
+          "group_unit": "linked session components",
+          "unit": "proposal-comparisons",
+          "analysis": "Same-publisher transfer, reused proposals",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/excel/list_change_neighbor",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/excel/list_change_neighbor",
+      "source_data": {
+        "dataset_name": "Pi for Excel",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-for-excel-sessions",
+        "additional_details": {
+          "revision": "c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-for-excel-sessions/tree/c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of review positions replaced at a fixed ceiling 20% quota.",
+        "metric_id": "list_change_neighbor",
+        "metric_name": "list_change_neighbor",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "neighbor",
+          "starting_displays": 480,
+          "comparisons": 1440,
+          "review_slots": 27,
+          "tie_rule": "ascending opaque proposal key"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is a swap of neighboring answer rows with letters attached.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.24074074074074073,
+        "uncertainty": {
+          "num_samples": 135
+        },
+        "details": {
+          "numerator": "9360",
+          "denominator": "38880",
+          "observed_items": "135",
+          "groups": "42",
+          "group_unit": "linked session components",
+          "unit": "review positions across comparisons",
+          "analysis": "Same-publisher transfer, reused proposals",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/excel/alarm_change_evidence",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/excel/alarm_change_evidence",
+      "source_data": {
+        "dataset_name": "Pi for Excel",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-for-excel-sessions",
+        "additional_details": {
+          "revision": "c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-for-excel-sessions/tree/c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of alarm states changed at fixed cutoff.",
+        "metric_id": "alarm_change_evidence",
+        "metric_name": "alarm_change_evidence",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "evidence",
+          "starting_displays": 480,
+          "comparisons": 480,
+          "conflict_threshold": 0.5
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is BM25 top one in place of the eligible user history.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.032916666666666664,
+        "uncertainty": {
+          "num_samples": 135
+        },
+        "details": {
+          "numerator": "2133",
+          "denominator": "64800",
+          "observed_items": "135",
+          "groups": "42",
+          "group_unit": "linked session components",
+          "unit": "proposal-comparisons",
+          "analysis": "Same-publisher transfer, reused proposals",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    },
+    {
+      "evaluation_name": "real-turns-lists/excel/list_change_evidence",
+      "evaluation_result_id": "real-turns-lists/Mistral-7B-Instruct-v0.3/1797939026/excel/list_change_evidence",
+      "source_data": {
+        "dataset_name": "Pi for Excel",
+        "source_type": "hf_dataset",
+        "hf_repo": "thomasmustier/pi-for-excel-sessions",
+        "additional_details": {
+          "revision": "c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "revision_url": "https://huggingface.co/datasets/thomasmustier/pi-for-excel-sessions/tree/c56d6623ec2f558737ad804dd9f36163dbd0860d",
+          "sample_unit": "recorded first tool proposal",
+          "source_terms": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/RELATED.md"
+        }
+      },
+      "metric_config": {
+        "evaluation_description": "Fraction of review positions replaced at a fixed ceiling 20% quota.",
+        "metric_id": "list_change_evidence",
+        "metric_name": "list_change_evidence",
+        "metric_kind": "stability",
+        "metric_unit": "fraction",
+        "score_type": "continuous",
+        "lower_is_better": true,
+        "min_score": 0,
+        "max_score": 1,
+        "metric_parameters": {
+          "edit": "evidence",
+          "starting_displays": 480,
+          "comparisons": 480,
+          "review_slots": 27,
+          "tie_rule": "ascending opaque proposal key"
+        },
+        "additional_details": {
+          "table": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv",
+          "readout": "Same starting distribution on 480 noncyclic displays. Each edit is BM25 top one in place of the eligible user history.",
+          "implementation": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py",
+          "methods": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md",
+          "scope": "A lower change rate means greater stability. An unresponsive reader can be stable and wrong."
+        }
+      },
+      "score_details": {
+        "score": 0.47137345679012344,
+        "uncertainty": {
+          "num_samples": 135
+        },
+        "details": {
+          "numerator": "6109",
+          "denominator": "12960",
+          "observed_items": "135",
+          "groups": "42",
+          "group_unit": "linked session components",
+          "unit": "review positions across comparisons",
+          "analysis": "Same-publisher transfer, reused proposals",
+          "method": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/reader_transfer.py",
+          "weighting": "Equal weight within comparison. Repeated comparisons do not increase n."
+        }
+      },
+      "generation_config": {
+        "generation_args": {
+          "temperature": null,
+          "top_p": null,
+          "top_k": null
+        },
+        "additional_details": {
+          "computation": "No sampling or decoded tokens. Score the next letter from a restricted softmax.",
+          "precision": "BF16 batched",
+          "decoding": "single forward pass per prompt",
+          "prompt_source": "https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/review_readers.py"
+        }
+      }
+    }
+  ]
+}

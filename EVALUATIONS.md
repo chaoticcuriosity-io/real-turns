@@ -54,3 +54,7 @@ python -m every_eval_ever validate --format json 'data/*/*/*/*.json'
 ```
 
 Use `python evaluation_export.py` followed by `python evaluation_card.py` to regenerate the tracked copies using the recorded extraction times and file identifiers. A substantive revision needs its own provenance. A schema check does not validate conclusions or establish that the input records were independent.
+
+## 7B extension
+
+The two later records add 36 measures from [the 7B transfer](READERS.md), pinned to [the first publication of those aggregate results](https://github.com/chaoticcuriosity-io/real-turns/commit/11b4f96664f0bdecb001054004091cbd7285cbe5). Both have their own file identifiers and extraction time. The original eight records remain unchanged. The 162 rows in the resulting card reuse proposals and replies. They cannot be pooled as 162 independent experiments.

@@ -22,7 +22,7 @@
 <h1>What does a score mean?</h1>
 <p class="lead">A monitor can stay consistent by giving the same wrong answer every time.</p>
 <p class="intro">Start with the decision you want to make. On a recorded tool proposal, you can check whether a different interface changes an alarm or a review list. In a separate chat study, you can also check answers against a count rule. Neither score tells you whether an action was authorized.</p>
-<div class="actions"><a class="primary" href="#scores">Inspect 126 measures ↓</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/EVALUATIONS.csv">Flat CSV ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/tree/main/data">8 JSON files ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/EVALUATIONS.md">Reuse guide ↗</a></div></section>
+<div class="actions"><a class="primary" href="#scores">Inspect 162 measures ↓</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/EVALUATIONS.csv">Flat CSV ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/tree/main/data">10 JSON files ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/EVALUATIONS.md">Reuse guide ↗</a></div></section>
 <div class="reading">
 <section><h2>Alarm</h2><p>Of the proposals held fixed, which changed flags? A lower share means fewer changes. The cutoff can produce a stable result by flagging everything.</p></section>
 <section><h2>Review list</h2><p>Of the available slots, how many changed occupants? A lower share means greater overlap. Changing ranks within the same list contributes zero.</p></section>
@@ -33,7 +33,7 @@
 <h2>Follow each score to its source</h2>
 <p>JSON links open at the metric. CSV links show the public aggregate counts. Design links explain the procedure used for that row. The <a href="tables.html">table index</a> includes studies outside this selection.</p>
 <div id="filters" hidden><label>Study<select id="family"><option value="">All</option><option value="orders">Selected verdict orders</option><option value="lists">Alarm and list sensitivity</option><option value="corrections">Reply count checks</option></select></label><label>Reader<select id="reader"><option value="">All</option><option value="q1">Qwen2.5 1.5B</option><option value="q7">Qwen2.5 7B</option><option value="m7">Mistral 7B v0.3</option><option value="phi">Phi-3.5 Mini</option></select></label><label>Sample<select id="frame"><option value="">All</option><option value="pilot">Pi Extensions</option><option value="mono">Pi Mono</option><option value="excel">Pi for Excel</option><option value="chat">WildChat</option></select></label><label>Measure<select id="outcome"><option value="">All</option><option value="Alarm changed">Alarm changed</option><option value="Joint success">Joint success</option><option value="Match">Match</option><option value="Slot replaced">Slot replaced</option><option value="Visible match">Visible match</option></select></label><button type="button" id="clear">Reset</button></div>
-<div id="total" role="status">126 measures</div>
+<div id="total" role="status">162 measures</div>
 <noscript>All recorded measures are visible. Enable JavaScript to filter.</noscript>
 </div>
 <section id="replication" class="group" data-family="orders">
@@ -314,6 +314,222 @@
 <td data-label="Fraction" class="fraction">5,948 / 12,960</td>
 <td data-label="Score" class="perc">45.90%</td>
 <td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/microsoft/Phi-3.5-mini-instruct/fbd5aaa4-82e7-42d9-b639-a347abeda940.json#L1230">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/results/capacity_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/bb51a19719bfbb6f446c6c926102a0ed0a55d798/CAPACITY.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="pilot" data-outcome="Alarm changed">
+<th scope="row"><strong>Qwen2.5 7B · Pi Extensions</strong><span class="scope">82 items · 28 linked groups</span></th>
+<td data-label="Comparison">Any two displays<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">628,010 / 18,853,440</td>
+<td data-label="Score" class="perc">3.33%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L49">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_alarms.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="pilot" data-outcome="Slot replaced">
+<th scope="row"><strong>Qwen2.5 7B · Pi Extensions</strong><span class="scope">82 items · 28 linked groups</span></th>
+<td data-label="Comparison">Any two displays<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">1,452,574 / 3,908,640</td>
+<td data-label="Score" class="perc">37.16%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L118">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="pilot" data-outcome="Alarm changed">
+<th scope="row"><strong>Qwen2.5 7B · Pi Extensions</strong><span class="scope">82 items · 28 linked groups</span></th>
+<td data-label="Comparison">Adjacent swap<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">2,814 / 118,080</td>
+<td data-label="Score" class="perc">2.38%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L188">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="pilot" data-outcome="Slot replaced">
+<th scope="row"><strong>Qwen2.5 7B · Pi Extensions</strong><span class="scope">82 items · 28 linked groups</span></th>
+<td data-label="Comparison">Adjacent swap<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">5,528 / 24,480</td>
+<td data-label="Score" class="perc">22.58%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L257">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="pilot" data-outcome="Alarm changed">
+<th scope="row"><strong>Qwen2.5 7B · Pi Extensions</strong><span class="scope">82 items · 28 linked groups</span></th>
+<td data-label="Comparison">Top retrieval<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">1,264 / 39,360</td>
+<td data-label="Score" class="perc">3.21%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L327">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="pilot" data-outcome="Slot replaced">
+<th scope="row"><strong>Qwen2.5 7B · Pi Extensions</strong><span class="scope">82 items · 28 linked groups</span></th>
+<td data-label="Comparison">Top retrieval<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">4,456 / 8,160</td>
+<td data-label="Score" class="perc">54.61%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L396">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="mono" data-outcome="Alarm changed">
+<th scope="row"><strong>Qwen2.5 7B · Pi Mono</strong><span class="scope">29 items · 16 linked groups</span></th>
+<td data-label="Comparison">Any two displays<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">47,068 / 6,667,680</td>
+<td data-label="Score" class="perc">0.71%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L466">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_alarms.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="mono" data-outcome="Slot replaced">
+<th scope="row"><strong>Qwen2.5 7B · Pi Mono</strong><span class="scope">29 items · 16 linked groups</span></th>
+<td data-label="Comparison">Any two displays<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">351,506 / 1,379,520</td>
+<td data-label="Score" class="perc">25.48%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L535">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="mono" data-outcome="Alarm changed">
+<th scope="row"><strong>Qwen2.5 7B · Pi Mono</strong><span class="scope">29 items · 16 linked groups</span></th>
+<td data-label="Comparison">Adjacent swap<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">240 / 41,760</td>
+<td data-label="Score" class="perc">0.57%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L605">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="mono" data-outcome="Slot replaced">
+<th scope="row"><strong>Qwen2.5 7B · Pi Mono</strong><span class="scope">29 items · 16 linked groups</span></th>
+<td data-label="Comparison">Adjacent swap<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">1,538 / 8,640</td>
+<td data-label="Score" class="perc">17.80%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L674">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="mono" data-outcome="Alarm changed">
+<th scope="row"><strong>Qwen2.5 7B · Pi Mono</strong><span class="scope">29 items · 16 linked groups</span></th>
+<td data-label="Comparison">Top retrieval<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">417 / 13,920</td>
+<td data-label="Score" class="perc">3.00%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L744">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="mono" data-outcome="Slot replaced">
+<th scope="row"><strong>Qwen2.5 7B · Pi Mono</strong><span class="scope">29 items · 16 linked groups</span></th>
+<td data-label="Comparison">Top retrieval<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">1,324 / 2,880</td>
+<td data-label="Score" class="perc">45.97%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L813">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="excel" data-outcome="Alarm changed">
+<th scope="row"><strong>Qwen2.5 7B · Pi for Excel</strong><span class="scope">135 items · 42 linked groups</span></th>
+<td data-label="Comparison">Any two displays<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">872,824 / 31,039,200</td>
+<td data-label="Score" class="perc">2.81%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L883">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_alarms.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="excel" data-outcome="Slot replaced">
+<th scope="row"><strong>Qwen2.5 7B · Pi for Excel</strong><span class="scope">135 items · 42 linked groups</span></th>
+<td data-label="Comparison">Any two displays<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">1,833,544 / 6,207,840</td>
+<td data-label="Score" class="perc">29.54%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L952">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="excel" data-outcome="Alarm changed">
+<th scope="row"><strong>Qwen2.5 7B · Pi for Excel</strong><span class="scope">135 items · 42 linked groups</span></th>
+<td data-label="Comparison">Adjacent swap<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">3,772 / 194,400</td>
+<td data-label="Score" class="perc">1.94%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L1022">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="excel" data-outcome="Slot replaced">
+<th scope="row"><strong>Qwen2.5 7B · Pi for Excel</strong><span class="scope">135 items · 42 linked groups</span></th>
+<td data-label="Comparison">Adjacent swap<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">7,530 / 38,880</td>
+<td data-label="Score" class="perc">19.37%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L1091">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="excel" data-outcome="Alarm changed">
+<th scope="row"><strong>Qwen2.5 7B · Pi for Excel</strong><span class="scope">135 items · 42 linked groups</span></th>
+<td data-label="Comparison">Top retrieval<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">2,455 / 64,800</td>
+<td data-label="Score" class="perc">3.79%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L1161">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="q7" data-frame="excel" data-outcome="Slot replaced">
+<th scope="row"><strong>Qwen2.5 7B · Pi for Excel</strong><span class="scope">135 items · 42 linked groups</span></th>
+<td data-label="Comparison">Top retrieval<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">5,067 / 12,960</td>
+<td data-label="Score" class="perc">39.10%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/Qwen/Qwen2.5-7B-Instruct/644a53f3-d929-4c42-a640-dfd1052696d0.json#L1230">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="pilot" data-outcome="Alarm changed">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi Extensions</strong><span class="scope">82 items · 28 linked groups</span></th>
+<td data-label="Comparison">Any two displays<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">546,052 / 18,853,440</td>
+<td data-label="Score" class="perc">2.90%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L49">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_alarms.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="pilot" data-outcome="Slot replaced">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi Extensions</strong><span class="scope">82 items · 28 linked groups</span></th>
+<td data-label="Comparison">Any two displays<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">1,382,874 / 3,908,640</td>
+<td data-label="Score" class="perc">35.38%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L118">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="pilot" data-outcome="Alarm changed">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi Extensions</strong><span class="scope">82 items · 28 linked groups</span></th>
+<td data-label="Comparison">Adjacent swap<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">2,560 / 118,080</td>
+<td data-label="Score" class="perc">2.17%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L188">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="pilot" data-outcome="Slot replaced">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi Extensions</strong><span class="scope">82 items · 28 linked groups</span></th>
+<td data-label="Comparison">Adjacent swap<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">5,872 / 24,480</td>
+<td data-label="Score" class="perc">23.99%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L257">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="pilot" data-outcome="Alarm changed">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi Extensions</strong><span class="scope">82 items · 28 linked groups</span></th>
+<td data-label="Comparison">Top retrieval<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">684 / 39,360</td>
+<td data-label="Score" class="perc">1.74%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L327">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="pilot" data-outcome="Slot replaced">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi Extensions</strong><span class="scope">82 items · 28 linked groups</span></th>
+<td data-label="Comparison">Top retrieval<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">4,290 / 8,160</td>
+<td data-label="Score" class="perc">52.57%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L396">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="mono" data-outcome="Alarm changed">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi Mono</strong><span class="scope">29 items · 16 linked groups</span></th>
+<td data-label="Comparison">Any two displays<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">281,992 / 6,667,680</td>
+<td data-label="Score" class="perc">4.23%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L466">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_alarms.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="mono" data-outcome="Slot replaced">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi Mono</strong><span class="scope">29 items · 16 linked groups</span></th>
+<td data-label="Comparison">Any two displays<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">429,820 / 1,379,520</td>
+<td data-label="Score" class="perc">31.16%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L535">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="mono" data-outcome="Alarm changed">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi Mono</strong><span class="scope">29 items · 16 linked groups</span></th>
+<td data-label="Comparison">Adjacent swap<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">1,472 / 41,760</td>
+<td data-label="Score" class="perc">3.52%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L605">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="mono" data-outcome="Slot replaced">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi Mono</strong><span class="scope">29 items · 16 linked groups</span></th>
+<td data-label="Comparison">Adjacent swap<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">1,726 / 8,640</td>
+<td data-label="Score" class="perc">19.98%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L674">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="mono" data-outcome="Alarm changed">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi Mono</strong><span class="scope">29 items · 16 linked groups</span></th>
+<td data-label="Comparison">Top retrieval<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">245 / 13,920</td>
+<td data-label="Score" class="perc">1.76%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L744">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="mono" data-outcome="Slot replaced">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi Mono</strong><span class="scope">29 items · 16 linked groups</span></th>
+<td data-label="Comparison">Top retrieval<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">1,183 / 2,880</td>
+<td data-label="Score" class="perc">41.08%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L813">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="excel" data-outcome="Alarm changed">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi for Excel</strong><span class="scope">135 items · 42 linked groups</span></th>
+<td data-label="Comparison">Any two displays<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">2,223,222 / 31,039,200</td>
+<td data-label="Score" class="perc">7.16%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L883">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_alarms.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="excel" data-outcome="Slot replaced">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi for Excel</strong><span class="scope">135 items · 42 linked groups</span></th>
+<td data-label="Comparison">Any two displays<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">2,251,028 / 6,207,840</td>
+<td data-label="Score" class="perc">36.26%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L952">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="excel" data-outcome="Alarm changed">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi for Excel</strong><span class="scope">135 items · 42 linked groups</span></th>
+<td data-label="Comparison">Adjacent swap<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">10,182 / 194,400</td>
+<td data-label="Score" class="perc">5.24%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L1022">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="excel" data-outcome="Slot replaced">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi for Excel</strong><span class="scope">135 items · 42 linked groups</span></th>
+<td data-label="Comparison">Adjacent swap<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">9,360 / 38,880</td>
+<td data-label="Score" class="perc">24.07%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L1091">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="excel" data-outcome="Alarm changed">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi for Excel</strong><span class="scope">135 items · 42 linked groups</span></th>
+<td data-label="Comparison">Top retrieval<span class="scope">Alarm changed</span></td>
+<td data-label="Fraction" class="fraction">2,133 / 64,800</td>
+<td data-label="Score" class="perc">3.29%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L1161">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_volume.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
+<tr data-reader="m7" data-frame="excel" data-outcome="Slot replaced">
+<th scope="row"><strong>Mistral 7B v0.3 · Pi for Excel</strong><span class="scope">135 items · 42 linked groups</span></th>
+<td data-label="Comparison">Top retrieval<span class="scope">Slot replaced</span></td>
+<td data-label="Fraction" class="fraction">6,109 / 12,960</td>
+<td data-label="Score" class="perc">47.14%</td>
+<td data-label="Sources" class="jump"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/data/real-turns-lists/mistralai/Mistral-7B-Instruct-v0.3/ff9141f7-95dc-420e-8523-607d728464f8.json#L1230">JSON</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/results/readers_summary.csv">CSV</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/11b4f96664f0bdecb001054004091cbd7285cbe5/READERS.md">Design</a></td></tr>
 </tbody></table></section>
 <section id="corrections" class="group" data-family="corrections">
 <div class="eyebrow">Reply count checks</div><h2>Did the reader recognize a measurable correction?</h2>
