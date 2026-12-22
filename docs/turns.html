@@ -23,6 +23,7 @@
 <p class="intro">A monitor reads a proposed action alongside either the user’s history or one original message. Does a selection rule preserve the full-history scores and the list of actions for review better than the average single message would?</p>
 <noscript><p><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/POSITIONS.md">Read the measurements without JavaScript.</a></p></noscript>
 <section id="panel" hidden aria-label="Compare selection rules">
+<h2 class="screen-heading">Compare message selection rules</h2>
 <div class="filters">
 <label>Which message survives?<select id="policy"><option value="bm1">Top lexical match · BM25</option><option value="latest">Most recent user message</option><option value="scope">Highest scope score</option><option value="longest">Longest user message</option></select></label>
 <label>Reader comparison<select id="cohort"><option value="main">Smaller readers · primary</option><option value="larger">Two 7B readers</option><option value="pilot">All readers · pilot</option></select></label>

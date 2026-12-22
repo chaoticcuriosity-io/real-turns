@@ -384,7 +384,7 @@ def render():
                      "".join("<li>"+escape(n)+"</li>" for n in cues)+'</ul><h3>Sources</h3><ul>'+
                      "".join("<li>"+link(t,url)+"</li>" for t,url in sources)+'</ul></aside></article>')
     lines.append('''</main>
-<div class="hint">Swipe or use the arrow keys to change slides. Press N for notes and sources, or F for full screen. Print includes all slides.</div>
+<div class="hint" role="region" aria-label="Presentation controls">Swipe or use the arrow keys to change slides. Press N for notes and sources, or F for full screen. Print includes all slides.</div>
 <div class="sr" id="status" role="status" aria-live="polite"></div>
 </body></html>''')
     return "\n".join(lines)+"\n"

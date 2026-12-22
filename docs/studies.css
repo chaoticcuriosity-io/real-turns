@@ -58,7 +58,7 @@ article code{font-family:var(--mono)}
 
 .trace-intro{font-size:15px;line-height:1.6;background:var(--soft);padding:15px 20px;border-left:3px solid var(--accent);margin-top:25px}
 .lineage{display:flex;gap:.34rem .45rem;align-items:baseline;flex-wrap:wrap;font-size:13px;margin-top:.7rem}
-.lineage a{font-family:var(--mono);font-weight:650;min-width:2ch}
+.lineage a{font-family:var(--mono);font-weight:650;min-width:26px;min-height:26px;line-height:26px;text-align:center}
 .lineage span{width:1px;height:.8em;align-self:center;background:#b0c0bb;margin-inline:.18rem}
 .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .controls input,.controls select{padding-right:.25rem}
