@@ -524,3 +524,9 @@ We specified the [63A checks](https://github.com/chaoticcuriosity-io/real-turns/
 ### Two supplements shared a number
 
 We used “55C” twice in protocol headings. The earlier [query markers supplement to 55](protocols/55c-list-markers.md) concerns list numbering and retrieval. The later [disclosure supplement to 55B](protocols/55c-list-disclosure.md) concerns the release of the reader outcomes. Use their distinct filenames and parent studies for identification. We kept both original headings and commits intact. They have different purposes and neither adds an independent sample.
+
+### Single-position comparisons and alarm suppression
+
+The [48 measurements](POSITIONS.md), their exact list calculation and the [72 citation choices](NOMINATIONS.md) share the 187 proposals with at least three user turns. The earlier measurement in 22 included some of these turns. All four new readers completed before inspection. The new scores, including numerical differences on identical inputs, replaced none of the earlier results.
+
+The first local results passed the original project, support and selection checks. We inspected aggregate distances, list counts and some alarm agreement margins. These included proportions with one disagreement. The other fields in the unpublished draft files could expose the direction of a lone alarm change. We recorded the known directions and the [post-score change](https://github.com/chaoticcuriosity-io/real-turns/commit/c0ad643) before uploading any result table for these studies. No individual answer or transcript was opened. The original private working files were rebuilt with the [additional filter](position_release.py). We compared all 11 tables with the drafts. Only 549 alarm fields were removed and two disclosure indicators added. Restoring any one removed value failed the new checks. No score distance, list result or decision criterion changed.

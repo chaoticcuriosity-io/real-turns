@@ -83,6 +83,9 @@
 <p class="fine">This analysis uses information from <a href="https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample">Trajector-SWE-20K, open sample, PublicAI Foundation</a>, available under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>.</p>
 <p>The first-signal reader selected more proposals that later produced errors in general. Among those errors, a smaller share carried refusal language than for the simpler baseline. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FLAGS.md">Separate the two effects ↗</a></p>
 </details>
+<h3>Which message preserves a reader’s scores?</h3>
+<p>We measured all 1,247 available positions on 187 proposals. BM25 brought verdict probabilities closer to the same reader’s full-history scores in <strong>four of four</strong> primary comparisons against the average single message. Both available intervals included zero. It preserved more of the shortlist in <strong>two of four</strong>. <a href="turns.html#bm1-main-20">Compare messages and budgets →</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/POSITIONS.md">Methods and checks ↗</a></p>
+<p>Letting Llama 70B choose a message instead produced opposite directions for the two smaller readers on Excel. It changed too few inputs on Mono to publish the outcome. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/NOMINATIONS.md">When a citation controls a second reader’s evidence ↗</a></p>
 </div></section>
 <section id="orders" class="chapter">
 <div class="label"><span>02</span>Reader stability</div>

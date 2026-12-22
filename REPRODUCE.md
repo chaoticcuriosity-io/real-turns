@@ -850,3 +850,7 @@ Use `python -S corrections_data.py --check` with [the released chat counts](REQU
 ## Additional checks on protected releases
 
 The disclosure supplement for [55B](protocols/55c-list-disclosure.md) is separate from the similarly numbered list-marker analysis in 55. [60A](protocols/60a-position-release.md) and [63A](protocols/63a-screen-counts.md) also limit public fields. Each release pass receives the full aggregate tables only in the local analysis process. The script recomputes the export, checks the published identities and tries restoring each additional hidden value separately. The protected tables alone cannot verify the hidden data or reproduce the decision to suppress them. Keep all workspaces containing source material, caches, logs or pre-release files private.
+
+### Single-message scores and review lists
+
+Run `python -S turns_data.py --check` to compare the [interactive single-message figure](https://chaoticcuriosity-io.github.io/real-turns/turns.html) with the 144 original-tie-policy choices in [48 and 48B](POSITIONS.md). The bars use separate scales for the change in verdict distance and the change in the fraction of review slots displaced. The secondary [citation choices](NOMINATIONS.md) use the same position measurements. The release pass in [48C](protocols/48c-alarm-margins.md) runs during the local analysis. Earlier drafts contained additional alarm fields and must stay private.

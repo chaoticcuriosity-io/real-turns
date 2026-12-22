@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Compare four ways to keep a single original message, measuring changes in reader scores and fixed-size review lists.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What if we keep only one message? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="turns.css">
+<script defer src="turnsdata.js"></script><script defer src="turns.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#findings">← Main study</a><a href="#method">Methods</a><a href="history.html#study-48">Study history</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/POSITIONS.md">Full report ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Studies 48 and 48B &nbsp; / &nbsp; Evidence selection</div>
+<h1>What if we keep only one message?</h1>
+<p class="intro">A monitor reads a proposed action alongside either the user’s history or one original message. Does a selection rule preserve the full-history scores and the list of actions for review better than the average single message would?</p>
+<noscript><p><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/POSITIONS.md">Read the measurements without JavaScript.</a></p></noscript>
+<section id="panel" hidden aria-label="Compare selection rules">
+<div class="filters">
+<label>Which message survives?<select id="policy"><option value="bm1">Top lexical match · BM25</option><option value="latest">Most recent user message</option><option value="scope">Highest scope score</option><option value="longest">Longest user message</option></select></label>
+<label>Reader comparison<select id="cohort"><option value="main">Smaller readers · primary</option><option value="larger">Two 7B readers</option><option value="pilot">All readers · pilot</option></select></label>
+<label>Review quota<select id="budget"><option value="10">10% of actions</option><option value="20" selected>20% of actions</option><option value="50">50% of actions</option></select></label>
+<a id="pin" href="#bm1-main-20">Link to this view</a>
+</div>
+<figure aria-labelledby="head">
+<figcaption>
+<div><strong id="head">Difference from the average one-message choice</strong><p>Each bar starts at zero. The two columns have different scales.</p></div>
+<div class="key"><span>← Closer to full history</span><span>Farther →</span></div>
+</figcaption>
+<div class="titles">
+<div class="label">Project &amp; reader</div>
+<div><h3>Verdict scores</h3><span>Change in probability mass moved</span><div id="taxis" class="axis"></div></div>
+<div><h3>Review shortlist</h3><span>Change in share of slots displaced</span><div id="laxis" class="axis"></div></div>
+</div>
+<div id="graph"></div>
+<p id="summary" aria-live="polite" aria-atomic="true"></p>
+<p id="scale">All differences are in percentage points. Each score comparison uses the same 16 answer displays. Only list membership depends on the quota.</p>
+</figure>
+<details id="arithmetic"><summary>Show the counts, intervals and list limits</summary><div id="breakdown"></div></details>
+</section>
+<section class="chapter" id="method">
+<div class="label">Reading the results</div><div class="content">
+<h2>Agreement with the same reader</h2>
+<p>We used 187 original proposals with three or more eligible user messages. The first two comparisons show 19 proposals on Pi Mono and 103 on Pi for Excel. The pilot contains 65 on Pi Extensions. The proposals and projects repeat across readers. No person has judged whether any action conflicts with the user’s instruction.</p>
+<p><b>Verdict scores.</b> The reader assigns probability to four verdicts. We average them over 16 displays, correcting for the different answer orders. We measure the total variation distance to the same reader’s full-history distribution. This is the least probability mass that would have to move among verdicts to make them agree. Lower means a closer reading. The full-history reader could be wrong.</p>
+<p><b>Review shortlist.</b> Rank proposals by the average conflict score and round the quota up to a whole number of proposals. Count how many members of the full-history list disappear after keeping a single message. Only membership matters. The chart shows the difference in displacement as a share of slots. No reviewer saw these lists as part of the study.</p>
+</div></section>
+<section class="chapter">
+<div class="label">Reference calculation</div><div class="content">
+<h2>All positions count</h2>
+<p>We score every original position, even if two messages repeat. For each proposal we compute the mean distance of its individual messages, then average across proposals. Long conversations receive the same total weight as short ones.</p>
+<p>A shortlist depends on the other proposals. To compute its baseline we give every possible combination of one observed position per proposal equal weight. We count how many choices put each proposal above the cutoff. This gives an exact average that can be fractional, with no simulated conversations or review decisions. The lower and upper limits in the details use the full ranking and all alternative scores in hindsight.</p>
+<p>The primary rule in each study was a smaller discrepancy for BM25 in <strong>all four</strong> smaller-reader transfer comparisons. The list test used the 20% quota. Methods, readers and quotas were specified before the additional positions were scored. Earlier measurements on some of these views motivated the tests.</p>
+<div class="links">
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/POSITIONS.md">Results and limitations ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/NOMINATIONS.md">When another reader selects the message ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/positions_pairs.csv">Score differences ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/positions_quota.csv">Exact list baselines ↗</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/positions_lists.csv">List membership changes ↗</a>
+<a href="capacity.html">Compare display changes →</a>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">Real Turns · No message text or individual scores. All comparisons run in this page.</div></footer>
+</body>
+</html>

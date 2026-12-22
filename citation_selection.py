@@ -341,6 +341,8 @@ def main():
         return
     analyze(plans,tables)
     guard(tables,plans)
+    import position_release
+    tables=position_release.checked_copy(tables)
     for key,values in tables.items():
         with (ARTIFACT/("nomination_"+key+".csv")).open("w",encoding="utf8",newline="") as f:
             out=csv.DictWriter(f,fieldnames=list(values[0]),lineterminator="\n")

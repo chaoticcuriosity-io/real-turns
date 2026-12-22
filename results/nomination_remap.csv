@@ -1,0 +1,13 @@
+project,nominator,compare,n,groups,different,switched,changed_groups
+pi,ll70,rotated,65,17,17,17,8
+pi,ll70,repeat,65,17,2,2,2
+pi,q32,rotated,65,17,13,13,6
+pi,q32,repeat,65,17,2,2,2
+mono,ll70,rotated,19,9,2,2,2
+mono,ll70,repeat,19,9,0,0,0
+mono,q32,rotated,19,9,3,3,3
+mono,q32,repeat,19,9,0,0,0
+excel,ll70,rotated,103,33,10,10,8
+excel,ll70,repeat,103,33,0,0,0
+excel,q32,rotated,103,33,13,13,11
+excel,q32,repeat,103,33,1,1,1

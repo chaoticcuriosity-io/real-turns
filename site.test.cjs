@@ -1268,3 +1268,71 @@ dom.window.close();
   page.window.close();
   console.log("Verified every paired count, net change, interval state and withheld correction panel.");
 }
+
+{
+  const pairs=csv("positions_pairs").filter(r=>r.interface==="balanced"&&r.second==="uniform");
+  const quota=csv("positions_quota").filter(r=>r.order==="ascending");
+  const lists=csv("positions_lists").filter(r=>r.order==="ascending");
+  const page=new JSDOM(read("docs/turns.html"),{runScripts:"outside-only",url:"https://example.invalid/turns.html#latest-larger-50"});
+  const ctx=page.window, d=ctx.document, node=id=>d.getElementById(id);
+  for(const s of d.querySelectorAll("script")){
+    const file=s.getAttribute("src"); assert.match(file,/^[a-z]+\.js$/);
+    ctx.eval(read("docs/"+file));
+  }
+  assert.equal(node("policy").value,"latest");
+  assert.equal(node("cohort").value,"larger");
+  assert.equal(node("budget").value,"50");
+  const small=["q1","phi"], large=["q7","m7"], panels=["mono","excel"];
+  const combinations={main:panels.flatMap(f=>small.map(m=>[f,m])),larger:panels.flatMap(f=>large.map(m=>[f,m])),
+    pilot:[...small,...large].map(m=>["pi",m])};
+  const fmt=n=>(n<0?"−":n>0?"+":"")+Math.abs(n*100).toFixed(2);
+  const seen=new Set();
+  for(const sel of ["bm1","latest","scope","longest"])
+    for(const b of ["10","20","50"])for(const [c,ids] of Object.entries(combinations)){
+      node("policy").value=sel;node("cohort").value=c;node("budget").value=b;
+      node("budget").dispatchEvent(new ctx.Event("change"));
+      assert.equal(ctx.location.hash,"#"+[sel,c,b].join("-"));
+      assert.ok(node("pin").href.endsWith(ctx.location.hash));
+      assert.equal(node("graph").children.length,4);assert.equal(node("breakdown").children.length,4);
+      let n=0,k=0;
+      for(const [i,[p,m]] of ids.entries()){
+        const u=x=>x.project===p&&x.reader===m;
+        const q=quota.find(x=>u(x)&&x.budget===b);
+        const a=pairs.find(x=>u(x)&&x.first===sel);
+        const l=lists.find(x=>u(x)&&x.view===sel&&x.budget===b);
+        const key=[sel,b,p,m].join("-");seen.add(key);
+        const source=ctx.turnMeasures[key];
+        assert.equal(source.uniform,+q.uniform);assert.equal(source.replaced,+l.replaced);
+        assert.equal(source.first_tv,+a.first_tv);assert.equal(source.second_tv,+a.second_tv);
+        assert.equal(source.n,+a.n);assert.equal(source.groups,+a.groups);
+        assert.equal(source.minimum,+q.minimum);assert.equal(source.maximum,+q.maximum);
+        const panel=node("graph").children[i];
+        const bars=[...panel.querySelectorAll(".mark")];
+        assert.equal(bars[0].querySelector("strong").textContent,fmt(+a.change));
+        assert.equal(bars[1].querySelector("strong").textContent,fmt(+l.delta_share));
+        for(const v of bars){
+          const r=v.querySelector("rect:nth-of-type(2)");
+          const x=+r.getAttribute("x"),width=+r.getAttribute("width");
+          assert.ok(x>=-1e-7&&x+width<=400.0000001);
+          assert.ok(Math.min(Math.abs(x-200),Math.abs(x+width-200))<1e-7);
+        }
+        const detail=node("breakdown").children[i].textContent;
+        assert.equal(detail.includes("98.75%"),!!a.lower);
+        assert.ok(detail.includes((+q.uniform).toFixed(4)));
+        if(+a.change<0)n++;
+        if(l.direction==="lower")k++;
+      }
+      assert.ok(node("summary").textContent.includes(n+" of 4 comparisons"));
+      assert.ok(node("summary").textContent.includes(k+" of 4."));
+      assert.doesNotMatch(d.body.textContent,/NaN|Infinity|undefined|[^\w]null[^\w]/);
+    }
+  assert.equal(seen.size,144);
+  assert.equal(Object.keys(ctx.turnMeasures).length,144);
+  ctx.location.hash="#off-menu";
+  ctx.dispatchEvent(new ctx.Event("hashchange"));
+  assert.equal(node("policy").value,"bm1");
+  assert.equal(node("cohort").value,"main");
+  assert.equal(node("budget").value,"20");
+  page.window.close();
+  console.log("Verified all 144 single-message score and shortlist comparisons against the released counts.");
+}

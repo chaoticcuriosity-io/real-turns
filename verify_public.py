@@ -4772,6 +4772,232 @@ def request_visibility():
     require(len(passes)==2,"Two prespecified primary tests")
     print("Request wording passes out of two readers",sum(passes))
 
+def selection_positions():
+    """Cross-check Studies 48 and 48B independently of the inference and DP code."""
+    import position_release
+    require(__debug__ and position_release.guard({k:table("positions_"+k)
+            for k in "work replay limits views pairs".split()}),"Linked position margins")
+    def near(a,b):
+        return abs(float(a)-float(b))<3e-10
+    def vals(r,keys):
+        return [float(r[k]) for k in keys.split()]
+    def support(z,fields):
+        require(all(0<=x<=1.00001 for x in vals(z,fields)),"Probability support")
+    stems="work replay limits views pairs quota lists".split()
+    lengths=[len(table("positions_"+k)) for k in stems]
+    require(lengths==[4,48,48,336,288,72,288],"Single-turn table sizes")
+    choices=("bm1","latest","scope","longest")
+    contrasts=[(v,"uniform") for v in choices]+[("bm1","nearest"),("bm1","distinct")]
+    point=[]
+    ranks=[]
+    for reader in ("q1","phi","q7","m7"):
+        work=one("positions_work",reader=reader,observations=187,complete=187,positions=1247,
+                 presentations=17*(187+1247),requests=19601,old_inputs=8789,invalid=0)
+        tokens,direct,cap=vals(work,"logical_tokens evaluated_tokens max_length")
+        require(0<cap<=3072 and 19601<=direct<=cap*19601 and 4777<=tokens-direct<=cap*4777,
+                "Position run budget and tokens")
+        support(work,"min_mass")
+        for f,n,s,g,m in (("pi",65,17,17,539),("mono",19,9,9,95),("excel",103,34,33,613)):
+            common=dict(reader=reader,project=f,n=n)
+            key=dict(**common,groups=g,sessions=s,positions=m)
+            primary=reader in ("q1","phi") and f!="pi"
+            full=one("positions_replay",view="full",**key)
+            distinct=int(full["distinct"])
+            require(n<=distinct<=m and full["old_distance"]==full["abs_movement"] and
+                    float(full["old_distance"])==0,"Replay baseline")
+            for view in ("full","bm1","latest","scope"):
+                z=one("positions_replay",view=view,**key)
+                old=one("fidelity_views",reader=reader,project=f,view=view,display="balanced")
+                require(abs(float(old["distance"])-float(z["old_distance"]))<1e-8,"Earlier study replay")
+                require(0<=n-int(z["exact"])<=n and
+                        (not z["flag_changes"] or 0<=int(z["flag_changes"])<=n-int(z["exact"]))
+                        and 0<=float(z["mean_tv"])<=float(z["max_tv"])<=1.00001
+                        and float(z["abs_movement"])<=float(z["mean_tv"])+float(full["mean_tv"])+2e-10,
+                        "Replay triangle bound")
+                if view!="full":
+                    current=one("positions_views",interface="balanced",view=view,**key)
+                    require(abs(float(current["distance"])-float(z["old_distance"]))<=
+                            float(z["abs_movement"])+2e-10,"Change in paired distance")
+            for interface in ("balanced","canonical","opposite","separate"):
+                tags=dict(**key,interface=interface,distinct=distinct)
+                z=one("positions_limits",**tags)
+                support(z,"best worst mixture")
+                if z["full_alarms"]:
+                    support(z,"full_alarms")
+                require(int(z["repeated"]) not in (1,n-1) and
+                        0<=int(z["repeated"])<=m-distinct and float(z["best"])<=float(z["worst"]),
+                        "Bounds and repeats")
+                measured={}
+                for view in (*choices,"nearest","distinct","uniform"):
+                    a=one("positions_views",**tags,view=view)
+                    support(a,"distance abs_b rank")
+                    if a["agreement"]:
+                        support(a,"agreement")
+                    if a["alarms"]:
+                        support(a,"alarms added lost")
+                    d=measured[view]=float(a["distance"])
+                    require(float(z["best"])<=d<=float(z["worst"]) and float(a["abs_b"])<=d+1e-6,
+                            "Position distance range")
+                    if a["alarms"]:
+                        require(near(sum(vals(a,"added lost agreement")),1)
+                                and near(float(a["alarms"])-float(z["full_alarms"]),float(a["added"])-float(a["lost"])),
+                                "Changes of alarm")
+                    if view=="uniform":
+                        require(float(z["mixture"])<=d and float(a["rank"])==.5,"Mixture and fractional ranks")
+                    if interface=="balanced":
+                        other=one("positions_views",interface="separate",view=view,**key)
+                        require(d<=float(other["distance"])+1e-10,"Convexity over displays")
+                for a,b in contrasts:
+                    p=one("positions_pairs",**tags,first=a,second=b)
+                    delta=measured[a]-measured[b]
+                    require(near(p["first_tv"],measured[a]) and near(p["second_tv"],measured[b]) and
+                            near(p["change"],delta) and sumcols(p,"closer tied farther")==n,
+                            "Uniform baseline difference")
+                    require(-1.00001<=float(p["leave_min"])<=delta+3e-10 and
+                            delta-3e-10<=float(p["leave_max"])<=1.00001,
+                            "Full mean in deletion hull")
+                    if interface=="balanced" and g>=10:
+                        require(-1.00001<=float(p["lower"])<=float(p["upper"])<=1.00001,"Block interval")
+                    else:
+                        require(p["lower"]==p["upper"]=="","Interval restriction")
+                    if primary and interface=="balanced" and (a,b)==("bm1","uniform"):
+                        point.append(float(p["change"])<0)
+            for budget in (10,20,50):
+                k=(budget*n+99)//100
+                require(min(k,n-k)>=2,"Both sides of the cutoff")
+                base=one("positions_quota",order="ascending",budget=budget,slots=k,**common)
+                for order in ("ascending","descending"):
+                    cols=dict(**common,budget=budget,slots=k,order=order)
+                    q=one("positions_quota",**cols)
+                    lo,u,hi=vals(q,"minimum uniform maximum")
+                    require(0<=lo<=u<=hi<=min(k,n-k) and near(u/k,q["fraction"]),
+                            "Envelope for expected displacement")
+                    require((q["full_cut_tie"],q["cross_ties"])==(base["full_cut_tie"],base["cross_ties"]),
+                            "Tie prevalence")
+                    if q["full_cut_tie"]==q["cross_ties"]=="0":
+                        require(all(q[h]==base[h] for h in ("uniform","minimum","maximum","between")),
+                                "No rank change without ties")
+                    if budget==20:
+                        # Sum p(1-p) is bounded by the constant-inclusion value
+                        # and by the two paths via the fixed reference list.
+                        require(0<=float(q["between"])<=min(k*(1-k/n),2*u)+2e-10,
+                                "Two independent position lists")
+                    else:
+                        require(not q["between"],"Twenty percent between-list calculation only")
+                    for view in choices:
+                        z=one("positions_lists",view=view,**cols)
+                        loss=int(z["replaced"])
+                        require(lo<=loss<=hi and loss+int(z["overlap"])==k and
+                                near(z["change"],loss-u) and near(z["fraction"],loss/k) and
+                                near(z["delta_share"],(loss-u)/k),"Single-policy displacement")
+                        if not near(loss,u):
+                            require(z["direction"]==("lower" if loss<u else "higher"),"Direction from counts")
+                        if order=="descending":
+                            first=one("positions_lists",view=view,budget=budget,order="ascending",**common)
+                            require(z["cut_tie"]==first["cut_tie"],"Selected list ties")
+                            if q["full_cut_tie"]==z["cut_tie"]=="0":
+                                require(first["replaced"]==z["replaced"],"No fixed-list boundary tie")
+                        if primary and budget==20 and order=="ascending" and view=="bm1":
+                            ranks.append(z["direction"]=="lower")
+    require(len(point)==len(ranks)==4,"Four primary transfer contrasts each")
+    print("Selection below the position average, distributions and displacements",sum(point),sum(ranks))
+
+
+def routed_positions():
+    """Validate the published selection gate and cross-check earlier position results."""
+    import position_release
+    require(__debug__ and position_release.guard({k:table("nomination_"+k)
+            for k in "routes remap effects bounds".split()}),"Linked nomination margins")
+    from statistics import fmean
+    def close(x,y):
+        return abs(float(x)-float(y))<3e-10
+    readers=("q1","phi","q7","m7")
+    names=("ll70_stable","q32_stable","six")+tuple(
+        m+"_"+z for m in ("ll70","q32") for z in ("original","rotated","repeat"))
+    require([len(table("nomination_"+k)) for k in ("routes","remap","effects","bounds")]==[27,12,108,6],
+            "Nomination coverage")
+    passed=[]
+    for f,n,g in (("pi",65,17),("mono",19,9),("excel",103,33)):
+        meta=dict(project=f,n=n,groups=g)
+        def changed(row):
+            moved,switched,groups=(int(row[k]) for k in ("different","switched","changed_groups"))
+            require(0<=groups<=min(g,switched) and 0<=switched<=moved<=n and
+                bool(switched)==bool(groups),"Remapped text support")
+            return moved,switched,groups
+        routes={}
+        for name in names:
+            r=routes[name]=one("nomination_routes",policy=name,**meta)
+            diff,edits,groups=changed(r)
+            cost=6 if name=="six" else 3 if name.endswith("_stable") else 1
+            require(int(r["readings"])==n*cost and sumcols(r,"named fallback")==n and
+                diff<=int(r["named"])<=n and 0<=int(r["latest_match"])<=n,"Fallback counts")
+            allowed=int(r["admitted"])
+            require(allowed in (0,1) and (not allowed or not edits or (edits>=5 and groups>=3)),
+                    "Release support against the lexical fallback")
+            for m in readers:
+                p=one("nomination_effects",reader=m,policy=name,admitted=allowed,**meta)
+                primary=name==names[0]
+                if primary and f!="pi" and m in readers[:2]:
+                    passed.append(bool(allowed) and p["direction"]=="closer")
+                if not allowed:
+                    require(all(p[k]=="" for k in list(p)[list(p).index("admitted")+1:]),
+                            "No outcomes on a protected route")
+                    continue
+                v=lambda k: float(p[k])
+                def previous(view,interface="balanced"):
+                    return one("positions_views",view=view,interface=interface,reader=m,**meta)
+                base=previous("bm1")
+                require(close(p["bm1"],base["distance"]) and
+                        close(p["separate_bm1"],previous("bm1","separate")["distance"]) and
+                        close(p["latest"],previous("latest")["distance"]),"Position anchors")
+                require(close(v("distance")-v("bm1"),p["change"]) and
+                        close(v("distance")-v("latest"),p["change_latest"]) and
+                        abs(v("change"))<=edits/n+2e-6 and
+                        (not p["mismatches"] or not base["agreement"] or
+                         abs(int(p["mismatches"])-round((1-float(base["agreement"]))*n))<=edits),
+                        "Changes bounded by switched inputs")
+                require(0<=v("distance")<=v("separate")+2e-10<=1.00001
+                        and 0<v("tokens")<=3072 and 0<=v("absolute_conflict")<=v("distance")+2e-6
+                        and (not p["mismatches"] or 0<=int(p["mismatches"])<=n),"Downstream summaries")
+                require(v("leave_min")-2e-10<=v("change")<=v("leave_max")+2e-10 and
+                        bool(p["lower"])==bool(p["upper"])==(primary and g>=10),"Group summaries")
+                if p["lower"]:
+                    require(-1.00001<=v("lower")<=v("upper")<=1.00001,"Ordered bounds")
+                if v("change")!=0:
+                    require(p["direction"]==("closer" if v("change")<0 else "farther"),
+                            "Paired direction")
+        for m in ("ll70","q32"):
+            for variant in ("rotated","repeat"):
+                z=one("nomination_remap",nominator=m,compare=variant,**meta)
+                changed(z)
+                for kind in ("different","switched"):
+                    a=int(routes[m+"_original"][kind])
+                    b=int(routes[m+"_"+variant][kind])
+                    require(abs(a-b)<=int(z[kind])<=a+b,"Changes obey triangle bounds")
+        for size in (2,4):
+            ok=int(routes[names[0]]["admitted"])
+            h=one("nomination_bounds",readers=size,admitted=ok,**meta)
+            require(bool(h["primary"])==bool(ok),"Shared route suppression")
+            def average(stem,col,**kw):
+                return fmean(float(one(stem,reader=m,**kw,**meta)[col]) for m in readers[:size])
+            require(close(h["individual"],average("positions_limits","best",interface="balanced"))
+                    and 0<=float(h["individual"])<=float(h["common"])<=float(h["worst"])<=1.00001,
+                    "Shared-choice lower bound")
+            require(float(h["worst"])<=average("positions_limits","worst",interface="balanced")+2e-10,
+                    "Shared choice upper bound")
+            for col,view in (("lexical","bm1"),("latest","latest"),("uniform","uniform"),("primary",None)):
+                if view:
+                    value=average("positions_views","distance",interface="balanced",view=view)
+                elif ok:
+                    value=average("nomination_effects","distance",policy=names[0])
+                else:
+                    continue
+                require(close(h[col],value) and float(h["common"])-2e-10<=value<=float(h["worst"])+2e-10,
+                        "Joint selector distance from constituent readers")
+    require(len(passed)==4,"Four possible primary transfer panels")
+    print("Admissible primary nominations with lower distances out of four",sum(passed))
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -4908,12 +5134,16 @@ def main():
     from timing_data import build as timing_figure
     timing_figure(check=True)
     wording_sensitivity()
+    from turns_data import build as build_turns
+    build_turns()
     from corrections_data import build as build_corrections
     build_corrections()
     from wording_data import build as build_wording
     build_wording()
     independent_census()
     request_visibility()
+    selection_positions()
+    routed_positions()
     from display_data import build
     build(check=True)
     checksums()

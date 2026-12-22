@@ -229,6 +229,7 @@ def repeat(s):
     return tv,flags,shift,np.all(fresh==old,axis=(0,2)),d(second)
 
 def analyze(m,f,states,t):
+    import position_release
     contrast_support([s.action for s in states])
     n=len(states)
     group_count=len({s.action.cluster for s in states})
@@ -255,7 +256,7 @@ def analyze(m,f,states,t):
         def d(label):
             return [r[label]["distance"] for r in views]
         tags=dict(**meta,interface=mode)
-        t["limits"].append(dict(**tags,repeated=repeated,**{k:number(fmean(r[k] for r in spans)) for k in spans[0]}))
+        t["limits"].append(dict(**tags,repeated=repeated,**position_release.flags(spans,views),**{k:number(fmean(r[k] for r in spans)) for k in spans[0]}))
         for v in VIEWS:
             stats={k:number(fmean(a[v][k] for a in views)) for k in views[0][v]}
             t["views"].append(dict(**tags,view=v,**stats))
@@ -318,7 +319,8 @@ def main():
         for f,states in frames.items():
             analyze(m,f,states,t)
     guard(t)
-    write(t)
+    import position_release
+    write(position_release.checked_copy(t))
     print("Checked all original positions, overlapping views, ranks and paired changes.")
 
 
