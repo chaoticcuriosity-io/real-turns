@@ -454,3 +454,4 @@ study,role,file,sequence,commit,utc,action,blob
 39,table,results/binding_primary.csv,285,f9d982b9626e00da0bf3fe4902fbedaf2749df16,2026-12-22T06:03:41Z,A,545e4d781c5187e4207100ac5872c2d2c340f72f
 39,table,results/binding_returns.csv,285,f9d982b9626e00da0bf3fe4902fbedaf2749df16,2026-12-22T06:03:41Z,A,12cdc247d661daa45e79e3d6c019f8e7d1a7261c
 39,table,results/binding_work.csv,285,f9d982b9626e00da0bf3fe4902fbedaf2749df16,2026-12-22T06:03:41Z,A,539aad4f402fe4b37b59f9c2b410358912ec7e4e
+60,plan,protocols/60-position-labels.md,287,af5edf1e4a2d156731f5e12dff84fe73eb612a4a,2026-12-22T06:06:29Z,A,6e9e580abfc6bed5ef9bd663aaa9b8eb2f89c4cc
