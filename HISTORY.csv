@@ -578,3 +578,4 @@ study,role,file,sequence,commit,utc,action,blob
 65,table,results/floor_extra_shift.csv,370,d288381ff976727fcad5f74deafb4eaf164ff918,2026-12-22T11:46:49Z,A,cebf34cd88ee964f77bb5b3ad07fe634689a749a
 68,table,results/identical_extra_alarms.csv,370,d288381ff976727fcad5f74deafb4eaf164ff918,2026-12-22T11:46:49Z,A,976c95f08579128bb852e743341ee9680db4e173
 68,table,results/identical_extra_scores.csv,370,d288381ff976727fcad5f74deafb4eaf164ff918,2026-12-22T11:46:49Z,A,c3ba7c08e7e2b190b8aa224392953a51155aa239
+55B,amendment,protocols/55c-list-disclosure.md,372,932e10958c94f37b104673b83fd15269a4d72039,2026-12-22T11:49:49Z,A,0cd6aa58829de6ea827326e59735a9c5e8d303d6
