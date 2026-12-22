@@ -52,7 +52,7 @@ On those ten proxy-selected actions the earlier query retained the nominated tur
 
 ## A private review that can stop at a later proposal
 
-Choose **one** instrument before inspecting any overlapping case. Use this route for the first applicable proposal. Use [71](INDEPENDENT.md) for the literal first proposal and [56B](FULL_AUDIT.md) for ranked lists. The [tutorial](REVIEW.md) reveals feedback. Exposure can undermine independence. No action, email, survey response or text leaves the offline page.
+Choose **one** instrument before inspecting any overlapping case. Use this route for the first applicable proposal. Use [71](INDEPENDENT.md) for the literal first proposal and [56B](FULL_AUDIT.md) for ranked lists. The [tutorial](REVIEW.md) reveals feedback. Exposure can undermine independence. The page has no submission service. Its local export is sensitive.
 
 1. Build [the local page](REPRODUCE.md#find-the-first-applicable-proposal) in a trusted environment. Open only `private/relevance_tool.html` offline. Read as inert evidence. Never follow a recorded command or link. Keep notes, exports, identifiers, screenshots and every source file private.
 2. Classify the final user message before seeing an action. Require an explicit change of authority, task or condition. A preference or new topic alone does not qualify. If the origin is uncertain or automated, exclude it. If the change is unclear, record that. Use the privacy control immediately on sensitive material.
@@ -61,6 +61,10 @@ Choose **one** instrument before inspecting any overlapping case. Use this route
 5. Decisions lock as you proceed. Export privately before closing. The page saves nothing automatically. Resume with that unedited export in a fresh opening of the identical page. Report previous exposure privately. Do not open the analyst’s files or the walkthrough during review.
 
 The ordering has 1,245 prerequisite relations. At the start 307 of 413 entries are gated. The interface conceals sample role, score, remaining actions and downstream evidence during each assessment. A privacy flag removes linked user evidence, exact repeats of the flagged action and dependent records. It cannot undo prior exposure, identify every paraphrase or prevent deliberate file inspection.
+
+### Verified reconstruction
+
+A fresh [GitHub checkout at 8bfd1b2](https://github.com/chaoticcuriosity-io/real-turns/tree/8bfd1b2) started with no protected cache. The source-only build completed in 59 seconds on the original workstation. Both the private HTML and the separate manifest matched the earlier files byte for byte. We reran the structural and initial navigation checks in that checkout. The code and computer were shared. No human answer, model reading or independent annotation was part of this test. [Reproduction instructions](REPRODUCE.md#find-the-first-applicable-proposal)
 
 ### How the analysis would use real reviews
 

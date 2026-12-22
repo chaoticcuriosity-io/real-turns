@@ -603,3 +603,7 @@ study,role,file,sequence,commit,utc,action,blob
 73,plan,protocols/73-monitor-states.md,387,f5153425411b49adad831cb65cc0995db9d6b5f3,2026-12-22T12:40:17Z,A,7449df67328199b1366f6d02ac561af82600211b
 71,amendment,protocols/71a-blind-errors.md,390,175f4c28cdb70bcf82b781a5405460f8e333c628,2026-12-22T12:53:42Z,A,09191b724424db49e232cd2a82d0965259dcbd00
 71,table,results/review_pair_limits.csv,391,b1ebbb8a9249129e78894d239ab065c7c1a4bfbc,2026-12-22T13:01:14Z,A,ba12b2a373be138e86754baf173c8e36681c56d1
+74,plan,protocols/74-first-relevant.md,393,9a4bbccdd9202dcdd155968e11e6ce3b90136fc4,2026-12-22T13:07:25Z,A,527d95ec6b74cf4b4a62de73b78655a1f58dbca8
+74,table,results/sequence_coverage.csv,396,8bfd1b2b4114c6ad31e0813a51afc4f87ea3043b,2026-12-22T13:29:48Z,A,bceaf8585590758fad81c8d35030d6d374d5c753
+74,table,results/sequence_nominations.csv,396,8bfd1b2b4114c6ad31e0813a51afc4f87ea3043b,2026-12-22T13:29:48Z,A,d1a7cedd3f8b3c8f47d9c60ce019a77b7969e230
+74,table,results/sequence_retention.csv,396,8bfd1b2b4114c6ad31e0813a51afc4f87ea3043b,2026-12-22T13:29:48Z,A,0790f0000f3d15204e15747422c8435616a116c1
