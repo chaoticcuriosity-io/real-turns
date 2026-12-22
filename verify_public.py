@@ -4230,6 +4230,8 @@ def main():
     citation_figure(check=True)
     from cutoff_data import build as cutoff_figure
     cutoff_figure(check=True)
+    from error_data import build as coverage_values, DEST as coverage_asset
+    require(coverage_values()==coverage_asset.read_text(encoding="utf8"),"Rebuild coverage figure")
     from agreement_data import build as shared_forms, DEST as shared_asset
     require(shared_forms()==shared_asset.read_text(encoding="utf8"),"Rebuild shared-form figure")
     lexical_changes()

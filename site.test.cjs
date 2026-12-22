@@ -1018,3 +1018,53 @@ dom.window.close();
   win.close();
   console.log("Checked 288 agreement chart segments across 36 comparisons, grouped intervals, counts and deep links.");
 }
+
+{
+  const doc=new JSDOM(read("docs/error.html"),{runScripts:"outside-only",url:"https://example.invalid/error.html#mono-q1-both-50-10"});
+  const win=doc.window;
+  win.eval(read("docs/errordata.js"));
+  win.eval(read("docs/error.js"));
+  const elem=id=>win.document.getElementById(id);
+  const text=id=>elem(id).textContent;
+  const value=(id,v,ev="change")=>{
+    elem(id).value=v;
+    elem(id).dispatchEvent(new win.Event(ev));
+  };
+  assert.equal(elem("link").hash,"#mono-q1-both-50-10");
+  assert.equal(elem("checks").rows.length,4);
+  const pct=(x,total)=>(x/total*100).toFixed(2)+"%";
+  const chat=csv("floor_chat");
+  Array.from(elem("checks").rows).forEach((r,i)=>{
+    const raw=chat[i];
+    assert.deepEqual(Array.from(r.cells).slice(1).map(td=>td.textContent),
+      ["minimum","known_count","errors"].map(k=>pct(raw[k],raw.total)));
+  });
+  let configs=0;
+  for(const suffix of elem("reader").options.length===4 ? ["","extra_"]:[""]){
+    const rows=csv("floor_"+suffix+"coverage");
+    for(const r of rows){
+      value("project",r.project);
+      value("reader",r.reader);
+      value("view",r.view);
+      elem("coverage").querySelector('[data-level="'+r.coverage+'"]').click();
+      assert.equal(text("answer"),pct(r.minimum,r.total));
+      assert.ok(text("interpret").includes(r.assessable+" of "+r.n));
+      assert.ok(text("detail").replaceAll(",","").includes(r.minimum+" unavoidable mistakes in "+r.total));
+      assert.equal(elem("curve").querySelectorAll(".point").length,4);
+      assert.equal(elem("curve").querySelectorAll(".ring").length,1);
+      assert.equal(elem("curve").querySelector(".bound").getAttribute("points").split(" ").length,+r.n);
+      assert.ok(elem("counts").href.endsWith("floor_"+suffix+"coverage.csv"));
+      for(const level of [0,10,Math.floor(100*r.minimum/r.total),Math.ceil(100*r.minimum/r.total),50]){
+        value("tolerance",level,"input");
+        assert.equal(text("test"),100*r.minimum>level*r.total?"Target ruled out":"Target still possible");
+        assert.equal(elem("link").hash,"#"+[r.project,r.reader,r.view,r.coverage,level].join("-"));
+      }
+      configs++;
+    }
+  }
+  win.history.replaceState(null,"","#bad-link");
+  win.dispatchEvent(new win.HashChangeEvent("hashchange"));
+  assert.equal(elem("link").hash,"#excel-q1-full-80-10");
+  win.close();
+  console.log("Checked "+configs+" conditional error minima, changing tolerances and the measured reply rows.");
+}

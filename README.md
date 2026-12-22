@@ -23,6 +23,10 @@ At a fixed threshold, changing just the presentation of four verdicts flipped mo
 
 The display comparison can change every letter and position at once. The removed history may add little relevant evidence. With [just one adjacent swap](ADJACENT.md), the Excel gap shrank to +8.16 points for Qwen and **+0.32 for Phi**. Both Phi transfer intervals for that smaller edit include zero. Both projects share a publisher with the pilot. These are changes in model behavior. Without a reference judgment we cannot tell whether a flip helped.
 
+### Which accuracy claims could still be true?
+
+Suppose at least 80% of proposals could be judged independently. With full user history on those 480 displays, even the [most favorable reference answers](ALARM_ERROR.md) would leave Qwen 1.5B with at least 32.68% alarm error on Mono and 28.52% on Excel. Phi Mini’s minima were 6.54% and 5.91%. The prediction of a common lower limit above 10% failed. **Actual coverage and accuracy remain unknown.** [Change the assumption](https://chaoticcuriosity-io.github.io/real-turns/error.html#excel-q1-full-80-10)
+
 ### Holding review capacity fixed changes the result
 
 Across all four transfers, swapping two adjacent verdicts flipped more alarms at 0.50 in the point estimates. At the same 20% review quota, **retrieval displaced more of the review list in every comparison**, by 7.09 to 18.41 percentage points of the positions. Those four directions survived the exact tie bounds and each separate linked-group deletion. Changing the whole display displaced more than retrieval on Qwen and less on Phi. [Vary the list size](https://chaoticcuriosity-io.github.io/real-turns/capacity.html#excel-phi-neighbor-27) · [All budgets](CAPACITY.md)

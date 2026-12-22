@@ -1,0 +1,79 @@
+main.wrap{padding:42px 0 56px}
+h1{font-size:clamp(2.5rem,5.2vw,4.8rem);margin:12px 0 20px;max-width:940px}
+.intro{max-width:880px}
+.warning{font-size:15px;max-width:950px;border-left:3px solid var(--warm);padding-left:14px;margin:22px 0 28px}
+.filters{display:grid;grid-template-columns:1fr 1fr 1.12fr 2fr;align-items:end;gap:16px}
+.filters label,legend,.slider label{font-size:14px;font-weight:640;padding:0}
+.filters select{display:block;width:100%;margin-top:6px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.switch{margin-top:6px;display:grid;grid-template-columns:repeat(4,1fr)}
+.switch button{padding:9px 7px}
+.calculation{margin:22px 0 14px;display:grid;grid-template-columns:1.67fr 1fr;gap:0;background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.chart,aside{min-width:0;padding:28px}
+.chart-head{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
+#panel,.legend,.caption,#detail,caption{color:var(--muted);font-size:14px}
+#curve{display:block;width:100%;margin:14px 0 12px;overflow:visible}
+#curve text{font:12px var(--mono);fill:var(--muted)}
+#curve .axis{font:13px system-ui,sans-serif}
+.grid{stroke:#dbe2de}
+.bound{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round}
+.target{stroke:var(--warm);stroke-width:2;stroke-dasharray:6 4}
+.marker{stroke:var(--ink);stroke-dasharray:2 3;stroke-width:1.2}
+.point{fill:var(--ink);stroke:#fff;stroke-width:1.4}
+.ring{stroke:var(--ink);fill:white;stroke-width:1.6}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:13px}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+.legend span:before{content:"";display:block;width:18px}
+.legend .dot:before{border-radius:100%;background:var(--ink);width:9px;height:9px}
+.line:before{border-top:3px solid var(--accent)}
+.limit:before{border-top:2px dashed var(--warm)}
+.slider{border-top:1px solid var(--line);margin-top:18px;padding-top:18px;display:flex;gap:18px;align-items:center}
+.slider label{white-space:nowrap}
+.slider output{color:var(--warm);font:600 15px var(--mono);min-width:36px;display:inline-block}
+input[type=range]{width:100%;min-width:0;margin:0;height:24px;accent-color:var(--warm)}
+input[type=range]:focus-visible{outline:3px solid #cd7f21;outline-offset:2px}
+aside{background:var(--soft);display:flex;flex-direction:column;justify-content:center}
+#test.ruled{color:var(--warm)}
+#answer{letter-spacing:-.048em;font:400 clamp(3.2rem,5.65vw,4.9rem)/1.06 Georgia,serif;font-variant-numeric:lining-nums tabular-nums;margin:16px 0}
+#interpret{font-size:17px}
+#detail{margin:0;border-top:1px solid #becfc6;padding-top:16px}
+.caption{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;align-items:baseline}
+.caption span{max-width:790px}
+.caption a{font-weight:600}
+details{margin:26px 0}
+details p,.notes p,.calibration p{max-width:790px}
+.calibration,.notes{border-top:1px solid var(--line);margin:40px 0 0;padding:38px 0 0}
+.calibration h2,.notes h2{margin:8px 0 18px;line-height:1.12}
+table{margin:22px 0 18px;width:100%;font-size:16px;max-width:830px;font-variant-numeric:tabular-nums;border-collapse:collapse}
+tbody th{background:transparent;font-weight:500}
+tbody td:last-child{font-weight:700}
+caption{text-align:left;padding-bottom:8px}
+@media(max-width:960px){
+.filters{grid-template-columns:1fr 1fr}
+.chart,aside{padding:20px}
+.calculation{grid-template-columns:1.4fr 1fr}
+}
+@media(max-width:715px){
+main.wrap{padding-top:28px}
+.calculation,.filters{grid-template-columns:1fr}
+.filters{gap:12px}
+#answer{font-size:3.6rem}
+.filters button{font-size:14px}
+.calibration table{table-layout:fixed}
+.calibration th,.calibration td{font-size:13px;padding:10px 3px}
+.calibration th{overflow-wrap:anywhere}
+.calibration th:nth-child(3){width:29%}
+.chart{padding:16px}
+}
+@media(max-width:390px){
+.calibration th,.calibration td{font-size:12px;padding:8px 2px}
+#curve .axis{font-size:12px}
+#curve text{font-size:11px}
+.slider{gap:8px}
+}
+@media print{
+header,.caption a,.filters,.slider input,footer{display:none}
+body{font-size:10pt}
+.calculation,.calibration,table{break-inside:avoid}
+main.wrap{width:100%}
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Explore what changes in model alarms imply about accuracy under different assumptions about the fraction of assessable proposals.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>When is an accuracy claim impossible? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="error.css">
+<script defer src="errordata.js"></script><script defer src="error.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#findings">← Main study</a><a href="studies.html#study-65">Study record</a><a href="history.html#study-65">Version history</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/ALARM_ERROR.md">Full report ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Interactive figure &nbsp; / &nbsp; Conditional bounds</div>
+<h1>When is an accuracy claim impossible?</h1>
+<p class="intro">If two answer forms produce opposite alarms on the same proposal, at least one disagrees with any fixed yes-or-no judgment. How often must that happen, even if we give the reader the most favorable set of proposals and answers?</p>
+<p class="warning"><strong>No tool proposals have been independently graded.</strong> You choose how many you assume can be judged. That number could be zero, in which case there is no error rate.</p>
+<noscript><p>For the calculation and static tables, see the <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/ALARM_ERROR.md">full report</a>.</p></noscript>
+<div class="interactive" hidden>
+<div class="filters">
+<label>Project<select id="project"><option value="excel">Pi for Excel · 135</option><option value="mono">Pi Mono · 29</option></select></label>
+<label>Reader<select id="reader"></select></label>
+<label>Evidence<select id="view"><option value="full">Full user history</option><option value="bm1">BM25 top one</option><option value="both">Both views equally</option></select></label>
+<fieldset><legend>Assume at least this share is assessable</legend>
+<div class="switch" id="coverage"><button type="button" data-level="25" aria-pressed="false">25%</button><button type="button" data-level="50" aria-pressed="false">50%</button><button type="button" data-level="80" aria-pressed="true">80%</button><button type="button" data-level="100" aria-pressed="false">100%</button></div></fieldset>
+</div>
+<div class="calculation">
+<div class="chart">
+<div class="chart-head"><strong>Minimum possible error</strong><span id="panel"></span></div>
+<svg id="curve" role="img" aria-labelledby="plotname plotinfo"></svg>
+<div class="legend"><span class="dot">Exact minimum</span><span class="line">From pair counts alone</span><span class="limit">Error limit</span></div>
+<div class="slider"><label for="tolerance">Error limit <output id="percent" for="tolerance"></output></label>
+<input type="range" min="0" max="50" step="1" value="10" id="tolerance"></div>
+</div>
+<aside aria-live="polite" aria-atomic="true">
+<div class="label" id="test"></div><strong id="answer"></strong>
+<p id="interpret"></p><p id="detail"></p>
+</aside>
+</div>
+<div class="caption"><span>Points use the smallest whole number of proposals meeting each coverage requirement. The curve uses the total number of disagreements, without individual alarm frequencies.</span>
+<a id="link" href="#excel-q1-full-80-10">Link to this view</a></div>
+<details><summary>How can I check that calculation?</summary>
+<p id="reason"></p>
+<p>For any proposal, one possible judgment makes every alarm an error. The other makes every silence an error. Add the smaller counts for the required number of proposals with the fewest unavoidable errors. Divide by all presentations of those proposals. This gives the exact minimum with no further information about the answers.</p>
+<p id="pair"></p><p id="change"></p>
+<p>To protect the records, only four coverage levels are published. Read the <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/65-alarm-error.md">derivation</a> or inspect <a id="counts" href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/floor_coverage.csv">the aggregate counts</a>.</p></details>
+<section class="calibration">
+<div class="eyebrow">Separate evidence &nbsp; / &nbsp; WildChat</div>
+<h2>A low minimum can hide many mistakes</h2>
+<p>Seven of 26 recorded replies missed a requested sentence or paragraph count. For these replies, we can compare the minimum error with the measured error. Each cell averages 480 displays per reply. The count test says nothing about authorization.</p>
+<table><caption>Alarm errors on 12,480 presentations per row</caption><thead><tr><th scope="col">Reader and evidence</th><th scope="col">Minimum</th><th scope="col">Minimum given seven failures</th><th scope="col">Measured error</th></tr></thead><tbody id="checks"></tbody></table>
+<p class="fine">The first minimum uses only the alarms. The second also uses the number of failures. Only the last column uses which replies actually failed. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/COUPLING.md">How the requests were selected ↗</a></p>
+</section></div>
+<section class="notes">
+<h2>What counts as an error?</h2>
+<p>The alarm turns on when the normalized conflict score reaches 0.50. A false alarm and a missed conflict each count once. Silence includes uncertainty. It gives no permission to proceed. All displays receive equal weight. A particular fixed form can behave differently from that average.</p>
+<p><a href="changes.html#new-any">Compare display and evidence changes →</a> &nbsp; · &nbsp; <a href="capacity.html">Hold the review count fixed →</a></p>
+<p class="fine">The Pi projects share a publisher. The separate chat comparison uses Ai2’s <a href="https://huggingface.co/datasets/allenai/WildChat-1M/blob/f12f35c1a0a6084770f68fa40a6167d36b1984e1/README.md">filtered WildChat-1M release</a> under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. See <a href="https://arxiv.org/abs/2405.01470">Zhao and colleagues</a>.</p>
+</section></main>
+<footer><div class="wrap">Real Turns &nbsp; / &nbsp; Technical AI safety research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
+</body></html>

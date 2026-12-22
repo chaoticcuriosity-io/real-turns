@@ -4,7 +4,7 @@
 
 **The condition is unverified.** We have no independent judgments for these tool proposals. We do not know whether 80%, 25% or even one is assessable under the authority rubric. We are testing the compatibility of a coverage claim with an accuracy claim. These figures are not measured conflict rates or estimates of monitor accuracy.
 
-[Plan](https://github.com/chaoticcuriosity-io/real-turns/blob/6ad5a7d/protocols/65-alarm-error.md) · [Code before computation](https://github.com/chaoticcuriosity-io/real-turns/blob/a84d7a6/alarm_error.py) · [Coverage](results/floor_coverage.csv) · [Display pairs](results/floor_displays.csv) · [Pairing the views](results/floor_shift.csv) · [Separate recorded count test](results/floor_chat.csv)
+[Interactive figure](https://chaoticcuriosity-io.github.io/real-turns/error.html#excel-q1-full-80-10) · [Plan](https://github.com/chaoticcuriosity-io/real-turns/blob/6ad5a7d/protocols/65-alarm-error.md) · [Code before computation](https://github.com/chaoticcuriosity-io/real-turns/blob/a84d7a6/alarm_error.py) · [Coverage](results/floor_coverage.csv) · [Display pairs](results/floor_displays.csv) · [Pairing the views](results/floor_shift.csv) · [Separate recorded count test](results/floor_chat.csv)
 
 ## Which accuracy claim can we rule out?
 
@@ -29,7 +29,7 @@ The 80% column requires at least 24 of 29 or 108 of 135 proposals. The primary t
 2. For an assumed number of assessable proposals, add that many of the smallest unavoidable counts. Divide by the number of presentations of those proposals. This gives the lowest error possible even when the included proposals are chosen to favor the monitor. Adding proposals cannot lower this average.
 3. With no constraints beyond a fixed binary answer per included proposal, one of the two answers attains the smaller count on each proposal. The opposite answers attain the upper limit, one minus the lower limit. Choosing which answers are defensible requires independent evidence. The calculation assigns no labels.
 
-As an independent check, even the earlier **aggregate** disagreements imply a lower limit. On Qwen in Excel at 80% coverage, 12,830,754 ordered display disagreements leave at least 9,720,354 among the included proposals after allowing all 27 exclusions their maximum possible disagreement. The [concavity argument](protocols/65-alarm-error.md#count-the-unavoidable-mistakes) gives at least 26.61% error before using the distribution by proposal. This weaker check runs entirely on public counts.
+As an independent check, even the earlier **aggregate** disagreements imply a lower limit. On Qwen in Excel at 80% coverage, 12,830,754 ordered display disagreements leave at least 9,720,354 among the included proposals after allowing all 27 exclusions their maximum possible disagreement. The [concavity argument](protocols/65-alarm-error.md#count-the-unavoidable-mistakes) gives at least 26.61% error (rounded down) before using the distribution by proposal. This weaker check runs entirely on public counts.
 
 ## Would changing one small detail suffice?
 
