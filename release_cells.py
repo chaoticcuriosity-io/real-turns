@@ -168,6 +168,24 @@ def strings(t):
     for r in t["interaction"]:
         if 1 in (r["complete"],r["invalid"]):
             omit(r,"orig_free")
+    # Additional 20 disclosure rule, set after seeing broad counts and risk
+    # diagnostics. Preserve the prespecified paired C contrast except for
+    # the direction of a single change on an identical repeat.
+    matrix=" ".join(x+y for x in "ABCD" for y in "ABCD")
+    def singleton_margin(r):
+        return any(1 in (sum(r[x+y] for y in "ABCD"),sum(r[y+x] for y in "ABCD")) for x in "ABCD")
+
+    for r in t["paired"]:
+        if r["withheld"]:
+            continue
+        single=1 in (r["changes"],r["paired"]-r["changes"])
+        if r["contrast"]=="repeat" and single:
+            omit(r,"first_C")
+            item,=[a for a in t["returns"] if a["project"]==r["project"] and a["reader"]==r["reader"]
+                and a["mode"]==r["first"] and a["request"]==r["fixed"] and a["repeat"]==1]
+            hide(item,"A B C D")
+        elif single or singleton_margin(r):
+            hide(r,"first_AB second_AB "+matrix)
 
 
 POLICIES={"strings":strings,"govern":govern,"evidence":evidence,"mentions":mentions,"fidelity":fidelity}
@@ -213,6 +231,17 @@ def check_visible(name, rows):
             blank(r,"both_hits")
         if name=="govern_agreement" and r["specific"]=="1" and (r["latest"] or r["earlier"]):
             raise ValueError("Conditional nomination")
+        if name=="strings_returns" and r["withheld"]=="1" and any(r[k] for k in "ABCD"):
+            raise ValueError("Repeat marginal release")
+        if name=="strings_paired" and r["changes"]:
+            if r["withheld"]=="1" and any(r[x+y] for x in "ABCD" for y in "ABCD"):
+                raise ValueError("Withheld transition release")
+            if r["AA"]:
+                if any(1 in (sum(int(r[x+y]) for y in "ABCD"),sum(int(r[y+x]) for y in "ABCD"))
+                        for x in "ABCD") or 1 in (int(r["changes"]),int(r["paired"])-int(r["changes"])):
+                    raise ValueError("Conditional category transition")
+            if r["contrast"]=="repeat" and "1"==r["changes"]:
+                blank(r,"first_C")
         if name.startswith("strings_") and name!="strings_returns":
             key={"strings_paired":"paired","strings_paths":"complete","strings_interaction":"complete"}[name]
             if "1" in (r[key],r["invalid"]):
