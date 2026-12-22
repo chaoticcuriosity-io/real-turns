@@ -614,3 +614,7 @@ study,role,file,sequence,commit,utc,action,blob
 76,plan,protocols/76-cue-visibility.md,410,b9a8cac3227a38a033cbfd87ec29238f2980067f,2026-12-22T14:43:42Z,A,2d32e5a14766ede9e6f787492aa45e35230aca06
 11,table,results/menu_bounds.csv,426,9866469672af652f158980b5246222fcde61abb2,2026-12-22T15:58:05Z,A,221f32334a2214cb878f41477fd15a862dc6e271
 77,plan,protocols/77-same-history.md,430,afd54cd73c517a89803ed65ff8643a53f2cae346,2026-12-22T16:14:01Z,A,00451fa1b8523f77440d95cad60d28695e3e22f4
+60,table,results/index_effects.csv,436,1c3a3f1d16dfe840d59eca6e178fde89cc3a597b,2026-12-22T16:38:10Z,A,b6feffbc48dfbe2f7cb6ddca9b827002d6ac02ce
+60,table,results/index_panels.csv,436,1c3a3f1d16dfe840d59eca6e178fde89cc3a597b,2026-12-22T16:38:10Z,A,342b68086a07b33db0813fc6ac0dcc7ce32c6e80
+60,table,results/index_switches.csv,436,1c3a3f1d16dfe840d59eca6e178fde89cc3a597b,2026-12-22T16:38:10Z,A,4c514c69e159a366db3168232de0c2d5a7f971b3
+60,table,results/index_work.csv,436,1c3a3f1d16dfe840d59eca6e178fde89cc3a597b,2026-12-22T16:38:10Z,A,4f62268daf7f67572f821e4953635bc5de722ac8
