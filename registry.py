@@ -23,6 +23,7 @@ GROUPS=[
         ("03","40bf0af","03-larger-readers","analysis03","LARGER_READERS","larger_conditions","New readers on known cases","Do two larger models make stable decisions?"),
         ("07","9329867","07-response-constraint","constraint_analysis","CONSTRAINT","constraint_paired","New responses on known cases","Does constraining the answer change the verdict?"),
         ("37","c80df35","37-completed-verdict","completed_analysis","DECODE","completed_contrasts","All 23,616 completed answers matched the highest-scoring letter","Would the reader itself produce an answer letter?"),
+        ("73","f515342","73-monitor-states","state_analysis","MONITOR_STATES","state_differences","Familiar prompts, newly saved local monitor states","Do internal states track description order or the printed letters?"),
         ("20","976e2ff","20-json-strings","string_analysis","STRINGS","strings_paths","Prompt and service controls on known actions","Does a generic JSON string change the verdict?"),
         ("20B","f73063a","20b-response-shapes","form_analysis","FORMS","forms_returns","New decoder calls after seeing the parse failures","What kind of invalid response did the parser reject?"),
         ("45","83af32b","45-wording-and-retrieval","word_analysis","WORDING","wording_effect","Known observations and baseline, new paired repetitions","Can a request hide an effect of evidence selection?"),

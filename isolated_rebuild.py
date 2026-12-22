@@ -17,7 +17,7 @@ ROOT=Path(__file__).resolve().parent
 RAW=("pi","tc","mono","excel","julien","openhands")
 SAVED=("chat","direction","earlier","fidelity","governing","limit","linkage",
        "offers","one_word","phase2","recordings","rule_reading","seven",
-       "structure","visibility","matched_chat","correction_words","all_positions","alarm_transitions","list_changes","lexical_change","shared_screen","script_query")
+       "structure","visibility","matched_chat","correction_words","all_positions","alarm_transitions","list_changes","lexical_change","shared_screen","script_query","restore_latest","monitor_states")
 MODEL=("q1","q7","m7","phi")
 # Ignore local HTML, exports, external reviews, model weights and worker logs.
 ROOT_INPUTS=set("""branch_replay chat_cases collection_discovery cutoffs
@@ -77,6 +77,11 @@ def local_inputs(root,folder):
                     continue
             elif group in MODEL:
                 if src.suffix not in (".json",".txt",".model"):
+                    continue
+            elif group=="monitor_states":
+                if len(rel.parts)!=2 or rel.parts[0] not in ("q1","phi"):
+                    continue
+                if not re.fullmatch(r"(pilot|mono|excel)[0-9]{3}\.npz",src.name):
                     continue
             elif src.suffix!=".json" or SKIP_REVIEW.search(src.stem):
                 continue

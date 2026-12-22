@@ -34,6 +34,17 @@ def collect():
             assert f not in visited and f.is_relative_to(BASE)
             visited.add(f)
             stats["files"] += 1
+            if layout == "states":
+                import numpy as np
+                with np.load(f,allow_pickle=False) as local:
+                    lengths=local["tokens"]
+                    assert local["states"].shape[:2]==(len(lengths),4)
+                    assert local["prob"].shape==(len(lengths),4)
+                    assert len(lengths) in (2,16) and 0<min(lengths)<=max(lengths)<=3072
+                    stats["rows"]+=len(lengths)
+                    stats["evaluations"]+=len(lengths)
+                    stats["tokens"]+=int(lengths.sum())
+                continue
             cache = load(f)
             assert isinstance(cache, dict)
             for item in cache.values():
@@ -79,6 +90,9 @@ def collect():
             add("pilot_neighbors","phi",[BASE/"pi_test_phi_sensitivity_cache.json"])
     for m in SMALL:
         folder=BASE/"alarm_transitions"
+        add("monitor_states",m,[BASE/"monitor_states"/m/f"{p}{j:03}.npz"
+            for p,n in (("pilot",82),("mono",29),("excel",135)) for j in range(n)],
+            "fp32",layout="states",expected=2788)
         add("transition_replay",m,[folder/f"{p}_{m}_single.json" for p in ("mono","excel")],
             "fp32",layout="single",expected=328)
         add("transitions",m,[folder/f"{v}_{m}_single.json" for v in ("full","bm1")],

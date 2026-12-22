@@ -32,6 +32,11 @@ ENTRIES = {
         "negative:change",
         "1",
     ],
+    "73": [
+        "pending",
+        "We vary description and letter order separately and compare saved representations in two readers.",
+        "Earlier output results are known. Decodability alone cannot show whether the monitor uses a signal.",
+    ],
     "01": [
         "open",
         "The reference process left all @ clean pilot tool proposals after nominated updates unresolved.",

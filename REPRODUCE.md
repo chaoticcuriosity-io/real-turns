@@ -366,6 +366,7 @@ Only after both device queues, the CPU stages and all input checks have complete
 
 ```powershell
 .\.venv\Scripts\python.exe program.py --script-retrieval
+.\.venv\Scripts\python.exe program.py --monitor-states
 .\.venv\Scripts\python.exe program.py --restore-latest
 .\.venv\Scripts\python.exe program.py --offline
 ```
@@ -868,3 +869,11 @@ The disclosure supplement for [55B](protocols/55c-list-disclosure.md) is separat
 ### Single-message scores and review lists
 
 Run `python -S turns_data.py --check` to compare the [interactive single-message figure](https://chaoticcuriosity-io.github.io/real-turns/turns.html) with the 144 original-tie-policy choices in [48 and 48B](POSITIONS.md). The bars use separate scales for the change in verdict distance and the change in the fraction of review slots displaced. The secondary [citation choices](NOMINATIONS.md) use the same position measurements. The release pass in [48C](protocols/48c-alarm-margins.md) runs during the local analysis. Earlier drafts contained additional alarm fields and must stay private.
+
+## Reading the monitors’ internal states
+
+[Study 73](protocols/73-monitor-states.md) depends on the earlier cyclic and noncyclic grids and the original FP32 transfer tables. Work in a protected checkout with the original pinned environment and model files. `python -B monitor_states.py --plan` reconstructs every full-history prompt, checks the old input hashes, independently walks the transfer branches and checks tokenization without loading a model. `python -B state_analysis.py --earlier` checks the original comparison files and public reporting bands.
+
+On an available workstation GPU, run `python -B program.py --monitor-states`. This repeats the preliminary checks, extracts both models in sequence and verifies the saved data before producing any tables. It uses the local model itself, with read-only hooks on the embedding and four decoder blocks. No next token is sampled. Each completed proposal is stored in one private array archive with hashes of the prompt set, input tokens and saved arrays. A run resumes by validating those archives and skipping completed proposals. Allow 1 GB of local disk space for this stage. As elsewhere, use a trusted local environment. Checksums detect unintended changes. They cannot certify the provenance of an arbitrary archive.
+
+Only `python -B state_analysis.py` belongs in the offline rebuild. It uses the verified saved states, rechecks the paired FP32 output summaries and compares the four transfer panels. It needs no weights or external service. The additional ledger entries count only these new forward passes. Applying a model’s output head to the final saved copy is an integrity check within that pass. The public register links to the plan and aggregate analysis. States, directions, per-prompt outputs, input hashes and identifiers must remain private.

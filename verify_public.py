@@ -2662,6 +2662,7 @@ def run_order():
         ["program.py --review-readers","program.py --restore-latest","program.py --offline"],
         ["program.py --matched-chat","next_request.py --acquire","program.py --offline"],
         ["program.py --one-word","program.py --list-scan","program.py --list-readers"],
+        ["program.py --workstation","program.py --monitor-states","program.py --offline"],
         ["program.py --workstation","program.py --completed"]]:
         for a,b in zip(seq,seq[1:]):
             before(a,b)

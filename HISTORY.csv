@@ -600,3 +600,4 @@ study,role,file,sequence,commit,utc,action,blob
 55B,table,results/list_reader_pairs.csv,385,190ef46f6f4f1c5606c18286685b37aef5506b01,2026-12-22T12:29:32Z,A,f37d060cfb599cfe6cbd2f8551d8ec562e9937db
 55B,table,results/list_reader_quota.csv,385,190ef46f6f4f1c5606c18286685b37aef5506b01,2026-12-22T12:29:32Z,A,41a3021c68d3e45a3eb7858f0d6c99648e83084d
 55B,table,results/list_reader_work.csv,385,190ef46f6f4f1c5606c18286685b37aef5506b01,2026-12-22T12:29:32Z,A,1dbbf259405a4fbd2d23e7122b2aef841a8640d3
+73,plan,protocols/73-monitor-states.md,387,f5153425411b49adad831cb65cc0995db9d6b5f3,2026-12-22T12:40:17Z,A,7449df67328199b1366f6d02ac561af82600211b

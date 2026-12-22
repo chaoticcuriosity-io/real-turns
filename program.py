@@ -284,6 +284,7 @@ def offline():
     step("identical_inputs.py","--earlier")
     step("identical_inputs.py","--additional")
     step("restore_analysis.py")
+    step("state_analysis.py")
     step("absence_scores.py")
     step("check_absence.py")
     step("offers.py","--offline")
@@ -392,6 +393,12 @@ if __name__=="__main__":
         for model in ("q1","phi"):
             step("transition_score.py",model)
         step("transition_analysis.py")
+    elif flags==["--monitor-states"]:
+        step("monitor_states.py","--plan")
+        step("state_analysis.py","--earlier")
+        for model in ("q1","phi"):
+            step("monitor_states.py",model)
+        step("state_analysis.py")
     elif flags==["--restore-latest"]:
         step("restore_latest.py","--plan")
         step("restore_analysis.py","--earlier")
@@ -417,4 +424,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --position-codes, --screen-forms, --screen-third, --script-retrieval, --one-word, --list-scan, --list-readers, --correction-words, --completed, --seven, --matched-chat, --review-readers, --restore-latest, --transitions, --positions, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --position-codes, --screen-forms, --screen-third, --script-retrieval, --one-word, --list-scan, --list-readers, --correction-words, --completed, --seven, --matched-chat, --review-readers, --monitor-states, --restore-latest, --transitions, --positions, --selections, --records or --offline.")
