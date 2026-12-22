@@ -106,6 +106,7 @@ RULES="""
 47 - requests_*
 48 - positions_*
 48B - positions_quota positions_lists
+49 - branch_*
 All workload compute_ledger
 """.strip()
 
