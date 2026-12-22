@@ -49,7 +49,7 @@ def load_panel(records,reader):
             prev=old[j.case,"governing","original"]
             from sources import uid
             assert uid(j.blob["request"])==prev["input"]
-            assert prev["answer"]==g.assess(prev,j.mapping)
+            assert prev["answer"]==g.assess(prev,j.mapping)!=g.INVALID
             panel[j.case,"governing","enum","prior"]=prev
     for r in b.inputs(records):
         for q in b.QUESTIONS:
@@ -204,6 +204,50 @@ def protect(name,row):
     return z
 
 
+def protect_tables(t):
+    """39A. Propagate a suppressed change count to paired effect estimates."""
+    release={k:[protect(k,r) for r in rows] for k,rows in t.items()}
+    def base(r):
+        return r["project"],r["reader"],r["mode"]
+    def endpoint(r):
+        return (*base(r),r["question"])
+    available={}
+    for r in release["returns"]:
+        n=r["n"]-r["invalid"]
+        available[(*endpoint(r),r["assignment"])]=n
+        if n!=1 and n-r["specific"]==1:
+            hide(r,"none unclear")
+        if n!=1 and r["correct"] is not None and r["specific"]-r["correct"]==1:
+            hide(r,"other_target other_message")
+    pairs={}
+    for r in release["pairs"]:
+        p,m,mode=base(r)
+        q,edge=r["question"],r["pair"]
+        if edge=="prior":
+            # All earlier governing endpoints were valid. Check again in load_panel.
+            sides=(r["n"],available[p,m,"enum",q,"original"])
+        elif edge=="service":
+            sides=tuple(available[p,m,v,q,"original"] for v in b.MODES)
+        else:
+            sides=tuple(available[p,m,mode,q,name] for name in PAIRS[edge])
+        assert max(0,sum(sides)-r["n"])<=r["paired"]<=min(sides)
+        if any(total-r["paired"]==1 for total in sides):
+            omit(r,"changes")
+        elif r["changes"] is not None and 1 in (r["changes"],r["paired"]-r["changes"]):
+            omit(r,"same_raw")
+        pairs[(*endpoint(r),edge)]=r
+    for name in ("primary","partial"):
+        for r in release[name]:
+            if name=="primary":
+                items=[pairs[(*base(r),q,r["pair"])] for q in b.QUESTIONS]
+            else:
+                items=[pairs[(*endpoint(r),e)] for e in (r["pair"],"repeat")]
+            assert r["complete"]<=min(x["paired"] for x in items)
+            if any(x["paired"]-r["complete"]==1 or x["changes"] is None for x in items):
+                omit(r,"groups",keep=("positive",))
+    return release
+
+
 def check_visible(name,r):
     n,k=int(r["n"]),int(r["invalid"])
     assert n>=19 and 0<=k<=n
@@ -214,12 +258,17 @@ def check_visible(name,r):
         return
     if name=="returns" and n-k==1:
         expect(list(r)[list(r).index("plain"):-1])
+    if name=="returns" and n-k!=1:
+        if n-k-int(r["specific"])==1:
+            expect(["none","unclear"])
+        if r["question"]!="governing" and int(r["specific"])-int(r["correct"])==1:
+            expect(["other_target","other_message"])
     if name=="pairs":
-        if 1 in (k,n-k):
+        if 1 in (k,n-k) or r["changes"] in (None,""):
             expect(list(r)[list(r).index("changes"):-1])
         elif 1 in (int(r["changes"]),n-k-int(r["changes"])):
-            expect(list(r)[list(r).index("same_raw_changed"):-1])
-    if name in ("primary","partial") and 1 in (k,n-k):
+            expect(list(r)[list(r).index("same_raw"):-1])
+    if name in ("primary","partial") and (1 in (k,n-k) or int(r["withheld"])):
         expect(list(r)[list(r).index("groups"):-2])
 
 
@@ -234,8 +283,7 @@ def main():
     assert {k:len(v) for k,v in t.items()}==dict(returns=180,pairs=240,primary=72,partial=72,work=12)
     assert sum(r["n"] for r in t["returns"])==sum(r["n"] for r in t["work"])==11220
     save(P/"phase2"/"binding_original.json",dict(t))
-    for key,original in t.items():
-        public=[protect(key,r) for r in original]
+    for key,public in protect_tables(t).items():
         for r in public:
             check_visible(key,r)
         with (Path("results")/("binding_"+key+".csv")).open("w",encoding="utf8",newline="") as f:
