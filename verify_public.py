@@ -2065,7 +2065,7 @@ def check_fidelity():
 
 
 def check_offers():
-    counts={"pi":(196,44,42),"mono":(83,32,32),"excel":(330,74,68),"wisp":(0,0,0),"export":(1,1,1)}
+    counts={"pi":(196,44,42),"mono":(83,32,32),"excel":(330,74,68),"wisp":(0,0,0),"export":(0,0,0)}
     total=0
     eligible=0
     leading=0
@@ -2077,7 +2077,7 @@ def check_offers():
         b=one("offers_links",frame=source,form="leading")
         require(all(a[k]==b[k] for k in ("assistant","questions","n")),"Study-wide question screen")
         if source in ("wisp","export"):
-            require(sumcols(r,"n ineligible initial excluded_chain repeats prior_prefix prior_similar")==int(r["human_candidates"]),"Fresh user roles")
+            require(sumcols(r,"n ineligible initial excluded_chain repeats prior_prefix prior_similar")==int(r["human_candidates"]),"Reused source candidates")
         else:
             z=one("offers_attrition",frame=source)
             require(sum(int(z[k]) for k in list(z)[2:])==int(z["n"])==int(r["n"]),"Parent exclusion stages")
@@ -2107,7 +2107,25 @@ def check_offers():
     require(sumcols(w,"entries omitted_entries")==8823 and sumcols(w,"invalid_files streams")==8 and
             int(w["invalid_files"])==1 and w["omitted_entries"]=="5546","Excluded entire file")
     c=one("offers_flow",frame="export")
-    require(sumcols(c,"streams conflict_id")==79 and int(c["entries"])==22876 and int(c["messages"])==17520,"Conflict and export losses")
+    prior=one("exports_links",source="codex",category="codex")
+    other=one("exports_links",source="codex",category="other")
+    require(c["other_arrays"]==other["rows"]=="6" and c["other_messages"]==other["messages"]=="348" and
+            sumcols(c,"streams excluded_arrays")==int(prior["rows"])==73 and
+            sumcols(c,"streams excluded_arrays other_arrays")==79 and
+            int(c["entries"])-int(c["other_messages"])==int(prior["messages"])==22528 and
+            c["streams"]==prior["strict"]=="60" and c["conflict_id"]==prior["bad_key"] and
+            c["duplicate_streams"]==prior["duplicate"] and c["messages"]=="17277" and
+            sumcols(c,"human_candidates user_echo")==int(c["user_role"])==1122 and
+            c["human_candidates"]==prior["strict_users"]=="660","42C source separation and echo loss")
+    require((w["ineligible"],w["excluded_chain"],c["ineligible"],c["excluded_chain"])==("71","21","399","261"),"42C content screen")
+    from hashlib import sha256
+    import json
+    for stem,digest in {"flow":"d6b0a47691c3bfa26682ddac3981fecfab8a651f65f983b3ff1a9cb3f6e2fca0",
+                        "links":"66340d0b261bf54a4773084e7b4162891f27b52325b57dc9a29c927dbb6acb58",
+                        "recovery":"cc96bc8081e48ee0d6ccb670374905834a3ece3a0e93c7a6c6fc14d82c82a7cd"}.items():
+        rows=[{k:v for k,v in r.items() if k not in ("other_arrays","other_messages","excluded_arrays","user_echo")}
+              for r in table("offers_"+stem) if r["frame"] in ("pi","mono","excel")]
+        require(sha256(json.dumps(rows,sort_keys=True).encode()).hexdigest()==digest,"42C compared with 226ea7d")
     print("Question adjacency, missing records and withheld recovery comparisons checked.")
 
 

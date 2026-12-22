@@ -7,5 +7,5 @@ excel,whole,330,11,1,15,,,,,,1
 excel,leading,330,11,1,75,,,,,,1
 wisp,whole,0,0,0,0,0,0,0,0,0,0
 wisp,leading,0,0,0,0,0,0,0,0,0,0
-export,whole,1,,,,,,,,,1
-export,leading,1,,,,,,,,,1
+export,whole,0,0,0,0,0,0,0,0,,0
+export,leading,0,0,0,0,0,0,0,0,,0

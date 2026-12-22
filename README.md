@@ -41,7 +41,7 @@ For comparisons of the **score change**, using the same four displays in both ev
 
 ## Can reviewers see the instruction?
 
-“Full” here means the eligible user messages on the selected path. A short reply can depend on a preceding question. We found 503 immediate assistant parents across 609 user follow-ups, but only 20 passed the additional screen. The study could not establish how often a reader needed that missing context. [See the exclusions and the two further exports](OFFERS.md).
+“Full” here means the eligible user messages on the selected path. A short reply can depend on a preceding question. We found 503 immediate assistant parents across 609 user follow-ups, but only 20 passed the additional screen. The study could not establish how often a reader needed that missing context. [See the exclusions](OFFERS.md) and [correction to source history and tags](protocols/42c-prior-use.md).
 
 * Among [26 sentence or paragraph requests](STRUCTURE.md), seven replies missed the measured count. Phi Mini made 21 correct direct decisions on both user turns and 21 after BM25 selected one. The count correct **with the request visible** fell from 21 to four. The grammar used to define this restricted sample solves its own task.
 * In a [separate fresh chat sample](VISIBILITY.md), all 22 replies met the directional request. Reading the rule before checking the count helped Phi Mini pass both a visible-correction decision and a missing-correction abstention on 22/22, up from 1/22. A length shortcut alone passed 17/22. Only two of four readers passed the full test.
