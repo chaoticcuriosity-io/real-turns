@@ -214,6 +214,8 @@ def offline():
     step("capacity_policy.py")
     step("reader_transfer.py","--earlier")
     step("reader_transfer.py")
+    step("representatives.py","--earlier")
+    step("representatives.py","--additional")
     step("review_sets.py")
     step("node","audit.test.cjs","--lists")
     step("test_review_sets.py")
