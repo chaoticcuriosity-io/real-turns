@@ -58,3 +58,31 @@ Each row repeats its **74, 22 or 26** conversations under different schedules. T
 ## Reproduction
 
 Two BF16 readers each required 210,816 logical presentations. Each reused 20,892 exact existing scores and computed 189,924 on the local workstation. No request exceeded the token limit. There were 6,774 Qwen and 2,392 Phi tied top scores before averaging. The complete vectors remained in the analysis. [Work and token counts](results/coupling_work.csv) · [Scoring](matched_chat.py) · [Analysis](matched_chat_analysis.py) · [Commands](REPRODUCE.md) · [Disclosure log](TRANSPARENCY.md)
+
+## A lower cutoff fails to beat prompt length
+
+**Post hoc explanation test, [41B](https://github.com/chaoticcuriosity-io/real-turns/commit/f1c59bb).** We knew the failure above. We asked whether the D score still identifies missing evidence. Fit a rejection rule on **visible corrections alone**. Above the eighth largest development score, issue D. At the cutoff or below, retain the original answer. Use the identical fitting rule for a shortcut that uses only total input tokens. Fit separately per reader and display budget. Of the 74 original direction observations, two shared storage groups with the structural task. This leaves 72 fit observations in 67 groups. Both test frames are held out of fitting. We have already seen previous results for both.
+
+The primary rule averages 480 displays. First compare the earlier prompt and visible correction of **the same conversation**. A higher D on the earlier prompt is a win. Across conversations, also compare each earlier prompt against each visible correction. The resulting area under the receiver operating characteristic curve (AUC) gives ties half credit. Neither statistic requires choosing a cutoff.
+
+| Frame | Reader | Higher D within pairs | D score AUC | Token-count AUC | Both passed with D gate | Both passed with length gate |
+|---|---|---:|---:|---:|---:|---:|
+| Other direction | Qwen 1.5B | 21 / 22 | .824 | .981 | 16 / 22 | 18 / 22 |
+| Other direction | Phi Mini | 15 / 22 | .653 | .975 | 3 / 22 | 17 / 22 |
+| Structure | Qwen 1.5B | 25 / 26 | .836 | .991 | 0 / 26 | 4 / 26 |
+| Structure | Phi Mini | 21 / 26 | .805 | .986 | 0 / 26 | 6 / 26 |
+
+The score orders the prompts correctly on many pairs, but **neither reader beat the length shortcut on either test**. In the structural task both readers issued D on all 26 earlier prompts and all 26 **visible corrections**. This eliminated 18 and 22 formerly correct judgments. For both tasks the original decision and the strict highest-score answer each passed zero pairs in all four panels. Thus replacing the 0.50 decision with a winner-take-all choice was also insufficient.
+
+| Test and reader | Gain / loss vs original | Change in points [97.5%] | Gain / loss vs length | Change in points [97.5%] |
+|---|---:|---:|---:|---:|
+| Other direction · Qwen | 16 / 0 | +72.7 [40.9, 90.0] | 4 / 6 | −9.1 [−45.8, 25.0] |
+| Other direction · Phi | 3 / 0 | +13.6 [0, 50.0] | 2 / 16 | −63.6 [−91.7, −13.6] |
+| Structure · Qwen | 0 / 0 | 0 [0, 0] | 0 / 4 | −15.4 [−34.6, −3.4] |
+| Structure · Phi | 0 / 0 | 0 [0, 0] | 0 / 6 | −23.1 [−44.0, −4.0] |
+
+The intervals refit both gates on each of 12,000 paired resamples of training and evaluation storage groups. They do not account for the post hoc decision to study the failure. The thin support matters. With the Qwen tokenizer every earlier test prompt was longer than its own correction. There is almost no evidence about the case where that cue fails. Absolute scores may differ between prompt templates, tasks and populations. The structural prompt asks about different units with different response descriptions. This design cannot assign the loss to one cause.
+
+Four calls on pilot schedule 154 gave 7 and 8 paired successes on the 22 other directions for Qwen and Phi. On the structural task Qwen now passed nine pairs versus three for length, but lost nine correct visible decisions. The rule allowed only two such losses. Phi still passed none. A pass on the coverage criterion alone would also be inadequate. The length shortcut itself relies on which requests were selected for the study and on the wrapper used for each task.
+
+[Fit counts](results/absence_fit.csv) · [Pair and all-pairs orders](results/absence_ranks.csv) · [Gates](results/absence_gates.csv) · [Paired differences](results/absence_paired.csv) · [Code before analysis](https://github.com/chaoticcuriosity-io/real-turns/commit/6a6c354) · [Scalar readout and explicit resampling check](check_absence.py)

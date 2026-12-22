@@ -1,0 +1,9 @@
+reader,budget,displays,gate,n,groups,rank,removed,above,equal
+q1,reference,480,score,72,67,8,2,7,1
+q1,reference,480,length,72,67,8,2,4,7
+q1,pilot,4,score,72,67,8,2,7,1
+q1,pilot,4,length,72,67,8,2,4,7
+phi,reference,480,score,72,67,8,2,7,1
+phi,reference,480,length,72,67,8,2,5,7
+phi,pilot,4,score,72,67,8,2,7,1
+phi,pilot,4,length,72,67,8,2,5,7

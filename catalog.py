@@ -95,6 +95,7 @@ RULES="""
 40B - paired_new_*
 40C - paired_ranks paired_schedules paired_new_ranks paired_new_schedules
 41 - coupling_*
+41 absence_scores absence_*
 42 - offers_*
 42 offer_loss offers_attrition
 43 - capacity_*

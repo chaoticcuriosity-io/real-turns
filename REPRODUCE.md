@@ -553,3 +553,5 @@ The [chronology audit](CENSUS.md) produces one public aggregate table. The first
 ### A lower cutoff for detecting omitted corrections
 
 On the complete 41 cache, `python absence_scores.py` runs [41B](protocols/41b-absence-scores.md) with no network or model calls. Use the exact saved token counts. The test frames each keep all observations. The fit removes two development records sharing storage groups with the structural comparison. Draw group frequencies with NumPy’s default generator and seed 2106 in fit, other, structure order. For a bootstrap sample of size n, select the (floor(n / 10) + 1)th largest development value with multiplicities. Keep ties at the cutoff. Do not export the individual order statistic. The code compares direct expansion with the weighted calculation on seven selected refits.
+
+Run `python check_absence.py` to recompute both sets of rankings from the saved display records. It uses scalar summation, rebuilds schedule 154 from the original ordering and expands the observed groups on all 12,000 refits before checking each interval endpoint.

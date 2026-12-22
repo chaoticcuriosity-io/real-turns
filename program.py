@@ -243,6 +243,7 @@ def offline():
     step("matched_chat_analysis.py")
     step("check_coupling.py")
     step("absence_scores.py")
+    step("check_absence.py")
     step("offers.py","--offline")
     step("offer_loss.py")
     step("shape_controls.py")

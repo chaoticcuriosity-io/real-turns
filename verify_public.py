@@ -2966,6 +2966,72 @@ def transitions():
     print("Verified five-project replication and all alarm-transition changes.")
 
 
+def absence_scores():
+    import itertools
+    def check(r,k,v):
+        require(abs(float(r[k])-v)<2e-11,"Missing-evidence score arithmetic")
+    for stem,size in zip(("fit","ranks","gates","paired"),(8,24,48,16)):
+        require(len(table("absence_"+stem))==size,"Absence rows")
+    for reader,budget in itertools.product(("q1","phi"),("reference","pilot")):
+        head=dict(reader=reader,budget=budget,displays=480 if budget=="reference" else 4)
+        for gate in ("score","length"):
+            r=one("absence_fit",**head,gate=gate)
+            require((r["n"],r["groups"],r["rank"],r["removed"])==("72","67","8","2")
+                    and int(r["above"])<=7<sumcols(r,"above equal")<=72,"Fit split and ties")
+        for f,n,g in (("direction",74,69),("other",22,20),("structure",26,25)):
+            src=one("coupling_frames",reader=reader,frame=f,panel="both")
+            require(int(src["n"])==n and int(src["groups"])==g,"Covered 41 frame")
+            t=dict(**head,frame=f,n=n,groups=g)
+            a,b=(one("absence_ranks",signal=gate,**t) for gate in ("score","length"))
+            for r in (a,b):
+                require(sumcols(r,"win tie loss")==n and sumcols(r,"all_win all_tie all_loss")==n*n,
+                        "Rank sample sizes")
+                check(r,"paired",(int(r["win"])+.5*int(r["tie"]))/n)
+                check(r,"auc",(int(r["all_win"])+.5*int(r["all_tie"]))/(n*n))
+            short=sumcols(b,"tie loss")
+            display=1 not in (short,n-short)
+            require(int(a["withheld"])==int(not display),"Short stratum protection")
+            for col in ("no_longer","short_win","short_tie","short_loss"):
+                require(not b[col] and bool(a[col])==display,"Short stratum masking")
+            if display:
+                require(short==int(a["no_longer"])==sumcols(a,"short_win short_tie short_loss"),
+                        "Short subset")
+                for col in ("win","tie","loss"):
+                    require(int(a["short_"+col])<=int(a[col]),"Subset inclusion")
+            rows={k:one("absence_gates",**t,rule=k) for k in ("original","highest","score","length")}
+            base=rows["original"]
+            for rule,r in rows.items():
+                require(sumcols(r,"earlier_d earlier_undecided definite")==n and
+                        int(r["strict"])<=int(r["earlier_d"]) and
+                        int(r["generous"])<=n-int(r["definite"]) and
+                        int(r["strict"])<=int(r["generous"])<=int(r["visible"])<=n-int(r["visible_d"]),
+                        "Absence decision margins")
+                require(sumcols(r,"visible lost_visible")==int(base["visible"])+int(r["gained_visible"])
+                        and sumcols(r,"strict lost")==int(base["strict"])+int(r["gained"]),"Gains and losses")
+                require(bool(r["visible_ties"])==bool(r["earlier_ties"])==(rule=="highest"),"Explicit ties")
+                if rule in ("score","length"):
+                    require(int(r["gained_visible"])==0 and int(r["earlier_d"])>=int(base["earlier_d"])
+                            and int(r["definite"])<=int(base["definite"])
+                            and int(r["visible_d"])>=int(base["visible_d"]),"Monotone gate")
+            if budget=="pilot":
+                old=one("coupling_policies",reader=reader,frame=f,pair="primary",policy="fixed")
+                require(all(base[k]==old[k] for k in ("strict","generous","definite","visible")),
+                        "Fixed schedule reproduced")
+            if f=="direction":
+                continue
+            for k in ("original","length"):
+                r=one("absence_paired",**t,comparison=k)
+                gain,loss=int(r["gain"]),int(r["loss"])
+                require(sumcols(r,"gain loss same")==n and
+                        gain-loss==int(rows["score"]["strict"])-int(rows[k]["strict"]),"Pairing identities")
+                check(r,"change",(gain-loss)/n)
+                require(-1<=float(r["lower"])<=float(r["upper"])<=1 and int(r["draws"])==12000
+                        and int(r["margin"])==int(gain>loss)
+                        and int(r["preserved"])==int(int(rows["score"]["lost_visible"])<=n//10),
+                        "Prespecified transfer criteria")
+    print("Compared score, length-only and original gates across both prompt families.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3063,6 +3129,7 @@ def main():
     census_context()
     coupling()
     transitions()
+    absence_scores()
     from display_data import build
     build(check=True)
     checksums()
