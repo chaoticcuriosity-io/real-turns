@@ -61,6 +61,11 @@ ENTRIES = {
         "Four readers compare real tool requests after the same user turn under all 24 orders of the verdicts.",
         "Two different steps can warrant the same verdict. This tests variation in a reader without judging applicability.",
     ],
+    "78": [
+        "pending",
+        "Check both original positions with one and two retrieved messages. Both index formats contain sufficient information.",
+        "The target was always visible in the earlier test. This follow-up can only measure a structural lookup and a missing-target response.",
+    ],
     "01": [
         "open",
         "The reference process left all @ clean pilot tool proposals after nominated updates unresolved.",

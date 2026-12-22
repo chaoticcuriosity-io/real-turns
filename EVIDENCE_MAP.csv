@@ -85,6 +85,7 @@ study,addition,source_keys,records,measurements,context,note,protocol
 57,source,normalized orchestra,,,14,Two more project releases were checked for linked permission records. The mapping followed schema inspection.,protocols/57-permission-links.md
 58,analysis,pi mono excel,,06A 44,,The smaller readers informed the adjustment. The additional reader comparison was fixed before opening their panels.,protocols/58-display-adjustment.md
 59,sample,wc,05 23,,,The next recorded user slot was examined following the earlier corrections.,protocols/59-after-correction.md
+78,inference,pi mono excel,10 60,,01 69,"On the same 187 longer histories, original positions test responses when retrieval may have omitted the target.",protocols/78-missing-turns.md
 60,inference,pi mono excel,10 39,,,Position labels were added after observing retrieval of known positions.,protocols/60-position-labels.md
 61,sample,wc,05,,55,Earlier sampled groups were searched for explicit replacement and removal instructions.,protocols/61-lexical-change.md
 62,analysis,sample,,28,34,Cutoffs chosen on earlier groups were evaluated after the ranking results were known.,protocols/62-proposal-threshold.md

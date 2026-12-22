@@ -28,6 +28,7 @@ GROUPS=[
         ("20","976e2ff","20-json-strings","string_analysis","STRINGS","strings_paths","Prompt and service controls on known actions","Does a generic JSON string change the verdict?"),
         ("20B","f73063a","20b-response-shapes","form_analysis","FORMS","forms_returns","New decoder calls after seeing the parse failures","What kind of invalid response did the parser reject?"),
         ("45","83af32b","45-wording-and-retrieval","word_analysis","WORDING","wording_effect","Known observations and baseline, new paired repetitions","Can a request hide an effect of evidence selection?"),
+        ("78","afb045a","78-missing-turns","missing_turns","MISSING_TURNS","missing_positions","Known retrieval losses and 60’s full-history result, new constrained calls","Does a reader recognize a missing target after retrieval?"),
         ("60","af5edf1","60-position-labels","position_code_analysis","POSITION_LABELS","index_effects","After seeing retrieval of known positions in 39","Can visible indexes improve a monitor’s citation?"),
         ("39","5b85082","39-message-codes","binding_analysis","BINDING","binding_primary","Known-position controls on prior histories","Can a reader return a code when the position is known?"),
         ("40","c806faa","40-matched-design","paired_schedule","MATCHING","paired_moments","Prior panels used to fit a common schedule","Should the two views use the same display?"),

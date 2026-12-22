@@ -120,6 +120,7 @@ CURATED="""\
 57 source - - 14 | Two more project releases were checked for linked permission records. The mapping followed schema inspection.
 58 analysis - 06A,44 - | The smaller readers informed the adjustment. The additional reader comparison was fixed before opening their panels.
 59 sample 05,23 - - | The next recorded user slot was examined following the earlier corrections.
+78 inference 10,60 - 01,69 | On the same 187 longer histories, original positions test responses when retrieval may have omitted the target.
 60 inference 10,39 - - | Position labels were added after observing retrieval of known positions.
 61 sample 05 - 55 | Earlier sampled groups were searched for explicit replacement and removal instructions.
 62 analysis - 28 34 | Cutoffs chosen on earlier groups were evaluated after the ranking results were known.

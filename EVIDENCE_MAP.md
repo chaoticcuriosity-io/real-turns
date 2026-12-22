@@ -1,6 +1,6 @@
 # Which studies share evidence?
 
-The 105 questions in this project share sources, choices and measurements. Counting favorable findings would give repeated analyses of the same records extra weight. Use this guide to trace a claim back to the observations and the decision that produced it.
+The 106 questions in this project share sources, choices and measurements. Counting favorable findings would give repeated analyses of the same records extra weight. Use this guide to trace a claim back to the observations and the decision that produced it.
 
 [Filter by source or contribution](https://chaoticcuriosity-io.github.io/real-turns/studies.html) · [Data for all links](EVIDENCE_MAP.csv) · [Findings](FINDINGS.csv) · [Source revisions](SOURCE_REGISTER.md) · [Corrections](TRANSPARENCY.md)
 
@@ -12,7 +12,7 @@ The 105 questions in this project share sources, choices and measurements. Count
 
 ## How to read a link
 
-An AI assistant selected 179 direct links retrospectively from public methods and reports. Each question gets one label for its main contribution. A study can do more than that. For example, 74 also includes model measurements. An early commitment to a new reader on familiar observations is different from a prospective collection of new observations.
+An AI assistant selected 183 direct links retrospectively from public methods and reports. Each question gets one label for its main contribution. A study can do more than that. For example, 74 also includes model measurements. An early commitment to a new reader on familiar observations is different from a prospective collection of new observations.
 
 * **Records** connects an analysis to a source screen, earlier groups, cases or review packet. Some linked samples deliberately exclude one another’s eligible cases.
 * **Measurements** indicates shared scores, nominations, selections, rankings or other measured inputs. Two analyses can specify uses of the same measurements while those measurements are still being made.
@@ -27,7 +27,7 @@ The links are selected dependencies, with the closest one shown where possible. 
 | New chat groups | 2 | A distinct draw of storage groups from an already used release. |
 | Other sources | 8 | Intake of a different source or annotation package. The screen can yield no usable cases. |
 | New record screen | 15 | A new measurement, screen or extension using material from previously accessed sources or groups. |
-| New model readings | 28 | Additional model inputs, decoding or state measurements on earlier observations. |
+| New model readings | 29 | Additional model inputs, decoding or state measurements on earlier observations. |
 | Further analysis | 35 | A different estimand, calculation, policy or fitted rule using existing data. |
 | Reconstruction check | 6 | Another pass over an earlier source, parser or grouping rule. |
 | Review procedure | 7 | A review instrument or assessment of its coverage, including related supporting calculations. |
@@ -126,6 +126,7 @@ The first column opens the finding. The second opens its plan. Follow a numbered
 | [57](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-57) | [Other sources](protocols/57-permission-links.md) | Design [14](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-14) | Two more project releases were checked for linked permission records. The mapping followed schema inspection. |
 | [58](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-58) | [Further analysis](protocols/58-display-adjustment.md) | Measurements [06A](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-06A) [44](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-44) | The smaller readers informed the adjustment. The additional reader comparison was fixed before opening their panels. |
 | [59](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-59) | [New record screen](protocols/59-after-correction.md) | Records [05](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-05) [23](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-23) | The next recorded user slot was examined following the earlier corrections. |
+| [78](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-78) | [New model readings](protocols/78-missing-turns.md) | Records [10](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-10) [60](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-60)<br>Design [01](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-01) [69](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-69) | On the same 187 longer histories, original positions test responses when retrieval may have omitted the target. |
 | [60](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-60) | [New model readings](protocols/60-position-labels.md) | Records [10](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-10) [39](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-39) | Position labels were added after observing retrieval of known positions. |
 | [61](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-61) | [New record screen](protocols/61-lexical-change.md) | Records [05](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-05)<br>Design [55](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-55) | Earlier sampled groups were searched for explicit replacement and removal instructions. |
 | [62](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-62) | [Further analysis](protocols/62-proposal-threshold.md) | Measurements [28](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-28)<br>Design [34](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-34) | Cutoffs chosen on earlier groups were evaluated after the ranking results were known. |
