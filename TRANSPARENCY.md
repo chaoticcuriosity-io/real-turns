@@ -558,3 +558,7 @@ The original four reconstruction inputs checked head revisions, declared license
 The fingerprints for future comparisons were first calculated **after** analysis had begun. They do not establish whether these messages or statuses changed between the original download and this check. The GitHub issue check has its earlier baseline. A newer revision or changed notice warrants renewed review before reuse. The offline study replay does not check the current state of any source.
 
 The first audit of this addition also found that the offline crosswalk rejected the public file URL introduced for the Croissant export. The crosswalk now recognizes only that project's URL prefix in the exporter and the Hub dataset endpoint in the notice checker. We reran the crosswalk and both online source groups. No results changed.
+
+### Input check before study 69
+
+The [four tokenizers](REPRODUCE.md#check-encodings-without-model-predictions) were checked on the full planned grid using [eb398df](https://github.com/chaoticcuriosity-io/real-turns/commit/eb398df) before new inference began. The older findings and individual prompt layouts were known. All 635,520 encodings passed without changing eligibility or the comparison. We released aggregate counts only. No token sequence, fingerprint or single-window result is part of the public data.

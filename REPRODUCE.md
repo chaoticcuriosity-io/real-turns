@@ -867,6 +867,19 @@ The public verifier joins to the earlier alarm totals, checks nesting, score dec
 
 After both 7B grids in 44 and their aggregate checks are complete, run `python -B program.py --restore-latest` in the private checkout on the workstation. This first revalidates all matching inputs, then re-evaluates each of the four readers on a new, separate set of caches. It does not overwrite the earlier display scores. Run no concurrent inference on that accelerator. Each model checks the local checkpoint files and resumes only when the input hash matches. The five 96-display blocks use the same order as the reader-transfer study. Responses and logs stay local. The analysis runs only on complete grids. The offline stage `python -B restore_analysis.py` re-reads them after the original reader-transfer analysis. No additional downloads, labels or hosted services are required.
 
+### Check encodings without model predictions
+
+Run `python -B restore_inputs.py --check` in the protected environment after preparing the selections, pinned tokenizer files and checkpoint manifests. This CPU check loads no weights into a model and reads none of study 69's scores. It verifies the same original evidence and query after relabeling, the exact prompt inside the single user message, and the token IDs from the serving template against an independent encode of its printed form. It tests for unknown IDs and non-unknown special IDs in the prompt, and for collisions between distinct requests within each project and reader. Identical views of an action may intentionally share a request. The check is about the actual inputs to the readers. It cannot determine what an instruction meant or whether a model ignored untrusted content.
+
+| Tokenizer | Distinct evaluations in the plan | Input tokens before padding | Longest input with template |
+|---|---:|---:|---:|
+| Qwen 1.5B | 158,880 | 44,397,600 | 746 |
+| Phi Mini | 158,880 | 44,948,160 | 778 |
+| Qwen 7B | 158,880 | 44,397,600 | 746 |
+| Mistral 7B | 158,880 | 44,572,800 | 793 |
+
+Before the run, all 635,520 input encodings passed, totaling 178,316,160 tokens. None exceeded 3,072, contained an unknown or control ID in the prompt body or collided within a checked panel. Run `python -B restore_inputs.py --compare` after scoring to check all 12 project and reader request and token totals against `results/restore_work.csv`. These totals include intentional recomputations and count a shared request once in each display. Tokenization adds no new model trials.
+
 ## What the compute inventory covers
 
 The inventory includes distinct calls in the two-stage list measurement as well as direct list checks, the separate screen and third votes, the added 7B grids and the complete fresh readings in 69. A separate clean-checkout replication used to verify an existing result is outside the primary inference counts. Count each request in the reconstruction once, including deliberately repeated inputs when the design specifies them. The [disclosures](TRANSPARENCY.md) describe the correction to the list-reader accounting before release.
