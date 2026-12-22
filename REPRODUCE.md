@@ -407,3 +407,7 @@ To regenerate the full [fixed-capacity comparison](CAPACITY.md) and [start-speci
 ### Source reuse check
 
 Run `python -S source_register.py --check` for the offline [crosswalk](SOURCE_REGISTER.md). It reads only public project scripts. To check a candidate release against earlier work, use `python -S source_register.py --lookup RangaPrasath/coding-sessions` or supply another public repository name and an optional revision. Follow all separate access requirements. For a change in source use, review the declarations and study assignments before rebuilding with `python -S source_register.py`.
+
+### Evidence selection under different request wording
+
+[45](protocols/45-wording-and-retrieval.md) requires the local pilot and transfers plus the completed caches for 03 and 20. `python word_evidence.py --plan` verifies exact input matches without running a model. `python test_word_evidence.py` exercises the counting logic on recorded prior decisions. `python word_evidence.py --smoke` runs the first eight scheduled calls per reader if needed. The full stage is `python program.py --word-evidence` on the workstation using the configured dedicated Spark service. Run only one large-model stage at once. `python word_analysis.py` rebuilds aggregate counts from the completed local checkpoints. The offline runner does not launch the local inference service.

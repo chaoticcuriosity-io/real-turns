@@ -20,6 +20,7 @@ GROUPS=[
         ("07","9329867","07-response-constraint","constraint_analysis","CONSTRAINT","constraint_paired","New responses on known cases","Does constraining the answer change the verdict?"),
         ("37","c80df35","37-completed-verdict","completed_analysis","DECODE","completed_mass","Saved BF16 mass check, later FP32 decoding","Would the reader itself produce an answer letter?"),
         ("20","976e2ff","20-json-strings","string_analysis","STRINGS","strings_paths","Prompt and service controls on known actions","Does a generic JSON string change the verdict?"),
+        ("45","83af32b","45-wording-and-retrieval","word_analysis","WORDING","wording_effect","Known observations and baseline, new paired repetitions","Can a request hide an effect of evidence selection?"),
         ("39","5b85082","39-message-codes","binding_analysis","BINDING","binding_primary","Known-position controls on prior histories","Can a reader return a code when the position is known?"),
         ("40","c806faa","40-matched-design","paired_schedule","MATCHING","paired_moments","Prior panels used to fit a common schedule","Should the two views use the same display?"),
         ("40B","c806faa","40b-seven-projects","small_transfer","MATCHING","paired_sources","Prospective small frame below the replication floor","Does the chosen schedule transfer to other projects?"),

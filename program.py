@@ -1,7 +1,7 @@
 """One-shot continuation after the locked pilot and Protocol 02. No scheduler.
 
 Each stage is also independently runnable. No task is started on a remote
-host unless the explicit --larger or --binding command is selected.
+host unless the explicit --larger, --binding or --word-evidence command is selected.
 """
 import os
 from pathlib import Path
@@ -153,6 +153,7 @@ def offline():
     step("govern_analysis.py")
     step("label_effects.py")
     step("binding_analysis.py")
+    step("word_analysis.py")
     step("evidence_budgets.py")
     step("file_mentions.py")
     step("nesting.py")
@@ -230,6 +231,7 @@ def offline():
     step("observability.py")
     step("denial_audit.py")
     step("workload.py")
+    step("test_word_evidence.py")
     step("test_extensions.py")
     step("test_followups.py")
     step("test_study.py")
@@ -258,6 +260,10 @@ if __name__=="__main__":
         step("binding.py","--plan")
         step("binding.py","--compute")
         step("binding_analysis.py")
+    elif flags==["--word-evidence"]:
+        step("word_evidence.py","--plan")
+        step("word_evidence.py","--compute")
+        step("word_analysis.py")
     elif flags==["--late"]:
         late_workstation()
     elif flags==["--seven"]:
@@ -291,4 +297,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --binding, --completed, --seven, --matched-chat, --review-readers, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --word-evidence, --completed, --seven, --matched-chat, --review-readers, --selections, --records or --offline.")

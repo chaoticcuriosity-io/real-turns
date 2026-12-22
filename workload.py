@@ -115,6 +115,7 @@ def collect():
         add("response_mode",m,[PHASE/f"constraint_{m}.json"],"q4_k_m",expected=1312)
         add("citation",m,[BASE/"governing"/f"codes_{m}.json"],"q4_k_m",expected=3783)
         add("binding",m,[BASE/"governing"/f"binding_{m}.json"],"q4_k_m",expected=5610)
+        add("word_evidence",m,[PHASE/f"word_evidence_{m}.json"],"q4_k_m",expected=5552)
     for m in SMALL:
         for project in ("pilot","mono","excel"):
             files=[PHASE/"menu"/f"{project}_{m}_{a}_{o}.json" for a in EXTRA for o in ORDERS]
