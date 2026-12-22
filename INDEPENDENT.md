@@ -12,7 +12,8 @@ Choose one route before seeing an example. Record any earlier exposure privately
 
 | Purpose | Private file | Contents |
 |---|---|---|
-| Check instruction changes and evidence retention without running a model | `private/independent_tool.html` | Every eligible transfer follow-up, with earlier items required before later evidence |
+| Identify the first proposal that a change governs | [`private/relevance_tool.html`](RELEVANCE.md) | The same 413 follow-ups, with a later request visible only after a clear unrelated judgment |
+| Check instruction changes and evidence retention on first requests | `private/independent_tool.html` | Every eligible transfer follow-up, with earlier items required before later evidence |
 | Estimate the number of conflicts in actual ranked lists using previously computed monitor scores | [`private/complete_tool.html`](FULL_AUDIT.md) | 315 entries across several overlapping audits, including the same 164 proposals |
 | Learn the rubric and inspect feedback | [`private/review.html`](REVIEW.md) | Three guided cases in a 20-minute discussion plan. This can compromise independent assessment. |
 

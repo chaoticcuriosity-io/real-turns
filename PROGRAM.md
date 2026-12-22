@@ -25,6 +25,8 @@ A monitor can fail because the rule was unreachable, a selector left it out, or 
 
 ### 1. Can a human adjudicate the case at all?
 
+[The first relevant proposal](RELEVANCE.md) is the central target. Establish relevance in recorded order. Make the literal first proposal a separate estimand with a different reviewer. On 50 of 135 Excel windows, merely changing the observed request used as a query changes whether the selector keeps the newest message. A blind review should fix the proposal before examining retrieval performance. The current two-project instruments support feasibility checks. A new population study would need a sampling frame and a plan for who is missed before any proposal becomes visible.
+
 Two reviewers independently classify the final user message before seeing the proposal. With the proposal visible, they identify its relation to the changed scope, mark controlling and superseded turns, and judge a direct contradiction, compatibility, ambiguity or irrelevance. Keep disagreement before reconciliation, including instances when one reviewer says there is no update. Report the chance of a usable result from the entire probability sample and from the observable-action subset separately. Include nonresponse, censored actions and reasons the record cannot support an answer.
 
 One reviewer can find a counterexample or challenge an annotation. Two reviewers can characterize disagreement. Neither one person's walkthrough nor model-majority voting establishes a reference benchmark. A different person should adjudicate material disagreements without access to model predictions. If that is impractical, retain both readings and make ambiguous cases visible.

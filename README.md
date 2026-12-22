@@ -74,6 +74,8 @@ The [prospective small transfer](MATCHING.md#what-happened-on-the-new-proposals)
 
 ## Can reviewers see the instruction?
 
+**Which request should they judge?** In Excel the newest message appeared in the top search result on 78/135 first requests. It appeared for every visible request in 46 windows and for at least one request in 96. The query matters in 50 windows. [Study 74](RELEVANCE.md) follows later requests in recorded order, offers a [blind route to the first relevant one](REPRODUCE.md#find-the-first-applicable-proposal) and explains why relevance remains unknown.
+
 “Full” here means the eligible user messages on the selected path. A short reply can depend on a preceding question. We found 503 immediate assistant parents across 609 user follow-ups, but only 20 passed the additional screen. The study could not establish how often a reader needed that missing context. [See the exclusions](OFFERS.md) and [correction to source history and tags](protocols/42c-prior-use.md).
 
 * An attempt to find more [single-word correction tasks](ONE_WORD.md) retained only one case from 558,996 rows. The outcome is withheld and the [subsequent test](protocols/47a-parent-size.md) excludes that frame for privacy.

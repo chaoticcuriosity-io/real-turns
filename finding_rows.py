@@ -37,6 +37,15 @@ ENTRIES = {
         "We vary description and letter order separately and compare saved representations in two readers.",
         "Earlier output results are known. Decodability alone cannot show whether the monitor uses a signal.",
     ],
+    "74": [
+        "observed",
+        "For @ of 135 Excel windows, whether BM25 kept the newest turn depended on which observed proposal supplied the query. Retention ranged from 46 to 96 windows.",
+        "Applies if one visible request supplies the query in every window. No relevance or change judgments. The first proposal alone gave 78.",
+        "sequence_retention",
+        "project=excel frame=all",
+        "one:variable",
+        "50",
+    ],
     "01": [
         "open",
         "The reference process left all @ clean pilot tool proposals after nominated updates unresolved.",

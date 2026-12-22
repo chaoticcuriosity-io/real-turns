@@ -1,0 +1,5 @@
+project,frame,windows,groups,release,lower,upper,variable,fraction,equal_groups,low95,high95,guaranteed_majority
+mono,all,29,16,outward,20,24,,,,,,
+mono,before_bundle,25,14,outward,15,25,,,,,,
+excel,all,135,42,exact,46,96,50,0.37037037,0.3763511,0.26470588,0.47761194,0
+excel,before_bundle,120,38,outward,40,84,,,,,,

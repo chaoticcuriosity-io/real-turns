@@ -138,6 +138,7 @@ RULES="""
 56 - yield_*
 56B - complete_audit_*
 71 - review_census_* review_pair_*
+74 - sequence_*
 57 - permission_*
 58 - adjustment_*
 All workload compute_ledger

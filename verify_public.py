@@ -5117,6 +5117,65 @@ def blind_error_limits():
     print("71A • Verified paired opportunities, coarse release and outer limits. No labels assumed.")
 
 
+def sequence_queries():
+    """Window counts are descriptive. No individual choices can be read from these rows."""
+    coverage, primary = "sequence_coverage", "sequence_retention"
+    require(len(table(coverage)) == len(table(primary)) == 4, "Two projects, two frames")
+    require(len(table("sequence_nominations")) == 1, "One protected cross-check")
+    prior = one("sequence_nominations")
+    total = multiple = n = nominated = additional = 0
+    for project, retained, calls, many in (("mono",21,100,21), ("excel",78,578,96)):
+        frame = one("review_census_frames",frame=project)
+        earlier = one("branch_paths",source=project)
+        fixed = one("wording_selection",frame=project)
+        r = one("transfer_scope_primary",source=project,tier="clean",kind="tool",view="full")
+        nominated += int(r["n"])
+        additional += int(earlier["extra_nominations"])
+        require(int(r["unresolved"]) == int(r["n"]), "Nomination status")
+        require(int(fixed["bm_latest"]) == retained and int(frame["shown"]) == int(fixed["n"]),
+                "Known latest-turn count among first actions")
+        full = one(coverage,project=project,frame="all")
+        short = one(coverage,project=project,frame="before_bundle")
+        require(full["windows"] == frame["shown"] == earlier["first_retained"]
+                and short["windows"] == earlier["strict"], "First actions and strict prefix")
+        require(int(full["multiple"]) == many and int(full["opportunities"]) == calls,
+                "Path sizes")
+        total += calls
+        multiple += many
+        n += int(full["windows"])
+        for t in ("windows", "sessions", "groups", "opportunities", "multiple"):
+            require(int(short[t]) <= int(full[t]), "Shorter prefix")
+        for a in (full, short):
+            b = one(primary, project=project, frame=a["frame"])
+            w, m, p = (int(a[t]) for t in ("windows","multiple","opportunities"))
+            lo, hi = int(b["lower"]), int(b["upper"])
+            require(w >= int(a["sessions"]) >= int(a["groups"]) >= 10 and 0 <= m <= w,
+                    "Observation and grouping units")
+            require(w+m <= p <= w+7*m and b["windows"] == a["windows"] and b["groups"] == a["groups"],
+                    "Path counts and eight-proposal cap")
+            require(0 <= lo <= hi <= w, "Window limits")
+            if a is full:
+                require(lo <= retained <= hi, "Observed first-action retention within limits")
+            if b["release"] == "exact":
+                require(project == "excel" and a is full and hi-lo == int(b["variable"]) <= m,
+                        "Variation belongs only to multi-proposal windows")
+                cells = lo, retained-lo, hi-retained, w-hi
+                require(cells == (46,32,18,39) and sum(cells) == w, "Full Excel release")
+                require(abs(float(b["fraction"])-(hi-lo)/w) < 1e-8 and
+                        0 <= float(b["low95"]) <= (hi-lo)/w <= float(b["high95"]) <= 1
+                        and 0 <= float(b["equal_groups"]) <= 1,
+                        "Observed variability and resampling bounds")
+                require(int(b["guaranteed_majority"]) == int(2*lo > w), "Strict majority")
+            else:
+                require(b["release"] == "outward" and
+                        all(not b[t] for t in ("variable","fraction","equal_groups","low95","high95","guaranteed_majority")),
+                        "Restrict secondary release")
+    require((total,multiple,n) == (678,117,164) and prior["status"] == "complete" and
+            nominated == int(prior["matched"]) == int(prior["n"]) == 10 and
+            additional == int(prior["earlier_additional"]) == 2, "Distinct studies and overlap")
+    print("74 • Matched 164 windows, 678 proposals and the ten earlier nominations.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -5265,6 +5324,7 @@ def main():
     routed_positions()
     list_reader_check()
     blind_error_limits()
+    sequence_queries()
     from display_data import build
     build(check=True)
     checksums()

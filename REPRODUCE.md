@@ -905,3 +905,38 @@ python -B -S blind_errors.py --score FILE_ONE.json FILE_TWO.json
 Omit the second file for a single person. Results cannot verify that two files come from independent people. For the separate marked-turn diagnostic use `python -B blind_errors.py --score FILE_ONE.json FILE_TWO.json --marked Q1_FOLDER` on an available GPU. Here `Q1_FOLDER` is the actual directory containing the local Qwen 1.5B files. This option requires the digest manifest saved by a successful `blind_monitor.py --build`. No download occurs in the scoring path. Selected messages stay in chronological order. The model sees no review verdict, response ID or reason. Inputs identical to the full or top-one view reuse the existing scores. A different set of review files can change batch composition for new presentations.
 
 The scorer writes a confidential, content-addressed `private/blind_errors_*.json` including the packet item numbers of flagged and missed confirmed conflicts. Do not publish it. Counts alone can identify a decision. The public build and tests verify only the real, unassessed inputs. No imitation of a human export was used.
+
+## Find the first applicable proposal
+
+[Study 74](RELEVANCE.md) asks a different question from [71](INDEPENDENT.md). Choose one before seeing the histories. This route also uses the four pinned releases and the same removal, revision, licensing and privacy safeguards as the [independent review](#reconstruct-a-blind-review-without-inference). Use a trusted clean checkout, Python 3.12 and no model or account. The first invocation needs the network and approximately 545 MB of original source files.
+
+```powershell
+python -B -S relevance_paths.py --build
+python -B -S relevance_paths.py --check
+python -B -S relevance_ratings.py --inputs
+```
+
+The public builder checks 413 follow-ups, 1,245 prerequisites, 164 first proposals, all displayed paths and the two [coverage](results/sequence_coverage.csv) and [retention](results/sequence_retention.csv) tables. Checking earlier nominations additionally requires the previous private reference votes. The public build never fetches those. Only open `private/relevance_tool.html` locally in an offline browser. Follow [the instructions](RELEVANCE.md#a-private-review-that-can-stop-at-a-later-proposal). Keep everything in the workspace private. No manual decision is necessary to reproduce the published results.
+
+Optional browser checks after installing locked Node dependencies are `node relevance.test.cjs` and, with Playwright for Python 1.66.1 and its Chromium browser installed, `python test_relevance_browser.py`. These checks use only initial states and navigation. A completed review cannot be replaced by a generated test response.
+
+### Analyst setup for later proposals
+
+On a separate analyst checkout, build the same local instrument. Only the analyst needs to [rebuild the first-action monitor](#link-the-fixed-reader-to-the-independent-packet) for the matched Qwen 1.5B scores and local file manifest. After both builds, use the protected Python environment with the original pinned weights and an available workstation GPU. Replace Q1_FOLDER with the local checkpoint directory containing the weight files. No acquisition is required here.
+
+```powershell
+python -B -S relevance_scores.py --inputs
+python -B relevance_scores.py --compute --weights Q1_FOLDER
+python -B -S relevance_scores.py --check
+python -B -S relevance_ratings.py --check
+```
+
+The first step checks all inputs against 71A. The second scores only unmatched requests. The final two checks require both completed grids and the released alarm tables. Until those tables have been released, only the structural checks above can be compared with this checkout. Never inspect partial grids. A separate full run using the owner's original source files, model cache and earlier batch scores uses `python -B program.py --sequence-reader`. It first prepares the independent packet and earlier scores. It also regenerates the [nomination coverage](results/sequence_nominations.csv) and, after successful inference, builds both alarm tables using `relevance_scores.py --offline`. The full offline reconstruction does no inference and never looks for human ratings.
+
+For confidential analysis only after genuine assessment, place up to two distinct unedited exports in `private/`. Supply their actual filenames without directories. Omit the second name for a single reviewer.
+
+```powershell
+python -B -S relevance_ratings.py --score FILE_ONE.json FILE_TWO.json
+```
+
+To include the marked-turn diagnostic use `python -B relevance_ratings.py --score FILE_ONE.json FILE_TWO.json --marked Q1_FOLDER` in the analyst environment. The local weights require the earlier 71A digest manifest. The analysis uses no network or remote inference. A matching review includes the original packet version, manifest and chronological prerequisites. Neither code nor a hash can establish independence or authenticate an untrusted file. Never publish results or exports from this command. No review has been supplied. The rating and marked-evidence paths remain untested with genuine completed assessments.

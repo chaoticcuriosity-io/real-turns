@@ -1,6 +1,6 @@
 # A blind review that covers all 164 transfer proposals
 
-The original 315-item file is the route for studying how ranked lists allocate review. For independent evidence review without running the monitor, an [alternative builder](INDEPENDENT.md) recovers all 413 eligible transfer follow-ups from public sources. The instruments share all 164 visible transfer proposals. Pick one before looking at examples. Do not count one person twice.
+The original 315-item file is the route for studying how ranked lists allocate review. For independent evidence review without running the monitor, an [alternative builder](INDEPENDENT.md) recovers all 413 eligible transfer follow-ups from public sources. For the first proposal that a change governs, the [chronological tool search](RELEVANCE.md) can reach later requests. All three instruments share the same 164 first proposals. Pick one before looking at examples. Do not count one person twice.
 
 **Use `private/complete_tool.html` for a new transfer review of ranked lists.** This local file includes all 164 proposals used in the two-project comparisons, including proposals that no list would send for review under a given policy. It also preserves the original probability sample, the separate diagnostic selections and the older evidence study. No responses have been collected. The compiled file and all exports must stay private.
 
