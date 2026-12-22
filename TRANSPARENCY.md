@@ -512,3 +512,7 @@ The first checks on 47 motivated an additional review of [55B](protocols/55b-lis
 ### Checking the protected computations
 
 We copied the tracked [analysis code](https://github.com/chaoticcuriosity-io/real-turns/tree/4571fbc) to an isolated workspace with an empty results directory. We made the protected local inputs available there, including saved model outputs. A subset run of [the rebuild tool](isolated_rebuild.py) ran the request and transfer summaries followed by the additional reader analyses of agreement, score adjustment, paired labels, alarm errors and equal inputs. It produced exactly the 32 expected files. We compared their bytes with the public CSVs after normalizing Windows line endings and any initial UTF-8 byte marker. All 32 matched. This rechecks computation and release filtering from the same data. It does not re-collect data, repeat model calls or independently validate a label.
+
+### Disclosure checks on position labels
+
+We added [60A](https://github.com/chaoticcuriosity-io/real-turns/commit/b6922ce) while the first of two readers was running. The earlier 39 results and the throughput of the first reader were known. No new responses or output metrics had been examined. We exercised the additional [linked-count checks](index_release.py) on the paired responses from 39. The change removes some supporting fields, including intervals if they could expose a single changed answer. The success counts, denominators and decision criteria are unchanged.

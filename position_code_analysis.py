@@ -9,6 +9,7 @@ from design import ci
 from freeze import verify
 from govern_analysis import chosen
 import position_codes as c
+import index_release
 from sources import save
 
 BAD=c.g.INVALID
@@ -120,6 +121,7 @@ def contrast(rows,question,policy,values):
              losses=down if not interaction else None,effect=fmt(net/n),
              lower95=fmt(lower),upper95=fmt(upper),rule=rule,passed=passes(net),
              minimum=fmt(lo/n),maximum=fmt(hi/n),robust=passes(lo),masked=0)
+    out["_contributors"]=up+down
     return out
 
 
@@ -240,6 +242,13 @@ def check_earlier(rows,project,model,old):
             ret,=[r for r in attempts if r["question"]==q and r["assignment"]==v]
             assert a[fld]==int(ret["specific" if q=="governing" else "correct"])
         assert sum(score)==a["success"]
+        # Use only the archived responses to check the new release decision.
+        z=dict(question=q, **a)
+        if index_release.sensitive_panel(z):
+            index_release.omit(z, index_release.DETAIL)
+            assert all(z[k] is None for k in index_release.DETAIL.split())
+        else:
+            assert not z["masked"] and z["changes"]==a["changes"]
 
 
 def main(check=False):
@@ -264,6 +273,10 @@ def main(check=False):
         print("Verified the earlier two-map counts, all long-history prompts and 12 eligible panels.")
         return
     guard(out)
+    export=index_release.project(out)
+    count=index_release.restore_test(out,export)
+    print("Checked newly protected position fields",count)
+    out=export
     save(c.g.OUT/"position_codes_tables.json",dict(out))
     for name in NAMES:
         with (BASE/("index_"+name+".csv")).open("w",encoding="utf8",newline="") as f:
