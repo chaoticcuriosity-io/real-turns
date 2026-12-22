@@ -241,7 +241,7 @@ def summarize(screens, initial, choices):
     return dict(flow=flow,gate=gate,families=families,initial=excluded)
 
 
-def guard(tables):
+def guard(tables, projected=False):
     assert set(tables)=={"flow","gate","families","initial"}
     assert list(r["rule"] for r in tables["flow"])==list(RULES)
     assert all(tuple(r)==("rule",*FIELDS) for r in tables["flow"])
@@ -265,8 +265,9 @@ def guard(tables):
     for r,s in zip(tables["gate"],tables["families"],strict=True):
         assert set(r)=={"tier","screened","groups","calls","sufficient","released"}
         assert set(s)=={"tier",*FAMILIES}
-        assert all(approved(r[k]) for k in ("screened","groups","calls"))
-        assert int(r["sufficient"])==int(r["calls"] not in ("0","one_to_nine"))
+        if not (projected and r["tier"]=="primary" and mask_primary(tables)):
+            assert all(approved(r[k]) for k in ("screened","groups","calls"))
+            assert int(r["sufficient"])==int(r["calls"] not in ("0","one_to_nine"))
         if int(r["released"]):
             n = int(r["calls"])
             assert n>=10 and sum(int(s[f]) for f in FAMILIES)==n
@@ -335,9 +336,36 @@ def compute():
     print("Verified aggregate cache. No earlier observation or outcome was modified.")
 
 
-def report(only_flow):
-    tables = load(WORK)
+def mask_primary(tables):
+    """Protocol 66A. The unmasked primary matching counts never leave local memory in a report."""
+    new = tables["flow"][1]
+    return int(new["clean"])==1 or int(new["with_clean"])==1
+
+
+def project_release(tables):
     guard(tables)
+    safe = {key:[dict(r) for r in rows] for key, rows in tables.items()}
+    if mask_primary(safe):
+        r = safe["gate"][0]
+        assert r["tier"]=="primary" and not int(r["sufficient"]) and not int(r["released"])
+        for k in ("screened","groups","calls"):
+            r[k] = "withheld"
+    release_guard(safe)
+    return safe
+
+
+def release_guard(rows):
+    assert set(rows)=={"flow","initial","families","gate"}
+    if mask_primary(rows):
+        r = rows["gate"][0]
+        assert r["tier"]=="primary" and all(r[k]=="withheld" for k in ("screened","groups","calls"))
+        assert not int(r["sufficient"]) and not int(r["released"])
+        assert all(v in ("",None) for k,v in rows["families"][0].items() if k!="tier")
+    guard(rows, projected=True)
+
+
+def report(only_flow):
+    tables = project_release(load(WORK))
     for key,rows in tables.items():
         if only_flow and key!="flow":
             continue
