@@ -175,6 +175,8 @@ def offline():
     step("one_word.py","--offline")
     step("list_counts.py")
     step("lexical_analysis.py")
+    step("script_query.py","--offline")
+    step("query_analysis.py")
     step("list_markers.py","--offline")
     step("list_readers.py")
     step("request_analysis.py")
@@ -333,6 +335,9 @@ if __name__=="__main__":
         step("one_word.py","--plan")
         step("one_word.py","--acquire")
         step("one_word.py","--offline")
+    elif flags==["--script-retrieval"]:
+        step("script_query.py","--compute")
+        step("query_analysis.py")
     elif flags==["--list-scan"]:
         step("list_changes.py","--acquire")
         step("list_counts.py")

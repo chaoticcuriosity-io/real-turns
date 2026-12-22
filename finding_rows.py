@@ -819,4 +819,9 @@ ENTRIES = {
         "one:followups",
         "568",
     ],
+    "67": [
+        "pending",
+        "We compare rankings using the two recorded replies on either side of a request to change language.",
+        "The original tokenizer cannot retain Han characters. A tie resolved by recency could still count as a hit.",
+    ],
 }

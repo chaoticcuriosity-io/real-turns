@@ -492,3 +492,4 @@ study,role,file,sequence,commit,utc,action,blob
 66,table,results/scope_edits_flow.csv,330,200dfae766d48ebfb556d8476db3848dff76f3b9,2026-12-22T08:56:01Z,A,5efdfe141a114e27ae8292a64a359a593879a5ea
 66,table,results/scope_edits_gate.csv,330,200dfae766d48ebfb556d8476db3848dff76f3b9,2026-12-22T08:56:01Z,A,af2396b6c03905789570d1eeaeccae84b0a45eca
 66,table,results/scope_edits_initial.csv,330,200dfae766d48ebfb556d8476db3848dff76f3b9,2026-12-22T08:56:01Z,A,aa0e157509b3b1267403e4d570428a4cca9de024
+67,plan,protocols/67-script-retrieval.md,331,c86d356cd562465776d340ce257518fd75395964,2026-12-22T09:00:18Z,A,0a7decd392734021537c4e2ca20117a23d786d25
