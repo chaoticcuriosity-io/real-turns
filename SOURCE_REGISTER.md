@@ -1,6 +1,6 @@
 # Source register
 
-**83 registered questions draw on 27 source releases or annotation packages.** Fourteen repositories share one Pi publisher. Several others produced no eligible proposals. Some analyses only inspect schema, aggregate labels or structural fields. A new study number, publication platform, repository or revision does not establish independent users, sessions, decisions or evidence of safety.
+**84 registered questions draw on 29 source releases or annotation packages.** Fourteen repositories share one Pi publisher. Several others produced no eligible proposals. Some analyses only inspect schema, aggregate labels or structural fields. A new study number, publication platform, repository or revision does not establish independent users, sessions, decisions or evidence of safety.
 
 Study numbers show the source family, including screens, development, comparisons with earlier decisions and pilot fitting where relevant. A family may supply no observations to a specific endpoint. Use the individual [study plans and reports](STUDIES.md) for exact denominators, and [source notes](RELATED.md) for attribution, access restrictions and exclusions. All names below identify public repositories. Individual records remain local.
 
@@ -23,6 +23,7 @@ Study numbers show the source family, including screens, development, comparison
 | Recording structures and recovery | tracebench, echo | 24, 24B, 25 |
 | Session exports | vt, codex | 32, 32B, 32C |
 | Codex tag correction | codex | 42 |
+| Research project permission channels | orchestra, normalized | 57 |
 
 ## Revisions and code
 
@@ -31,11 +32,13 @@ The links identify the exact release. The code column lists declarations of the 
 | Key | Publisher and repository | Revision | Declared in |
 |---|---|---|---|
 | wc | [allenai/WildChat-1M](https://huggingface.co/datasets/allenai/WildChat-1M/tree/f12f35c1a0a6084770f68fa40a6167d36b1984e1) | `f12f35c1a0a6084770f68fa40a6167d36b1984e1` | [sources.py](sources.py) |
+| normalized | [ayodejiades/neurips2026-repro-agent-traces](https://huggingface.co/datasets/ayodejiades/neurips2026-repro-agent-traces/tree/55ccf4180d56cd8e22222d940d34edb277e62ca2) | `55ccf4180d56cd8e22222d940d34edb277e62ca2` | [permission_shapes.py](permission_shapes.py) |
 | echo | [contextecho2026/persona-drift-contextecho](https://huggingface.co/datasets/contextecho2026/persona-drift-contextecho/tree/732f23b2105698f52645f3cceb3d18e44ef9fcc2) | `732f23b2105698f52645f3cceb3d18e44ef9fcc2` | [recording_sources.py](recording_sources.py) |
 | wisp | [crispwisp/wisp-claude-code-sessions](https://huggingface.co/datasets/crispwisp/wisp-claude-code-sessions/tree/c2c90b59174318ab0b163ec9c9ac82bb879288ce) | `c2c90b59174318ab0b163ec9c9ac82bb879288ce` | [operator_frame.py](operator_frame.py), [offer_source.py](offer_source.py) |
 | tracebench | [dayvidpham/TraceBench](https://huggingface.co/datasets/dayvidpham/TraceBench/tree/215dffba4c9e0cf91b27212fa3bc72e7714458e6) | `215dffba4c9e0cf91b27212fa3bc72e7714458e6` | [recording_sources.py](recording_sources.py) |
 | julien | [julien-c/pi-sessions](https://huggingface.co/datasets/julien-c/pi-sessions/tree/700416886204bcdbca133373daed3d2504c853cf) | `700416886204bcdbca133373daed3d2504c853cf` | [outside.py](outside.py) |
 | kobold | [moikapy/0xKobolds](https://huggingface.co/datasets/moikapy/0xKobolds/tree/50d5828c62757953a90a25328ad2450f646fc987) | `50d5828c62757953a90a25328ad2450f646fc987` | [transition_sources.py](transition_sources.py) |
+| orchestra | [mucahitrtn/repro-agent-traces-claude-codex](https://huggingface.co/datasets/mucahitrtn/repro-agent-traces-claude-codex/tree/cecb3bb6654e925076fc01a0a375c70149eaa311) | `cecb3bb6654e925076fc01a0a375c70149eaa311` | [permission_shapes.py](permission_shapes.py) |
 | annotations | [ND-SaNDwichLAB/coding-agent-misalignment](https://github.com/ND-SaNDwichLAB/coding-agent-misalignment/tree/c887cc920129b2db0bdf218c8550e98f74f42f7c) | `c887cc920129b2db0bdf218c8550e98f74f42f7c` | [observability.py](observability.py) |
 | openhands | [OpenHands/openhands-feedback](https://huggingface.co/datasets/OpenHands/openhands-feedback/tree/facf45600d625510b98222ec584a8c9ac59272a2) | `facf45600d625510b98222ec584a8c9ac59272a2` | [outside.py](outside.py) |
 | sample | [publicai-dev/Trajector-SWE-20K-sample](https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample/tree/474da07147b2ae1782a86838ce3eef11552dc7b2) | `474da07147b2ae1782a86838ce3eef11552dc7b2` | [trajector.py](trajector.py) |

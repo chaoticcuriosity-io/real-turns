@@ -39,6 +39,7 @@ The [prospective small transfer](MATCHING.md#what-happened-on-the-new-proposals)
 
 | Question | Finding | Inspect |
 |---|---|---|
+| Can we verify reported approvals? | In two reportable formats 1,369/1,369 and 1,125/1,126 proposals linked to returns. None linked to a structured permission decision under the named-field rule. All 47 wider matches were settings. | [Permission links](PERMISSIONS.md) |
 | Did the most extreme orders carry over? | In a prospective transfer at FP32, conflict scores rose on all 164 proposals for each reader. We selected the orders on the pilot. | [Replication](REPLICATION.md) · [Cutoff and dependence checks](THRESHOLDS.md) |
 | Did the retrieval effect itself change across orders? | On four new projects, the same 30 proposals gave two more Phi alarms with retrieval in one order and one fewer in another. The separate publisher supplied only 11 proposals. | [Precommitted test](TRANSITIONS.md) · [Checking for hindsight across review items](CENSUS.md) |
 | Did the grouping code match the plan? | A filter used six distinct word trigrams where the plan allowed five. Restoring 148 messages added no session links or changes of assignment. | [Discrepancy and audit](TRIGRAMS.md) |

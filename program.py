@@ -199,6 +199,8 @@ def offline():
     step("recovered_panel.py","--analyze")
     step("export_shapes.py")
     step("export_links.py")
+    step("permission_links.py")
+    step("permission_settings.py")
     step("export_frame.py")
     step("export_panel.py","--analyze")
     step("repeat_after.py")

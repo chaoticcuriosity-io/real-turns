@@ -120,6 +120,7 @@ RULES="""
 55B - list_reader_*
 56 - yield_*
 56B - complete_audit_*
+57 - permission_*
 All workload compute_ledger
 """.strip()
 

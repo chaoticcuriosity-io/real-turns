@@ -29,6 +29,7 @@ FAMILIES=[
     ("Recording structures and recovery", "tracebench echo", "24 24B 25"),
     ("Session exports", "vt codex", "32 32B 32C"),
     ("Codex tag correction", "codex", "42"),
+    ("Research project permission channels", "orchestra normalized", "57"),
 ]
 CHECKPOINTS=("q1","q7","m7","phi","ll8","q32","ll70")
 # Revisions from observed adapter constants, reviewed together and held fixed.
@@ -66,6 +67,8 @@ EXPECTED={'pi': ('thomasmustier/pi-extensions-sessions', 'd72eff68eac64751792198
  'tui': ('thomasmustier/economist-tui-sessions', '4677c01face70c24a104c85dd5bb2f42052e46b0'),
  'glass': ('thomasmustier/pine-of-glass-sessions', '6a335bccb1b5558ed48f11af5f3bd6c36ab4aa87'),
  'pinet': ('thomasmustier/pinet-sessions', '687928bb07eb417a048a90a4e4e9a93cd2683ec7'),
+ 'orchestra': ('mucahitrtn/repro-agent-traces-claude-codex', 'cecb3bb6654e925076fc01a0a375c70149eaa311'),
+ 'normalized': ('ayodejiades/neurips2026-repro-agent-traces', '55ccf4180d56cd8e22222d940d34edb277e62ca2'),
  'parent': ('publicai-dev/Trajector-SWE-20K', 'a27856d4f49af6326b807ddd0c6a40234b01a6a8')}
 
 
@@ -99,7 +102,7 @@ def collect():
 
     for file,container in [("sources","S"),("transfer","PROJECTS"),("outside","SOURCES"),
                            ("recording_sources","RELEASES"),("transition_sources","PROJECTS"),("export_shapes","DATA"),
-                           ("models","MODELS"),("larger","MODELS")]:
+                           ("permission_shapes","RELEASES"),("models","MODELS"),("larger","MODELS")]:
         for k,pair in literal(file,container).items():
             add(file,k,pair)
     for key,file,field in [("agentlogs","linkage","DATA"),("annotations","observability","REPO"),

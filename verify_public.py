@@ -3306,6 +3306,48 @@ def total_census():
     print("Checked the combined census, gate counts and inherited audit coverage.")
 
 
+def permission_audit():
+    inventory={"claude":(2,5963),"codex":(47,10904),"export":(6,2790)}
+    require([len(table("permission_"+s)) for s in ("streams","pairs","coverage","settings")]==[3,6,6,1],
+            "Permission instrumentation panels")
+    for fmt,(files,records) in inventory.items():
+        s=one("permission_streams",format=fmt)
+        require(int(s["files"])==int(s["distinct"])==files and int(s["records"])==records and
+                s["omitted"]=="0","File or line accounting")
+        prior=[]
+        for panel in ("main","no_shared_keys"):
+            a=one("permission_pairs",format=fmt,panel=panel)
+            b=one("permission_coverage",format=fmt,panel=panel)
+            require(a["withheld"]==b["withheld"]==str(int(fmt=="claude")),"Format mask")
+            if fmt=="claude":
+                require(all(not v for y in (a,b) for k,v in y.items() if k not in
+                            ("format","panel","withheld")),"Subminimum outcome")
+                continue
+            n=int(a["calls"])
+            require(n>=20 and 5<=int(a["streams"])<=files and int(b["records"])==records,
+                    "Eligible format")
+            require(sumcols(a,"both result_only decision_only neither")==n==
+                    sumcols(b,"linked no_key repeat_key no_return multiple wrong_family reversed path"),
+                    "Call partitions")
+            require(sumcols(a,"both result_only")==int(b["linked"]) and
+                    sumcols(b,"linked unlinked")==int(b["returns"]) and
+                    sumcols(a,"both decision_only")==int(b["named"])==0,"Channel visibility")
+            require(0<int(a["min_delete"])<int(a["result_only"]) and a["repeated_sequences"]=="0",
+                    "Deletion and sequence diagnostic")
+            prior.append([{k:v for k,v in y.items() if k!="panel"} for y in (a,b)])
+        if fmt!="claude":
+            require(prior[0]==prior[1],"Collision sensitivity")
+            expected={"codex":(45,1369,1369,1307),"export":(6,1126,1125,545)}
+            require(tuple(int(a[k]) for k in ("streams","calls","result_only","min_delete"))==expected[fmt],
+                    "Permission result panel")
+    z=one("permission_settings",format="codex")
+    b=one("permission_coverage",format="codex",panel="main")
+    require(z["records"]==b["records"] and z["files"]==z["hit_streams"]==z["setting"]==
+            z["wider"]==z["intersection"]==z["configuration"]==b["other"]==b["setting"]=="47"
+            and sumcols(z,"setting_only wider_only unresolved unresolved_streams")==0,
+            "Unclassified envelopes resolved as settings")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3411,6 +3453,7 @@ def main():
     from bounds_data import build as bound_figure
     require(bound_figure(check=True)>=4,"Review policy figures")
     total_census()
+    permission_audit()
     from display_data import build
     build(check=True)
     checksums()

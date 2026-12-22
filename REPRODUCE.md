@@ -614,3 +614,17 @@ The 315-item packet is distinct from the earlier 292-item version. The HTML page
 Only when a genuine assessment file exists, place that export in the private directory and run `python complete_ratings.py private-complete-tool.json`. After 44 use `python complete_ratings.py --additional private-complete-tool.json` for all four. Append a second distinct export name to retain two reviewers separately and also calculate the conservative joint reading. The original names are examples of the browser's download naming convention. An incomplete file remains incomplete. A privacy exclusion in either file suppresses matching user histories from both. The commands reject an incompatible manifest, order, rating or file location and never update public results.
 
 The private summary in `private/phase2/` uses a separate name for the two-reader and four-reader versions. It contains counts for earlier studies under their own inclusion rules plus bounds on listed and missed qualifying conflicts for the paired 164. Do not overwrite a different existing private report. Recall bounds are exact pairs of numerator and denominator, conditional on a positive total. For a paired difference the coefficients share one unknown status per proposal. The ratios and finite bounds in this command apply only to the recorded paired sample.
+
+## Structural permission links
+
+The [plan](protocols/57-permission-links.md), [schema map](protocols/57a-permission-map.md) and [vocabulary check](protocols/57b-setting-check.md) all precede their respective measurements. Check rights and removal requests on both pinned cards before acquiring, including any newly edited discussion. Run locally in a protected working directory. All commands in this section use only the Python standard library. Redirect diagnostics to private files.
+
+```powershell
+python -S permission_shapes.py --check
+python -S permission_shapes.py --acquire
+python -S permission_shapes.py --schema
+python -S permission_links.py --confirm
+python -S permission_settings.py --confirm
+```
+
+Acquisition verifies the original streams and saves structural fields and opaque keys only. The first confirmation re-reads all inputs and independently checks the event sequences. The second re-reads the Codex subset. No credentials, model scores, uploaded results or executed tool calls are required. For subsequent offline computation run `python -S permission_links.py`, then `python -S permission_settings.py`. To check an existing set of results against source bytes, run the acquisition above in a separate protected checkout and substitute `--verify-source` for each `--confirm`. A different permission policy or differently normalized stream can lead to a different result. Do not automatically replace a pin.

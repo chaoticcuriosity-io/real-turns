@@ -78,6 +78,7 @@ GROUPS=[
         ("09B","46e776e","09b-log-availability","key_coverage","LINKAGE","presence_flags","Census following a metadata discrepancy","Do positive log indicators imply available event rows?"),
         ("09C","d78e2f2","09c-alternate-key","alternate_link","LINKAGE","linkage_alternative","Same event partitions, alternate field","Would a second field recover more results?"),
         ("13","3769332","13-observability","observability","OBSERVABILITY","observability_bounds","Secondary analysis of published labels","How often could resolution after user pushback be assessed?"),
+        ("57","c111352","57-permission-links","permission_links","PERMISSIONS","permission_pairs","Two new project exports, mapping frozen after schema inspection","Can an exported decision be linked to a particular tool proposal?"),
         ("14","df8bf91","14-denial-signals","denial_audit","DENIALS","denial_signals","New classification after broad error counts","Did denial language indicate a human decision?"),
         ("21","d1476d8","21-trajector","trajector_panel","TRAJECTOR","trajector_sample","New open sample, card totals corrected","Can a user role distinguish people from tool results?"),
         ("24","2f43b67","24-recording-formats","recording","RECORDINGS","recording_transitions","Indexed projections and parent graphs","Can we recover the first proposal after a follow-up?"),
@@ -113,6 +114,7 @@ NOTE=("A public commit records a research decision. It provides neither independ
 
 
 ADDITIONS={
+    "57":(("Field map","57a-permission-map"),("Settings check","57b-setting-check")),
     "55":(("Query markers","55c-list-markers"),),
     "41":(("Absence scores","41b-absence-scores"),),
     "54":(("Chronological access","54a-future-context"),),
