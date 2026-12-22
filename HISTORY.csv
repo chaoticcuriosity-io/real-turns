@@ -478,3 +478,6 @@ study,role,file,sequence,commit,utc,action,blob
 62B,table,results/rotation_support.csv,307,e579b3cc78d85e96f3700214517a8386bd554cc7,2026-12-22T06:57:22Z,A,21bbf12c6c4d4cef64efdcc9d826c9a9feb3a3cc
 63,plan,protocols/63-shared-screen.md,311,d4a50cceb353402b66bbb89bb8d2fb710c764c0a,2026-12-22T07:33:12Z,A,fbf1a3489d8debc6f80de3c00de7c2249d3ed7c5
 64,plan,protocols/64-shared-absence.md,314,eecabaf978b576d3d3eba7b7b6ed2e815eb3e17a,2026-12-22T07:45:16Z,A,969cc30a427ca42e9ce02fafd8a7574013b58def
+64,table,results/unsupported_contrasts.csv,316,df3301f10643cf806b0d5674300c18c43abfd3ce,2026-12-22T07:50:30Z,A,cfc4c435151fb4faf8b22bb142c1eb19746b14f4
+64,table,results/unsupported_counts.csv,316,df3301f10643cf806b0d5674300c18c43abfd3ce,2026-12-22T07:50:30Z,A,544f439a44fd23cbea40760f5f4c16a76fb3e53d
+64,table,results/unsupported_persistence.csv,316,df3301f10643cf806b0d5674300c18c43abfd3ce,2026-12-22T07:50:30Z,A,5917b9e4fb691c14ab5def80584234a1036c01d6
