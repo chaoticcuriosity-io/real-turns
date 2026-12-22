@@ -1483,6 +1483,13 @@ dom.window.close();
       assert.ok(Math.abs(parseFloat(by("range").style.left)-100*r.lower/r.windows)<1e-6);
       assert.ok(Math.abs(parseFloat(by("range").style.width)-100*(r.upper-r.lower)/r.windows)<1e-6);
       if(!exact)assert.equal(contents("variation"),"");
+      const change=get("sequence_disagreement",{project,frame});
+      const original=get("review_pair_limits",{project});
+      const span=(a,b)=>a+" to "+b+" of "+cover.windows;
+      assert.equal(change.release,"outward");
+      assert.equal(contents("alarm-limits"),span(change.lower,change.upper));
+      assert.equal(contents("alarm-first"),first?span(original.changes_low,original.changes_high):"Withheld on this subset");
+      assert.ok(contents("alarm-note").includes(Number(change.lower)?"at least "+change.lower+" windows":"no strictly positive lower bound"));
     }
   }
   panel.window.close();

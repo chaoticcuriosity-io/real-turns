@@ -60,6 +60,17 @@
 <div id="composition" role="list"></div>
 <p class="detail" id="variation"></p>
 </div>
+<section id="alarm-check" class="breakout" aria-labelledby="check-title">
+<div class="label">Separate measurement &nbsp; / &nbsp; Alarm changes</div>
+<h2 id="check-title">How often can retrieval change the alarm?</h2>
+<p>Keep one recorded proposal fixed. Compare Qwen 1.5B on the full user history and on the single message returned by BM25. Then vary which proposal supplies that comparison in each window.</p>
+<dl>
+<div><dt>First request only</dt><dd id="alarm-first"></dd></div>
+<div><dt>One eligible request per window</dt><dd id="alarm-limits"></dd></div>
+</dl>
+<p class="detail" id="alarm-note"></p>
+<p class="fine">Both ranges protect small groups. The endpoints need not be attainable. No public count identifies the direction or correctness of a change. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE.md#alarm-disagreements">Analysis and caveats ↗</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/sequence_disagreement.csv">Public limits ↗</a></p>
+</section>
 </div>
 </section>
 <section id="flow" class="chapter">

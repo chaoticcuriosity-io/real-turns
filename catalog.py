@@ -141,6 +141,7 @@ RULES="""
 56B - complete_audit_*
 71 - review_census_* review_pair_*
 74 - sequence_*
+74 relevance_scores sequence_work sequence_disagreement
 57 - permission_*
 58 - adjustment_*
 All workload compute_ledger

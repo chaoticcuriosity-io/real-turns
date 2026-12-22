@@ -48,6 +48,11 @@ def project_data(project):
         group = counts(row("sequence_coverage", project=project, frame=frame),
                        "windows sessions groups multiple opportunities")
         group["keep"] = limits("sequence_retention", project, frame)
+        a = row("sequence_disagreement", project=project, frame=frame)
+        if a["release"] != "outward" or int(a["windows"]) != group["windows"] or any(
+                a[k] for k in ("variable","equal_groups","fraction","low95","high95","guaranteed_majority")):
+            raise ValueError("Revisit the protected disagreement limits")
+        group["disagreement"] = counts(a,"lower upper")
         out[frame] = group
     return out
 

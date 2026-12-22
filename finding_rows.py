@@ -44,7 +44,7 @@ ENTRIES = {
     "74": [
         "observed",
         "For @ of 135 Excel windows, whether BM25 kept the newest turn depended on which observed proposal supplied the query. Retention ranged from 46 to 96 windows.",
-        "Applies if one visible request supplies the query in every window. No relevance or change judgments. The first proposal alone gave 78.",
+        "The first proposal alone gave 78. With one request selected in every window the full and retrieved alarms differed in at least 30. No human judgments of relevance or correctness.",
         "sequence_retention",
         "project=excel frame=all",
         "one:variable",

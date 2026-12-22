@@ -80,4 +80,15 @@ Counts precede rates. Rate comparisons require ten conflicts, ten compatible act
 
 ### Alarm disagreements
 
-The [second measurement](protocols/74-first-relevant.md) is pending. It uses 2,712 presentations on actual proposals, two evidence views and two prompt orders. Of 2,656 distinct queries within the project and order blocks, 644 reuse exact earlier readings and 2,012 require local inference. Outcomes will be checked only after all four files are complete.
+We compared the fixed Qwen 1.5B monitor’s two readings of **the same proposal**. One used all eligible user messages. The other used the top BM25 message. An alarm changed if the readings landed on opposite sides of the 0.50 conflict threshold, including equality on the alarm side. For each window we asked two questions. Did it change for every observed candidate? Did it change for at least one?
+
+| Project | First proposal only | Any one choice per window | Restrict to the prefix before a bundle |
+|---|---:|---:|---:|
+| Mono | 5–9 of 29 | 0–19 of 29 | 0–19 of 25 |
+| Excel | 55–59 of 135 | 30–94 of 135 | 30–84 of 120 |
+
+**For Excel at least 30 windows would show a change under any such choice.** This also holds on the smaller set with an eligible request before the first bundle. The same windows need not be involved. On Mono the broader public limits alone establish no strictly positive floor. Choosing the first request everywhere is one particular selection. It gives narrower [previously released limits](results/review_pair_limits.csv).
+
+The [limits](results/sequence_disagreement.csv) round outwards as specified in the [plan](protocols/74-first-relevant.md). They protect small cells. The endpoints may be unattainable. Subtracting them would mix rounding and genuine variation between requests. We withhold the variation count, group estimates, intervals and change directions. Neither a change nor stability establishes correctness. A reviewer can also find no applicable proposal, which this calculation cannot represent.
+
+The [work record](results/sequence_work.csv) covers 2,712 presentations in two evidence views and two answer orders. We reused 644 exact readings, collapsed 56 duplicates and scored 2,012 new inputs locally (503,686 input tokens). All four files passed the completeness, prompt and score checks. The [interactive comparison](https://chaoticcuriosity-io.github.io/real-turns/paths.html#alarm-check) lets you change the project and the bundle rule.

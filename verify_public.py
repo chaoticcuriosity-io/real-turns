@@ -5582,6 +5582,55 @@ def state_readouts():
     print("73 • Verified factor contrasts at four depths, probability controls, 02B identity and all decisions.")
 
 
+def sequence_alarms():
+    """74. No exact disagreement counts, direction of change or per-window judgments."""
+    require(len(table("sequence_disagreement"))==4 and len(table("sequence_work"))==2,
+            "Four nested frames and two reader cost rows")
+    def bracket(v,n):
+        lower=(v//5)*5
+        if n-lower<4:
+            lower-=5
+        return lower,n if n-lower<9 else lower+4
+    logical=first=extra=0
+    for p in ("mono","excel"):
+        old=one("review_pair_limits",project=p)
+        work=one("sequence_work",project=p)
+        all_cases=one("sequence_coverage",project=p,frame="all")
+        n=int(all_cases["windows"])
+        count=4*int(all_cases["opportunities"])
+        require(int(work["presentations"])==count and int(work["reused"])==int(old["inputs"])
+                and int(work["reused_tokens"])==int(old["tokens"]),"Reuse certified first readings")
+        new=int(work["fresh"])
+        require(0<new<=count-int(work["reused"]) and new<=int(work["fresh_tokens"])<=3072*new,
+                "Charge distinct new candidates")
+        logical+=count
+        first+=int(work["reused"])
+        extra+=new
+        for frame in ("all","before_bundle"):
+            reference=one("sequence_coverage",project=p,frame=frame)
+            row=one("sequence_disagreement",project=p,frame=frame)
+            m=int(row["windows"])
+            require((row["windows"],row["groups"])==(reference["windows"],reference["groups"]) and
+                    m<=n and row["release"] in ("outward","withheld"),
+                    "Restricted disagreement totals")
+            require(all(row[k]=="" for k in ("variable","fraction","equal_groups","low95","high95",
+                                              "guaranteed_majority")),"No exact or directional diagnostic")
+            if row["release"]=="withheld":
+                require(row["lower"]==row["upper"]=="","Withheld across both endpoints")
+                if frame=="all":
+                    require(one("sequence_disagreement",project=p,frame="before_bundle")["release"]=="withheld",
+                            "Check nested disclosures")
+                continue
+            lo,hi=int(row["lower"]),int(row["upper"])
+            require(0<=lo<=hi<=m and lo==bracket(lo,m)[0] and hi==bracket(hi,m)[1],
+                    "Outward count bands")
+            if frame=="all":
+                require(lo<=int(old["changes_low"])<=int(old["changes_high"])<=hi,
+                        "71A initial band inside 74 outer limits")
+    require((logical,first,extra)==(2712,644,2012),"All visible candidates and charged inputs")
+    print("74 • Verified the protected alarm limits and 2,012 additional inputs across 678 candidates.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -5750,6 +5799,7 @@ def main():
     position_labels()
     screen_forms()
     state_readouts()
+    sequence_alarms()
     from display_data import build
     build(check=True)
     checksums()

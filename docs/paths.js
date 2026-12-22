@@ -68,6 +68,14 @@
       set("conclusion","The published limits leave the majority question open.");
       set("reason","The protected range crosses half. The true range could be narrower. Its endpoints and the first-request count for this subset are withheld.");
     }
+    const z=cell.disagreement;
+    const span=(a,b)=>a+" to "+b+" of "+n;
+    set("alarm-first",full?span(p.alarms.changes_low,p.alarms.changes_high):"Withheld on this subset");
+    set("alarm-limits",span(z.lower,z.upper));
+    set("alarm-note",pairedName+". "+
+        (z.lower?"Even the protected lower limit implies disagreement in at least "+z.lower+
+          " windows under every allowed selection.":"These limits alone establish no strictly positive lower bound.")+
+        " The gap between the limits cannot tell us how many windows depend on the proposal.");
     set("windows",n); set("multiple",cell.multiple); set("actions",cell.opportunities); set("groups",cell.groups);
     set("frameNote","¹ Distinct within each window across "+cell.sessions+" sessions. "+
         (full?"Use one eligible request per window, including requests in the same assistant message.":"Stop before the first assistant message that contains several requests. The smaller set overlaps the whole-window analysis.")+
