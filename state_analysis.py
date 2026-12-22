@@ -130,7 +130,10 @@ def effects(data):
 
 def rounded(x):
     check(np.isfinite(x))
-    return round(float(x), 8)
+    value = round(float(x), 8)
+    field = f"{value:.8f}"
+    check(float(field) == value)
+    return field
 
 
 def summarize(reader, frame, policy, values, sampling):

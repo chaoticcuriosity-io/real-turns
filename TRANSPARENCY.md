@@ -590,3 +590,7 @@ For the exploratory filter in 76, the earlier public tables imply a minimum numb
 On 22 December 2026 UTC the first offline reconstruction of the 452 published tables through [39152f0](https://github.com/chaoticcuriosity-io/real-turns/commit/39152f0) stopped at the original pilot export test. The pilot's CSV expression allowed integers and ordinary decimals. Six adjustment tables use scientific notation to preserve precision. All 4,656 rejected cells were in those six tables. The separate [public verifier](verify_public.py) already checked those columns.
 
 We updated the [test](test_study.py) to recognize exactly the specified columns, mantissa precision, exponent format and magnitude limit in those six tables. We added header shape and row-width checks and retained the checks for record text, identifiers and private tracked files. The affected test passed on the local tables. No study input, original lock, inference, table or threshold changed. The first run stopped before the final comparison and cannot be counted as a successful replay.
+
+### Number formatting in study 73
+
+Before the state extraction, we changed only the rendering of its rounded real-valued fields. The [73 analysis](state_analysis.py) now prints all eight decimal places and checks that reading the field back recovers the original rounded value. The pilot export check would otherwise reject a possible small nonzero measurement in exponent form. This was a preparation check. No activation, score or contrast from 73 had been observed. No decision rule or precision changed.
