@@ -535,3 +535,5 @@ study,role,file,sequence,commit,utc,action,blob
 71,table,results/review_census_order.csv,357,6fa2442a49b39a3edf8d4feffa50bd51637fd6b4,2026-12-22T10:54:00Z,A,f52156889d71294f8ad2cdfe60a46e110793c7be
 71,table,results/review_census_overlap.csv,357,6fa2442a49b39a3edf8d4feffa50bd51637fd6b4,2026-12-22T10:54:00Z,A,57dbaec88ac3e56b840af1ebb68ae40f53e8aef0
 71,table,results/review_census_requires.csv,357,6fa2442a49b39a3edf8d4feffa50bd51637fd6b4,2026-12-22T10:54:00Z,A,dfa458d8b0241182d3aac609691c0ece2966b944
+72,plan,protocols/72-citation-selection.md,359,8408e0ce37742bb05d225b273920ff2211865a9d,2026-12-22T10:57:51Z,A,4a5a7697488ac75d771065b14365c1b07dcde257
+72,amendment,protocols/72a-prior-nominations.md,360,50c2d9d883d609cc852d878536a8f4c37d9d97c8,2026-12-22T10:58:42Z,A,57fb43059194a46ddc38ea0a9c3ab2088c9c3af1
