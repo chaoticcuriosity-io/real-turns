@@ -3278,7 +3278,8 @@ def reply_index():
 
 
 def yield_checks():
-    families=(("yield_","earlier",("q1","phi"),"capacity_"),)
+    families=(("yield_","earlier",("q1","phi"),"capacity_"),
+              ("yield_extra_","added",("q7","m7"),"readers_"))
     seen={}
     for stem,which,readers,base in families:
         sizes=table(stem+"sets")
@@ -3429,7 +3430,8 @@ def permission_audit():
 def adjustment():
     from itertools import product
     import math
-    families=(("adjustment_",("q1","phi"),"consensus_"),)
+    families=(("adjustment_",("q1","phi"),"consensus_"),
+              ("adjustment_extra_",("q7","m7"),"consensus_extra_"))
     panels={"mono":(29,16),"excel":(135,42)}
     methods=("raw","scalar","letter","position","offset","four","four_adjusted")
     folds=range(1,6)

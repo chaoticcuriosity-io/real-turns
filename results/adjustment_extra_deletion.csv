@@ -1,0 +1,9 @@
+frame,reader,n,groups,view,percent,reverse,improved,worse,gain_margin,cost_margin,both
+mono,q7,29,16,full,20,0,0,16,0,0,0
+mono,q7,29,16,bm1,20,0,0,16,0,0,0
+excel,q7,135,42,full,20,0,0,42,0,0,0
+excel,q7,135,42,bm1,20,0,0,42,0,0,0
+mono,m7,29,16,full,20,0,0,16,0,1,0
+mono,m7,29,16,bm1,20,0,0,16,0,0,0
+excel,m7,135,42,full,20,0,0,42,0,8,0
+excel,m7,135,42,bm1,20,0,0,42,0,5,0

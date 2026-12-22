@@ -76,7 +76,7 @@ GROUPS=[
         ("43","f2bb7bb","43-review-capacity","capacity","CAPACITY","capacity_summary","Known cutoffs, new fixed review comparisons","Does changing evidence replace more of the review list?"),
         ("50","e0b1f03","50-representatives","representatives","REPRESENTATIVES","representatives_lists","Earlier displays, new dependence check","Does the reversal survive one proposal per linked group?"),
         ("50B","29fa3cf","50b-three-or-four","mono_slots","REPRESENTATIVES","mono_slots_cells","After a reversal on Mono","Did the number of slots or the change of grouping matter?"),
-        ("58","2416758","58-display-adjustment","display_adjustment","ADJUSTMENT","adjustment_lists","Exploratory on the smaller readers, additional comparison pending","Can one adjusted reading approximate a four-reading list?"),
+        ("58","2416758","58-display-adjustment","display_adjustment","ADJUSTMENT","adjustment_lists","Exploratory on the smaller readers, precommitted 7B test","Can one adjusted reading approximate a four-reading list?"),
         ("53","e7dd866","53-votes-and-ranks","consensus","CONSENSUS","consensus_summary","Known smaller readers, new 7B grids","Which fixed review list overlaps the most individual displays?"),
         ("43B","212d54a","43b-counts-and-ranks","capacity_policy","VOLUME","capacity_rules","Post hoc response to four ranking reversals","What if review numbers come from the pilot?"),
         ("56B","270b2f5","56b-transfer-census","complete_audit","FULL_AUDIT","complete_audit_requires","Expanded instrument before any ratings","How many earlier entries must a blinded assessor reach?"),

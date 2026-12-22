@@ -21,7 +21,7 @@ Neither smaller reader met the specified rule. A list contains six of 29 Mono pr
 
 The single-reading adjustment changed 6.67% to 12.05% of the chosen positions on average. Those substitutions bought just 0.36 to 0.91 percentage points of overlap with other displays. The adjusted lists still lost 6.54 to 8.60 points against the four-reading average. Reversing the final tie order left all four gains below a point. So did changing the review fraction to 10% or 30%. Deleting any one linked group preserved the direction of the small gain with full evidence. None of those deletions put the single adjusted reading within a point of four readings.
 
-The primary comparison is reserved for **two 7B readers**, since the earlier Qwen and Phi results informed this design. The plan requires at least a one-point gain and, to be competitive with four, a gap no larger than one point on each project and reader under both tie directions. These are comparison margins for stability. They have no interpretation as tolerable safety error.
+The [primary comparison below](#what-happened-on-the-two-additional-readers) uses **two 7B readers**, since the earlier Qwen and Phi results informed this design. The plan requires at least a one-point gain and, to be competitive with four, a gap no larger than one point on each project and reader under both tie directions. These are comparison margins for stability. They have no interpretation as tolerable safety error.
 
 ## How the estimates were fit
 
@@ -80,3 +80,35 @@ Removing each of the 16 Mono and 42 Excel groups in turn preserved the four-call
 ## What to carry forward
 
 Choose the measurement before choosing the adjustment. In these data, improving agreement with an average score was insufficient to approximate a review list. The estimate of a paired difference can get worse when the estimates for both inputs get better. These observations concern repeatability of a measurement on a finite set of real proposals, answer formats and readers. They do not identify which conflicts a person would confirm, whether retrieval helped a decision, or which requests a system should allow.
+
+## What happened on the two additional readers?
+
+**The primary list test failed.** A single adjusted reading displaced more positions than a raw reading on every 7B transfer at 20%. The average loss increased by 0.52 to 2.33 points. Reversing the final tie order left every conclusion unchanged. Removing one linked group at a time gave no case meeting both margins. The four-call policy is a separate comparator. On Mistral in Excel even a single raw call gave lower average list loss than the four-call mean.
+
+| Full evidence | One | Adjusted | Gain | Four | Gap to four | Four adjusted |
+|---|---:|---:|---:|---:|---:|---:|
+| Mono · Qwen 7B | 25.47 | 26.33 | −0.85 | 21.00 | +5.32 | 21.63 |
+| Mono · Mistral 7B | 31.13 | 33.38 | −2.25 | 30.74 | +2.63 | 27.58 |
+| Excel · Qwen 7B | 29.51 | 30.03 | −0.52 | 25.97 | +4.06 | 25.88 |
+| Excel · Mistral 7B | 36.25 | 38.57 | −2.33 | 37.49 | +1.08 | 36.75 |
+
+The entries for each method are mean percentages of list positions not shared with an individual reference display. Gain subtracts adjusted from unadjusted single-call loss. Gap subtracts raw four-call loss from adjusted single-call loss. Both are percentage points from the unrounded counts. At 10% the one-call gain reached +0.26 in Mono on Qwen. None reached the one-point gain at 10% or 30% in either tie direction.
+
+[All list variants](results/adjustment_extra_lists.csv) · [Group deletions](results/adjustment_extra_deletion.csv) · [Block results](results/adjustment_extra_blocks.csv) · [Score summaries](results/adjustment_extra_scores.csv) · [Input counts](results/adjustment_extra_work.csv)
+
+### A second result about paired measurements
+
+**The 58A four-call diagnostic passed.** The joint estimate reduced mean squared error on both levels for every additional reader and project. It preserves the raw difference exactly. This was specified after the smaller-reader result and before opening these 7B measurements.
+
+| Four calls per view | Raw full | Joint full | Raw retrieved | Joint retrieved | Blocks improving both | Deletions improving both |
+|---|---:|---:|---:|---:|---:|---:|
+| Mono · Qwen 7B | 5.32 | 4.25 | 8.89 | 7.84 | 3 / 5 | 15 / 16 |
+| Mono · Mistral 7B | 20.37 | 16.05 | 14.97 | 10.15 | 5 / 5 | 16 / 16 |
+| Excel · Qwen 7B | 15.65 | 13.94 | 17.08 | 15.02 | 5 / 5 | 42 / 42 |
+| Excel · Mistral 7B | 37.16 | 26.74 | 28.57 | 19.14 | 5 / 5 | 42 / 42 |
+
+Errors are in squared percentage points. Across the paired measurements, 36.9%, 60.3%, 37.4% and 58.0% respectively reached a probability boundary during joint projection. With one call, the joint rule failed to improve either pooled level on Excel for Qwen. The reference is still a measurement of the same model, with no conflict labels.
+
+The smaller-reader warning about separate offsets also had a limit. **Separately** adjusting four readings reduced the error of the paired difference on all four additional transfers, by 6.7% to 38.0%. The joint rule forgoes that gain to leave the raw change untouched. One cannot infer which adjustment will work on a different reader from the pooled direction on the first pair.
+
+[Paired moments](results/adjustment_extra_moments.csv) · [Boundary counts](results/adjustment_extra_projection.csv) · [Deletion counts](results/adjustment_extra_robust.csv) · [Interactive calculation](https://chaoticcuriosity-io.github.io/real-turns/paired.html#excel-m7-4-0)

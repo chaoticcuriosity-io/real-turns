@@ -77,3 +77,24 @@ Here s ranges from −480 to 480. In the sorted-products expression a slope at t
 [Horowitz and Manski](https://doi.org/10.1016/j.jeconom.2005.02.007) describe bounds from incomplete data. [Chen, Li and Mao](https://arxiv.org/abs/2306.07566) study risk with selective labels and assumptions about historical decision-makers. Here the target is a finite set of recorded decisions. No population sampling model, instrumental variable or assumption that reviewed cases resemble the rest is needed for these inequalities. The bounds do require a common underlying status across the two policies. If seeing a different excerpt changes the reviewer’s own assessment, that is a separate experiment.
 
 [Code](policy_bounds.py) · [Rebuild commands](REPRODUCE.md#what-the-two-fixed-capacity-policies-can-establish) · [Public checks](verify_public.py) · [Known evidence limitations](TRANSPARENCY.md)
+
+## The two 7B readers
+
+**The second four-panel prediction also failed.** A maximal fixed-list advantage would force a positive average advantage on both Mono readers. It would allow either direction on both Excel readers. We specified this test before opening those [additional displays](READERS.md). It revisits the same actions.
+
+| Project and reader | Largest A | Smallest A forcing B > 0 | Lowest B at maximum A | Largest B with A ≤ 0 | Largest B | B width outside the 51 |
+|---|---:|---:|---:|---:|---:|---:|
+| Mono · Qwen 7B | 3 | 3 | +0.654 | 1.621 | 2.452 | 59.6% |
+| Mono · Mistral 7B | 3 | 3 | +0.471 | 1.363 | 2.154 | 60.8% |
+| Excel · Qwen 7B | 7 | None | −1.777 | 6.877 | 9.490 | 54.4% |
+| Excel · Mistral 7B | 11 | None | −0.256 | 8.198 | 10.731 | 43.6% |
+
+There was no tie at a fixed-list cutoff. Reversing every key tie-break preserved all four signs. Relative to the original key, the allowances for arbitrary display ties are 1, 1, 29 and 95 in units of 1/480. The closest result was Mistral in Excel with a minimum numerator of −123. Its upper limit remains below zero. Starting instead at the reversed tie rule gives −35, where that same conservative allowance alone would be inconclusive.
+
+### How many judgments can matter across readers?
+
+The additional readers have **43** distinct proposals affecting A, of which 24 belong to the earlier 51, and **141** affecting B. Combining all four readers gives **70** distinct proposals for A, including 18 in Mono and 52 in Excel. The union for B reaches **all 164**. The earlier 51 cannot settle either expanded comparison in general. These counts do not include records required for chronological viewing.
+
+The older combined review packet contains 69 of 70 for A and 141 of 164 for B. Both the [complete 315-item instrument](FULL_AUDIT.md) and the [source-only transfer census](INDEPENDENT.md) include all 164. They include different prerequisites, serve different analysis paths and have received no human responses. A recorded proposal can still lack the context for a defensible decision.
+
+[Exact bounds](results/yield_extra_bounds.csv) · [Widths outside the earlier 51](results/yield_extra_widths.csv) · [Intersections by policy](results/yield_extra_sets.csv) · [Explore the bounds](https://chaoticcuriosity-io.github.io/real-turns/bounds.html#averaged-excel-m7)

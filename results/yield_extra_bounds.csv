@@ -1,0 +1,9 @@
+frame,reader,n,slots,order,displays,m,full_tie,bm1_tie,allowance,max_b,replacements,lower,reverse_limit,threshold,no_guarantee,sign,tie_check,withheld
+mono,q7,29,6,original,480,3,0,0,1,1177,1324,314,778,3,0,positive,fails,0
+mono,q7,29,6,reverse,480,3,0,0,1,1178,1324,313,779,3,0,positive,fails,0
+mono,m7,29,6,original,480,3,0,0,1,1034,1183,226,654,3,0,positive,fails,0
+mono,m7,29,6,reverse,480,3,0,0,1,1034,1183,226,654,3,0,positive,fails,0
+excel,q7,135,27,original,480,7,0,0,29,4555,5067,-853,3301,,1,negative,holds,0
+excel,q7,135,27,reverse,480,7,0,0,29,4544,5064,-842,3289,,1,negative,holds,0
+excel,m7,135,27,original,480,11,0,0,95,5151,6109,-123,3935,,1,negative,holds,0
+excel,m7,135,27,reverse,480,11,0,0,95,5153,6130,-35,3857,,1,negative,unresolved,0

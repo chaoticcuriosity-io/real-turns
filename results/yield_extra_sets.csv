@@ -1,0 +1,13 @@
+frame,readers,n,policy,required,prior,same,beyond,packet,in_packet,outside
+mono,all,29,a,18,10,10,8,28,18,0
+mono,all,29,b,29,10,10,19,28,28,1
+mono,all,29,both,29,10,10,19,28,28,1
+mono,added,29,a,11,10,3,8,28,11,0
+mono,added,29,b,29,10,10,19,28,28,1
+mono,added,29,both,29,10,10,19,28,28,1
+excel,all,135,a,52,41,41,11,113,51,1
+excel,all,135,b,135,41,41,94,113,113,22
+excel,all,135,both,135,41,41,94,113,113,22
+excel,added,135,a,32,41,21,11,113,31,1
+excel,added,135,b,112,41,40,72,113,95,17
+excel,added,135,both,112,41,40,72,113,95,17
