@@ -74,7 +74,10 @@ def reconstruct(root):
             STAGE = "selection and ordering"
             data, meta = assessment.construct()
             assessment.verify(data, meta)
-            page = assessment.page(data).encode("utf-8")
+            # Only the two public templates live under code/. Sources and
+            # any derived material stay in the private temporary folder.
+            with chdir(ROOT / "code"):
+                page = assessment.page(data).encode("utf-8")
             STAGE = "final source notice check"
             notices.review_check()
             # Record no scores, retrieval results, analyst index, raw source
@@ -119,6 +122,11 @@ if __name__ == "__main__":
     try:
         main(sys.argv[1:])
     except (Exception, KeyboardInterrupt) as exc:
+        import traceback
+        line_numbers = [(Path(frame.filename).name,frame.lineno)
+                        for frame in traceback.extract_tb(exc.__traceback__)
+                        if Path(frame.filename).name in {"prepare.py", *FILES}]
         print("Stopped during", STAGE + ".", type(exc).__name__, file=sys.stderr)
+        print("Program locations", line_numbers, file=sys.stderr)
         print("Do not open partial files. Keep any remaining temporary data private.", file=sys.stderr)
         raise SystemExit(1) from None
