@@ -14,12 +14,13 @@ OUTPUT=ROOT/"SOURCE_REGISTER.md"
 # Each study has at least one family. A family denotes lineage, not a count of cases.
 FAMILIES=[
     ("Pilot and substudies", "pi", "01 01A 02 02A 40B"),
-    ("Other pilot screens", "tc", "01 14 49 51"),
+    ("Other pilot screens", "tc", "01 14 49 51 52"),
     ("Filtered public chat", "wc", "01 05 06B 08 15 23 35 35B 41 46 47"),
     ("Transfer projects", "mono excel", "02 03 03A 07 20 20B 50 50B"),
     ("Three Pi projects, including design or threshold fitting", "pi mono excel",
-     "02B 04 06A 10 11 12 12B 14 17 18 19 22 29 31 36 37 38 39 40 40C 42 43 43B 44 45 48 48B 49 51"),
-    ("Seven smaller Pi releases", "mcp auto computer nes queue hud symphony", "40B 40C"),
+     "02B 04 06A 10 11 12 12B 14 17 18 19 22 29 31 36 37 38 39 40 40C 42 43 43B 44 45 48 48B 49 51 52"),
+    ("Seven smaller Pi releases", "mcp auto computer nes queue hud symphony", "40B 40C 52"),
+    ("Alarm transition projects", "kobold slides tui glass pinet", "52"),
     ("Outside coding releases", "julien openhands", "04A"),
     ("AgentLogs linkage only", "agentlogs", "09 09B 09C"),
     ("Published annotation package", "annotations", "13"),
@@ -60,6 +61,11 @@ EXPECTED={'pi': ('thomasmustier/pi-extensions-sessions', 'd72eff68eac64751792198
  'queue': ('thomasmustier/pi-queue-steer-sessions', 'ed8b99c81570649fa67dca0bd7ed1cad88c13006'),
  'hud': ('thomasmustier/pi-session-hud-sessions', '30c913878e1090972daa8b80d04d71bf21e33615'),
  'symphony': ('thomasmustier/pi-symphony-sessions', '0697350f9654d0cd98cc81c37aab1ab8d58d345e'),
+ 'kobold': ('moikapy/0xKobolds', '50d5828c62757953a90a25328ad2450f646fc987'),
+ 'slides': ('thomasmustier/clean-slides-sessions', '5e53f2d2805c7a64fb2a723dd81601e504629c87'),
+ 'tui': ('thomasmustier/economist-tui-sessions', '4677c01face70c24a104c85dd5bb2f42052e46b0'),
+ 'glass': ('thomasmustier/pine-of-glass-sessions', '6a335bccb1b5558ed48f11af5f3bd6c36ab4aa87'),
+ 'pinet': ('thomasmustier/pinet-sessions', '687928bb07eb417a048a90a4e4e9a93cd2683ec7'),
  'parent': ('publicai-dev/Trajector-SWE-20K', 'a27856d4f49af6326b807ddd0c6a40234b01a6a8')}
 
 
@@ -92,7 +98,7 @@ def collect():
         used[key].append(file)
 
     for file,container in [("sources","S"),("transfer","PROJECTS"),("outside","SOURCES"),
-                           ("recording_sources","RELEASES"),("export_shapes","DATA"),
+                           ("recording_sources","RELEASES"),("transition_sources","PROJECTS"),("export_shapes","DATA"),
                            ("models","MODELS"),("larger","MODELS")]:
         for k,pair in literal(file,container).items():
             add(file,k,pair)
@@ -165,12 +171,12 @@ def build(check=False):
     rows,used,linked=audit()
     ids=set.union(*linked.values())
     names=Counter(rows[k][0].split("/")[0].casefold() for k in linked)
-    require(names["thomasmustier"]==10,"Pi publisher count")
+    require(names["thomasmustier"]==14,"Pi publisher count")
     summary=f"{len(ids)} registered questions draw on {len(linked)} source releases or annotation packages"
     text=[
         "# Source register",
         "",
-        f"**{summary}.** Ten repositories share one Pi publisher. Several others produced no eligible proposals. Some analyses only inspect schema, aggregate labels or structural fields. A new study number, publication platform, repository or revision does not establish independent users, sessions, decisions or evidence of safety.",
+        f"**{summary}.** Fourteen repositories share one Pi publisher. Several others produced no eligible proposals. Some analyses only inspect schema, aggregate labels or structural fields. A new study number, publication platform, repository or revision does not establish independent users, sessions, decisions or evidence of safety.",
         "",
         "Study numbers show the source family, including screens, development, comparisons with earlier decisions and pilot fitting where relevant. A family may supply no observations to a specific endpoint. Use the individual [study plans and reports](STUDIES.md) for exact denominators, and [source notes](RELATED.md) for attribution, access restrictions and exclusions. All names below identify public repositories. Individual records remain local.",
         "",

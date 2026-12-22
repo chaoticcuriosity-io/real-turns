@@ -37,9 +37,9 @@ def collect():
             cache = load(f)
             assert isinstance(cache, dict)
             for item in cache.values():
-                if layout=="single":
+                if layout in ("single","three"):
                     records = list(item["scores"].values())
-                    assert len(records)==2
+                    assert len(records)==(3 if layout=="three" else 2)
                 elif layout=="precision":
                     records = item
                     assert len(records)==2
@@ -78,6 +78,11 @@ def collect():
             add("pilot_neighbors","q1",group("q1_sensitivity_cache"))
             add("pilot_neighbors","phi",[BASE/"pi_test_phi_sensitivity_cache.json"])
     for m in SMALL:
+        folder=BASE/"alarm_transitions"
+        add("transition_replay",m,[folder/f"{p}_{m}_single.json" for p in ("mono","excel")],
+            "fp32",layout="single",expected=328)
+        add("transitions",m,[folder/f"{v}_{m}_single.json" for v in ("full","bm1")],
+            "fp32",layout="three",expected=6*load(folder/"frozen.json")["n"])
         add("matched_chat",m,[BASE/"matched_chat"/f"{m}_{j}_scores.json" for j in range(576)])
         add("seven",m,[BASE/"seven"/f"{m}_{j}.json" for j in range(576)])
         add("completed_verdict",m,[PHASE/"completed"/f"{frame}_{m}_{o}.json"

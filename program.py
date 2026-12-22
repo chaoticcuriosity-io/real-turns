@@ -146,6 +146,8 @@ def offline():
     step("analysis02.py")
     step("replay_branches.py","--offline")
     step("trigram_audit.py")
+    step("transition_analysis.py","--original")
+    step("transition_analysis.py")
     step("transfer_sensitivity.py")
     step("threshold_deposit.py")
     step("analysis03.py")
@@ -310,6 +312,12 @@ if __name__=="__main__":
         step("check_coupling.py")
     elif flags==["--completed"]:
         completed_verdicts()
+    elif flags==["--transitions"]:
+        step("transition_sources.py","--check")
+        step("transition_analysis.py","--original")
+        for model in ("q1","phi"):
+            step("transition_score.py",model)
+        step("transition_analysis.py")
     elif flags==["--positions"]:
         step("all_positions.py","--plan")
         step("position_ranks.py","--earlier")
@@ -327,4 +335,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --one-word, --correction-words, --completed, --seven, --matched-chat, --review-readers, --positions, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --one-word, --correction-words, --completed, --seven, --matched-chat, --review-readers, --transitions, --positions, --selections, --records or --offline.")

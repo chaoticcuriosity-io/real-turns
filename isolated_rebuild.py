@@ -17,13 +17,13 @@ ROOT=Path(__file__).resolve().parent
 RAW=("pi","tc","mono","excel","julien","openhands")
 SAVED=("chat","direction","earlier","fidelity","governing","limit","linkage",
        "offers","one_word","phase2","recordings","rule_reading","seven",
-       "structure","visibility","matched_chat","correction_words","all_positions")
+       "structure","visibility","matched_chat","correction_words","all_positions","alarm_transitions")
 MODEL=("q1","q7","m7","phi")
 # Ignore local HTML, exports, external reviews, model weights and worker logs.
 ROOT_INPUTS=set("""branch_replay chat_cases collection_discovery cutoffs
 m7_verified observability_counts order_phi order_phi_cache order_q1 order_q1_cache phi_verified
 precision_phi precision_q1 q1_verified q7_verified structure wc_files""".split())
-for prefix in RAW+("mcp","auto","computer","nes","queue","hud","symphony"):
+for prefix in RAW+("mcp","auto","computer","nes","queue","hud","symphony","kobold","slides","tui","glass","pinet"):
     ROOT_INPUTS.update(prefix+"_"+k for k in ("events","files","flow","groups","smoke_flow","split"))
     for part in ("dev","test","external","transfer"):
         ROOT_INPUTS.update(prefix+"_"+part+"_"+k for k in (

@@ -226,6 +226,9 @@ The pilot schedule must be fitted before the seven-project scoring. The first re
 .\.venv\Scripts\python.exe small_sources.py --metadata
 .\.venv\Scripts\python.exe small_sources.py --build
 .\.venv\Scripts\python.exe program.py --seven
+.\.venv\Scripts\python.exe transition_sources.py --metadata
+.\.venv\Scripts\python.exe transition_sources.py --build
+.\.venv\Scripts\python.exe program.py --transitions
 ```
 
 ### 4. Further inference and measurement
@@ -522,3 +525,9 @@ After the pilot and both transfers, run `python -S trigram_audit.py`. This step 
 ### Machine-readable evaluation records
 
 The [evaluation guide](EVALUATIONS.md) describes the selected measures, repeated comparison denominators and the two independent format checks. Run `python -S evaluation_export.py --check` and `python -S evaluation_card.py --check` on the public checkout. The [flat file](EVALUATIONS.csv) and [interactive guide](https://chaoticcuriosity-io.github.io/real-turns/evaluations.html) derive entirely from the public aggregate tables. These files duplicate selected results and stay separate from the main table catalog.
+
+### Alarm transitions on the five later projects
+
+[Study 52](protocols/52-alarm-transitions.md) starts with the original four Pi and Trace Commons frames and the seven-project source screen. Run `python transition_analysis.py --original` locally to check the saved differences, intervals and 24 earlier counts. Review the individual source terms and removal notices before any intake. Run `python transition_sources.py --metadata` and then `python transition_sources.py --build`. The second command verifies blobs, applies the five-trigram rule on intact branches, removes cross-source overlap, and checks the combined input commitment. The manifest is excluded. Only screened data and private integrity records are saved.
+
+When the GPU is available, `python program.py --transitions` checks the frozen frame and the earlier analysis, runs one reader at a time, and requires the original classification arrays to agree on FP32 replay. The program reuses the same reader and action display code for all six conditions. Run `python transition_analysis.py` to reconstruct the tables from this local cache. The public score files contain aggregate results only.
