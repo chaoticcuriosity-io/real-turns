@@ -626,3 +626,9 @@ We report [60](POSITION_LABELS.md) against a fresh repeat of the original form. 
 On 22 December 2026 UTC, after the 63 answers were collected, the [first analysis](https://github.com/chaoticcuriosity-io/real-turns/blob/740482c/screen_agreement.py) stopped in the internal disclosure guard. The program constructed a dictionary of checks for all table types at once. This looked up a column called `numerator` even when checking a different table that lacks it. No tables had been written. We inspected the exception type, stack location and code, without displaying outcomes.
 
 We restricted that lookup to its table and tested that the resulting field list is nonempty. The required blank fields, linked disclosure checks, restoration tests, measurements and decision rules are unchanged. The next run uses the original saved responses.
+
+### Running the analyst replay in an empty checkout
+
+The first 71A replay from a clean [acb0050](https://github.com/chaoticcuriosity-io/real-turns/tree/acb0050) on 22 December 2026 UTC stopped in the final verification of the saved predictions. Earlier runs had a pre-existing cache directory. Importing the review helpers after leaving the temporary build tried to create a subdirectory for an unrelated answer-order study. Its parent had only existed in the temporary working directory. The build therefore did not pass.
+
+We reproduced this error using only the empty directory structure. We moved the directory creation in [complete_menu.py](complete_menu.py) to the one branch that writes new scores. This leaves the registered prompts, selection, score calculations and disclosure rules unchanged. [The regression test](test_clean_imports.py) checks the import sequence in a new temporary directory, with no transcript or reviewer input. It does not test inference.

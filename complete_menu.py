@@ -12,7 +12,6 @@ OTHER = [m for m in ALL if m not in CYCLIC]
 MAPPINGS = CYCLIC + OTHER
 PANELS = {"pilot": ("pi","test",82), "mono": ("mono","transfer",29), "excel": ("excel","transfer",135)}
 STORE = WORK / "menu"
-STORE.mkdir(exist_ok=True)
 
 
 def relabel(base, meaning_order, assignment):
@@ -73,6 +72,8 @@ def one_condition(model, frame, assignment, order, base, engine=None):
         for key, q in jobs.items():
             assert scores[key]["hash"]==uid("v1",MODELS[model],q,MEANINGS,3072)
     else:
+        # A read-only importer may be returning from a temporary reconstruction.
+        dest.parent.mkdir(parents=True,exist_ok=True)
         scores=engine.run([(key,q,MEANINGS) for key,q in jobs.items()],dest)
     return {(i,v):mapped(scores[key],assignment) for (i,v),key in links.items()}
 
