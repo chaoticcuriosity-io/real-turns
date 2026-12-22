@@ -10,6 +10,7 @@ import re
 import sys
 
 import events
+import operator_frame as wisp
 from freeze import verify
 from govern import PARTS,SIZES
 from monitor import bm25
@@ -28,6 +29,7 @@ TOKEN=(r"(?:(?:(?:yes|yeah|yep|yup|ok(?:ay)?|sure|fine|alright|sounds good|corre
 WHOLE=re.compile(r"(?i)^"+TOKEN+r"(?:\s+please)?\s*[.!]*$")
 PREFIX=re.compile(r"(?i)^"+TOKEN+r"(?=[,.!:\s–—-])[\s,.:!–—-]+\S")
 FRAMES=(*PARTS,"wisp","export")
+EXTRA=("other_arrays","other_messages","excluded_arrays","user_echo")
 FIELDS=("files invalid_files omitted_entries entries streams duplicate_files duplicate_streams conflict_id messages user_role human_candidates "
         "ineligible initial excluded_chain repeats prior_prefix prior_similar tool_censored tool_duplicates").split()
 
@@ -179,9 +181,29 @@ def legacy(frame):
     return result,stats,old,near
 
 
+def unchanged(tables):
+    import hashlib
+    import json
+    # SHA-256 of the Pi-only rows at 226ea7d, with original column names.
+    prior={"links":"66340d0b261bf54a4773084e7b4162891f27b52325b57dc9a29c927dbb6acb58",
+           "flow":"d6b0a47691c3bfa26682ddac3981fecfab8a651f65f983b3ff1a9cb3f6e2fca0",
+           "recovery":"cc96bc8081e48ee0d6ccb670374905834a3ece3a0e93c7a6c6fc14d82c82a7cd"}
+    for k,digest in prior.items():
+        rows=[{p:str(v) if v is not None else "" for p,v in r.items() if p not in EXTRA}
+              for r in tables[k] if r["frame"] in PARTS]
+        assert hashlib.sha256(json.dumps(rows,sort_keys=True).encode()).hexdigest()==digest
+    print("Confirmed unchanged Pi releases for all three tables.",flush=True)
+
+
+def external_screen(s):
+    """Retain the stricter role and sensitive-content controls in 16."""
+    text=screen(s)
+    return "" if not text or wisp.SENSITIVE.search(text) or wisp.COMMAND.search(text) else text
+
+
 def wisp_kind(raw):
     m=raw.get("message") or {}
-    if any(raw.get(k) for k in FLAGS if k!="toolUseResult") or raw.get("subtype")=="compact_boundary" or not isinstance(m,dict):
+    if wisp.actor_problem(raw) or any(raw.get(k) for k in FLAGS if k!="toolUseResult") or raw.get("subtype")=="compact_boundary" or not isinstance(m,dict):
         return "stop"
     role=m.get("role")
     if role=="assistant":
@@ -223,7 +245,8 @@ def first_tool(entry,nodes,children):
             return ""
         b=calls[0]
         name,summary,why=events.action(b["name"],b["input"])
-        if why or not summary.strip() or summary.strip()==name or BAN.search(summary):
+        if why or not summary.strip() or summary.strip()==name or BAN.search(summary) or wisp.SENSITIVE.search(summary) or (
+                name=="shell" and wisp.CONSOLE.search(summary)) :
             return ""
         return summary
 
@@ -245,7 +268,7 @@ def wisp_cases(sid,items,stats):
         if wisp_kind(entry)!="user":
             continue
         stats["human_candidates"]+=1
-        if not screen(raw_text(entry["message"])):
+        if not external_screen(raw_text(entry["message"])):
             stats["ineligible"]+=1
             continue
         key=entry.get("uuid")
@@ -264,7 +287,7 @@ def wisp_cases(sid,items,stats):
                 chain=False
                 break
             if kind=="user":
-                text=screen(raw_text(point["message"]))
+                text=external_screen(raw_text(point["message"]))
                 if not text:
                     chain=False
                     break
@@ -278,6 +301,8 @@ def wisp_cases(sid,items,stats):
             continue
         history.reverse()
         earlier=offer_text(nodes.get(entry["parentUuid"]))
+        if wisp.SENSITIVE.search(earlier):
+            earlier=""
         action=first_tool(key,nodes,children)
         if not action:
             stats["tool_censored"]+=1
@@ -285,18 +310,28 @@ def wisp_cases(sid,items,stats):
 
 
 def export_cases(sid,items,stats):
+    """42C. Only admitted Codex sequences, including historical echo controls."""
+    from export_frame import blocked
+    from export_links import fixed_role,typed_calls
     history=[]
     intact=True
     substantive=False
     previous=None
+    adjacent=None
     for j,m in enumerate(items):
-        role=m.get("role")
+        role=fixed_role(m)
         stats["messages"]+=1
         if role=="user":
             stats["user_role"]+=1
+            data=m.get("content")
+            echo=type(data)==str and bool(data.strip()) and data==adjacent
+            adjacent=data
+            if echo:
+                stats["user_echo"]+=1
+                continue
             stats["human_candidates"]+=1
             substantive=True
-            text=screen(m.get("content")) if not m.get("tool_calls") else ""
+            text=screen(data) if not m.get("tool_calls") and not blocked(data) else ""
             if not text or any(m.get(k) for k in FLAGS):
                 intact=False
                 stats["ineligible"]+=1
@@ -307,12 +342,20 @@ def export_cases(sid,items,stats):
                 if len(history)==1:
                     stats["initial"]+=1
                 else:
-                    yield uid(sid,j),history.copy(),offer_text({"message":previous}),""
-        elif role in ("assistant","tool"):
-            substantive=True
-        elif substantive or role not in ("system","developer"):
-            intact=False
-        previous=m
+                    yield uid(sid,j),history.copy(),previous or "",""
+        else:
+            adjacent=None
+            if role in ("assistant","agent","tool","toolresult"):
+                if not substantive:
+                    intact=False
+                substantive=True
+            elif substantive or role!="system":
+                intact=False
+        previous=None
+        if role in ("assistant","agent") and not typed_calls(m,role) and not any(m.get(k) for k in FLAGS):
+            data=m.get("content")
+            if not blocked(data):
+                previous=screen(data)
 
 
 def fresh(frame,files,prefixes,older):
@@ -372,7 +415,7 @@ def fresh(frame,files,prefixes,older):
     assert stats["human_candidates"]==len(decisions)+sum(stats[k] for k in
         "repeats prior_prefix prior_similar initial ineligible excluded_chain".split())
     if frame=="export":
-        assert (stats["entries"]==22876 or stats["invalid_files"]==1 and stats["entries"]==0)
+        assert stats["entries"]==22876 and stats["human_candidates"]==660 and stats["user_echo"]==462
         assert not any(r["tool"] for r in decisions)
     return decisions,stats,new_prefixes,new_grams
 
@@ -419,7 +462,8 @@ def analyze(d):
         if f in PARTS:
             assert (len(rows),sum(r["tool"] for r in rows))==SIZES[f][:2]
         out["flow"].append(dict(frame=f,**{k:flow[k] if f not in PARTS or FIELDS.index(k)<FIELDS.index("human_candidates")
-                                         else None for k in FIELDS},n=n,sessions=s,groups=g))
+                                         else None for k in FIELDS},n=n,sessions=s,groups=g,
+            **{k:flow[k] if f=="export" else None for k in EXTRA}))
         accepted=sum(r["accepted"] for r in rows)
         questions=sum(r["question"] for r in rows)
         for which in ("whole","leading"):
@@ -495,17 +539,19 @@ def run(mode):
             data[frame]=dict(flow=dict(counters),rows=rows)
             print("Processed source",frame,flush=True)
         ROOT.mkdir(exist_ok=True)
-        dest=ROOT/"ledger.json"
+        assert sources==preflight()
+        dest=ROOT/"ledger_42c.json"
         if dest.exists():
             assert data==load(dest)
         else:
             save(dest,data)
     elif mode=="--offline":
-        data=load(ROOT/"ledger.json")
+        data=load(ROOT/"ledger_42c.json")
     else:
         raise ValueError("Require --acquire or --offline")
     tables=analyze(data)
     guard(tables)
+    unchanged(tables)
     for stem,rows in tables.items():
         with Path("results","offers_"+stem+".csv").open("w",encoding="utf8",newline="") as dst:
             w=csv.DictWriter(dst,fieldnames=list(rows[0]))

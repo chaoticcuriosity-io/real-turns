@@ -69,7 +69,7 @@ def analyze(frame,records):
 
 def main():
     verify()
-    data=load(ROOT/"ledger.json")
+    data=load(ROOT/"ledger_42c.json")
     rows=[analyze(k,data[k]["rows"]) for k in PARTS]
     with Path("results","offers_attrition.csv").open("w",encoding="utf8",newline="") as dst:
         c=csv.DictWriter(dst,fieldnames=list(rows[0]))

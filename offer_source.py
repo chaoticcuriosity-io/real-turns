@@ -1,5 +1,6 @@
 """Protocol 42. Data-only adapters. Never follow a link or action inside a record."""
 from collections import Counter
+import csv
 import hashlib
 import json
 from pathlib import PurePosixPath
@@ -66,12 +67,21 @@ def collect(key):
 
 def preflight():
     # The pre-existing manifests are used only after the releases have
-    # passed all their earlier gates. New session bodies have not been read.
+    # passed all their earlier gates. Every release was used in prior work.
     for k in ("pi","mono","excel"):
         old=load(P/(k+"_files.json"))
         current=check(k) if k=="pi" else inventory(k)
         assert current==old
-    return {k:collect(k) for k in SOURCES}
+    import operator_frame as wisp
+    import export_shapes as coded
+    assert (wisp.NAME,wisp.REV)==SOURCES["wisp"][:2]
+    assert coded.DATA["codex"][:2]==SOURCES["export"][:2]
+    result={k:collect(k) for k in SOURCES}
+    prior,_=wisp.files()
+    assert sorted(x["digest"] for x in prior.values())==[x["digest"] for x in result["wisp"]]
+    upstream,=coded.inventory("codex")
+    assert upstream["digest"]==result["export"][0]["digest"]
+    return result
 
 
 def verified(file):
@@ -118,40 +128,43 @@ def wisp_stream(files,flow):
 
 
 def export_stream(files,flow):
+    """42C. Match the earlier Codex source tag and structural population."""
+    import export_links as links
     file,=files
-    data=verified(file)
-    seen=set()
-    try:
-        sessions=list(jsonl(data))
-    except (ValueError,UnicodeError):
-        flow["invalid_files"]+=1
-        flow["omitted_entries"]+=sum(bool(l.strip()) for l in data.splitlines())
-        return
-    del data
     flow["files"]=1
-    if len(sessions)!=79:
-        raise ValueError("Review number of sessions")
-    ids=[uid(x["id"]) if x.get("id") else None for x in sessions]
-    tally=Counter(ids)
-    if (None in tally or len(tally)!=70 or sum(n>1 for n in tally.values())!=5
-            or len({uid(r["messages"]) for r in sessions})!=79):
-        raise ValueError("Check ambiguous session identities")
-    count=0
-    retained=0
-    for sid,r in zip(ids,sessions,strict=True):
-        messages=r["messages"]
-        assert isinstance(messages,list) and all(isinstance(m,dict) for m in messages)
-        count+=len(messages)
-        flow["entries"]+=len(messages)
-        if not sid or tally[sid]!=1:
-            flow["conflict_id"]+=1
+    sessions=list(jsonl(verified(file)))
+    assert len(sessions)==79 and sum(len(x["messages"]) for x in sessions)==22876
+    flow["entries"]=22876
+    found=[]
+    for i,obj in enumerate(sessions):
+        item=links.summarize(obj,"codex")
+        assert item is not None
+        found.append((("jsonl",file["digest"],i),item))
+    accounting=Counter()
+    retained=[]
+    for pos,group,flags,s in links.restrict(found):
+        if group!="codex":
+            assert not flags["strict"]
+            flow["other_arrays"]+=1
+            flow["other_messages"]+=s["messages"]
             continue
-        digest=uid(r["messages"])
-        if digest in seen:
-            flow["duplicate_streams"]+=1
-            continue
-        seen.add(digest)
-        retained+=len(messages)
-        yield uid("codex_export",sid),messages
-    if (count,retained)!=(22876,17520) or flow["conflict_id"]!=14:
-        raise ValueError("Review number of messages")
+        accounting.update(s)
+        accounting.update(flags)
+        if flags["strict"]:
+            accounting.update(strict_users=s["collapsed_users"],strict_proposals=s["proposals"],
+                strict_raw=s["raw"],strict_collapsed=s["collapsed"],strict_batches=s["batch"],
+                strict_sessions=int(s["collapsed"]>0))
+            retained.append(pos)
+    flow["conflict_id"]=accounting["bad_key"]
+    flow["duplicate_streams"]=accounting["duplicate"]
+    flow["excluded_arrays"]=accounting["rows"]-len(retained)
+    assert flow["other_arrays"]==6 and flow["other_messages"]==348
+    assert (accounting["rows"],accounting["messages"],len(retained))==(73,22528,60)
+    with open("results/exports_links.csv",encoding="utf8",newline="") as src:
+        old,=[r for r in csv.DictReader(src) if r["category"]=="codex" and r["source"]=="codex"]
+    assert all(accounting[k]==int(old[k]) for k in links.MEASURES)
+    assert len(retained)==accounting["strict"] and accounting["strict_users"]==660
+    for pos in retained:
+        messages=sessions[pos[-1]]["messages"]
+        assert all(type(m)==dict for m in messages)
+        yield uid("export32","codex",pos),messages
