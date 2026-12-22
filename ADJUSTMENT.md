@@ -4,7 +4,7 @@
 
 This is an evaluation of measurement error relative to the same reader on other answer displays. No human labels were used. A biased reader can be very reproducible.
 
-[Plan](https://github.com/chaoticcuriosity-io/real-turns/commit/2416758) · [Initial code](https://github.com/chaoticcuriosity-io/real-turns/commit/cec9dac) · [Follow-up after smaller-reader results](protocols/58a-paired-estimate.md) · [How the displays were measured](INTERFACE.md) · [Fixed-list comparison](CONSENSUS.md)
+[Interactive figure](https://chaoticcuriosity-io.github.io/real-turns/paired.html#mono-q1-1-0) · [Plan](https://github.com/chaoticcuriosity-io/real-turns/commit/2416758) · [Initial code](https://github.com/chaoticcuriosity-io/real-turns/commit/cec9dac) · [Follow-up after smaller-reader results](protocols/58a-paired-estimate.md) · [How the displays were measured](INTERFACE.md) · [Fixed-list comparison](CONSENSUS.md)
 
 ## Can one adjusted reading replace four?
 

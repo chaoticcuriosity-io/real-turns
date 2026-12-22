@@ -705,3 +705,56 @@ dom.window.close();
   v.close();
   console.log("Joint bounds, original review subsets and exact tie allowances passed.");
 }
+
+{
+  const paired=new JSDOM(read("docs/paired.html"),{url:"https://test.invalid/paired.html#excel-q1-4-0",runScripts:"outside-only"});
+  const win=paired.window;
+  const node=id=>win.document.getElementById(id);
+  win.eval(read("docs/paireddata.js"));
+  win.eval(read("docs/paired.js"));
+  const data=Array.from(win.PAIRED_MEASURES);
+  const text=n=>Number(n.textContent.replaceAll(",",""));
+  assert.equal(data.length,48*node("reader").options.length/2);
+  assert.equal(node("headline").textContent,"+103.2%");
+  const fits=new Map();
+  for (const folder of ["adjustment_","adjustment_extra_"]) {
+    if(!fs.existsSync("results/"+folder+"moments.csv"))continue;
+    for(const r of csv(folder+"moments")) {
+      fits.set([r.frame,r.reader,r.calls,r.fold,r.method].join("-"),r);
+    }
+  }
+  assert.equal(fits.size,data.length*3);
+  for(const r of data) {
+    for(const k of ["frame","reader","calls","fold"])node(k).value=String(r[k]);
+    node("fold").dispatchEvent(new win.Event("change"));
+    assert.equal(win.location.hash,"#"+r.key);
+    const panels=[...node("panels").children];
+    assert.equal(panels.length,3);
+    const maximum=Math.max(...Object.values(r.error).flatMap(z=>z.slice(0,3)));
+    for (const [i,method] of ["raw","separate","joint"].entries()) {
+      const z=r.error[method],raw=fits.get(r.key+"-"+method);
+      const expect=[raw.full,raw.bm1,raw.change,2*raw.product].map(v=>+v*10000);
+      for(let j=0;j<4;j++)assert.ok(Math.abs(z[j]-expect[j])<1e-7);
+      for(let j=0;j<3;j++) {
+        const box=panels[j].querySelector("."+method);
+        assert.ok(Math.abs(text(box.querySelector("strong"))-z[j])<=0.005001);
+        const width=+box.querySelector("rect").getAttribute("width");
+        assert.ok(width>=0 && width<=100.0000001 && Math.abs(width*maximum/100-z[j])<1e-7);
+      }
+      const [sum,twice,remaining]=[...node("arithmetic").children[i].querySelectorAll("td")].map(text);
+      assert.ok(Math.abs(sum-z[0]-z[1])<=0.005001 && Math.abs(twice-z[3])<=0.005001);
+      assert.ok(Math.abs(sum-twice-remaining)<0.016);
+      assert.ok(Math.abs(remaining-z[2])<=0.005001);
+    }
+    assert.ok(Math.abs(r.error.joint[2]-r.error.raw[2])<1e-7);
+  }
+  win.location.hash="#mono-phi-1-4";
+  win.dispatchEvent(new win.Event("hashchange"));
+  assert.deepEqual(["frame","reader","calls","fold"].map(k=>node(k).value),["mono","phi","1","4"]);
+  win.location.hash="#unknown";
+  win.dispatchEvent(new win.Event("hashchange"));
+  assert.equal(node("frame").value,"mono");
+  assert.equal(node("reader").value,"q1");
+  paired.window.close();
+  console.log("Verified all",data.length,"paired error panels against the published moments.");
+}

@@ -3594,6 +3594,8 @@ def main():
     total_census()
     permission_audit()
     adjustment()
+    from paired_data import build as paired_figure
+    paired_figure(check=True)
     from display_data import build
     build(check=True)
     checksums()

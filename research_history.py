@@ -174,6 +174,7 @@ NOTES={
     "42": "Two releases had already been used. Claims of first use were withdrawn and two tables were corrected. The Pi results were preserved.",
     "55": "A test of the role of list numbering was proposed after seeing retrieval results.",
     "57": "The schema inspection exposed the limitation before counting links. The test of 47 further matches came after seeing the count.",
+    "58": "The joint estimate was specified after observing the smaller readers’ score errors. Both sets of tables were published together.",
     "01": "The pilot plan and results entered this repository together. A later correction masked small disclosure cells in two tables.",
     "01A": "The initial display screen and its plan entered this repository together.",
     "02": "The first commit also includes earlier pilot results. The project transfer had a separate measurement schedule.",

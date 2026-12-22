@@ -435,3 +435,13 @@ study,role,file,sequence,commit,utc,action,blob
 57,table,results/permission_pairs.csv,270,1ff10cc3817e7144f7cf8f2297d6feb16b0d5ce0,2026-12-22T05:07:58Z,A,ae6bc8242f3338504e28eab11f5c73f6ea4228d1
 57,table,results/permission_settings.csv,270,1ff10cc3817e7144f7cf8f2297d6feb16b0d5ce0,2026-12-22T05:07:58Z,A,acf666344b04bbb5f27d3ba4c34915900d450203
 57,table,results/permission_streams.csv,270,1ff10cc3817e7144f7cf8f2297d6feb16b0d5ce0,2026-12-22T05:07:58Z,A,f89bb3ea3e90d093a66e184f3bddeed573873ead
+58,plan,protocols/58-display-adjustment.md,272,2416758377da73a8840c687fb3747162c48bc972,2026-12-22T05:18:17Z,A,2791a316a4e727d58fb1f1434aa8f1bfe5f6b73a
+58,amendment,protocols/58a-paired-estimate.md,274,b0e0f8942ba96a6e1026bc47ef6ac398561ad590,2026-12-22T05:22:04Z,A,8baea25b78bf0adb50877f9266aa24e80421edd2
+58,table,results/adjustment_blocks.csv,276,015a63f99d7de12f4b62dedc9e2d73062c0bff07,2026-12-22T05:27:44Z,A,3b6a2281b46229fd4ba63c720663fd8dec5a06ca
+58,table,results/adjustment_deletion.csv,276,015a63f99d7de12f4b62dedc9e2d73062c0bff07,2026-12-22T05:27:44Z,A,279cbbe83d0553294be502997a3cafdd84fdefb2
+58,table,results/adjustment_lists.csv,276,015a63f99d7de12f4b62dedc9e2d73062c0bff07,2026-12-22T05:27:44Z,A,d3f7d5d3fc5c4e98b5861f68ba2ee5526d7d22f7
+58,table,results/adjustment_moments.csv,276,015a63f99d7de12f4b62dedc9e2d73062c0bff07,2026-12-22T05:27:44Z,A,d88c040625cc04f4ed98e2b32e0be502a807909a
+58,table,results/adjustment_projection.csv,276,015a63f99d7de12f4b62dedc9e2d73062c0bff07,2026-12-22T05:27:44Z,A,b1fd9eee6334ab6f78b5441f88d3281e9deeb024
+58,table,results/adjustment_robust.csv,276,015a63f99d7de12f4b62dedc9e2d73062c0bff07,2026-12-22T05:27:44Z,A,c269baed310c8adbf0623dd31b4b658d015b61f3
+58,table,results/adjustment_scores.csv,276,015a63f99d7de12f4b62dedc9e2d73062c0bff07,2026-12-22T05:27:44Z,A,079761dfa11b9cf57977daf8e724863a36e79575
+58,table,results/adjustment_work.csv,276,015a63f99d7de12f4b62dedc9e2d73062c0bff07,2026-12-22T05:27:44Z,A,801a813cc6be02da850d4a9dba1894c2ce86f946

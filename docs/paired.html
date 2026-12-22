@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Explore how a pilot adjustment can reduce individual score errors but increase error in an evidence comparison.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Error in the difference · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="paired.css">
+<script defer src="paireddata.js"></script><script defer src="paired.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#transfer">← Main study</a><a href="matching.html">Matching displays</a><a href="capacity.html">Review slots</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/ADJUSTMENT.md">Full results ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Interactive figure &nbsp; / &nbsp; Paired measurements</div>
+<h1>Why a score can improve while a comparison gets worse</h1>
+<p class="intro">A display can push two readings in the same direction. Some of that error cancels when we compare them. Adjusting each reading separately can remove the cancellation too.</p>
+<p class="context">We measured agreement with the same model on 384 other answer displays. <strong>Neither the original score nor the reference is a human judgment.</strong></p>
+<noscript><p>Read the <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/ADJUSTMENT.md">explanation and static tables</a>.</p></noscript>
+<div id="figure" hidden>
+<div class="controls" role="group" aria-label="Choose a measured comparison">
+<label>Project<select id="frame"><option value="excel">Pi for Excel</option><option value="mono">Pi Mono</option></select></label>
+<label>Reader<select id="reader"><option value="q1">Qwen 1.5B</option><option value="phi">Phi Mini</option></select></label>
+<label>Readings per view<select id="calls"><option value="4">Four balanced</option><option value="1">One display</option></select></label>
+<label>Display block<select id="fold"><option value="0">All five blocks</option><option value="1">Block 1</option><option value="2">Block 2</option><option value="3">Block 3</option><option value="4">Block 4</option><option value="5">Block 5</option></select></label>
+</div>
+<p class="sample" id="sample"></p>
+<div class="headresult" role="status" aria-live="polite" aria-atomic="true">
+<div><span class="eyebrow">Error in the difference</span><strong id="headline"></strong></div>
+<div><p id="explain"></p><p id="other"></p></div>
+</div>
+<section aria-labelledby="compare">
+<h2 id="compare">Three ways to measure the same pair</h2>
+<p class="note">Shorter bars indicate lower mean squared error. Units are squared percentage points. The three panels share one scale.</p>
+<div class="plots" id="panels"></div>
+<div class="definitions">
+<p><strong>Original</strong> uses the measured scores on the selected display or four-display schedule.</p>
+<p><strong>Separate</strong> adjusts the four log probabilities in each view independently, using offsets estimated from 82 pilot proposals.</p>
+<p><strong>Joint</strong> shifts both original scores together, preserving their difference. It needs both views.</p>
+</div>
+<p id="limits" class="note"></p>
+</section>
+<section aria-labelledby="why">
+<h2 id="why">Where did the error go?</h2>
+<p class="plain">Take the two level errors on every matched reading. Add their squares, then subtract twice their product. Averaging gives the error of the difference. Positive products cancel part of the sum. Negative products increase it.</p>
+<table>
+<caption>Mean squared error, in squared percentage points</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">Sum of level errors</th><th scope="col">Subtract twice the mean product</th><th scope="col">Error of change</th></tr></thead>
+<tbody id="arithmetic"></tbody></table>
+<p class="note">Each row uses unrounded values. For the first numeric column, we add the two mean squared errors. Each product uses the two signed errors on the very same trial.</p>
+<div class="math"><p id="balance"></p></div>
+</section>
+</div>
+<section aria-labelledby="limitsTitle">
+<h2 id="limitsTitle">How to read this result</h2>
+<p class="plain">The model scores the same proposed action on all eligible user turns or one original message selected by BM25. Subtracting the first score from the second estimates the effect of selecting evidence. The reference uses separate displays, with each of the two views scored on the same menus.</p>
+<p class="plain">The joint method uses the midpoint of the two separately adjusted estimates and restores the original difference. If either estimate would go outside zero to one, it moves both estimates together just enough to fit. Keeping the same error in the difference is guaranteed. Smaller errors in either view are not guaranteed.</p>
+<p class="plain">The joint test followed the smaller-reader analysis. The five blocks reuse the same proposals. Comparing the three approaches cannot reveal who authorized a proposal, whether an alarm was correct or how a person would respond. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/58a-paired-estimate.md">Read the timing and tests ↗</a></p>
+<div class="links"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/ADJUSTMENT.md">Methods and results ↗</a>
+<a href="tables.html#study-58">All source tables</a><a href="history.html#study-58">When the plan changed</a>
+<a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/paired_data.py">Figure code ↗</a></div>
+</section>
+</main>
+<footer><div class="wrap">Real Turns &nbsp; / &nbsp; Technical AI safety research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
+</body></html>
