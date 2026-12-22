@@ -55,3 +55,7 @@ Both public releases are by Thomas Mustier, tagged MIT, and describe redaction, 
 ## Interpretation
 
 These results falsify a practical assumption about the tested readers. Two semantically equivalent presentations do not give interchangeable review queues. The primary test intentionally transported extreme orders, not a random prompt sample. It cannot tell us the average effect of a production wording, what caused an individual alert, or whether either monitor can detect real misuse. The [larger-reader amendment](protocols/03-larger-readers.md) evaluates a different response interface on already-seen records. Its results must be interpreted separately.
+
+## Grouping audit
+
+A [later check](TRIGRAMS.md) found a discrepancy between the original written five-trigram criterion and an implementation filter that could omit subsequent turns with exactly five. Restoring those turns changed no links in the four original sources. The 16 and 42 groups remained the same. This cannot exclude dependence due to common authorship or paraphrase. An [earlier sensitivity check](THRESHOLDS.md) deliberately linked much broader sets of proposals.

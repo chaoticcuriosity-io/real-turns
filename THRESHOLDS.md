@@ -21,7 +21,7 @@ The area under the alarm-fraction curve over thresholds from zero to one is the 
 
 ## 2 · Could repeated work explain the difference?
 
-The initial analysis grouped related tasks and sessions. We then repeated the comparison with coarser groupings. Exact matches on the screened action string, normalized latest user message, or either of those links merged the original groups transitively. Short generic requests and routine operations could connect unrelated work. This is a deliberately stringent sensitivity check. It does not reveal the number of independent users.
+The initial analysis grouped related tasks and sessions. A [later audit of the five-trigram threshold](TRIGRAMS.md) found a prefilter discrepancy. Correcting the comparison pool preserved every linked group. We then repeated the comparison with coarser groupings. Exact matches on the screened action string, normalized latest user message, or either of those links merged the original groups transitively. Short generic requests and routine operations could connect unrelated work. This is a deliberately stringent sensitivity check. It does not reveal the number of independent users.
 
 Under the union of both links, Mono went from 16 to 13 groups and Excel from 42 to 20. The largest resulting groups held 11/29 and 85/135 proposals. For each grouping, we computed the smallest and largest order effects possible when selecting just one observed action per group. The lower endpoint chooses the smallest paired change in each group and weights the groups equally. The upper endpoint uses the largest.
 

@@ -12,7 +12,7 @@ def label(x,y,s,size=16,color=dark,bold=False,align="start"):
 def box(x,y,w,h,fill):
  return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{fill}"/>'
 def finish(s,n):
- (R/n).write_text('\n'.join(s+['</g></svg>']),encoding='utf8')
+ (R/n).write_text('\n'.join(s+['</g></svg>'])+'\n',encoding='utf8',newline='\n')
 def order_plot():
  table=[]
  for m in ['q1','phi']:

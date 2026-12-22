@@ -92,3 +92,7 @@ The outcome is relative Unicode word count in the next recorded reply. It cannot
 3. Require stability tests for the judge and the labelers. A future comparison needs independently adjudicated conflicts from more contributors, a calibrated abstention policy and a fresh held-out project. A system should not rely on a prompt whose verdict moves under a harmless list reorder.
 
 All code, screening, analysis and writing were AI-assisted. No human adjudication has taken place. The [plan](PLAN.md), [exploratory supplement](SUPPLEMENT.md), [order diagnostic](ORDER.md), [reproduction notes](REPRODUCE.md) and [guided audit](REVIEW.md) distinguish frozen decisions from later diagnostics.
+
+## Correction to the grouping method, 22 December 2026
+
+The original grouping code omitted follow-up messages with exactly five distinct trigrams from one comparison pool. The written rule admitted them. [Reinstating 148 messages](TRIGRAMS.md) across four releases, including 42 in Pi Extensions, changed no component or split assignment. No model result has been recalculated on an altered holdout.

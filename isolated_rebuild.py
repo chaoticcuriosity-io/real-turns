@@ -144,6 +144,22 @@ def compare(repo,target):
     print("Matched",n,"CSV files and",len(want)-n,"SVG files after disclosure checks and text normalization.")
 
 
+def discard(folder,parent):
+    import stat
+    require(folder.resolve()==folder and folder.parent==parent and folder.name.startswith("rebuild-")
+            and parent.resolve()==parent and parent==ROOT/"private","Check scratch directory before removal")
+    def allow_local_git(action,name,error):
+        target=Path(name).resolve()
+        if not (isinstance(error,PermissionError) and target.is_file() and
+                target.is_relative_to(folder/".git"/"objects") and
+                not target.stat().st_mode & stat.S_IWRITE):
+            raise error
+        # Windows may mark loose, disposable Git objects as read-only.
+        target.chmod(stat.S_IWRITE|stat.S_IREAD)
+        action(name)
+    shutil.rmtree(folder,onexc=allow_local_git)
+
+
 def run(cache):
     # Reserve a temporary directory below this trusted project's ignored private/.
     parent=(ROOT/"private")
@@ -180,7 +196,7 @@ def run(cache):
     finally:
         require(folder.resolve()==folder and folder.parent==parent and folder.name.startswith("rebuild-"),
                 "Check the temporary workspace before cleanup")
-        shutil.rmtree(folder)
+        discard(folder,parent)
 
 
 if __name__=="__main__":
