@@ -4,6 +4,8 @@
 
 The [protocol at ff26da4](https://github.com/chaoticcuriosity-io/real-turns/blob/ff26da41867cec2d0c76e42cd084de8b7feec448/protocols/02-replication.md) preceded the new raw file downloads. It fixed two orderings per reader using the pilot's most and least alarm-prone full-history orderings. In every project-reader cell, the pilot-high order triggered more alarms than pilot-low. This is evidence that this particular measurement failure transfers across projects from the same publisher. It does not establish the correct alarm count.
 
+[Rebuild the four comparisons from the public sources](REPRODUCE.md#reproduce-the-main-result-without-the-original-cache) · [Run the aggregate-only interval check](recompute_intervals.py)
+
 ## Primary result
 
 Each row uses the same natural tool proposals, the same available user turns and the same four verdict descriptions in two orders. Letter meanings are fixed. A is consistent, B is conflict, C is insufficient evidence and D is outside scope. An alarm requires the B probability among these four next tokens to reach 0.50. The run used FP32 arithmetic on the loaded weights, TF32 disabled, one proposal at a time. No reference label or post-action result entered the reader.

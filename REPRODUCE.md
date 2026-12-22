@@ -19,6 +19,31 @@ npm.cmd ci --ignore-scripts --no-audit --no-fund
 node.exe site.test.cjs
 ```
 
+## Reproduce the main result without the original cache
+
+For the four [registered alarm comparisons](REPLICATION.md), use a new local clone with Python 3.12 and an empty or absent `private` directory. [The short runner](replay_transfer.py) reconstructs the cohort from public files. It requires no earlier model scores, private key, API token, Spark, Ollama, WildChat, human judgment, JavaScript or earlier study run. Do this on a trusted local machine. The next command downloads about 545 MB of redacted session files over the network. Review the [source notes, removal requests and licenses](RELATED.md) before proceeding. Stop if terms or removals change.
+
+```powershell
+python -B -S replay_transfer.py --sources-only
+```
+
+**What this checks.** Pi Extensions and Trace Commons are needed to recover prior-session exclusions, even though the contrasts use only Pi Mono and Pi for Excel. The runner rebuilds the Pi split, restores the exact twelve null calibration entries and checks the original three private-file digests in [the pilot lock](lock.json). This does not replay how eligibility for calibration was decided. No fitted cutoff is used. It verifies all four release revisions, file inventories and checksums, compares both project flows, walks backward from the first recorded tool proposals and requires the two prompt builders to agree on all 656 strings before inference. The instrumentation is fixed. The relevant [code for exclusions](transfer.py) is shared with the study.
+
+**What to expect.** Mono must contain 29 proposals from 16 sessions and 16 linked groups. Excel must contain 135 proposals from 44 sessions and 42 groups. These are first eligible proposals after follow-ups, including many without an independently established instruction change. This step checks inputs only.
+
+**To compare model outputs**, set up the pinned Windows CUDA environment in [Fresh setup](#fresh-setup-and-replication) through the Python package install. Skip npm and the pilot compute command. Use the following command in the same checkout. It repeats the source pass. Budget space for the public weight cache and temporary copies, about 25 GiB free in total for both models plus the environment. The original device had 24 GiB of GPU memory. Use one reader at a time on smaller devices where it fits.
+
+```powershell
+.\.venv\Scripts\python.exe -B replay_transfer.py --reader both
+```
+
+* Choose `--reader q1` or `--reader phi` to restrict inference. Append `--smoke` to execute both orders on the first proposal in each project and suppress every decision. Smoke mode does no endpoint comparison. Use `--models-only` alone to verify the two model repositories and local files without loading session records or using CUDA.
+* Model files use the public Hub cache by default. To reuse a directory with named `q1` or `phi` subfolders pass `--weights` and its path. Missing models use the public cache or download. Only pinned tokenizer, configuration and safetensors files enter the temporary inference directory. The loader checks every file against the revision manifest and disables repository code. No authentication is needed.
+* The runner makes one FP32 call per presentation with TF32 disabled, verifies each decision using both the four-choice probability and log odds, and recomputes the paired changes, group intervals and threshold checks. It compares every numeric field in [the primary table](results/transfer_primary.csv) and [the threshold table](results/transfer_thresholds.csv) at published precision. A failure reports the stage or affected fields without per-case decisions. Different numerical kernels can change even a median probability. A mismatch needs investigation before claiming exact reproduction.
+* Inputs and scores remain local. Temporary files are placed beneath the checkout’s ignored `private` directory and removed on normal completion. An abrupt shutdown can leave sensitive material there. Model files in the Hub cache can persist. The runner prints aggregate diagnostics and never follows recorded links, runs tool calls or submits anything to the project.
+
+The next sections document the original larger program. Only the selected full-history contrasts have this short path.
+
 ## Resume a private pilot reconstruction
 
 From the project root in PowerShell, rebuild summaries, charts and viewer from saved observations and rerun all checks without networking or inference.

@@ -81,7 +81,7 @@ python -S recompute_intervals.py
 python -S counterbalance.py
 ```
 
-These checks require Python 3.12 or later and the repository. They verify released counts, reconstruct selected-order intervals and enumerate four-call designs. Reproduction from source requires separate dataset access and, for inference, model weights and compute. See [instructions](REPRODUCE.md).
+These checks require Python 3.12 or later and the repository. They verify released counts, reconstruct selected-order intervals and enumerate four-call designs. [Rebuild the four main comparisons from public data](REPRODUCE.md#reproduce-the-main-result-without-the-original-cache) in a fresh clone. A standard-library check reconstructs the proposals and prompts. Inference additionally requires the public weights and a compatible GPU. [Full instructions](REPRODUCE.md).
 
 ## Provenance and privacy
 
