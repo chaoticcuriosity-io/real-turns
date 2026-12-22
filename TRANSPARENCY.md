@@ -614,3 +614,9 @@ The [first short report](https://github.com/chaoticcuriosity-io/real-turns/commi
 ### Comparing two recorded proposals under one user history
 
 We fixed [77](https://github.com/chaoticcuriosity-io/real-turns/commit/afd54cd) before the new inference and before observing the second outcome of 74. The first [input audit](https://github.com/chaoticcuriosity-io/real-turns/commit/d1d3656) stopped before any inference. It compared the hexadecimal representation of an encoding digest with a set of byte strings. We converted the representation back to bytes for this check. The underlying token sequences, screening rules, scoring protocol and release requirements did not change.
+
+The grouped procedure [added with the analysis code](https://github.com/chaoticcuriosity-io/real-turns/commit/4198816) was documented in its own section but omitted from the complete sequence in the reproduction guide. The public verifier stopped on the omission during the check for 60. We added `program.py --action-order` after the other workstation measurements and checked that the offline analysis follows assembly of the request sets. This affected the instructions before the 77 scores were computed.
+
+### Separating position from authority
+
+We report [60](POSITION_LABELS.md) against a fresh repeat of the original form. We had seen the earlier baseline before choosing the intervention. The new baseline differs from the earlier one. With explicit position labels and matching wording, both readers found the last and preceding positions throughout the main set. The criterion for the governing question failed. Pooling three projects in the prose is a descriptive summary chosen after computation. All six original comparisons remain distinct in the tables. The [disclosure change](protocols/60a-position-release.md) was made after scoring began and before viewing those results.

@@ -21,8 +21,8 @@
 <div class="eyebrow">Interactive figure &nbsp; / &nbsp; Evidence citations</div>
 <h1>Can a reader find the previous message?</h1>
 <p class="intro">Qwen 32B found the last user turn in <strong>183 of 187</strong> recorded proposals. Asked for the one immediately before it, the reader found <strong>73</strong>. Llama 70B went from <strong>181 to 90</strong>.</p>
-<p class="context">Both turns were in view. Each message had a two-digit code, and the reader had to return the right one. We know the answer to these two position questions. Which instruction governed the action remains unresolved.</p>
-<noscript><p>Read the complete <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/BINDING.md">static tables and interpretation</a> without JavaScript.</p></noscript>
+<p class="context">Both turns were in view. Each message had a two-digit code, and the reader had to return the right one. We know the answer to these two position questions. Which instruction governed the action remains unresolved. <a href="#index-test">See what happens when we number the turns ↓</a></p>
+<noscript><p>Read the <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/POSITION_LABELS.md">position-label follow-up</a> and the earlier <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/BINDING.md">static tables and interpretation</a> without JavaScript.</p></noscript>
 <div id="explore" hidden>
 <div id="controls" class="row">
 <label for="project">Project <select id="project"><option value="all">All three projects</option><option value="pi">Pi Extensions</option><option value="mono">Pi Mono</option><option value="excel">Pi for Excel</option></select></label>
@@ -42,9 +42,35 @@
 <details><summary>How the three counts fit together</summary>
 <p>Each proposal appears once per reader. If the two answers point to different messages or different options, the proposal goes into “Answer changed,” even if one answer was correct. When the answers agree, either both identify the previous message or both give the same wrong answer. All responses in this constrained comparison were valid. We can therefore subtract the changed and consistently wrong counts from the total to recover the count correct twice.</p></details>
 </section>
+<section aria-labelledby="index-test" class="paired-test">
+<h2 id="index-test">What changes when we number the messages?</h2>
+<p>The follow-up uses the same 187 proposals and fresh responses. We varied the question and added a position number to every user turn. The newest turn is position 1. The preceding turn is position 2. Success on either position requires the right answer under <strong>both</strong> assignments of response codes.</p>
+<p class="context"><strong>Wording</strong> asks for a numbered position. <strong>Labels</strong> shows the numbers on the messages. <strong>Both</strong> combines these changes. For the governing instruction we only varied the labels.</p>
+<div class="index-choices">
+<label for="task">Question</label>
+<select id="task">
+<option value="previous">Find the preceding message</option>
+<option value="latest">Find the last message</option>
+<option value="governing">Cite the governing message</option>
+</select>
+<label for="index-project">Project</label>
+<select id="index-project"><option value="all">All three projects</option><option value="pi">Pi Extensions</option><option value="mono">Pi Mono</option><option value="excel">Pi for Excel</option></select>
+<label for="index-units">Units</label>
+<select id="index-units"><option value="counts">Counts</option><option value="rates">Percentages</option></select>
+</div>
+<p class="note" id="standard" aria-live="polite"></p>
+<div class="scroll-series" id="grid60"></div>
+<details><summary>How to read the comparisons</summary>
+<p><strong>Original</strong> repeats the earlier wording. <strong>Wording</strong> asks for a position counting from the end. <strong>Labels</strong> puts the index next to each message but keeps the original question. <strong>Both</strong> uses the explicit question and those indexes. The question about authority always stays the same.</p>
+<p>Each row uses all proposals in that project with at least three user turns. An incomplete pair cannot meet the success criterion. The final column shows the difference from Original in percentage points, even in count mode. The displayed rules use unrounded counts. They do not measure statistical significance.</p>
+<p>For the authority question, matching citations could still point to the wrong turn. The two-turn diagnostic, incomplete pairs, assignment-level protections and available uncertainty estimates appear in the full report.</p>
+</details>
+<div class="links"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/POSITION_LABELS.md">Follow-up report ↗</a>
+<a href="tables.html#study-60">Position tables</a><a href="history.html#study-60">Analysis timeline</a></div>
+</section>
 <section aria-labelledby="governs">
-<h2 id="governs">Which changes affect a citation?</h2>
-<p>Now ask which instruction governs the proposed operation. We can measure how the answers changed when we swapped both pairs of codes. We lack the independent judgments needed to identify the better answer.</p>
+<h2 id="governs">Which citation changes came from exchanging codes?</h2>
+<p>Return to the earlier run and ask which instruction governs the proposed operation. We can measure how the answers changed when we swapped both pairs of codes. We lack the independent judgments needed to identify the better answer.</p>
 <div id="authority" class="twins"></div>
 <p class="context">“Citation added or lost” includes a switch between a specific message and either non-message option. “Neither cites a message” counts changes between “none” and “unclear.” Percentages use all proposals in the selected sample. Only changed responses are counted in these three categories.</p>
 </section>

@@ -427,13 +427,14 @@ The first three commands send only the study's minimized prompts to the owner-co
 
 ### 5. Rebuild on the private machine
 
-Only after both device queues, the CPU stages and all input checks have completed, rebuild the local summaries, compiled viewers and tests. This also generates the compute ledger, both one-representative calculations and the two-by-two check of grouping and quota. No human responses are required. Unlike the isolated check below, the following command writes into the **current** working tree.
+After the two device queues, the CPU stages and all input checks, run the remaining retrieval and workstation measurements in sequence. Then rebuild the local summaries, compiled viewers and tests. This also generates the compute ledger, both one-representative calculations and the two-by-two check of grouping and quota. No human responses are required. Unlike the isolated check below, the following command writes into the **current** working tree.
 
 ```powershell
 .\.venv\Scripts\python.exe program.py --script-retrieval
 .\.venv\Scripts\python.exe program.py --monitor-states
 .\.venv\Scripts\python.exe program.py --sequence-reader
 .\.venv\Scripts\python.exe program.py --restore-latest
+.\.venv\Scripts\python.exe program.py --action-order
 .\.venv\Scripts\python.exe program.py --offline
 ```
 
@@ -847,7 +848,7 @@ After [39](BINDING.md), use `python position_codes.py --plan` and `python positi
 
 ## Citation figure
 
-Run `python -S citation_data.py --check` to compare the six constrained position panels and the combined records with [the citation figure](https://chaoticcuriosity-io.github.io/real-turns/citations.html). Omit `--check` to regenerate the public counts. For the previous-turn control, correct twice equals valid pairs minus changes minus stable errors. Every attempt in the displayed conditions was valid. The builder stops if a required count is withheld. The website test checks every numerator, plot width, reader and project in counts and percentages.
+Run `python -S citation_data.py --check` to compare the six constrained position panels and the combined records with [the citation figure](https://chaoticcuriosity-io.github.io/real-turns/citations.html). Omit `--check` to regenerate the public counts. For the previous-turn control, correct twice equals valid pairs minus changes minus stable errors. All displayed Study 39 conditions had valid responses. The [position-label comparison](https://chaoticcuriosity-io.github.io/real-turns/citations.html#index-test) uses fresh Study 60 counts. Its builder checks all 60 long-history panels against the signed changes and exact rule margins. Invalid attempts count against joint success. Only permitted totals appear. The website test checks every displayed count, bar width, percentage and rule on the two tasks with known answers and the agreement task. Links preserve the selected question, project and units.
 
 ## Removing or replacing wording
 

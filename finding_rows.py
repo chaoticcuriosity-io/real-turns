@@ -836,9 +836,13 @@ ENTRIES = {
         "7",
     ],
     "60": [
-        "pending",
-        "Planned comparison of explicit position labels and wording.",
-        "The underlying proposals and earlier position errors are already known.",
+        "met",
+        "Explicit numbering plus a matching question lifted preceding-message accuracy by at least ten points in @ of six panels. Both readers found both positions on all 187 proposals.",
+        "Agreement on a particular governing message increased in four of six. The separate authority criterion failed. Correct positions require no reading of intent.",
+        "index_effects",
+        "frame=long question=previous first=both second=original",
+        "sum:passed",
+        "6",
     ],
     "61": [
         "open",

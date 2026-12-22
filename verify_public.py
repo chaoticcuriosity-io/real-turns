@@ -2662,7 +2662,8 @@ def run_order():
         ["program.py --review-readers","program.py --restore-latest","program.py --offline"],
         ["program.py --matched-chat","next_request.py --acquire","program.py --offline"],
         ["program.py --one-word","program.py --list-scan","program.py --list-readers"],
-        ["program.py --workstation","program.py --monitor-states","program.py --sequence-reader","program.py --offline"],
+        ["program.py --workstation","program.py --monitor-states","program.py --sequence-reader",
+         "program.py --action-order","program.py --offline"],
         ["program.py --workstation","program.py --completed"]]:
         for a,b in zip(seq,seq[1:]):
             before(a,b)
@@ -2683,6 +2684,9 @@ def run_order():
     require(calls.index(["blind_monitor.py","--offline"]) < calls.index(["relevance_paths.py","--offline"])
             < calls.index(["relevance_scores.py","--offline"]) < calls.index(["relevance_ratings.py","--check"]),
             "Rebuild first readings before other visible requests")
+    require(calls.index(["relevance_scores.py","--offline"]) < calls.index(["action_analysis.py","--plan"])
+            < calls.index(["action_analysis.py","--build"]),
+            "Verify the same-history comparison on the assembled request sets")
     print("Reproduction guide names all",len(actions),"entry points and",len(calls),"offline steps.")
 
 
@@ -5283,6 +5287,76 @@ def aggregate_margins():
     print("Display limits from public counts and paired retrieval totals checked.")
 
 
+def position_labels():
+    """Reconstruct all 12 ordered designs and the four decision rules."""
+    import index_release
+    require(__debug__,"Run the disclosure checks without -O")
+    t={k:table("index_"+k) for k in ("panels","effects","switches","work")}
+    require(index_release.guard(t),"Joint answer release checks")
+    def match(stem,**where):
+        return one("index_"+stem,**where)
+    decision={k:[] for k in ("preserve","gain","added","citation")}
+    valid=0
+    prompt=0
+    for project,ns in (("pi",(65,17)),("mono",(19,10)),("excel",(103,32))):
+        for m in ("q32","ll70"):
+            for f,n in zip(("long","two"),ns):
+                base=dict(project=project,reader=m,frame=f)
+                run=match("work",**base)
+                require(int(run["n"])==n*20 and 0<int(run["prompt"])<=int(run["max_input"])*20*n
+                        and 0<int(run["max_input"])<=4096 and 0<=int(run["output"])<=12*20*n,
+                        "Citation workload and token limits")
+                require(0<=int(run["missing_cost"])<=20*n and int(run["service_ns"])>0 and
+                        abs(float(run["requests_per_second"])*int(run["service_ns"])/(1e9*20*n)-1)<1e-4,
+                        "Recorded completion time")
+                valid+=n*20-int(run["invalid"])
+                prompt+=int(run["prompt"])
+                if f=="long":
+                    z=one("positions_limits",project=project,n=n,reader="q1",interface="balanced")
+                    require(z["groups"]==run["groups"],"Earlier 187-proposal frame")
+                for question in ("governing","latest","previous"):
+                    control=question!="governing"
+                    x=dict(**base,n=n,groups=run["groups"],question=question)
+                    design=("original","labels","wording","both") if control else ("original","labels")
+                    cells={k:match("panels",layout=k,**x) for k in design}
+                    contrasts=[("labels","original")]
+                    if control:
+                        contrasts += [("both","original"),("wording","original"),("both","wording"),
+                                      ("both","labels"),("interaction","none")]
+                    for a,b in contrasts:
+                        r=match("effects",first=a,second=b,**x)
+                        if not control:
+                            goal,test="citation","positive"
+                        elif (a,b)==("both","original"):
+                            goal=test="gain" if question=="previous" else "preserve"
+                        elif (a,b,question)==("both","wording","previous"):
+                            goal,test="added","positive"
+                        else:
+                            goal,test=None,"descriptive"
+                        require(r["rule"]==test,"Position decision separately named")
+                        success={k:int(v["success"]) for k,v in cells.items()}
+                        if a=="interaction":
+                            diff=success["both"]-success["wording"]-success["labels"]+success["original"]
+                        else:
+                            diff=success[a]-success[b]
+                        require(diff==int(r["net"]),"No substitution of partial pairs")
+                        if test=="descriptive":
+                            continue
+                        threshold={"gain":(n+9)//10,"preserve":-(n//20),"positive":1}[test]
+                        require((diff>=threshold)==(r["passed"]=="1"),"Exact integer position margin")
+                        if f=="long":
+                            decision[goal].append(diff>=threshold)
+                    for code in ("original","both"):
+                        kinds=(["repeat"] if f=="long" else [])+([] if control else ["labels"])
+                        for k in kinds:
+                            r=match("switches",assignment=code,comparison=k,**x)
+                            if not int(r["masked"]):
+                                require(0<=int(r["changes"])<=n-int(r["incomplete"]),"Changes on complete calls")
+    require(all(len(v)==6 for v in decision.values()),"Six contrasts for each test")
+    print("Joint citation standards met out of six", {k:sum(v) for k,v in decision.items()})
+    print("Valid position codes and input tokens",valid,prompt)
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -5442,6 +5516,7 @@ def main():
     aggregate_margins()
     import margins_figure
     margins_figure.build(True)
+    position_labels()
     from display_data import build
     build(check=True)
     checksums()

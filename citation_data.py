@@ -1,4 +1,4 @@
-"""Study 39. Build the public position figure from released counts."""
+"""Studies 39 and 60. Build the public position figure from released counts."""
 import csv
 import json
 from pathlib import Path
@@ -38,6 +38,37 @@ def row(k,m,a,b):
     return [n,*first,second,stable,changes,wrong,int(b[k,m,"previous","repeat"]["changes"]),*outcome]
 
 
+def indexed_positions():
+    """Study 60. Keep every project separate and publish only permitted marginals."""
+    with (ROOT/"results"/"index_panels.csv").open(encoding="utf-8-sig",newline="") as f:
+        items=[r for r in csv.DictReader(f) if r["frame"]=="long"]
+    with (ROOT/"results"/"index_effects.csv").open(encoding="utf-8-sig",newline="") as f:
+        shifts=[r for r in csv.DictReader(f) if r["frame"]=="long"]
+    def select(rows, **where):
+        r,=[v for v in rows if all(v[k]==value for k,value in where.items())]
+        return r
+    out={}
+    for k,n in zip(FRAMES,(65,19,103),strict=True):
+        out[k]={}
+        for q in ("previous","latest","governing"):
+            key="labels" if q=="governing" else "both"
+            layouts=("original","labels") if q=="governing" else ("original","wording","labels","both")
+            values=[]
+            for model in READERS:
+                base=dict(project=k,reader=model,question=q,n=str(n))
+                series=[int(select(items,**base,layout=a)["success"]) for a in layouts]
+                effect=select(shifts,**base,first=key,second="original")
+                d=series[-1]-series[0]
+                threshold={"previous":(n+9)//10,"latest":-(n//20),"governing":1}[q]
+                if not all(0<=i<=n for i in series) or d!=int(effect["net"]) or int(d>=threshold)!=int(effect["passed"]):
+                    raise ValueError("Position label contrast or rule")
+                values.append([n,*series])
+            out[k][q]=values
+    if len(items)!=60:
+        raise ValueError("Expected ten long-history cells per project and reader")
+    return out
+
+
 def build(check=False):
     a=index("returns","assignment")
     b=index("pairs","pair")
@@ -47,6 +78,7 @@ def build(check=False):
     if overall!=expected:
         raise ValueError("Recheck position totals and narrative")
     script="window.citationCounts="+json.dumps({"all":overall,**info},separators=(",",":"))+";\n"
+    script+="window.positionCheck="+json.dumps(indexed_positions(),separators=(",",":"))+";\n"
     if check:
         if DATA.read_text(encoding="utf8")!=script:
             raise ValueError("Refresh the citation figure")

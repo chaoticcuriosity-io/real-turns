@@ -70,11 +70,70 @@
     cell(third,"Neither cites a message",neither,"red");
     create("p",third,"The governing answer changed in "+cases(total)+". The pale area represents unchanged answers.");
   };
+  const indexData=window.positionCheck;
+  const names={pi:"Pi Extensions",mono:"Pi Mono",excel:"Pi for Excel"};
+  const rules={
+    previous:"Both must beat Original by at least 10 percentage points in every row.",
+    latest:"Both must lose at most 5 percentage points against Original in every row.",
+    governing:"Labels must improve agreement on a specific citation in every row. This is agreement only. We do not know which instruction governs."
+  };
+  function drawIndex(k){
+    const target=byId("grid60");
+    target.replaceChildren();
+    byId("index-project").value=k;
+    byId("index-units").value=rates?"rates":"counts";
+    const question=byId("task").value;
+    const authority=question==="governing";
+    const labels=authority?["Original","Labels"]:["Original","Wording","Labels","Both"];
+    const head=authority?"Labels minus original":"Both minus original";
+    const chosen=k==="all"?Object.keys(names):[k];
+    const entries=chosen.flatMap(id=>indexData[id][question].map((line,i)=>[id,models[i],...line]));
+    let passed=0;
+    const table=create("table",target);
+    create("caption",table,(authority?"Same specific citation":"Correct under both assignments")+
+      (rates?" as a share of proposals":" out of all proposals")+". "+head+" in points.");
+    const top=create("tr",create("thead",table));
+    for(const heading of ["Project and reader",...labels,"Change"]){
+      create("th",top,heading).scope="col";
+    }
+    const rows=create("tbody",table);
+    for (const [id,reader,n,...values] of entries){
+      const delta=values.at(-1)-values[0];
+      const pass=authority?delta>0:question==="previous"?10*delta>=n:20*delta>=-n;
+      passed+=Number(pass);
+      const row=create("tr",rows);
+      const name=create("th",row,names[id]);
+      name.scope="row";
+      create("span",name,reader);
+      values.forEach((v,i)=>{
+        const cell=create("td",row);
+        cell.dataset.label=labels[i];
+        create("b",cell,rates?(100*v/n).toFixed(1)+"%":v+" / "+n);
+        bar(cell,n,[[v,i===values.length-1?"green":"slate"]]);
+      });
+      const mark=create("td",row,undefined,pass?"passed":"short");
+      mark.dataset.label="Change";
+      create("b",mark,(delta>0?"+":"")+(100*delta/n).toFixed(1));
+      create("span",mark,pass?"Met":"Missed");
+    }
+    byId("standard").textContent=rules[question]+" "+passed+" of "+entries.length+
+      (k==="all"?" rows met this rule.":" displayed rows met this rule. The full test covers six rows.");
+  }
+  byId("task").addEventListener("change",()=>save(true));
+  byId("index-units").addEventListener("change",()=>{
+    rates=byId("index-units").value==="rates";
+    save(true);
+  });
+  byId("index-project").addEventListener("change",()=>{
+    project.value=byId("index-project").value;
+    save(true);
+  });
   function update() {
     const k=project.value;
     const panel=dataset[k];
     outputs.forEach(el=>el.replaceChildren());
     panel.forEach(draw);
+    drawIndex(k);
     byId("rates").setAttribute("aria-pressed",String(rates));
     byId("counts").setAttribute("aria-pressed",String(!rates));
     const n=panel[0][0];
@@ -88,13 +147,17 @@
     byId("explore").hidden=false;
   }
   function restore() {
-    const got=/^#(all|pi|mono|excel)-(counts|rates)$/.exec(location.hash);
+    const focus=/^#index-(all|pi|mono|excel)-(counts|rates)-(previous|latest|governing)$/.exec(location.hash);
+    const got=focus || /^#(all|pi|mono|excel)-(counts|rates)$/.exec(location.hash);
     project.value=got?got[1]:"all";
     rates=Boolean(got && got[2]==="rates");
+    byId("task").value=focus?focus[3]:"previous";
     update();
+    if (focus || location.hash==="#index-test") byId("index-test").scrollIntoView?.();
   }
-  function save() {
-    const hash="#"+project.value+"-"+(rates?"rates":"counts");
+  function save(index=false) {
+    const key=project.value+"-"+(rates?"rates":"counts");
+    const hash=index===true?"#index-"+key+"-"+byId("task").value:"#"+key;
     if (location.hash!==hash) {
       try { history.replaceState(null,"",hash); }
       catch { location.hash=hash; }

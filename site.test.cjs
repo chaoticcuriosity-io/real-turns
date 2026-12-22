@@ -804,6 +804,36 @@ dom.window.close();
     get(mode).click();
     assert.equal(get("explore").hidden,false);
     assert.equal(w.location.hash,"#"+k+"-"+mode);
+    const inputs=csv("index_panels").filter(r=>r.frame==="long"&&(k==="all"||r.project===k));
+    const effects=csv("index_effects");
+    for(const q of ["previous","latest","governing"]){
+      get("task").value=q;
+      get("task").dispatchEvent(new w.Event("change"));
+      assert.equal(w.location.hash,"#index-"+k+"-"+mode+"-"+q);
+      assert.equal(get("index-project").value,k);
+      assert.equal(get("index-units").value,mode);
+      const rows=[...get("grid60").querySelectorAll("tbody tr")];
+      const projects=k==="all"?["pi","mono","excel"]:[k];
+      assert.equal(rows.length,2*projects.length);
+      let passed=0;
+      for(const [i,line] of rows.entries()){
+        const p=projects[Math.floor(i/2)],reader=["q32","ll70"][i%2];
+        const panels=inputs.filter(r=>r.project===p&&r.reader===reader&&r.question===q);
+        const layout=q==="governing"?["original","labels"]:["original","wording","labels","both"];
+        const ns=layout.map(key=>Number(panels.find(r=>r.layout===key).success));
+        const n=Number(panels[0].n);
+        const ref=effects.find(r=>r.project===p&&r.reader===reader&&r.question===q&&r.frame==="long"&&
+                r.first===layout.at(-1)&&r.second==="original");
+        const d=Number(ref.net);
+        const expected=ns.map(x=>mode==="counts"?x+" / "+n:(x*100/n).toFixed(1)+"%");
+        expected.push((d>0?"+":"")+(d*100/n).toFixed(1));
+        assert.deepEqual([...line.querySelectorAll("td b")].map(b=>b.textContent),expected);
+        assert.deepEqual([...line.querySelectorAll("rect:not(.track)")].map(x=>Number(x.getAttribute("width"))),ns);
+        assert.equal(line.querySelector("td:last-child span").textContent,ref.passed==="1"?"Met":"Missed");
+        passed+=Number(ref.passed);
+      }
+      assert.ok(get("standard").textContent.includes(passed+" of "+rows.length));
+    }
     ["q32","ll70"].forEach((m,j)=>{
       function total(source,question,fields,out) {
         const z=source.filter(r=>r.mode==="enum" && (r.project===k || k==="all") && r.reader===m &&
