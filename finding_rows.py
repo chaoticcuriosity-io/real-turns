@@ -5,6 +5,15 @@ The other figures and interpretations require reading the linked reports.
 
 # State, summary, limit, table stem, filter, operation, formatted value.
 ENTRIES = {
+    "70": [
+        "met",
+        "Of 40 marked sessions, 25 drew an alarm by the marker, nine on its proposal and one first on that proposal. Session counting added @ cases.",
+        "An earlier alarm could concern another issue. An error marker does not establish a human refusal or a scope conflict.",
+        "timing_locations",
+        "view=full cutoff=full pct=5",
+        "one:earlier_only",
+        "16",
+    ],
     "01": [
         "open",
         "The reference process left all @ clean pilot tool proposals after nominated updates unresolved.",

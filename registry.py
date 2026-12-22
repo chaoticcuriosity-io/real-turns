@@ -52,6 +52,7 @@ GROUPS=[
         ("26C","f1d179b","26c-error-boundary","feedback_boundary","FEEDBACK","boundary_challenge","Derived rule and challenge on previously seen records","What if the feedback still matters after a new message?"),
         ("27","b6bdce3","27-feedback-ranking","forecast","FORECAST","forecast_pairs","New timing contrast on the same recorded markers","Can prior feedback predict which proposals receive a refusal signal?"),
         ("66","0112515","66-edits","edit_scope","EDIT_SCOPE","scope_edits_gate","New screen on previously inspected role and eligibility counts","Does the language screen discard possible instructions to leave files unchanged?"),
+        ("70","2fe107a","70-alarm-timing","alarm_timing","TIMING","timing_locations","Post hoc timing analysis on known sessions","Did the alarm reach the proposal with the first refusal marker?"),
         ("62B","09a8c6d","62b-development-rotation","development_rotation","ROTATIONS","rotation_pairs","Post hoc sensitivity on the same 40 markers","How much depended on which groups set the threshold?"),
         ("62","0d7e3c0","62-proposal-threshold","proposal_threshold","CUTOFF","cutoff_operating","Secondary calibration test after the held-out ranking","Can a cutoff fixed on earlier groups retain first refusal markers?"),
         ("28","4b7f89a","28-first-signal","first_signal","FIRST","first_pairs","Held-out groups within a previously analyzed sample","Does message structure predict the first marked response?"),

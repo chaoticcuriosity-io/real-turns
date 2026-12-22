@@ -812,3 +812,9 @@ After both 7B grids in 44 and their aggregate checks are complete, run `python -
 ## What the compute inventory covers
 
 The inventory includes distinct calls in the two-stage list measurement as well as direct list checks, the separate screen and third votes, the added 7B grids and the complete fresh readings in 69. A separate clean-checkout replication used to verify an existing result is outside the primary inference counts. Count each request in the reconstruction once, including deliberately repeated inputs when the design specifies them. The [disclosures](TRANSPARENCY.md) describe the correction to the list-reader accounting before release.
+
+## Alarm timing within a session
+
+[Study 70](TIMING.md) uses the same PublicAI Foundation open sample and handling rules as [62](CUTOFF.md). Recheck the [source terms and notices](protocols/21-trajector.md). From a clean checkout with Python 3.12 use `python -B -S alarm_timing.py --verify-source`. It reads the public files again, checks all original session boundaries, refits the structural models and compares the three tables, including the exact combination counts rounded for presentation. No model service, user account, or earlier cached scores are required.
+
+For the full local pipeline, `python alarm_timing.py --compute` stores only the aggregate result under `private/phase2`. Run the same command without options to rebuild tables offline. `python -S timing_data.py --check` verifies the interactive comparison against those files. The offline browser tests use all 24 policies and limits.

@@ -1068,3 +1068,53 @@ dom.window.close();
   win.close();
   console.log("Checked "+configs+" conditional error minima, changing tolerances and the measured reply rows.");
 }
+
+{
+  const browser=new JSDOM(read("docs/timing.html"),{url:"https://example.invalid/timing.html#recent-full-1", runScripts:"outside-only"});
+  const win=browser.window,doc=win.document,here=id=>doc.getElementById(id);
+  for(const f of ["timingdata","timing"])win.eval(read("docs/"+f+".js"));
+  assert.equal(here("policy").value,"recent-full");
+  const targets=csv("timing_locations"),exposure=csv("timing_exposure"),caps=csv("timing_cutoffs");
+  const keys=r=>[r.view,r.cutoff,r.pct].join("-");
+  const cols=["by_marker","on_marker","first_on_marker"];
+  let n=0;
+  for(const option of here("policy").options){
+    here("policy").value=option.value;
+    here("policy").dispatchEvent(new win.Event("change"));
+    for(const b of doc.querySelectorAll("button[data-cap]")){
+      b.click();
+      n++;
+      const id=option.value+"-"+b.dataset.cap;
+      assert.equal(here("current").hash,"#"+id);
+      assert.equal(win.location.hash,"#"+id);
+      assert.equal(doc.querySelectorAll("button[aria-pressed=true]").length,1);
+      assert.equal(b.getAttribute("aria-pressed"),"true");
+      const r=targets.find(r=>keys(r)===id),x=exposure.find(r=>keys(r)===id);
+      const c=caps.find(k=>k.view===r.cutoff&&k.pct===r.pct);
+      const fmt=v=>(+v).toLocaleString("en-US");
+      assert.ok(here("volume").textContent.includes(fmt(c.flagged)+" of "+fmt(c.cap)));
+      assert.equal(here("proposals").textContent,fmt(r.flagged)+" / 15,682");
+      assert.equal(here("unmarked").textContent,r.unmarked_reached+" / 529");
+      assert.ok(here("control").textContent.includes(Number(x.unmarked_reached).toFixed(2)));
+      assert.ok(here("difference").textContent.startsWith(r.earlier_only+" of 40"));
+      assert.ok(here("difference").textContent.includes((x.by_marker-x.on_marker).toFixed(2)));
+      const rows=[...doc.querySelectorAll(".series")];
+      assert.equal(rows.length,3);
+      rows.forEach((row,i)=>{
+        const k=cols[i];
+        assert.equal(+row.querySelector(".actual").getAttribute("width"),Number(r[k])*10);
+        assert.equal(+row.querySelector(".benchmark").getAttribute("x1"),Number(x[k])*10);
+        assert.equal(row.querySelector(".observed").textContent,"Observed "+r[k]+" / 40");
+        assert.equal(row.querySelector(".reference").textContent,"Equal placement "+Number(x[k]).toFixed(2));
+      });
+    }
+  }
+  assert.equal(n,24);
+  for(const k of ["#invalid","#constructor","#__proto__"]){
+    win.location.hash=k;
+    win.dispatchEvent(new win.Event("hashchange"));
+    assert.equal(here("current").hash,"#full-full-5");
+  }
+  browser.window.close();
+  console.log("Verified all 24 alarm timing comparisons against calibration, exposure and location tables.");
+}

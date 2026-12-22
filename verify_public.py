@@ -4359,6 +4359,58 @@ def identical_inputs():
     print("68 • Checked finite reconstruction limits, score decomposition, group sensitivity and baselines.")
 
 
+def alarm_timing():
+    from math import comb
+    cal=one("cutoff_split",frame="calibration")
+    test=one("cutoff_split",frame="test")
+    n,s,h=map(int,(test["points"],test["sessions"],test["positive"]))
+    require((n,s,h,int(test["affected_groups"]))==(15682,569,40,40),"First marker panel")
+    reference={"clock":"clock","full":"full","recent":"recent","error":"error"}
+    caps=(1,5,10,20)
+    require(len(table("timing_cutoffs"))==16 and len(table("timing_locations"))==24 and
+            len(table("timing_exposure"))==24,"Timing table coverage")
+    for view in reference:
+        used=[]
+        for pct in caps:
+            r=one("timing_cutoffs",view=view,pct=pct)
+            require(int(r["calibration"])==int(cal["points"]) and
+                    int(r["cap"])==int(cal["points"])*pct//100==sumcols(r,"flagged unused") and
+                    min(int(r[k]) for k in ("flagged","unused"))>=0,"Whole calibration ties")
+            used.append(int(r["flagged"]))
+        require(used==sorted(used),"Nested calibration flags")
+    for view,cutoff in (*reference.items(),("recent","full"),("error","full")):
+        before=None
+        for pct in caps:
+            key=dict(view=view,cutoff=cutoff,pct=pct)
+            r=one("timing_locations",**key)
+            x=one("timing_exposure",**key)
+            require(tuple(int(r[z]) for z in ("points","sessions","affected"))==(n,s,h) and
+                    int(x["unmarked"])==s-h and all(r[z]==x[z] for z in ("points","flagged","affected")),
+                    "Timing denominators")
+            k,a,b,c,d,u=[int(r[z]) for z in
+                        ("flagged","by_marker","on_marker","first_on_marker","earlier_only","unmarked_reached")]
+            require(0<=c<=b<=a<=h and a==b+d and b==c+int(r["earlier_and_on"]) and
+                    0<=u<=s-h and a+b-c+u<=k<=n,"Timing cells and minimum possible flags")
+            if before is not None:
+                require(all(q<=z for q,z in zip(before,(k,a,b,u))),"Nested flags and session reach")
+            before=(k,a,b,u)
+            if 1 in (d,h-d):
+                require(r["low"]==r["high"]=="","Timing interval mask")
+            else:
+                for col,q in (("low",1),("high",39)):
+                    j=int(r[col])
+                    def cdf(k):
+                        return sum(comb(h,i)*d**i*(h-d)**(h-i) for i in range(k+1))
+                    require(0<=j<=h and cdf(j-1)*40<q*h**h<=cdf(j)*40,"Exact affected-group resampling")
+            z,t,f,w=[float(x[i]) for i in ("by_marker","on_marker","first_on_marker","unmarked_reached")]
+            require(0<=f<=t<=z<=h and abs(t-h*k/n)<5.1e-6 and
+                    0<=w<=s-h and z+w<=k+1.1e-5,"Equal-position opportunities")
+    lead=one("timing_locations",pct=5,view="full",cutoff="full")
+    require([int(lead[x]) for x in "flagged by_marker on_marker first_on_marker earlier_only low high unmarked_reached".split()]
+            ==[763,25,9,1,16,10,22,261],"Timing primary counts")
+    print("70 • Verified 24 timing comparisons, marker locations, calibration caps and exact intervals.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -4491,6 +4543,9 @@ def main():
     edit_scope()
     script_retrieval()
     identical_inputs()
+    alarm_timing()
+    from timing_data import build as timing_figure
+    timing_figure(check=True)
     from display_data import build
     build(check=True)
     checksums()

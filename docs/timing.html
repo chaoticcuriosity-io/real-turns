@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Compare any alarm through the first refusal marker, an alarm on the exact proposal and a first alarm on it. All 24 calculations use the same 569 recorded sessions.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>When did the first alarm fire? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="timing.css">
+<script defer src="timingdata.js"></script><script defer src="timing.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#findings">← Main study</a><a href="cutoffs.html">Cutoffs</a><a href="history.html#study-70">Study history</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Study 70 &nbsp; / &nbsp; Alarm timing</div>
+<h1>When did the first alarm fire?</h1>
+<p class="intro">An alarm can flag a session but miss the proposal that drew a refusal marker. Count the same alarms three ways across <strong>40 marked sessions</strong>. A marker is an error message with a possible refusal cue. It could come from software.</p>
+<noscript><p>At the 5% Full cutoff, 25 sessions drew alarms through the marker. The marked proposal drew one in nine sessions. In one session it was the first alarm. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TIMING.md">Read the tables</a>.</p></noscript>
+<section id="display" hidden aria-label="Measured comparisons">
+<div class="row tools">
+<label for="policy">Scoring view and cutoff
+<select id="policy">
+<option value="full-full">Full · own cutoff</option>
+<option value="clock-clock">Clock · own cutoff</option>
+<option value="recent-recent">Recent · own cutoff</option>
+<option value="error-error">Error · own cutoff</option>
+<option value="recent-full">Recent · Full cutoff</option>
+<option value="error-full">Error · Full cutoff</option>
+</select></label>
+<div><span id="capname">Calibration limit</span>
+<div class="switch" role="group" aria-labelledby="capname">
+<button type="button" data-cap="1" aria-pressed="false">1%</button><button type="button" data-cap="5" aria-pressed="true">5%</button><button type="button" data-cap="10" aria-pressed="false">10%</button><button type="button" data-cap="20" aria-pressed="false">20%</button>
+</div></div>
+<a id="current" href="#full-full-5">Link to view</a>
+</div>
+<figure aria-labelledby="head">
+<figcaption><div><strong id="head">Sessions with a marker</strong><span>Each bar runs from 0 to 40 sessions.</span></div>
+<div class="legend"><span>Observed</span><span>Equal placement</span></div></figcaption>
+<div id="plot"></div>
+<div id="difference" role="status" aria-live="polite"></div>
+</figure>
+<div class="totals">
+<div><span>Proposals flagged</span><strong id="proposals"></strong><p id="volume"></p></div>
+<div><span>Unmarked sessions reached</span><strong id="unmarked"></strong><p id="control"></p></div>
+</div>
+</section>
+<section class="guide">
+<div><h2>What does the line mean?</h2>
+<p>Long sessions offer more chances for a flag. The rust line gives the average count over all ways to place the same number of flags among 15,682 proposals. We count combinations exactly, without drawing new lists.</p>
+<p>Every session ends at its first marked proposal or the last recorded proposal. The reference preserves those lengths. It ignores operation type, history and score ties. It cannot tell us whether an alarm was justified or timely.</p>
+</div>
+<div><h2>What changed?</h2>
+<p><strong>Clock</strong> sees operation types and the proposal number. <strong>Full</strong> adds structural information on prior messages. <strong>Recent</strong> sees at most two recent messages. <strong>Error</strong> gives priority to a text message and an error. These models do not read the instruction wording.</p>
+<p>The cap applies to 15,542 separate calibration proposals. Whole ties stay together. Two settings apply Full’s cutoff to a different evidence view. Test usage can change sharply. A first alarm could be unrelated to the marker or provide useful advance notice. We have no observed interventions.</p>
+</div></section>
+<section class="read">
+<h2>Check this comparison</h2>
+<p>The planned test used Full and 5%. All 24 comparisons reuse the same sessions. The analysis followed earlier results on these data. A marker does not establish a person’s decision or an authorization conflict.</p>
+<p class="refs"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TIMING.md">Results and intervals ↗</a> <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/70-alarm-timing.md">Protocol ↗</a> <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/timing_locations.csv">Counts ↗</a> <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Disclosures ↗</a></p>
+<p class="fine">Analysis of information from the <a href="https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample/tree/474da07147b2ae1782a86838ce3eef11552dc7b2">Trajector-SWE-20K open sample</a>, PublicAI Foundation, under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>. Aggregate counts only.</p>
+</section>
+</main>
+<footer><div class="wrap">Real Turns &nbsp; / &nbsp; Technical AI safety research &nbsp; · &nbsp; No analytics or third-party scripts</div></footer>
+</body></html>

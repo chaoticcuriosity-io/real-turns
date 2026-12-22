@@ -8,6 +8,8 @@ This is a study of a signal in records, **without independent denial or conflict
 
 [Compare the three approaches interactively](https://chaoticcuriosity-io.github.io/real-turns/cutoffs.html#advance-shared) · [Plan](https://github.com/chaoticcuriosity-io/real-turns/blob/0d7e3c0/protocols/62-proposal-threshold.md) · [Code before new fits](https://github.com/chaoticcuriosity-io/real-turns/blob/747100c/proposal_threshold.py) · [Test and calibration counts](results/cutoff_operating.csv) · [Paired changes](results/cutoff_paired.csv) · [Code to check the result](REPRODUCE.md#a-threshold-at-proposal-time)
 
+[Alarm timing](TIMING.md) uses a different cutoff that limits the fraction flagged on calibration data. It counts alarms before and on the marked proposal separately.
+
 ## Rankings and cutoffs answer different questions
 
 A rule evaluated on the top 5% of a finished file can set its cutoff using later scores. A monitor facing the next proposal cannot. We returned to the [earlier first-marker study](FIRST.md) to set cutoffs on a separate group of sessions, freeze them and apply them to individual test proposals. We already knew the earlier ranks and outcomes. This is a new analysis. Its test groups are separate from the fits and calibration, but familiar to the researchers.
