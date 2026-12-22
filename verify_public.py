@@ -41,7 +41,26 @@ def sumcols(r,cols):
 
 def check_visible_material():
     import public_counts
-    public_counts.run(TABLES, False)
+    protected=public_counts.run(TABLES, False)
+    require(protected==dict(mentions_coverage=45,mentions_pairs=3,primary=36,recency=12,
+                            screening=2,sensitivity=30,trajector_sample=1,
+                            transfer_scope_primary=24,transfer_scope_screening=1,windows=2),
+            "Expected disclosure-control coverage")
+    for r in table("recency"):
+        if int(r["sessions"])>1 and int(r["n"])-int(r["largest_session"])<=1:
+            require(not any(r[x] for x in "session_mean loo_low loo_high lo hi".split()),"Session complement")
+    for r in table("sensitivity"):
+        if int(r["n"])<=13:
+            require(not any(list(r.values())[list(r).index("flags"):]),"Small group coverage across views")
+    for src in ("primary","transfer_scope_primary"):
+        for r in table(src):
+            if r["review_n"]=="1":
+                require(not r["surfaced"],"Single review slot")
+            if r["resolved_evidence_sets"]=="1":
+                require(not r["complete_set"],"One linked set")
+            if "1" in (r["consistent"],r["unresolved"],r["conflicts"]):
+                require(not any(r[x] for x in "assessable_AB issued_AB consistent_flagged unresolved_flags missed".split()),
+                        "Single reference group")
     lock = json.loads((ROOT/"lock.json").read_text(encoding="utf-8-sig"))
     checked = 0
     for name, expected in lock["files"].items():

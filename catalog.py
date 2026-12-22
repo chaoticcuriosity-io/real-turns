@@ -14,13 +14,13 @@ import re
 import sys
 
 import registry
+from public_counts import RELEASE as PUBLIC_MASKS
 
 ROOT=Path(__file__).resolve().parent
 SITE=ROOT/"docs"
 RESULTS=ROOT/"results"
 MAIN=registry.MAIN
 RAW=registry.REPO.replace("github.com","raw.githubusercontent.com")+"/main/"
-PUBLIC_MASKS={"mentions_coverage","mentions_pairs","primary","windows","trajector_sample"}
 
 # Each rule assigns output tables to a study and its analysis entry point.
 # A later more specific full name wins over prefixes. A dash uses the

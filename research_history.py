@@ -175,9 +175,9 @@ NOTES={
     "55": "A test of the role of list numbering was proposed after seeing retrieval results.",
     "57": "The schema inspection exposed the limitation before counting links. The test of 47 further matches came after seeing the count.",
     "58": "The joint estimate was specified after observing the smaller readers’ score errors. Both sets of tables were published together.",
-    "01": "The pilot plan and results entered this repository together. A later correction masked small disclosure cells in two tables.",
+    "01": "The pilot plan and results entered this repository together. Two subsequent corrections withheld fields in small groups, including some recoverable from other totals.",
     "01A": "The initial display screen and its plan entered this repository together.",
-    "02": "The first commit also includes earlier pilot results. The project transfer had a separate measurement schedule.",
+    "02": "The first commit also includes earlier pilot results. The project transfer had a separate measurement schedule. A subsequent disclosure correction withheld some conditional results.",
     "04A": "The OpenHands adapter changed after a zero-yield screen. Both unsuccessful screens remain visible."
 }
 DESCR={"before":"Plan earlier","together":"Same commit","pending":"No assigned table"}

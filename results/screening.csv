@@ -1,7 +1,7 @@
 source,split,tier,n,sessions,components,largest_session,duplicates,keywords,q7,m7,disagree,llama_checked,llama_positive,negative_sample,negative_raised,updates,nonkeyword_updates,update_sessions
-pi,dev,clean,28,9,9,8,3,10,1,7,6,14,0,7,0,1,0,1
+pi,dev,clean,28,9,9,8,3,10,,,,,,,,1,,
 pi,dev,partial,216,10,10,70,0,122,20,76,66,114,6,33,0,17,2,3
 pi,test,clean,196,44,42,28,0,102,18,52,56,77,2,14,0,8,1,7
 pi,test,partial,241,27,25,36,0,127,11,72,73,104,4,26,1,6,1,5
-tc,external,clean,23,8,8,10,0,13,0,6,6,15,0,9,0,0,0,0
+tc,external,clean,23,8,8,10,0,13,,,,,,,,0,,
 tc,external,partial,93,18,18,21,0,58,6,19,19,52,0,30,0,3,1,3
