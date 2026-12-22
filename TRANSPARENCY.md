@@ -217,3 +217,7 @@ While cross-checking the initially masked working tables, we found that the inte
 ### Investigating the parser failure
 
 [20B](https://github.com/chaoticcuriosity-io/real-turns/commit/f73063a) was designed because the original Qwen wording and a generic string restriction produced no valid verdicts in 20. The new worker records coarse form categories on independent calls to that same checkpoint. The approach cannot reconstruct the exact form of earlier discarded outputs. Its preflight matched all 984 earlier request payloads available in the selected conditions. No retrospective recoding of any earlier response is allowed.
+
+### Additional observable reply checks
+
+The [short-reply plan](https://github.com/chaoticcuriosity-io/real-turns/commit/357dbbd) addresses the scarcity of measured mismatches in earlier tasks. We chose it after the direction, upper-bound and sentence or paragraph studies on the same 560 storage groups. The [response wording study](https://github.com/chaoticcuriosity-io/real-turns/commit/c89b390) fixed the old and new tasks, reader settings and scoring before searching for eligible short-answer instructions. It follows the behavior of these decoders on the unadjudicated tool proposals in [20](STRINGS.md). These are new analyses on a previously used release. We deliberately leave 28 other storage groups out, even for low yields.

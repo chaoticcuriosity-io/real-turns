@@ -83,6 +83,8 @@ GROUPS=[
         ("08","ef7a274","08-word-limits","limit_analysis","LIMITS","limit_paired","Existing groups, distinct conversations","Did the recorded reply meet an explicit numerical limit?"),
         ("23","aead1a4","23-paired-visibility","visibility_analysis","VISIBILITY","visibility_paired","Unseen draw of chat turns","Does a reader know when a correction is missing?"),
         ("35","8606358","35-structure","structure_analysis","STRUCTURE","structure_paired","New count definitions on reused chat groups","Which sentence and paragraph requests can a reader check?"),
+        ("46","357dbbd","46-one-word","one_word","ONE_WORD","one_tasks","Two new rules, same bounded draw","Did a corrected reply stay within a single word?"),
+        ("47","c89b390","47-request-and-visibility","request_analysis","REQUESTS","requests_effects","Format transfer on measured replies","Does asking for JSON help identify absent corrections?"),
         ("41","6203c06","41-matched-visibility","matched_chat_analysis","COUPLING","coupling_joint","Same recorded replies, new independent display reference","Do matched displays improve both score precision and evidence use?"),
         ("35B","f60974d","35b-shape-controls","shape_controls","STRUCTURE","shape_rank","Follow-up on seven measured mismatches","Can reply counts alone fill the review list?"),
         ("15","99b90be","15-read-then-check","rule_analysis","RULES","reading_paired","New interpretation method on both chat tasks","What if the model reads the rule without the counts?")

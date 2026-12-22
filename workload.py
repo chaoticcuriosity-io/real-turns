@@ -116,6 +116,8 @@ def collect():
         add("citation",m,[BASE/"governing"/f"codes_{m}.json"],"q4_k_m",expected=3783)
         add("binding",m,[BASE/"governing"/f"binding_{m}.json"],"q4_k_m",expected=5610)
         add("word_evidence",m,[PHASE/f"word_evidence_{m}.json"],"q4_k_m",expected=5552)
+        newer=BASE/"correction_words"
+        add("correction_words",m,[newer/f"{m}_calls.json"],"q4_k_m",expected=len(load(newer/"records.json"))*12)
         if m=="q32":
             add("response_shapes",m,[PHASE/"word_shapes_q32.json"],"q4_k_m",expected=2460)
     for m in SMALL:

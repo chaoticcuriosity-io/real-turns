@@ -1,7 +1,7 @@
 """One-shot continuation after the locked pilot and Protocol 02. No scheduler.
 
 Each stage is also independently runnable. No task is started on a remote
-host unless the explicit --larger, --binding, --forms or --word-evidence command is selected.
+host unless the explicit --larger, --binding, --forms, --correction-words or --word-evidence command is selected.
 """
 import os
 from pathlib import Path
@@ -155,6 +155,8 @@ def offline():
     step("binding_analysis.py")
     step("word_analysis.py")
     step("form_analysis.py")
+    step("one_word.py","--offline")
+    step("request_analysis.py")
     step("evidence_budgets.py")
     step("file_mentions.py")
     step("nesting.py")
@@ -265,6 +267,14 @@ if __name__=="__main__":
         step("response_shapes.py","--plan")
         step("response_shapes.py","--compute")
         step("form_analysis.py")
+    elif flags==["--one-word"]:
+        step("one_word.py","--plan")
+        step("one_word.py","--acquire")
+        step("one_word.py","--offline")
+    elif flags==["--correction-words"]:
+        step("correction_words.py","--plan")
+        step("correction_words.py","--compute")
+        step("request_analysis.py")
     elif flags==["--word-evidence"]:
         step("word_evidence.py","--plan")
         step("word_evidence.py","--compute")
@@ -302,4 +312,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --completed, --seven, --matched-chat, --review-readers, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --one-word, --correction-words, --completed, --seven, --matched-chat, --review-readers, --selections, --records or --offline.")
