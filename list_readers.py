@@ -190,7 +190,9 @@ def quota(tag,a,b,eligible):
 def code_rows(frame,rows,before,data,out):
     n=len(rows)
     matches=sum(r["met"] for r in rows)
-    safe=reportable(rows) and 1 not in (len(before)-n,matches,n-matches)
+    before_met=sum(r["met"] for r in before)
+    safe=(reportable(rows) and 1 not in (len(before)-n,matches,n-matches,
+                                        before_met,len(before)-before_met))
     eligible=safe and min(matches,n-matches,groups(rows))>=10
     label=dict(frame=frame,n=n if safe else None)
     counts=dict(frame=frame,submitted=len(before),n=label["n"],groups=groups(rows) if safe else None,
@@ -285,5 +287,9 @@ if __name__=="__main__":
     verify()
     summary=tables()
     guard(summary)
-    write("list_reader_",summary)
+    import list_release
+    public=list_release.project(summary)
+    tested=list_release.restore_test(summary,public)
+    write("list_reader_",public)
+    print("List release checks, single-cell restorations rejected",tested)
     print("Verified reader, display, evidence and sample identities on list tasks.")
