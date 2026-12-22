@@ -811,8 +811,12 @@ ENTRIES = {
         "2",
     ],
     "66": [
-        "pending",
-        "The screen checks which user follow-ups are recoverable and searches for explicit restraints on editing.",
-        "Script is an unreliable language label. Neither a user role nor a tool name establishes a person’s authority.",
+        "open",
+        "Adding a Han-script screen raised possible follow-ups from 61 to @. Only one had continuous history without wrappers.",
+        "That upper limit alone ruled out the planned ten-array test. We withhold the matching result in this tier.",
+        "scope_edits_flow",
+        "rule=extended",
+        "one:followups",
+        "568",
     ],
 }

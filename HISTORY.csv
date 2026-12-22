@@ -487,3 +487,4 @@ study,role,file,sequence,commit,utc,action,blob
 65,table,results/floor_displays.csv,323,526568a6ac247740a68ebb93fa9d9049328a67cd,2026-12-22T08:26:58Z,A,b56f2ffaf082233e07699861d2ee574d9945adae
 65,table,results/floor_shift.csv,323,526568a6ac247740a68ebb93fa9d9049328a67cd,2026-12-22T08:26:58Z,A,7266a83f118c635190bf8857c4ac921771e3ac53
 66,plan,protocols/66-edits.md,326,01125153ea2b157af04079a4802137e6d1b465b9,2026-12-22T08:48:15Z,A,29b0699d2e18fcf6ee3ad0b4ded9522f458c16ea
+66,amendment,protocols/66a-primary-masking.md,328,9761cfe29fb8e04fdc0caa507df9e80d223165fd,2026-12-22T08:52:38Z,A,08d7eb9abf935d884259bc2ef1adc3021e5b94aa

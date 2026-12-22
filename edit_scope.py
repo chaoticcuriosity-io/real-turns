@@ -285,8 +285,9 @@ def unchanged(counts, old):
     assert [old[k] for k in ("followups","initial","clean","wrapped","suffix","suffix_wrapped")]==[61,73,0,1,42,18]
 
 
-def compute():
-    verify()
+def compute(*,write_cache=True):
+    if write_cache:
+        verify()
     sources = original.inventory()
     screens = {k:Counter() for k in RULES}
     counts,initial = Counter(), Counter()
@@ -328,6 +329,8 @@ def compute():
     unchanged(counts,screens["english"])
     tables = summarize(screens,initial,choices)
     guard(tables)
+    if not write_cache:
+        return tables
     if WORK.exists():
         assert load(WORK)==tables, "Source reconstruction disagrees"
     else:
@@ -376,10 +379,31 @@ def report(only_flow):
     print("Checked eligibility flow." if only_flow else "Checked aggregate edit screen.")
 
 
+def verify_source():
+    """Rebuild in memory from a public checkout. No private Pi pilot inputs are part of Study 66."""
+    from freeze import FILES
+    lock = load("lock.json")["files"]
+    assert set(lock)==set(FILES)
+    for name in FILES:
+        if name.startswith("private/"):
+            continue
+        clean = Path(name).read_bytes().replace(b"\r\n",b"\n").removeprefix(b"\xef\xbb\xbf")
+        assert sha256(clean).hexdigest()==lock[name]
+    tables = project_release(compute(write_cache=False))
+    for k,rows in tables.items():
+        with (OUTPUT/("scope_edits_"+k+".csv")).open(encoding="utf-8-sig",newline="") as f:
+            expected = list(csv.DictReader(f))
+        found = [{key:"" if v is None else str(v) for key,v in r.items()} for r in rows]
+        assert expected==found, "Published scope aggregates differ"
+    print("Fresh source pass matched all four edit-screen tables.")
+
+
 if __name__=="__main__":
-    if not __debug__ or sys.argv[1:] not in (["--flow"],["--compute"],["--analyze"]):
-        raise SystemExit("Use --compute, --flow or --analyze with assertions enabled")
-    if sys.argv[1]=="--compute":
+    if not __debug__ or sys.argv[1:] not in (["--flow"],["--compute"],["--analyze"],["--verify-source"]):
+        raise SystemExit("Use --compute, --flow, --analyze or --verify-source with assertions enabled")
+    if sys.argv[1]=="--verify-source":
+        verify_source()
+    elif sys.argv[1]=="--compute":
         compute()
     else:
         report(sys.argv[1]=="--flow")

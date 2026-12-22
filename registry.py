@@ -125,6 +125,7 @@ NOTE=("A public commit records a research decision. It provides neither independ
 
 
 ADDITIONS={
+    "66":(("Primary suppression","66a-primary-masking"),),
     "20B":(("Paired disclosure","20c-pairing"),),
     "58":(("Paired estimate","58a-paired-estimate"),),
     "57":(("Field map","57a-permission-map"),("Settings check","57b-setting-check")),

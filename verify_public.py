@@ -4111,6 +4111,60 @@ def alarm_error():
     print("65 • Checked conditional minima, coarse bounds, pair diameters and observed count errors.")
 
 
+def edit_scope():
+    from hashlib import sha256
+    import json
+    legacy=table("trajector_flow")
+    counts={r["measure"]:int(r["n"]) for r in legacy if r["stage"]=="counts"}
+    stats={r["measure"]:int(r["n"]) for r in legacy if r["stage"]=="stats"}
+    require(sha256(json.dumps(counts,sort_keys=True).encode()).hexdigest()==
+            "0663c51f888d6d9c72e82a7207a32932006b48a89e9ce9dac42e7852e22e44df","Original eligibility digest")
+    old=one("scope_edits_flow",rule="english")
+    new=one("scope_edits_flow",rule="extended")
+    require(len(table("scope_edits_flow"))==2 and
+            int(old["initial"])==stats["initial"] and int(old["followups"])==stats["all_followups"] and
+            not sumcols(old,"added_blocks new_current new_previous"),"Original and new follow-ups")
+    for field in ("clean","wrapped","suffix","suffix_wrapped"):
+        require(int(old[field])==stats.get(field+"_followups",0),"Old follow-up class "+field)
+    for r in (old,new):
+        require(sumcols(r,"clean wrapped suffix suffix_wrapped")==int(r["followups"]) and
+                int(r["blocks"])==sumcols(r,"initial followups") and
+                0<=int(r["with_clean"])<=int(r["with_followup"])<=int(r["arrays"])<=counts["structured"] and
+                all(0<=int(r[a])<=int(r[b]) for a,b in (
+                    ("with_clean","clean"),("with_followup","followups"),("arrays","initial"),
+                    ("new_current","added_blocks"),("new_previous","added_blocks"))),
+                "Inconsistent editing eligibility totals")
+    require(int(old["blocks"])+int(new["added_blocks"])==int(new["blocks"]) and
+            int(old["followups"])+sumcols(new,"new_current new_previous")==int(new["followups"]) and
+            int(old["arrays"])<=int(new["arrays"]) and int(old["with_followup"])<=int(new["with_followup"]),
+            "Language expansion totals")
+    def band(v):
+        require(v=="one_to_nine" or v=="0" or (v.isdigit() and int(v)>=10),"Small match count")
+        return 1 if v=="one_to_nine" else int(v)
+    require([len(table("scope_edits_"+n)) for n in ("gate","families","initial")]==[3,3,2],"Edit panels")
+    for kind in ("whole","clause"):
+        band(one("scope_edits_initial",kind=kind)["hits"])
+    for tier in ("primary","partial","clause"):
+        gate=one("scope_edits_gate",tier=tier)
+        f=one("scope_edits_families",tier=tier)
+        if tier=="primary" and min(int(new["with_clean"]),int(new["clean"]))==1:
+            require(all(gate[k]=="withheld" for k in ("screened","groups","calls")) and
+                    gate["released"]==gate["sufficient"]=="0" and
+                    not any(v for k,v in f.items() if k!="tier"),"Required primary suppression")
+            continue
+        raw,groups,calls=[band(gate[k]) for k in ("screened","groups","calls")]
+        cap=int(new["with_clean"] if tier=="primary" else new["with_followup"])
+        require(calls<=groups<=raw<=cap and int(gate["sufficient"])==int(calls>=10),
+                "Edit match gate")
+        vals=[f[k] for k in ("approval","change","shell","inspect","other")]
+        if gate["released"]=="1":
+            require(calls>=10 and sum(map(int,vals))==calls and all(
+                v.isdigit() and int(v)!=1 and calls-int(v)!=1 for v in vals),"Tool-family breakdown")
+        else:
+            require(gate["released"]=="0" and not any(vals),"Masked categories")
+    print("66 • Checked original intake, script eligibility, continuity and small-cell suppression.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -4240,6 +4294,7 @@ def main():
     calibration_rotation()
     unsupported_agreement()
     alarm_error()
+    edit_scope()
     from display_data import build
     build(check=True)
     checksums()

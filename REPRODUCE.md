@@ -762,3 +762,9 @@ A clean temporary checkout regenerated the seven pilot schedule tables, the six 
 ## Paper metadata
 
 The [reference index](REFERENCES.md) and [BibTeX file for related work](REFERENCES.bib) are generated with `python -S bibliography.py`. Use `python -S bibliography.py --check` to verify both files offline against the versioned records and the Markdown documents that cite them. The generator checks academic links on the publication hosts listed in its source. It treats the venue version and archived preprint of a matched paper as two records for the same work. It deliberately does not download papers or check results in them. Web documentation and dataset cards are cited separately. As an extra format check, the BibTeX file was parsed locally with Pybtex 0.25.1 and compared against the metadata by entry, title, URL, author count, year and archive version.
+
+## Editing instructions in a second script
+
+From the root of a public checkout run `python -S -B edit_scope.py --verify-source`. This reconstructs [Study 66](EDIT_SCOPE.md) from the pinned open sample in memory, checks the original screening totals and compares the four aggregate tables. The command downloads the four PublicAI files of about 212 MB in total. It checks the publicly available lock entries. The three unrelated private Pi pilot inputs are not used. It leaves all release tables unchanged.
+
+In the private project use `python edit_scope.py --compute` for the protected aggregate cache, then `python edit_scope.py --flow` for eligibility only and `python edit_scope.py --analyze` for the disclosure-checked tables. The last command is part of the full offline build. It enforces the [primary cell masking rule](protocols/66a-primary-masking.md) even if the cache was made by the earlier code.
