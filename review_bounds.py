@@ -10,7 +10,6 @@ from pathlib import Path
 import sys
 
 from audit_scores import UPDATES, require, validate
-from review_sets import combine, limits, PROJECTS, READERS
 from sources import P, load, save
 from transfer import WORK
 
@@ -77,6 +76,7 @@ def participant(files,private,used):
 
 
 def evaluate(private,people):
+    from review_sets import combine, limits, PROJECTS, READERS
     summary={}
     require(len(people) in (1,2))
     for project in PROJECTS:

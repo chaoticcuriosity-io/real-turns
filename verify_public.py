@@ -4636,6 +4636,46 @@ def wording_sensitivity():
     require(calls==11104 and presentations==15744,"Wording totals")
     print("45 • Verified reuse, coverage, stable changes, repeated readings and missing-answer limits.")
 
+def independent_census():
+    names=["frames","order","requires","overlap"]
+    require([len(table("review_census_"+k)) for k in names]==[2,1,1,1],"Independent table lengths")
+    order=one("review_census_order")
+    needs=one("review_census_requires")
+    prior=one("review_census_overlap")
+    a=one("complete_audit_order")
+    b=one("complete_audit_requires",target="transfer")
+    frames=table("review_census_frames")
+    for k,n,g,shown in (("mono",83,32,29),("excel",330,68,135)):
+        r=one("review_census_frames",frame=k)
+        require(int(r["n"])==n==int(one("transfer_flow",project=k,stage="clean")["n"]) and
+                int(r["shown"])==shown==int(one("transfer_flow",project=k,stage="first_tool")["n"]),
+                "Transfer eligibility in independent packet")
+        require(int(r["groups"])==g<=int(r["sessions"])<=n and
+                sumcols(r,"shown censored absent")==n and
+                all(int(r[s])>=0 for s in ("absent","censored")),"Follow-up states")
+        require(int(one("wording_selection",frame=k)["n"])==shown,"Selection frame")
+    for k in ("n","groups","shown","censored","absent"):
+        require(int(order[k])==sum(int(r[k]) for r in frames),"Independent packet total")
+    require(order["packet"]=="independent_tool" and int(order["n"])==413 and
+            int(order["user_later"])<=413-int(order["groups"]),"First pass access")
+    for kind in ("user","proposal"):
+        p,e,t,i,f=[int(order[kind+"_"+k]) for k in ("pairs","earlier","later","inversions","affected")]
+        require(0<e<=p and 0<t<=p<=e*t and i==f==0,"Independent chronology")
+    require(int(order["proposal_pairs"])<=int(order["user_pairs"]) and
+            int(order["proposal_earlier"])<=164 and
+            int(order["proposal_later"])<=int(order["user_later"]),"Action chronology")
+    require(int(needs["targets"])==int(needs["shown"])==int(b["shown"])==164 and
+            int(needs["additional"])==sumcols(needs,"censored absent") and
+            sumcols(needs,"shown censored absent")==int(needs["n"])<=413 and
+            int(b["closure"])<=int(needs["n"]) and
+            int(b["gated"])<=int(needs["blocked"])<=min(164,int(order["user_later"])),
+            "Independent prerequisites")
+    require(int(prior["n"])==int(prior["matched"])>=int(prior["shown"])==164 and
+            sumcols(prior,"n new")==413 and sumcols(prior,"n other")==int(a["n"])==int(prior["earlier"]),
+            "Earlier instrument overlap")
+    print("71 • Reconciled 413 follow-ups, first-action states, dependencies and earlier instrument overlap.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -4774,6 +4814,7 @@ def main():
     wording_sensitivity()
     from wording_data import build as build_wording
     build_wording()
+    independent_census()
     from display_data import build
     build(check=True)
     checksums()

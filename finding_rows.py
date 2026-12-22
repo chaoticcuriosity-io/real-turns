@@ -14,6 +14,15 @@ ENTRIES = {
         "one:earlier_only",
         "16",
     ],
+    "71": [
+        "audit",
+        "The source-only builder recovered @ eligible follow-ups. The first tool proposal could be shown on 164, was withheld on 159 and was absent on 90.",
+        "The code shares the initial eligibility screens. No human judgments or measured review times are available.",
+        "review_census_order",
+        "",
+        "one:n",
+        "413",
+    ],
     "01": [
         "open",
         "The reference process left all @ clean pilot tool proposals after nominated updates unresolved.",

@@ -59,8 +59,11 @@ if(process.argv.length===2){
   check("union","tool",292,93,196,"phase2/union_tool");
   check("union","text",251,85,163,"phase2/union_text");
   console.log("Integrated audit checked 543 follow-ups across two local packets. No answers entered.");
+}else if(process.argv.length===3&&process.argv[2]==="--independent"){
+  check("independent","tool",413,100,307,"independent_tool");
+  console.log("Independent packet passed all 413 navigation checks with no responses.");
 }else{
-  if(process.argv.length!==3||process.argv[2]!=="--complete")throw new Error("Use without arguments, --union or --complete");
+  if(process.argv.length!==3||process.argv[2]!=="--complete")throw new Error("Use without arguments, --union, --complete or --independent");
   check("complete","tool",315,97,215,"phase2/complete_tool");
   console.log("Complete instrument checked for inert rendering and chronological access.");
 }

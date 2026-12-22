@@ -64,6 +64,22 @@ The first command checks 48 Pi Extensions rows. The second includes those rows, 
 
 A match verifies the recorded newest-message comparison with the publication filter applied. It cannot establish that the newest message governs an action or validate the common event parser. For the alarm experiment use the separate model runner below.
 
+## Reconstruct a blind review without inference
+
+For an independent assessment, choose the [source-only review](INDEPENDENT.md) **before** inspecting a walkthrough or a previous packet. Read the [source terms and notices](RELATED.md) first. Use a trusted local checkout with Python 3.12. The build downloads about 545 MB of pinned records from Pi Extensions, Trace Commons, Pi Mono and Pi for Excel. It rechecks revisions and removal notices. The first two releases are needed to reproduce exclusion decisions. No authentication, model downloads, GPU or third-party Python packages are needed. Keep original material and any interrupted work private.
+
+```powershell
+python -B -S independent_review.py --build
+python -B -S independent_review.py --check
+python -B -S independent_ratings.py --check
+```
+
+The first command needs the network. The other two run offline. Compare the three structural tables [by project](results/review_census_frames.csv), [by order](results/review_census_order.csv) and [by access requirement](results/review_census_requires.csv). A verification failure stops the run. Do not fall back to an unverified source or a previous file. The full private pipeline runs `python independent_review.py --offline` after building 56B. This adds the [earlier-packet comparison](results/review_census_overlap.csv). Only the owner-side reconstruction needs that previous file.
+
+For optional navigation checks after a build, install the project’s locked Node dependencies and run `node chronology.test.cjs --independent`. We also tested `python test_independent_browser.py` with Playwright 1.66.1 and its Chromium build installed locally. The browser test uses an offline context. Neither test submits a response.
+
+Open only `private/independent_tool.html` offline. Follow [the privacy and judgment procedure](INDEPENDENT.md#what-protects-a-reader-from-future-information). For a real exported review, move the original file into `private/` without editing it. From the repository root use `python -B -S independent_ratings.py private-independent-tool.json`, substituting the actual filename. A second distinct filename in the same command preserves both readings and produces a conservative joint summary. The program will not overwrite a different existing `private/independent_summary.json`. Keep separate runs in separate private checkouts. Do not transmit files or treat previous exposure as independent. The review does not feed the public result pages.
+
 ## Reproduce the main result without the original cache
 
 For the four [registered alarm comparisons](REPLICATION.md), use a new local clone with Python 3.12 and an empty or absent `private` directory. [The short runner](replay_transfer.py) reconstructs the cohort from public files. It requires no earlier model scores, private key, API token, Spark, Ollama, WildChat, human judgment, JavaScript or earlier study run. Do this on a trusted local machine. The next command downloads about 545 MB of redacted session files over the network. Review the [source notes, removal requests and licenses](RELATED.md) before proceeding. Stop if terms or removals change.
@@ -696,7 +712,7 @@ After the earlier review sets and union are built, run `python policy_bounds.py 
 
 ### All transfer proposals
 
-The recommended tool version for a **new** reviewer is now `private/complete_tool.html`. It contains the entire 54B tool union plus 23 proposals needed to cover all 164 paired tools. The previous tool version remains a replication control. The separate text packet is unchanged. Reviewers should avoid all exposure before opening their own version. [Procedure and limitations](FULL_AUDIT.md)
+For review-list bounds the recommended tool version for a **new** reviewer is `private/complete_tool.html`. It contains the entire 54B tool union plus 23 proposals needed to cover all 164 paired tools. The previous tool version remains a replication control. The separate text packet is unchanged. Reviewers should avoid all exposure before opening their own version. [Procedure and limitations](FULL_AUDIT.md)
 
 After the 54B build and earlier 56 checks, verify the new file without judgments.
 

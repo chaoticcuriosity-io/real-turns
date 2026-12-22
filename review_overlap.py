@@ -13,7 +13,6 @@ import re
 import sys
 
 from events import ancestry,history,sensitive
-from evidence_audit import MANIFEST
 from freeze import verify
 from sources import load,P,save,uid
 from supplement import PARTS
@@ -82,6 +81,7 @@ def index_all():
 
 
 def hypotheses():
+    from evidence_audit import MANIFEST
     lists=load(WORK/"review_lists.json")
     evidence=load(MANIFEST)
     rosters={"transfer_"+kind:load(WORK/f"audit_{kind}.json") for kind in KINDS}
