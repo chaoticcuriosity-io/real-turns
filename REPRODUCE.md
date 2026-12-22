@@ -706,7 +706,7 @@ Use the pinned Markdown parser offline on inert strings. After 46, run `python p
 
 After the other workstation jobs finish run `python program.py --list-readers`. It revalidates source inputs and performs the prespecified local inference only for qualifying frames. With no qualifying frame the stage still checks the empty rosters. `python list_counts.py` and `python list_readers.py` reconstruct the tables from private measurements and scores. The analysis omits single-record partitions and hides comparisons where a single changed judgment could be recovered from two margins. Order of priority for this test is full, top one, latest and previous. See [55](protocols/55-list-changes.md) and [55B](protocols/55b-list-readers.md).
 
-After the list scan, run `python list_markers.py --acquire` to index exactly the 55 changed counts in the [55C follow-up](protocols/55c-list-markers.md). This rechecks the source revision and requires an exact replay of the original retrieval results. The separate command `python list_markers.py --offline` checks the saved ranked positions and reconstructs both tests without reading the corpus again.
+After the list scan, run `python list_markers.py --acquire` to index exactly the 55 changed counts in the [55C follow-up on query markers](protocols/55c-list-markers.md). This rechecks the source revision and requires an exact replay of the original retrieval results. The separate command `python list_markers.py --offline` checks the saved ranked positions and reconstructs both tests without reading the corpus again.
 
 ### What the two fixed-capacity policies can establish
 
@@ -842,3 +842,11 @@ For the full local pipeline, `python alarm_timing.py --compute` stores only the 
 ## Citation as a selection rule
 
 [72](protocols/72-citation-selection.md) and the [overlap note](protocols/72a-prior-nominations.md) link existing citations from 10 to the complete 48 measurements. Run `python citation_selection.py --earlier` after 10 and 22 to check the joins and earlier measurements. The test uses genuine stored single-turn inputs and the existing recodings. It requires no inference or network. Run `python citation_selection.py` after 48 and 48B. Both steps are included in `python program.py --positions`. The final step is also in the full offline reconstruction. A missing reading prevents a completed primary comparison. The analysis never exposes a citation choice or score for a specific action.
+
+## Verifying the correction figure
+
+Use `python -S corrections_data.py --check` with [the released chat counts](REQUESTS.md). It checks all 12 [paired comparisons](https://chaoticcuriosity-io.github.io/real-turns/corrections.html#direction-q32-enum). Withheld fields are empty in the CSVs and null in the figure data. The offline test `node site.test.cjs` also checks the bars and labels against the CSVs.
+
+## Additional checks on protected releases
+
+The disclosure supplement for [55B](protocols/55c-list-disclosure.md) is separate from the similarly numbered list-marker analysis in 55. [60A](protocols/60a-position-release.md) and [63A](protocols/63a-screen-counts.md) also limit public fields. Each release pass receives the full aggregate tables only in the local analysis process. The script recomputes the export, checks the published identities and tries restoring each additional hidden value separately. The protected tables alone cannot verify the hidden data or reproduce the decision to suppress them. Keep all workspaces containing source material, caches, logs or pre-release files private.

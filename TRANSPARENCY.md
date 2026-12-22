@@ -342,7 +342,7 @@ We committed a [41-item blind census](https://github.com/chaoticcuriosity-io/rea
 
 We committed the [55 and 55B plans](https://github.com/chaoticcuriosity-io/real-turns/commit/bcbb3f2) and the [count and reader implementations](https://github.com/chaoticcuriosity-io/real-turns/commit/2a3dcb0) before searching the original 560 groups for these tasks. Earlier studies of the same groups informed both choices. Of 91 eligible requests, 55 asked for a count different from the previous list. There were three misses in this comparison, one in 36 same-size requests and no eligible requests to stop using bullets. We report no finer breakdown of the single same-size miss. Neither quantity frame can support a detection comparison. No additional group was opened. [Counts and exclusions](LIST_CHANGES.md)
 
-After seeing the quantities we asked whether list numbering itself contributed to retrieval. [55C](protocols/55c-list-markers.md) fixed two paired contrasts. Both failed their lower-limit criteria. All 55 earlier assignments replayed. The apparent advantage of indexing numeric markers was sensitive to tie breaking and to which reply supplied the query. [All eight index conditions](LIST_CHANGES.md#how-much-of-retrieval-comes-from-the-list-numbers)
+After seeing the quantities we asked whether list numbering itself contributed to retrieval. [55C on list numbering](protocols/55c-list-markers.md) fixed two paired contrasts. Both failed their lower-limit criteria. All 55 earlier assignments replayed. The apparent advantage of indexing numeric markers was sensitive to tie breaking and to which reply supplied the query. [All eight index conditions](LIST_CHANGES.md#how-much-of-retrieval-comes-from-the-list-numbers)
 
 ### A joint test across two review policies
 
@@ -507,7 +507,7 @@ Both readers passed the prespecified operational test. The [report](REQUESTS.md)
 
 ### List-reader disclosure changes before scoring
 
-The first checks on 47 motivated an additional review of [55B](protocols/55b-list-readers.md) while the workstation was still scoring other tasks. We knew the [55 denominators](LIST_CHANGES.md) and the lack of a frame meeting the detection floor. We had no reader results for these list requests. The [55C supplement](https://github.com/chaoticcuriosity-io/real-turns/commit/932e109) and [separate release code](list_release.py) address a reference class of one and the risk that an aggregate numerator is also a conditional denominator. We checked the protected fields against the original schema and the measured parent counts before inference. The rule for small parent classes applies even if later scoring excludes responses. Nothing changes the monitor, records, display choices or underlying tests.
+The first checks on 47 motivated an additional review of [55B](protocols/55b-list-readers.md) while the workstation was still scoring other tasks. We knew the [55 denominators](LIST_CHANGES.md) and the lack of a frame meeting the detection floor. We had no reader results for these list requests. The [55C supplement on disclosure](https://github.com/chaoticcuriosity-io/real-turns/commit/932e109) and [separate release code](list_release.py) address a reference class of one and the risk that an aggregate numerator is also a conditional denominator. We checked the protected fields against the original schema and the measured parent counts before inference. The rule for small parent classes applies even if later scoring excludes responses. Nothing changes the monitor, records, display choices or underlying tests.
 
 ### Checking the protected computations
 
@@ -520,3 +520,7 @@ We added [60A](https://github.com/chaoticcuriosity-io/real-turns/commit/b6922ce)
 ### A single follow-up can contribute many votes
 
 We specified the [63A checks](https://github.com/chaoticcuriosity-io/real-turns/commit/6a7d65c) and added a [release pass](screen_release.py) before collecting the 144-form grids or completing third opinions. For instance, if only one follow-up ever switches between a positive and a negative vote, combining the always-positive count with the pooled total could recover that follow-up’s vote count. The new checks suppress supporting counts together and also consider subsets obtained by subtraction. The archive test reused only the 276 follow-ups with all original opinions. It recovered the 27 earlier nominations. It cannot test variation across new forms.
+
+### Two supplements shared a number
+
+We used “55C” twice in protocol headings. The earlier [query markers supplement to 55](protocols/55c-list-markers.md) concerns list numbering and retrieval. The later [disclosure supplement to 55B](protocols/55c-list-disclosure.md) concerns the release of the reader outcomes. Use their distinct filenames and parent studies for identification. We kept both original headings and commits intact. They have different purposes and neither adds an independent sample.
