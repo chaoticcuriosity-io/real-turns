@@ -1066,3 +1066,18 @@ Run `python -B menu_inputs.py` with the original protected cache, pinned worksta
 * **Additional comparisons.** For each of the four workstation readers, examine all 480 combinations of the 20 additional letter assignments and 24 orderings, with both full eligible user history and BM25 top one. At a fixed project, reader and view content, ask whether displaying the same information in different orders changes anything else. Do not compare different evidence views for equality. The 246 proposals give 492 logical inputs per display. The [original cache](review_readers.py) distinguishes 147, 58 and 264 inputs by project, or 469 in total. This gives 944,640 logical presentations and 900,480 checks of distinct cached requests across the four readers. Repeated uses do not count as additional observations.
 * **What can fail.** Reconstruct each prompt independently from the original options and the recorded JSON. Check the original key and length, require agreement between the engine and a separate encoding of the rendered template, and check the prompt for special or unknown tokens. Mark as a boundary failure any token that spans the start of the first displayed option or the start of the JSON after the last option. Require identical token sequences before and after the menu, the same total length, the same token multiplicities inside it and distinct complete sequences for distinct displays of one input. Keep comparisons within input and reader. A failure in an integrity check stops the audit. Report even a failed invariance criterion.
 * **Limits.** Equal tokens in a different order change position and causal context. These checks cannot isolate a positional shortcut from interactions among the verdicts. Equal unpadded lengths cannot show that an original batched run used identical padding, neighbors, arithmetic or model states. The primary comparison scored one input at a time.
+
+### What the tokenizer check found
+
+We ran the [published checks](https://github.com/chaoticcuriosity-io/real-turns/commit/f6204ea) on 22 December 2026 UTC. All 901,136 reconstructed presentations passed, totaling 239,288,840 unpadded tokens. Each row uses the same readers and source material as the comparison it checks. The two sections overlap. Token counts below describe **the audit** and must not be added to original inference totals.
+
+| Comparison | Reader | Fixed inputs | Presentations | Tokens | Longest | Failed criteria |
+|---|---|---:|---:|---:|---:|---|
+| Selected orders | Qwen 1.5B | 164 | 328 | 99,228 | 754 | None |
+| Selected orders | Phi Mini | 164 | 328 | 101,132 | 806 | None |
+| 480 displays | Qwen 1.5B | 469 | 225,120 | 59,737,440 | 754 | None |
+| 480 displays | Phi Mini | 469 | 225,120 | 60,084,960 | 806 | None |
+| 480 displays | Qwen 7B | 469 | 225,120 | 59,737,440 | 754 | None |
+| 480 displays | Mistral 7B | 469 | 225,120 | 59,528,640 | 807 | None |
+
+For each fixed input and reader the token sequence changed inside the options and nowhere else. No option boundary split a token at either outside edge. Neither the length nor the number of occurrences of each token changed. No prompt body had an unknown or special token. All display encodings were distinct within each input. These are reconstructed inputs using the archived key and length checks. The original calls did not capture a second, independent copy of every device input. Equality of the outside tokens leaves their contextual representations free to change.
