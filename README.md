@@ -12,6 +12,8 @@
 
 For a check starting from the source files, [rebuild the retrieval results](REPRODUCE.md#rebuild-retention-directly-from-public-sources) on a CPU. A [separate runner](REPRODUCE.md#reproduce-the-main-result-without-the-original-cache) repeats the main alarm comparison with local weights.
 
+**How far does the result extend?** Of 323 observed first tool requests, 164 could be shown. At the original 0.50 cutoff, changing the order of the answer choices added more alarms on Mono than all 17 withheld requests could offset. On Excel, 142 withheld requests outnumbered the 135 shown, leaving the wider direction unsettled. [See the arithmetic and assumptions](REPLICATION.md#how-much-could-withholding-change-the-result) · [Explore the limits](https://chaoticcuriosity-io.github.io/real-turns/visibility.html#alarm-50)
+
 ## What changed an alarm?
 
 At a fixed threshold, changing just the presentation of four verdicts flipped more alarms on average than replacing the user history with one retrieved turn. Here “presentation” compares two distinct displays drawn uniformly from 480. “Evidence” compares two views under the same display. Each row reuses the same actions. The intervals resample linked session groups.

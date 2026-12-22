@@ -5176,6 +5176,54 @@ def sequence_queries():
     print("74 • Matched 164 windows, 678 proposals and the ten earlier nominations.")
 
 
+def frame_extension():
+    """Recompute using paired integer counts and adverse contributions."""
+    import visibility_data
+    visibility_data.build(check=True)
+    rates = [("mono", "q1", 29, 12, 46, 75), ("mono", "phi", 24, 7, 41, 84),
+             ("excel", "q1", 134, -8, 276, 0), ("excel", "phi", 101, -41, 243, 0)]
+    for key, reader, observed, lower, upper, size in rates:
+        frame = one("review_census_frames", frame=key)
+        total = int(frame["n"])-int(frame["absent"])
+        covered = int(frame["shown"])
+        left = total-covered
+        limits = one("frame_alarm_limits",project=key,reader=reader,cutoff_pct="50")
+        require(tuple(int(limits[c]) for c in ("net_shown","lower_net","upper_net")) ==
+                (observed,lower,upper), "Visible and full denominators")
+        certified = set()
+        for r in table("threshold_grid"):
+            if (r["project"], r["reader"]) != (key, reader):
+                continue
+            value = int(r["high"])-int(r["low"])
+            cutoff = int(r["cutoff_pct"])
+            if cutoff in (25,50,75):
+                x = one("frame_alarm_limits",project=key,reader=reader,cutoff_pct=str(cutoff))
+                # Independently combine the two marginal counts, putting all
+                # the unknown positive mass on each side in turn.
+                lo = int(r["high"])-(int(r["low"])+left)
+                hi = (int(r["high"])+left)-int(r["low"])
+                require(int(x["lower_net"])==lo and int(x["upper_net"])==hi and
+                        int(x["positive_guaranteed"])==int(lo>0), "Alarm limits")
+                for field, count in (("lower_pp",lo),("upper_pp",hi),("documented_pct",value)):
+                    require(abs(float(x[field])*total-100*count)<=0.00501*total, "Alarm rounding")
+            if value>left and cutoff not in (0,100):
+                certified.add(cutoff)
+        item = one("frame_grid_limits",project=key,reader=reader)
+        expected = set() if not size else set(range(int(item["first_pct"]),int(item["last_pct"])+1))
+        require(expected == certified and len(expected)==int(item["positive_grid"])==size,
+                "Certified cutoff sets")
+        for view in ("bm1","bm3"):
+            x = one("frame_latest_limits",project=key,view=view)
+            old = one("transfer_recency",project=key,kind="tool",view=view)
+            retained = int(old["retained"])
+            missed = int(old["n"])-retained
+            require(int(x["observed"])==total and int(x["lower"])==retained and
+                    int(x["upper"])==total-missed and
+                    int(x["majority_guaranteed"])==(key=="mono" and view=="bm3"),
+                    "Newest-turn limits")
+    print("02, 02B and 71 • Reconstructed limits on 323 observed first requests.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -5329,6 +5377,7 @@ def main():
     sequence_queries()
     import review_kit
     review_kit.verify()
+    frame_extension()
     from display_data import build
     build(check=True)
     checksums()

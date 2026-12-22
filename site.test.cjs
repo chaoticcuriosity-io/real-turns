@@ -100,6 +100,7 @@ const meters=all("#findings meter");
 const rec=csv("recency").filter(r=>r.source==="pi"&&r.split==="test"&&r.kind==="tool"&&r.tier==="clean");
 assert.deepEqual(meters.map(m=>[m.value,m.max]),["bm1","scope","bm3","union"].map(v=>[+rec.find(r=>r.view===v).hits,82]));
 console.log("Site passed. 144 selection and sorting checks, pilot meters, paired transfer table, local links and script origins.");
+assert.ok(doc.querySelector("a[href='visibility.html#alarm-50']"));
 dom.window.close();
 
 // The explorer uses only safe numeric cells and fixed code permutations.
@@ -1410,4 +1411,50 @@ dom.window.close();
   assert.ok(!content.includes("payload=") && !content.includes("__PRIVATE_"));
   assert.equal(read("docs/index.html").includes('href="reviewer.html"'),true);
   console.log("Checked reviewer instructions and separation from model results.");
+}
+
+// The plotted limits and markers use different denominators.
+{
+  const view = new JSDOM(read("docs/visibility.html"), {runScripts:"outside-only",url:"https://local.invalid/visibility.html#alarm-50"});
+  const ww=view.window, dd=ww.document;
+  const $=sel=>dd.querySelector(sel);
+  for(const el of dd.querySelectorAll("script"))ww.eval(read("docs/"+el.getAttribute("src")));
+  function select(id, value){
+    $("#"+id).value=value;
+    $("#"+id).dispatchEvent(new ww.Event("change"));
+  }
+  const alarms=csv("frame_alarm_limits"), retention=csv("frame_latest_limits");
+  function examine(rate){
+    const active=rate?alarms.filter(r=>Number(r.cutoff_pct)===rate):retention;
+    assert.equal(active.length,4);
+    assert.equal($("#cutlabel").hidden,!rate);
+    assert.equal(ww.location.hash,rate?"#alarm-"+rate:"#retention");
+    assert.equal($("#pin").hash,ww.location.hash);
+    assert.equal(dd.querySelectorAll(".comparison").length,active.length);
+    for(const r of active){
+      const el=$("[data-subject='"+r.project+"-"+(r.reader||r.view)+"']");
+      const parse=v=>parseFloat(v.replace("−","-").replace("%",""));
+      const text=sel=>el.querySelector(sel).textContent;
+      const count=Number(r.net_shown??r.retained_shown);
+      const marker=count/Number(r.shown);
+      const ends=["lower","upper"].map(k=>Number(r[k+(rate?"_net":"")])/Number(r.observed));
+      const numbers=text(".ends").split(" to ").map(parse);
+      assert.equal(numbers.length,2);
+      const near=(a,b,t)=>assert.ok(Math.abs(a-b)<t,[a,b]);
+      near(parse(text(".point")),100*marker,.05001);
+      const pos=x=>(rate?1+49*(x+1):1+98*x);
+      near(parse(el.querySelector("circle").getAttribute("cx")),pos(marker),1e-8);
+      for(let j=0;j<2;j++){
+        near(numbers[j],100*ends[j],.05001);
+        near(parse(el.querySelector(".band").getAttribute("x"+(j+1))),pos(ends[j]),1e-8);
+      }
+      assert.equal(el.classList.contains("guarantee"),ends[0]>(rate?0:.5));
+    }
+  }
+  examine(50);
+  for(const cutoff of [25,75]){select("cut",String(cutoff));examine(cutoff);}
+  select("measure","retention");examine(0);
+  select("measure","alarm");examine(75);
+  ww.close();
+  console.log("Verified all 16 visibility ranges, points and denominators.");
 }

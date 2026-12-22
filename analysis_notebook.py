@@ -114,6 +114,13 @@ def transfer():
     for each reader before download of these two transfer projects. Reader q1 is Qwen2.5 1.5B.
     Reader phi is Phi-3.5 Mini. These comparisons used full precision. The order effect in
     percentage points is 100 times net alarms added divided by proposals.
+
+    The last four lines are a later sensitivity calculation, using only public counts.
+    Ninety follow-ups had no observed first tool request. Of 323 with a first request,
+    159 could not be shown. Suppose each withheld request could be assessed comparably.
+    Its contribution to the high-minus-low alarm count must lie between −1 and +1.
+    These are logical limits on that larger group, separate from the sampling intervals
+    below. No withheld request has been scored. [Assumptions](REPLICATION.md#how-much-could-withholding-change-the-result)
     """
     for project, reader in panels():
         r = one("transfer_primary", project=project, reader=reader)
@@ -124,6 +131,18 @@ def transfer():
         print(f"{project:<5} {reader:<3}   {r['low_order']} → {r['high_order']}   "
               f"{low:>2} → {high:>3} of {n:>3}   {100*(gain-loss)/n:+6.2f} pp   "
               f"{n}/{n} scores rose")
+    print("\nLater calculation on all observed first requests at 0.50")
+    for project, reader in panels():
+        shown, withheld, absent, total = counts(one("review_census_frames", frame=project),
+                                               "shown censored absent n")
+        n, low, high = counts(one("transfer_primary", project=project, reader=reader),
+                              "n low_flags high_flags")
+        observed = total - absent
+        assert n == shown and n + withheld == observed
+        lo = Fraction(high - low - withheld, observed)
+        hi = Fraction(high - low + withheld, observed)
+        print(f"{project:<5} {reader:<3}   {n:>3} shown of {observed:>3}   "
+              f"{100*float(lo):+7.2f} to {100*float(hi):+7.2f} pp")
 
 
 def intervals():

@@ -30,6 +30,7 @@ RAW=registry.REPO.replace("github.com","raw.githubusercontent.com")+"/main/"
 RULES="""
 01 tables events screening windows primary reference_order recency sensitivity permutations chat chat_flow
 01A figures answer_order
+02 frame_limits frame_alarm_limits frame_latest_limits frame_grid_limits
 02 - transfer_primary transfer_thresholds transfer_budgets transfer_allocation transfer_flow transfer_recency transfer_scope_*
 02A analysis02 transfer_marginals transfer_factorial transfer_decomposition transfer_paired
 02B - threshold_grid threshold_grouping threshold_integral

@@ -266,6 +266,7 @@ def offline():
     step("node","chronology.test.cjs","--complete")
     step("complete_ratings.py","--additional","--check")
     step("independent_review.py","--offline")
+    step("frame_limits.py","--build")
     step("node","chronology.test.cjs","--independent")
     step("independent_ratings.py","--check")
     step("blind_monitor.py","--offline")

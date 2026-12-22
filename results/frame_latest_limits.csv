@@ -1,0 +1,5 @@
+project,shown,withheld,observed,view,retained_shown,shown_pct,lower,upper,lower_pct,upper_pct,majority_guaranteed
+mono,29,17,46,bm1,21,72.41,21,38,45.65,82.61,0
+mono,29,17,46,bm3,29,100.00,29,46,63.04,100.00,1
+excel,135,142,277,bm1,78,57.78,78,220,28.16,79.42,0
+excel,135,142,277,bm3,131,97.04,131,273,47.29,98.56,0

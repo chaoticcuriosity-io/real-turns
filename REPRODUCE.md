@@ -51,6 +51,17 @@ npm.cmd ci --ignore-scripts --no-audit --no-fund
 node.exe site.test.cjs
 ```
 
+## Limits from visible requests
+
+The [later sensitivity calculation](REPLICATION.md#how-much-could-withholding-change-the-result) needs only the published tables. From the public root with Python 3.12 run
+
+```sh
+python -S frame_limits.py --check
+python -S visibility_data.py --check
+```
+
+These compare the three [alarm](results/frame_alarm_limits.csv), [retrieval](results/frame_latest_limits.csv) and [cutoff](results/frame_grid_limits.csv) tables and the [interactive plot](https://chaoticcuriosity-io.github.io/real-turns/visibility.html). For regeneration use `python -S frame_limits.py --build` and `python -S visibility_data.py`. Section 3 of the [notebook](analysis.ipynb) separately reconstructs the 0.50 limits without reading those outputs. The full offline build regenerates the tables after constructing the earlier review frame. It never assigns an output to a withheld proposal.
+
 ## Recheck the source notices online
 
 On 22 December 2026 UTC we added a check of all [29 source releases](SOURCE_REGISTER.md). This late check is separate from the original source-specific intake checks. It needs Python 3.12, public network access and no account. From a trusted public checkout run

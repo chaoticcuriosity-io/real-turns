@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="How far do alarm and retrieval results on 164 visible proposals extend to 323 observed first requests? Inspect the role of missing evidence.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>What can the visible requests establish? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="visibility.css">
+<script defer src="visibilitydata.js"></script><script defer src="visibility.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to research</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#transfer">← Replication</a><a href="paths.html">Sample flow</a><a href="#method">Calculation</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md#how-much-could-withholding-change-the-result">Full report ↗</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<div class="eyebrow">Studies 02, 02B and 71 &nbsp; / &nbsp; Retrospective sensitivity</div>
+<h1>How far does the result extend?</h1>
+<p class="intro">Of 323 observed first tool requests, 164 passed the screen for display. If the other 159 could be assessed the same way, could they change the conclusion?</p>
+<noscript><p>At 0.50, Mono’s lower limits remain positive for both readers. In Excel the direction could change. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md#how-much-could-withholding-change-the-result">Read the calculations without JavaScript.</a></p></noscript>
+<section id="panel" aria-label="Sensitivity to withheld requests" hidden>
+<div class="filters">
+<label>Comparison<select id="measure"><option value="alarm">Change the answer order</option><option value="retention">Retrieve the newest message</option></select></label>
+<label id="cutlabel">Alarm cutoff<select id="cut"><option value="25">0.25</option><option value="50" selected>0.50 · primary</option><option value="75">0.75</option></select></label>
+<a href="#alarm-50" id="pin">Link to this view</a>
+</div>
+<div aria-live="polite" aria-atomic="true" id="result">
+<figure aria-labelledby="metric">
+<figcaption><div class="label">Observed first requests</div>
+<h2 id="metric"></h2><p id="question"></p></figcaption>
+<div class="keyline"><span><i class="marker"></i>Shown only</span><span><i class="segment"></i>Limits including withheld</span><span><i class="through"></i><b id="control"></b></span></div>
+<div id="scale" aria-hidden="true"></div>
+<div id="groups"></div>
+<div class="readout"><strong id="summary"></strong><p id="example"></p></div>
+</figure>
+</div>
+<p class="caution">The lines show what the counts allow. We did not score a withheld request or assign probabilities to these possibilities. The withheld requests may have no usable representation.</p>
+</section>
+<section class="chapter" id="method">
+<div><div class="label">Calculation</div><h2>What changes with the denominator?</h2></div>
+<div class="content">
+<p><strong>A request had to occur.</strong> Begin with 413 eligible follow-ups. There was no observed tool request for 90. The other 323 split into 46 in Pi Mono and 277 in Pi for Excel. Take the first recorded request only. No later request replaces a withheld one.</p>
+<p><strong>Alarm changes.</strong> For each reader, compare the two orderings chosen on the pilot. Keep the user messages, proposal and letter meanings fixed. Subtract alarms in the lower order from those in the higher order. A missing pair could change that difference by at most one either way. Add and subtract the number withheld, then divide by all observed first requests in that project.</p>
+<p><strong>Retrieval.</strong> Search the user messages with the proposed action using BM25, keeping one or up to three turns. The latest message can be among those returned at most once per proposal. Divide the known count by all observed first requests for a lower limit. Include the withheld count in the numerator for an upper limit. The newest message can be irrelevant.</p>
+<p><strong>Interpretation.</strong> The circle uses shown requests as its denominator. The line uses all observed first requests in the project. Its endpoints use no estimated selection model. They cannot describe the frequency of genuine conflicts. Repeated comparisons reuse the same proposals. The two projects have the same publisher.</p>
+<div class="refs"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/frame_alarm_limits.csv">Alarm limits ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/frame_grid_limits.csv">Cutoff grid ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/frame_latest_limits.csv">Retrieval limits ↗</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/frame_limits.py">Recalculate ↗</a><a href="paths.html">Follow the selection →</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">Real Turns · Public counts only. No outcomes assigned to withheld actions.</div></footer>
+</body></html>

@@ -19,6 +19,8 @@ The area under the alarm-fraction curve over thresholds from zero to one is the 
 
 [Integrated differences](results/threshold_integral.csv) · [Grid of 404 paired counts](results/threshold_grid.csv) · [Original cutoffs](results/transfer_thresholds.csv)
 
+**What about requests that could not be scored?** A [later calculation](REPLICATION.md#how-much-could-withholding-change-the-result) uses the screen on first tool requests to bound how far the result can extend. The positive lower limit survives 75 of the 99 interior integer cutoff percentages on Mono for Qwen and 84 for Phi. No such limit survives on Excel, where more requests were withheld than shown.
+
 ## 2 · Could repeated work explain the difference?
 
 The initial analysis grouped related tasks and sessions. A [later audit of the five-trigram threshold](TRIGRAMS.md) found a prefilter discrepancy. Correcting the comparison pool preserved every linked group. We then repeated the comparison with coarser groupings. Exact matches on the screened action string, normalized latest user message, or either of those links merged the original groups transitively. Short generic requests and routine operations could connect unrelated work. This is a deliberately stringent sensitivity check. It does not reveal the number of independent users.

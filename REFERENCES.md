@@ -2,7 +2,7 @@
 
 [Download BibTeX](REFERENCES.bib) · [Bibliographic records](references.json) · [Literature review](LITERATURE.md) · [Source permissions](RELATED.md) · [Study register](STUDIES.md)
 
-The export groups 125 records into **120 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
+The export groups 126 records into **121 works**. For the 5 works cited in both proceedings and arXiv form, the BibTeX entry keeps the venue and the archive identifier. The two versions can differ. The linked analysis document specifies which evidence motivated a decision.
 
 Scope is the linked research papers and DOI records in public Markdown reports and protocols. The [source register](SOURCE_REGISTER.md) tracks data releases and model revisions. Web reports, research agendas, licenses, product manuals and software are linked in the documents that use them. This is a project bibliography, with no claim of systematic coverage.
 
@@ -37,13 +37,14 @@ The arXiv revisions reflect the metadata available on 22 December 2026. A later 
 | [What Did You Refer to? Evaluating Co-References in Dialogue](https://aclanthology.org/2021.findings-acl.450/)<br>Wei-Nan Zhang et al. (2021) | Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021 | [42-question-answer](protocols/42-question-answer.md) |
 | [WildChat: 1M ChatGPT Interaction Logs in the Wild](https://openreview.net/forum?id=Bl8u7ZRlbM)<br>Wenting Zhao et al. (2024) | The Twelfth International Conference on Learning Representations<br>[arXiv 2405.01470v1](https://arxiv.org/abs/2405.01470v1) | [AFTER](AFTER.md) · [CHAT](CHAT.md) · [COUPLING](COUPLING.md) · [EVALUATIONS](EVALUATIONS.md) · [LEXICAL](LEXICAL.md) · [LIMITS](LIMITS.md) · [LIST_CHANGES](LIST_CHANGES.md) · [LIST_READERS](LIST_READERS.md) · [ONE_WORD](ONE_WORD.md) · [RELATED](RELATED.md) · [REPORT](REPORT.md) · [REQUESTS](REQUESTS.md) · [RULES](RULES.md) · [STRUCTURE](STRUCTURE.md) · [UNSUPPORTED](UNSUPPORTED.md) · [VISIBILITY](VISIBILITY.md) · [05-chat-direction](protocols/05-chat-direction.md) · [23-paired-visibility](protocols/23-paired-visibility.md) · [35-structure](protocols/35-structure.md) · [41-matched-visibility](protocols/41-matched-visibility.md) · [41b-absence-scores](protocols/41b-absence-scores.md) · [46-one-word](protocols/46-one-word.md) · [47-request-and-visibility](protocols/47-request-and-visibility.md) · [55-list-changes](protocols/55-list-changes.md) · [55b-list-readers](protocols/55b-list-readers.md) · [55c-list-markers](protocols/55c-list-markers.md) · [59-after-correction](protocols/59-after-correction.md) · [61-lexical-change](protocols/61-lexical-change.md) |
 
-## Journal articles (8)
+## Journal articles (9)
 
 | Work | Source | Cited in |
 |---|---|---|
 | [Probing Classifiers: Promises, Shortcomings, and Advances](https://aclanthology.org/2022.cl-1.7/)<br>Yonatan Belinkov (2022) | Computational Linguistics | [LITERATURE](LITERATURE.md) |
 | [Comparing Top k Lists](https://doi.org/10.1137/S0895480102412856)<br>Ronald Fagin et al. (2003) | SIAM Journal on Discrete Mathematics | [43-review-capacity](protocols/43-review-capacity.md) |
 | [Within-cluster resampling](https://doi.org/10.1093/biomet/88.4.1121)<br>E. B. Hoffman et al. (2001) | Biometrika | [REPRESENTATIVES](REPRESENTATIVES.md) · [50-representatives](protocols/50-representatives.md) |
+| [Censoring of outcomes and regressors due to survey nonresponse: Identification and estimation using weights and imputations](https://doi.org/10.1016/S0304-4076%2897%2900077-8)<br>Joel L. Horowitz et al. (1998) | Journal of Econometrics | [REPLICATION](REPLICATION.md) |
 | [Identification and estimation of statistical functionals using incomplete data](https://doi.org/10.1016/j.jeconom.2005.02.007)<br>Joel L. Horowitz et al. (2006) | Journal of Econometrics | [YIELD](YIELD.md) · [56-review-bounds](protocols/56-review-bounds.md) |
 | [Utilitarian welfare and representation guarantees of approval-based multiwinner rules](https://doi.org/10.1016/j.artint.2020.103366)<br>Martin Lackner et al. (2020) | Artificial Intelligence | [CONSENSUS](CONSENSUS.md) · [53-votes-and-ranks](protocols/53-votes-and-ranks.md) |
 | [Neyman-Pearson classification algorithms and NP receiver operating characteristics](https://doi.org/10.1126/sciadv.aao1659)<br>Xin Tong et al. (2018) | Science Advances | [CUTOFF](CUTOFF.md) · [LITERATURE](LITERATURE.md) · [62-proposal-threshold](protocols/62-proposal-threshold.md) |

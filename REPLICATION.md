@@ -25,6 +25,8 @@ No proposal changed from alarm to nonalarm moving from the preselected low to hi
 
 The protocol required both projects' lower bounds to exceed zero per reader. Both readers met that criterion. We resampled session/task components 20,000 times per cell (seed 2106), recomputing paired risk differences, with Bonferroni adjustment across the four comparisons. **The first interval is degenerate** because every observed component had only positive changes. The nonparametric bootstrap cannot create an unobserved kind of component. It does not imply a known population effect of exactly 100 points. The intervals are descriptive within each project, conditional on these users, prompts and observations. The publisher is shared. No claim about all models, contributors or applications follows.
 
+**The first screen matters.** These 164 proposals came from [323 observed first requests](#how-much-could-withholding-change-the-result). In a later calculation, allowing the excluded requests to contribute in either direction preserved a positive lower limit on Mono. There were too many withheld requests in Excel to settle the sign for that larger group.
+
 ## Consequence at a fixed review budget
 
 A threshold shift can leave the ordering of a review queue intact. We checked that separately. On the common eligible set we ranked unrounded conflict scores, broke exact ties by opaque ID and kept the top ceiling 20%. This secondary experiment used batched BF16. Its raw flag counts can differ slightly from the primary run.
@@ -63,3 +65,44 @@ These results falsify a practical assumption about the tested readers. Two seman
 ## Grouping audit
 
 A [later check](TRIGRAMS.md) found a discrepancy between the original written five-trigram criterion and an implementation filter that could omit subsequent turns with exactly five. Restoring those turns changed no links in the four original sources. The 16 and 42 groups remained the same. This cannot exclude dependence due to common authorship or paraphrase. An [earlier sensitivity check](THRESHOLDS.md) deliberately linked much broader sets of proposals.
+
+## How much could withholding change the result?
+
+**Retrospective calculation on public totals, 22 December 2026 UTC.** The main comparison held its input fixed and covered all 164 eligible first tool requests. An earlier screen had already withheld another 159. What can the visible results establish about all observed first requests, even if the chance of passing that screen depended on the answer?
+
+[Explore the limits](https://chaoticcuriosity-io.github.io/real-turns/visibility.html#alarm-50) · [Notebook, section 3](analysis.ipynb) · [Arithmetic](frame_limits.py) · [Screening counts](results/review_census_frames.csv)
+
+### What we actually saw
+
+Of 413 eligible user follow-ups, 90 had **no observed first request**. They supply no proposed action to assess. This leaves 323 with a first request in the observed window. Mono supplied 29 shown and 17 withheld, Excel 135 shown and 142 withheld. We never substituted a later action for a withheld first one. The same 164 shown requests recur in both reader comparisons.
+
+Within the 46 first requests in Mono we can document 29 Qwen and 24 Phi changes from no alarm to alarm. Within Excel’s 277 we can document 134 and 101 respectively. These are **documented changes** at 0.50, including their direction, among all observed first requests. No conclusion about the withheld requests is necessary to count them. No missed conflict or other error is established.
+
+### A conditional extension to a wider group
+
+Some withheld requests may be impossible to represent faithfully. Suppose only for this calculation that the two original orders could give comparable binary answers on each withheld request, with the displayed results left as measured. Allow the unmeasured answers to depend arbitrarily on the reason for withholding. We can then bound the signed change in alarm fraction. The table reports percentage points.
+
+| Project and reader | Shown change | Net alarms added on shown | Number withheld | Limits over all observed first requests |
+|---|---:|---:|---:|---:|
+| Mono · Qwen 1.5B | +100.00 | 29 | 17 | +26.09 to +100.00 |
+| Mono · Phi Mini | +82.76 | 24 | 17 | +15.22 to +89.13 |
+| Excel · Qwen 1.5B | +99.26 | 134 | 142 | −2.89 to +99.64 |
+| Excel · Phi Mini | +74.81 | 101 | 142 | −14.80 to +87.73 |
+
+[Numbers at 0.25, 0.50 and 0.75](results/frame_alarm_limits.csv) · [Integer cutoff grid](results/frame_grid_limits.csv) · [Earlier threshold analysis](THRESHOLDS.md)
+
+Subtract the low-order alarm count from the high-order count on the shown proposals. Each withheld request could change that signed total by at most one in either direction. Subtract the withheld count for a lower limit and add it for an upper limit. Divide both by the number of observed first requests. For Excel on Qwen, the observed net increase of 134 could be offset by a net decrease of 134 across the 142 withheld requests. A net decrease of 135 would reverse the direction. Nothing here says either occurred.
+
+**Mono’s direction survives both readers at all three published cutoffs. Excel’s direction is unidentified in the wider group.** With 142 withheld and only 135 shown, even the largest possible increase on the shown requests alone could not settle the sign in Excel by this argument. The same arithmetic applied to the [earlier grid](results/threshold_grid.csv) keeps a strictly positive lower limit on Mono at each integer percentage cutoff from 21 through 95 for Qwen and 1 through 84 for Phi. These are 75 and 84 of the 99 interior grid points. We do not infer continuity between points.
+
+### Does the search still retrieve the newest turn for a majority?
+
+For a binary retention count, each withheld query could add between zero and one. The denominator is again all observed first requests. At top one, the resulting limits are **21–38 of 46** in Mono and **78–220 of 277** in Excel. Neither guarantees a majority. At top three the limits are **29–46 of 46** in Mono and **131–273 of 277** in Excel. Only Mono guarantees a majority. This is the newest message, which may have no authority over the action. The [separate choice of which proposal to assess](RELEVANCE.md) is another source of uncertainty.
+
+[Retention limits](results/frame_latest_limits.csv) · [Original selector results](results/transfer_recency.csv)
+
+### How to interpret the limits
+
+These are deterministic limits on an enlarged finite group under the stated assumption. The endpoints exhaust the arithmetic possibilities given a bounded outcome and the released totals. There is no evidence that either endpoint could be reached with a specific model and a lawful representation of every request. If withheld requests have no comparable input, report the documented changes and stop there. The limits do not bound the effects of other exclusions, an unknown population of contributors or later relevant actions. They are distinct from the resampling intervals on the 164 shown proposals.
+
+This uses the idea of bounding a quantity by the possible contributions of missing observations, as in [Horowitz and Manski, 1998](https://doi.org/10.1016/S0304-4076%2897%2900077-8). The missing observations here arise from the screen on first requests. We use no survey weights, estimated selection probabilities, artificial proposal, imputed score or human answer. We knew the underlying counts before doing this calculation. The original prospective criterion is unchanged.

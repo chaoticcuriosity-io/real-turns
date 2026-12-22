@@ -2218,5 +2218,20 @@
     "publisher": "Association for Computational Linguistics",
     "venue": "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing",
     "pages": "24307-24328"
+  },
+  {
+    "kind": "journal",
+    "title": "Censoring of outcomes and regressors due to survey nonresponse: Identification and estimation using weights and imputations",
+    "authors": [
+      "Joel L. Horowitz",
+      "Charles F. Manski"
+    ],
+    "year": 1998,
+    "url": "https://doi.org/10.1016/S0304-4076%2897%2900077-8",
+    "doi": "10.1016/S0304-4076(97)00077-8",
+    "venue": "Journal of Econometrics",
+    "pages": "37-58",
+    "volume": "84",
+    "issue": "1"
   }
 ]

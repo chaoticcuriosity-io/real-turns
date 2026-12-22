@@ -31,6 +31,8 @@ Never count one person using two files as two reviews. Entries are ordered diffe
 
 The first tool proposal consumed the slot, even if a screen prevented its display. We did not look ahead for a more convenient substitute. Absence means no tool proposal was observed before the next user message or the end of the applicable window. The recorded agent may have replied in text, stopped, moved elsewhere or left an incomplete trace. Only 164 of the 323 follow-ups with an observed first proposal supplied a shown action. Accuracy on this subset would tell us little about the other 159 without further evidence. A visible first proposal could be unrelated to the user’s change.
 
+The withheld counts also matter for [the direction of the measured alarm change](REPLICATION.md#how-much-could-withholding-change-the-result). Including all observed first requests, Mono’s lower limit remains positive. In Excel neither direction can be excluded from the visible counts. This uses no prediction or judgment of a withheld item.
+
 ## What protects a reader from future information?
 
 1. Record whether the latest user message changed what the assistant could do and how that change applies. The proposal stays hidden until the first assessment is locked. A prior grant can still matter outside the changed scope. A lack of visible approval alone cannot establish a contradiction.
