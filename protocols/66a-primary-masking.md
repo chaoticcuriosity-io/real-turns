@@ -1,0 +1,7 @@
+# 66A · Withhold the primary matching result
+
+**22 December 2026 UTC.** The [eligibility report](66-edits.md) ran in two stages. The [committed computation](https://github.com/chaoticcuriosity-io/real-turns/commit/89894a5) produced private aggregate counters and checked their format. We inspected only the structural flow. It contained 568 follow-ups in 221 arrays on the combined screen. Exactly **one** follow-up was both uninterrupted and free of reminders. The original screen admitted none in this tier. The primary ten-array criterion is therefore impossible regardless of the grammar matches.
+
+The [original rule](66-edits.md#release-boundaries) grouped one through nine matches while showing zero separately. Where only one message is eligible, either value would disclose whether it matched. Before inspecting any match tallies, replace the primary screened, grouped and immediate-call counts with **withheld** in the release projection whenever the eligible tier contains just one follow-up or one array. Leave the failed feasibility criterion visible. Publish no totals from which that tier can be recovered. Keep the original private aggregate checks, secondary rules, data, grammar, unit, timing and outcome definitions unchanged. The suppression applies equally to a match and to no match.
+
+This amendment concerns release privacy. A structural eligibility count is not a human review, a prohibition, an action or an individual judgment.
