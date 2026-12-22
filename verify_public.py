@@ -3032,6 +3032,57 @@ def absence_scores():
     print("Compared score, length-only and original gates across both prompt families.")
 
 
+def review_overlap():
+    import itertools
+    packets=("transfer_tool","transfer_text","priority","addendum","evidence")
+    merged=("union_tool","union_text")
+    data={n:one("packets_order",packet=n) for n in packets+merged}
+    require(len(table("packets_order"))==7 and len(table("packets_pairs"))==11 and
+            len(table("packets_walkthrough"))==14 and len(table("packets_membership"))==2,"Overlap tables")
+    for name,r in data.items():
+        n=int(r["n"])
+        require(sumcols(r,"shown absent censored")==n and 0<int(r["groups"])<=n,"Packet flow")
+        for prefix in ("user_","proposal_"):
+            p,e,l,v,a=[int(r[prefix+k]) for k in ("pairs","earlier","later","inversions","affected")]
+            require(0<=a<=e<=min(n,p) and 0<=l<=min(n,p) and a<=v<=p<=n*(n-1)//2,"Possible hindsight")
+            if name in merged:
+                require(v==a==0,"No reordered ancestry violations")
+        require(int(r["proposal_pairs"])<=int(r["user_pairs"]) and
+                int(r["proposal_affected"])<=min(int(r["shown"]),int(r["user_affected"])),
+                "Shown subset of user histories")
+        if name.startswith("transfer_"):
+            rows=table("transfer_audit",kind=name.split("_")[1])
+            for k in ("n","shown","absent","censored"):
+                require(sum(int(x[k]) for x in rows)==int(r[k]),"Earlier sample preserved")
+        for guide,total in (("review",83),("transfer_review",15)):
+            g=one("packets_walkthrough",first=name,second=guide,left=n,right=total)
+            require(int(g["same_proposal"])<=int(g["same_user"])<=min(n,total) and
+                    int(g["early_items"])<=min(int(g["left_earlier"]),n),"Prior exposure opportunities")
+    pairs={}
+    for a,b in [*itertools.combinations(packets,2),merged]:
+        left,right=int(data[a]["n"]),int(data[b]["n"])
+        z=one("packets_pairs",first=a,second=b,left=left,right=right)
+        require(int(z["same_proposal"])<=int(z["same_user"])<=min(left,right),"Packet overlap")
+        require(sumcols(z,"same_user left_earlier right_earlier")<=left*right,"Directional ancestry")
+        pairs[a,b]=int(z["same_user"])
+    require(pairs[merged]==pairs[packets[:2]]==int(data["transfer_text"]["n"])==251,
+            "Shared final turns across task types")
+    for k in merged:
+        r=one("packets_membership",packet=k)
+        n=int(r["n"])
+        require(n==sumcols(r,"single double triple")==int(data[k]["n"]) and
+                n+int(r["repeated"])==int(r["appearances"]) and int(r["shared"])==sumcols(r,"double triple")
+                and int(r["without_addendum"])==n+int(r["double"])+2*int(r["triple"]),"Union accounting")
+    r=one("packets_membership",packet="union_tool")
+    original=("transfer_tool","priority","evidence")
+    dup=sum(pairs[t] for t in itertools.combinations(original,2))
+    require(int(r["without_addendum"])==sum(int(data[k]["n"]) for k in original) and
+            int(r["n"])==int(r["without_addendum"])-dup+int(r["triple"]) and
+            int(r["appearances"])==int(r["without_addendum"])+int(data["addendum"]["n"]),
+            "Inclusion and exclusion of repeated selections")
+    print("Checked five earlier instruments and two chronological views.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3130,6 +3181,7 @@ def main():
     coupling()
     transitions()
     absence_scores()
+    review_overlap()
     from display_data import build
     build(check=True)
     checksums()

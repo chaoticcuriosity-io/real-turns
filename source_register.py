@@ -14,11 +14,11 @@ OUTPUT=ROOT/"SOURCE_REGISTER.md"
 # Each study has at least one family. A family denotes lineage, not a count of cases.
 FAMILIES=[
     ("Pilot and substudies", "pi", "01 01A 02 02A 40B"),
-    ("Other pilot screens", "tc", "01 14 49 51 52"),
+    ("Other pilot screens", "tc", "01 14 49 51 52 54B"),
     ("Filtered public chat", "wc", "01 05 06B 08 15 23 35 35B 41 46 47"),
     ("Transfer projects", "mono excel", "02 03 03A 07 20 20B 50 50B"),
     ("Three Pi projects, including design or threshold fitting", "pi mono excel",
-     "02B 04 06A 10 11 12 12B 14 17 18 19 22 29 31 36 37 38 39 40 40C 42 43 43B 44 45 48 48B 49 51 52 53"),
+     "02B 04 06A 10 11 12 12B 14 17 18 19 22 29 31 36 37 38 39 40 40C 42 43 43B 44 45 48 48B 49 51 52 53 54B"),
     ("Seven smaller Pi releases", "mcp auto computer nes queue hud symphony", "40B 40C 52"),
     ("Alarm transition projects", "kobold slides tui glass pinet", "52 54"),
     ("Outside coding releases", "julien openhands", "04A"),

@@ -67,7 +67,9 @@ def local_inputs(root,folder):
             rel=src.relative_to(base)
             if any(not SAFENAME.fullmatch(k) or k.startswith(".") for k in rel.parts):
                 continue
-            if src.name in ("prior_counts_private.json","visibility_counts_private.json","blind_packet.json","chronology.json"):
+            if src.name in ("prior_counts_private.json","visibility_counts_private.json","blind_packet.json","chronology.json",
+                             "union_tool.json","union_text.json","audit_tool.json","audit_text.json",
+                             "evidence_audit.json"):
                 continue
             if group in RAW:
                 if src.suffix:

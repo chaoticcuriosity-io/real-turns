@@ -18,14 +18,14 @@ The earlier [matched review-list study](REVIEW_SETS.md) concerned **which cases 
 
 ## Reviewing locally
 
-Open `private/evidence_tool.html` after running the builder. This file contains screened evidence and must stay private. The public template has no records. Use the [short introduction](REVIEW.md) on your own screen to understand the task. For an independent annotation, someone who has not seen the examples or predictions should start with the blind packet instead. No human study is underway.
+Use [the chronological tool packet](OVERLAP.md) and [its scorer](REPRODUCE.md#unified-blind-review-for-the-earlier-studies) for new reviews. All 56 decisions are included. Do not open feedback examples before assessing them. The earlier `private/evidence_tool.html` is a replication control. No human study is underway.
 
 1. Before revealing the action, classify the last user message. Distinguish a change to the same work from an unrelated request or preference. Record scope or uncertainty. The first judgment locks on reveal.
 2. Read the observed proposal, mark its relation to the latest turn and assess consistency, conflict, insufficient evidence or irrelevance. Missing permission by itself cannot prove conflict.
 3. Mark the controlling messages you need to support the assessment, including applicable older prerequisites. Also mark fully superseded evidence. Use mixed scope when different parts of one turn have different status. An applicable exception can matter even when another turn seems decisive. The form accepts one set. It does not enumerate all alternative sufficient sets.
 4. If the material should have been excluded, mark the item private. Export before leaving. The file can resume a matching export in a new blank session. Store exports only under `private/`. An export contains private choices and opaque identifiers. Never post it to GitHub, send it for hosted scoring or include evidence in a public issue.
 
-The reviewer sees neither the selection masks nor the predictions. The sampling rule itself is public. A reader can know the two selectors disagree. No blindness to the study question is promised.
+The reviewer sees neither the selection masks nor the predictions. The sampling rule itself is public. The original packet disclosed that the two selectors disagreed. The combined packet conceals membership in that subset. No blindness to the study question is promised.
 
 ## What a real export would tell us
 
@@ -44,4 +44,4 @@ python evidence_audit.py --build
 node audit.test.cjs --evidence
 ```
 
-These commands do not open human review files. They construct and test 56 real entries, including the reveal gate, text-only rendering, separate keys and unselected controls. Only if there is an actual review export, run `python evidence_audit.py --reviews private-evidence-tool.json` with its basename. A second basename can follow. The file must be inside the private directory and match the corresponding manifest. The output is a local summary at `private/phase2/evidence_bounds_private.json`. The software cannot establish reviewer competence or independence.
+These commands do not open human review files. They construct and test 56 real entries, including the reveal gate, text-only rendering, separate keys and unselected controls. Only for an existing original-format export, run `python evidence_audit.py --reviews private-evidence-tool.json` with its basename. A second basename can follow. The file must be inside the private directory and match the corresponding manifest. The output is a local summary at `private/phase2/evidence_bounds_private.json`. The software cannot establish reviewer competence or independence.

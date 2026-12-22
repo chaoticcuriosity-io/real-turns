@@ -311,3 +311,7 @@ We committed a [41-item blind census](https://github.com/chaoticcuriosity-io/rea
 ### Lowering the absence cutoff after seeing the failures
 
 [Implementation](https://github.com/chaoticcuriosity-io/real-turns/commit/6a6c354) preceded analysis under [41B](protocols/41b-absence-scores.md). The score gate failed to beat input token count in all four primary comparisons. Both fitted gates using D rejected every visible structural request despite frequent correct within-pair rankings. The four-call sensitivity gave one gain over length but lost nine correct visible judgments. Two rows omit the short-or-equal subgroup because one observation met the condition. [Full report](COUPLING.md#a-lower-cutoff-fails-to-beat-prompt-length)
+
+### Earlier blind packets and repeated assignments
+
+[54B](https://github.com/chaoticcuriosity-io/real-turns/commit/af3ae8c) followed the 41-item issue. The first transfer packet could expose later user context before 57 of 133 visible proposals along their actual branches. The five original instruments were compiled but no human review was received. The new tool packet has 292 unique follow-ups across three studies, including 69 censored and 49 absent proposals. All 251 text follow-ups overlap in user evidence. We changed the recommended order and routing, retained the original instruments as controls and kept the original endpoint definitions. The new structural check passed without any synthetic or human responses. [Full counts and review advice](OVERLAP.md)

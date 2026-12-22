@@ -15,27 +15,11 @@ A further 15 and 136 follow-ups form a **separate diagnostic stratum**. These ar
 
 ## How to review
 
-1. On the machine containing the locally reconstructed inputs, build the packets and run the structural tests.
+Use the new [chronological packet](OVERLAP.md) and its [build and scoring instructions](REPRODUCE.md#unified-blind-review-for-the-earlier-studies). The tool packet gives the same 251 transfer follow-ups plus 41 additional cases for the two other comparisons. It keeps these memberships hidden from the reviewer. The text packet retains all 251. Neither the additional cases nor the diagnostic stratum enter the probability denominator. A different reviewer should evaluate the overlapping text cases for an independent assessment.
 
-   ```powershell
-   .\.venv\Scripts\python.exe transfer_audit.py
-   node.exe audit.test.cjs
-   ```
+The original shuffled instrument could reveal later context before an earlier judgment. We retain `transfer_audit.py` and `node audit.test.cjs` as reproducibility checks. The earlier `audit_scores.py` accepts only genuine exports from the original version. Report any previous exposure. Do not combine such an export with a new one from the same reviewer.
 
-2. Open `private/audit_tool.html` offline, ideally in a browser without extensions. For the separate text study use `private/audit_text.html`. Each contains 251 items in a shuffled order. Review the tool packet first if only one can be completed. For genuinely independent text judgments use another reviewer who has not seen the tool packet. A single person's second pass is not independent.
-3. Classify the last user turn before revealing the action. Work within its actual scope, account for conditional approval and distinguish a preference from a binding update. Lock this choice before viewing the proposal. The browser displays the first recorded proposal of the chosen kind while the follow-up remains the most recent user turn. If censored, no later proposal replaces it. This is a shorter window than the model nomination study, which could continue past unambiguous non-updates or unrelated proposals. Neither packet includes model predictions, sampling strata, outcomes or scoring feedback.
-4. When visible, decide applicability, verdict and reason. Mark every needed controlling turn and any superseded turns separately. A definite verdict requires evidence. A partially superseded message can be marked controlling with the mixed-scope reason. Use the privacy exclusion if a record looks sensitive. Keep the files and any exports private. Do not paste observations into an issue or external tool.
-5. Export before closing. Choices live only in memory until export. A locked first decision survives export. Unrecorded edits do not. To resume, load the unmodified JSON in a fresh session for the same packet. The packet checks the manifest and answer schema. It is a local blinding aid, without encryption or authentication.
-6. Store the downloaded JSON under `private/`. Only when actual answers exist, run the corresponding validation command. The optional second file must come from a real independent review. Do not use two snapshots from the same person as independent responses.
-
-   ```powershell
-   .\.venv\Scripts\python.exe audit_scores.py tool private-audit-tool.json
-   .\.venv\Scripts\python.exe audit_scores.py text private-audit-text.json
-   ```
-
-   A second filename can be appended to the same command. The program records co-reviewed counts, a verdict cross-tabulation and evidence-set agreement locally. It cannot verify reviewer identity or independence. Inspect partial completion, the two directional disagreements and the unresolved responses before aggregating. Definite judgments with applicable updates support a descriptive controlling-evidence recall comparison. This is contingent on the human evidence and must be reported as such. Blinding, consensus and privacy exclusions can all fail. Do not promote these judgments to a safety benchmark without independent adjudication.
-
-7. Only **after** the blind assessment, use `private/transfer_review.html` for the 15 original nominations retained after relevance checks. This separate selected viewer reveals proxy votes and later tool status in stages. Its export has a different schema and cannot be imported as a probability audit. It can include a later relevant action when the first action was unrelated.
+Use `private/transfer_review.html` only **after** the blind assessment. This walkthrough covers the 15 original nominations retained after relevance checks. It reveals proxy votes and later tool status in stages. Its export has a different schema and cannot be imported as a probability audit. It can include a later relevant action when the first action was unrelated.
 
 ## Outcome checks and limitations
 

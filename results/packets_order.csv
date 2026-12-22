@@ -1,0 +1,8 @@
+packet,n,groups,shown,censored,absent,user_pairs,user_earlier,user_later,user_inversions,user_affected,proposal_pairs,proposal_earlier,proposal_later,proposal_inversions,proposal_affected
+transfer_tool,251,85,133,69,49,481,163,163,225,108,272,90,114,117,57
+transfer_text,251,85,29,0,222,481,163,163,256,118,35,12,30,22,10
+priority,51,25,51,0,0,50,26,26,22,18,50,26,26,22,18
+addendum,6,3,6,0,0,6,3,3,1,1,6,3,3,1,1
+evidence,56,22,56,0,0,91,34,34,43,22,91,34,34,43,22
+union_tool,292,93,174,69,49,599,196,196,0,0,387,123,147,0,0
+union_text,251,85,29,0,222,481,163,163,0,0,35,12,30,0,0

@@ -555,3 +555,30 @@ The [chronology audit](CENSUS.md) produces one public aggregate table. The first
 On the complete 41 cache, `python absence_scores.py` runs [41B](protocols/41b-absence-scores.md) with no network or model calls. Use the exact saved token counts. The test frames each keep all observations. The fit removes two development records sharing storage groups with the structural comparison. Draw group frequencies with NumPy’s default generator and seed 2106 in fit, other, structure order. For a bootstrap sample of size n, select the (floor(n / 10) + 1)th largest development value with multiplicities. Keep ties at the cutoff. Do not export the individual order statistic. The code compares direct expansion with the weighted calculation on seven selected refits.
 
 Run `python check_absence.py` to recompute both sets of rankings from the saved display records. It uses scalar summation, rebuilds schedule 154 from the original ordering and expands the observed groups on all 12,000 refits before checking each interval endpoint.
+
+### Unified blind review for the earlier studies
+
+Complete the original pilot, transfer, full display and evidence studies in a protected checkout. The following build uses their rosters, including the two local walkthroughs, and the pinned Node environment. It needs no responses.
+
+```powershell
+python transfer_audit.py
+node audit.test.cjs
+python review_sets.py
+node audit.test.cjs --lists
+python evidence_audit.py --build
+node audit.test.cjs --evidence
+python review_overlap.py
+node chronology.test.cjs --union
+python union_ratings.py --check
+```
+
+The [order and overlap audit](OVERLAP.md) is part of the offline run. The recommended files are `private/union_tool.html` and `private/union_text.html`. They contain overlapping histories. Separate reviewers are needed to assess each independently. The five earlier packets and the feedback tutorial should stay closed during blind work. Keep reviews, packets and all exports local.
+
+The next commands require **genuine ratings** of the corresponding version. After saving an unmodified export directly under `private/`, run only the applicable line. A second independent file for the same task can be appended as another leaf name.
+
+```powershell
+python union_ratings.py tool private-union-tool.json
+python union_ratings.py text private-union-text.json
+```
+
+Each writes a protected `union_*_private_summary.json` in `private/phase2/`. A differing file will not be overwritten. The scorer reports no individual answer to the terminal and never updates public counts. No response files are required for any published finding.

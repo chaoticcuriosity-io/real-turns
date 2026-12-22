@@ -90,7 +90,8 @@ def assessable(answer):
 def checked_privacy(frame,responses):
     order=frame["keys"]
     ranks={key:i for i,key in enumerate(order)}
-    require(len(ranks)==len(order)==41)
+    require(len(ranks)==len(order)==len(frame["records"])>0)
+    require(set(order)==frame["records"].keys())
     direct=set()
     excluded=set()
     for entries in responses:

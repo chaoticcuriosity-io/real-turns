@@ -1,0 +1,15 @@
+first,second,left,right,same_user,same_proposal,left_earlier,right_earlier,early_items
+transfer_tool,review,251,83,0,0,0,0,0
+transfer_text,review,251,83,0,0,0,0,0
+priority,review,51,83,0,0,0,0,0
+addendum,review,6,83,0,0,0,0,0
+evidence,review,56,83,4,4,9,33,7
+union_tool,review,292,83,4,4,9,33,7
+union_text,review,251,83,0,0,0,0,0
+transfer_tool,transfer_review,251,15,15,8,30,16,21
+transfer_text,transfer_review,251,15,15,5,30,16,21
+priority,transfer_review,51,15,4,4,6,7,6
+addendum,transfer_review,6,15,0,0,3,2,3
+evidence,transfer_review,56,15,1,1,2,2,1
+union_tool,transfer_review,292,15,15,8,33,18,24
+union_text,transfer_review,251,15,15,5,30,16,21

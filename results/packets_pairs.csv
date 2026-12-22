@@ -1,0 +1,12 @@
+first,second,left,right,same_user,same_proposal,left_earlier,right_earlier
+transfer_tool,transfer_text,251,251,251,0,481,481
+transfer_tool,priority,251,51,45,45,133,115
+transfer_tool,addendum,251,6,0,0,8,15
+transfer_tool,evidence,251,56,21,21,88,34
+transfer_text,priority,251,51,45,0,133,115
+transfer_text,addendum,251,6,0,0,8,15
+transfer_text,evidence,251,56,21,0,88,34
+priority,addendum,51,6,6,6,11,13
+priority,evidence,51,56,11,11,25,12
+addendum,evidence,6,56,0,0,1,0
+union_tool,union_text,292,251,251,0,504,493

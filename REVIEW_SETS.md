@@ -32,16 +32,13 @@ On Excel, two shared proposals switch sides between readers. Each such item has 
 
 ## Review locally
 
-The [guided three-case review](REVIEW.md) introduces the rubric. For the transfer comparison the local builder offers two routes. Both use the same decision criteria. The targeted packet cannot estimate rates in a probability sample.
+Use [the combined chronological tool packet](OVERLAP.md) before opening any examples with feedback. It includes all 51 priority proposals once. The [integrated scorer](union_ratings.py) routes each genuine judgment to the appropriate analyses while retaining the original policy signs, unresolved conditions and bounds. [Instructions](REPRODUCE.md#unified-blind-review-for-the-earlier-studies)
 
-1. Open `private/priority_tool.html` offline for the 51 distinct proposals, one time per reviewer. Export privately. Keep sessions, screenshots and exported files off GitHub.
-2. A reviewer who already used `private/audit_tool.html` can use `private/addendum_tool.html` for the six extra items instead. Never submit the same record from both routes as independent evidence.
-
-The private screen withholds model, selection side, score, sample stratum and outcome. It asks about the instruction before showing the action. Every item in both new packets passed the DOM and blinding checks. The tests record no human decisions. To summarize actual exports saved directly under `private/`, use the relevant route with your own filenames.
+The earlier priority and transfer-plus-addendum routes remain reproducibility controls. Both allowed later user evidence to appear before an earlier action. Disclose any prior exposure. For existing original-format exports only, the historical scoring commands are
 
 ```powershell
-.\.venv\Scripts\python.exe review_bounds.py --reviewer priority first-review.json
-.\.venv\Scripts\python.exe review_bounds.py --reviewer audit original-review.json additional-review.json
+python review_bounds.py --reviewer priority private-priority-tool.json
+python review_bounds.py --reviewer audit private-audit-tool.json private-addendum-tool.json
 ```
 
 A second `--reviewer` in the same command combines separate judgments conservatively, preserving conflicts between reviewers as unresolved. The result is written to `private/phase2/review_bounds_private.json`. The program cannot determine whether reviewers were independent. No automatic public upload occurs. [Validation and missing-outcome rules](protocols/17-review-differences.md)
