@@ -315,13 +315,18 @@ def build_live():
 
 
 def main():
-    if sys.argv[1:] not in (["--check"],["--offline"],["--build"]):
-        raise SystemExit("Choose --build for public inputs, --check for a saved packet or --offline for the full local pipeline.")
+    if sys.argv[1:] not in (["--check"],["--offline"],["--build"],["--prepare"]):
+        raise SystemExit("Choose --build for public inputs, --check for a saved packet or --prepare from local source files or --offline after 56B.")
     prepare_directory()
     option = sys.argv[1]
     with open(os.devnull,"w") as sink, redirect_stdout(sink), redirect_stderr(sink):
         if option=="--build":
             packet, meta = build_live()
+            tables(meta["counts"],False)
+            keep(packet,meta)
+        elif option=="--prepare":
+            # Reconstruct this instrument without the earlier packet or its overlap report.
+            packet, meta = construct()
             tables(meta["counts"],False)
             keep(packet,meta)
         elif option=="--offline":

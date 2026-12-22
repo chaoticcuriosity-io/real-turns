@@ -185,6 +185,8 @@ def collect():
     for m in ("q7", "m7"):
         add("shared_screen",m,[BASE/"shared_screen"/f"{m}_{name}.json" for name in forms],expected=89523)
     add("shared_screen","ll8",[BASE/"shared_screen"/"ll8.json"],"q4_k_m",expected=333)
+    add("later_candidates","q1",[BASE/"relevance"/f"{s}_{o}.json" for s in ("mono","excel")
+                                  for o in ("ABCD","DCBA")], expected=2012)
     assert len(set((r["study"],r["model"]) for r in rows))==len(rows)
     return rows
 

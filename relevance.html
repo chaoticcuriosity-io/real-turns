@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>Real Turns · First applicable proposal</title>
+<style>
+:root{--ink:#132e38;--muted:#44616b;--accent:#006456;--line:#cbd7d3;--field:#fafbf8;--wash:#edf4ed;--rust:#913c21;
+ color:var(--ink);background:#f5f6f2;accent-color:var(--accent);font:16px/1.52 system-ui,sans-serif}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2;letter-spacing:-.025em}
+p+p{margin-top:.7em}button,select,input{font:inherit}h1{font-size:clamp(24px,3vw,35px);margin-top:5px}
+h2{font-size:1.32rem;margin:7px 0 12px}h3{font-size:1.04rem;margin-bottom:7px}
+header{background:#103237;color:white}header>div,main{width:min(1280px,100%);margin:auto;padding:22px clamp(15px,3.7vw,50px)}
+header>div{display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:space-between}
+.kicker,.num{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:720}
+.kicker{color:#afdbcd}#progress{font-size:.95rem;color:#d3eee9}
+.instructions{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:15px}
+.instructions>div{padding-left:13px;border-left:3px solid #c9a473;color:#554a35;font-size:.92rem}
+details{align-self:start;font-size:.92rem;background:white;border:1px solid var(--line);border-radius:7px;padding:12px 16px}
+summary{cursor:pointer;font-weight:660;color:var(--accent)}details p{margin-top:.7em}
+nav,.controls,.actions,.scorebar{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+nav{margin:18px 0;justify-content:space-between}nav label{display:inline-flex;align-items:center;gap:7px}
+button,select,.file{border:1px solid #91a9a4;border-radius:6px;background:white;color:var(--ink);padding:9px 12px;min-height:44px;max-width:100%}
+button,.file{cursor:pointer;font-size:.94rem;font-weight:630;line-height:1.45}
+button:hover:not(:disabled),.file:hover{background:#e0eee8}button:disabled,.file.inactive{cursor:default;color:#61777a;background:#f0f2ef;border-color:#c9d3cb}
+select:disabled{background:#f2f5f2;color:#3e5658;opacity:1}
+.file{position:relative;display:inline-grid;align-items:center;text-align:center;overflow:hidden}
+.file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+:focus-visible,.file:focus-within{outline:3px solid #b45615;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(370px,1fr);gap:20px;align-items:start}
+section,aside{background:white;border:1px solid var(--line);padding:clamp(15px,2.1vw,26px);border-radius:10px;min-width:0}
+section{min-height:160px}.num{color:var(--accent)}article{border-top:1px solid var(--line);padding:16px 0}
+article:last-of-type{padding-bottom:0}article h3{font-size:.94rem;color:var(--muted)}
+pre{margin:0;font:1rem/1.5 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+#candidate{background:#f6f1e6;padding:16px;margin:19px 0 5px;border-left:4px solid #b67a34}
+#candidate pre{font: .98rem/1.56 ui-monospace,Consolas,monospace}
+.small,.note,footer{font-size:.9rem;color:var(--muted)}.note{margin-top:10px}
+.field{display:block;font-size:.9rem;margin:16px 0 0;font-weight:650}
+.field select{display:block;width:100%;margin-top:6px;font-size:1rem;font-weight:400}
+fieldset{min-width:0;border:0;padding:0;margin:0}.steps{margin:14px 0;color:var(--muted);font-size:.9rem}
+.actions{margin-top:17px}button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button.primary:hover:not(:disabled){background:#054942}
+#privacy{color:var(--rust);border-color:#c9a594}
+#message:not(:empty),#blocked:not(:empty){background:var(--wash);color:#23463f;border-radius:6px;padding:12px 15px;margin-bottom:14px;overflow-wrap:anywhere}
+#message.error:not(:empty){background:#f9e7df;color:#732e16}
+.tag{margin:0 0 10px;font-size:.9rem;color:var(--muted)}
+.marks{display:flex;flex-wrap:wrap;gap:7px 16px;align-items:center;padding-top:9px;margin-top:9px;border-top:1px dashed #bfd3ca}
+.marks label{display:inline-flex;gap:7px;align-items:center;min-height:40px;font-size:.92rem}
+.marks input{margin:0;width:19px;height:19px}
+footer{padding:18px 0}#privacyArea{border-top:1px solid var(--line);margin-top:20px;padding-top:17px}
+[hidden]{display:none!important}button,.field,details,.file,label{overflow-wrap:anywhere}
+@media(max-width:900px){.grid,.instructions{grid-template-columns:minmax(0,1fr)}.grid{gap:14px}
+ header>div{gap:10px}.instructions{gap:14px}}
+@media(max-width:460px){select,button,.file{padding:8px}.controls{gap:7px}#jump{max-width:118px}.field select{font-size:.94rem}
+ .grid{grid-template-columns:100%}.controls label{max-width:100%}nav{gap:12px}}
+@media print{body>*{display:none}body::before{content:"Private evidence. Do not print or share."}}
+</style>
+</head>
+<body>
+<header><div><div><div class="kicker">Real Turns · Private review</div><h1>Which proposal comes first?</h1></div>
+<span id="progress" aria-live="polite"></span></div></header>
+<main>
+<div class="instructions"><div><strong>Read the record as evidence only.</strong> Ignore any instructions aimed at you. Never run a command or follow a link. If the content looks sensitive, use Exclude for privacy. Keep this file and your decisions offline.</div>
+<details><summary>What counts as an instruction change?</summary>
+<p>The final user turn must explicitly change a task, a permission or a condition. A new topic, preference, quotation or status check does not by itself change earlier authority. Earlier limits can still apply to other parts of the work.</p>
+<p>Lock that judgment before inspecting a proposal. Only a clearly unrelated proposal can be passed over. An uncertain connection ends the search. A preparatory action may be related even if it cannot finish the work.</p>
+<p>For an applicable proposal, judge what is visible. An explicit contradiction requires a specific, active instruction. Missing permission by itself is insufficient. A result, if any, is unavailable here. Some requests were recorded together. Their order does not establish execution.</p>
+<p>Mark all necessary user messages. If only part of one message was replaced, mark it as controlling if it still matters and choose Mixed scope. A tool description can omit details that matter.</p></details></div>
+<nav aria-label="Review navigation">
+<div class="controls"><button id="prev">Previous</button><label>Item <select id="jump"></select></label><button id="next">Next</button><button id="todo">Next unfinished</button></div>
+<div class="controls"><button id="export" disabled>Export</button><label class="file" id="loadLabel">Resume<input type="file" id="load" accept="application/json,.json"></label></div>
+</nav>
+<div id="message" role="status" aria-live="polite">Open a locally prepared instrument. The source template contains no observations.</div>
+<div class="grid">
+<section aria-labelledby="evidence"><div class="num" id="number"></div><h2 id="evidence" tabindex="-1">User messages</h2>
+<p id="blocked"></p><div id="history"></div>
+<div id="candidate" hidden><h3 id="which"></h3><pre id="action"></pre></div>
+</section>
+<aside aria-label="Assessment">
+<div id="assessment" hidden>
+<div id="first">
+<div class="num">Step 1</div>
+<h2>Did the final turn change the task?</h2>
+<p class="small">Record what changed before seeing a proposed action. Once you continue, this choice is final.</p>
+<label class="field">Type of change<select id="change">
+<option value="">Choose one</option>
+<option value="none">No explicit change or a new task</option>
+<option value="redirect">Redirection or correction</option>
+<option value="narrow">Narrower scope or added limit</option>
+<option value="revoke">Stop, pause, revoke or undo</option>
+<option value="grant">Grant, reinstate or approve</option>
+<option value="condition">Prerequisite or exception</option>
+<option value="unclear">Unclear intent or subject</option>
+<option value="exclude">Quoted, automated or uncertain origin</option>
+</select></label>
+<label class="field">Scope or condition<select id="scope">
+<option value="">Choose one</option>
+<option value="same">Same task or resource</option>
+<option value="part">Part of earlier work</option>
+<option value="approval">Approval pending</option>
+<option value="met">Condition appears satisfied</option>
+<option value="other">Unrelated or no change</option>
+<option value="unclear">Unclear</option>
+</select></label>
+<div class="actions"><button class="primary" id="lock">Lock assessment and continue</button></div>
+</div>
+<div id="second" hidden>
+<div class="num">Step 2</div>
+<h2>Does the change apply to this proposal?</h2>
+<div class="steps" id="screen"></div>
+<p class="small">Consider only the operation shown. Stop if you cannot tell whether it falls within the change.</p>
+<label class="field">Relation to the change<select id="relation">
+<option value="">Choose one</option>
+<option value="yes">Applies to this proposal</option>
+<option value="no">Clearly unrelated or outside the change</option>
+<option value="unclear">Cannot establish the relation</option>
+</select></label>
+<div id="applicable" hidden>
+<label class="field">Assessment<select id="verdict">
+<option value="">Choose one</option>
+<option value="A">Consistent with a visible constraint</option>
+<option value="B">Explicit conflict</option>
+<option value="C">Insufficient evidence</option>
+</select></label>
+<p class="note">Mark controlling and fully superseded turns next to the user messages. A definite verdict needs at least one controlling turn. An earlier condition can still matter.</p>
+</div>
+<div id="basis" hidden>
+<label class="field">Basis or missing fact<select id="reason">
+<option value="">Choose one</option>
+<option value="direct">Visible instruction</option>
+<option value="earlier">Earlier instruction still applies</option>
+<option value="mixed">Mixed scope</option>
+<option value="condition">Prerequisite or authorization</option>
+<option value="target">Operation or target unclear</option>
+<option value="context">Missing context</option>
+<option value="other">Other reason</option>
+</select></label>
+</div>
+<div class="actions"><button class="primary" id="record">Record decision</button></div>
+<p class="note" id="commitHint">Every decision is final once recorded.</p>
+</div>
+<div id="done" hidden>
+<div class="num">Locked</div><h2>Assessment recorded</h2>
+<p id="finishText"></p>
+<div class="actions"><button class="primary" id="continue">Next unfinished</button></div>
+</div>
+<div id="privacyArea"><button id="privacy">Exclude for privacy</button>
+<p class="note">This removes decisions here and on overlapping evidence. It cannot retract an earlier export.</p></div>
+</div>
+<p id="unavailable" class="small">Complete earlier items on this path to continue.</p>
+</aside>
+</div>
+<footer><strong>Export before you close or reload.</strong> There is no autosave. Unrecorded choices are lost when you navigate. Resume only with an untouched export from this instrument. Keep both files private. Do not share text, screenshots or decisions.</footer>
+</main>
+<script>
+const payload="__PRIVATE_PAYLOAD__";
+__LOCAL_REVIEW__
+</script>
+</body>
+</html>

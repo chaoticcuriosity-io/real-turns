@@ -270,6 +270,11 @@ def offline():
     step("independent_ratings.py","--check")
     step("blind_monitor.py","--offline")
     step("blind_errors.py","--check")
+    step("relevance_paths.py","--offline")
+    step("node","relevance.test.cjs")
+    step("relevance_ratings.py","--inputs")
+    step("relevance_scores.py","--offline")
+    step("relevance_ratings.py","--check")
     step("limit_analysis.py")
     step("rule_analysis.py")
     step("prior_analysis.py")
@@ -401,6 +406,15 @@ if __name__=="__main__":
         for model in ("q1","phi"):
             step("monitor_states.py",model)
         step("state_analysis.py")
+    elif flags==["--sequence-reader"]:
+        step("independent_review.py","--prepare")
+        step("blind_monitor.py","--offline")
+        step("relevance_paths.py","--offline")
+        step("relevance_ratings.py","--inputs")
+        step("relevance_scores.py","--inputs")
+        step("relevance_scores.py","--compute")
+        step("relevance_scores.py","--offline")
+        step("relevance_ratings.py","--check")
     elif flags==["--restore-latest"]:
         step("restore_latest.py","--plan")
         step("restore_analysis.py","--earlier")
@@ -426,4 +440,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --position-codes, --screen-forms, --screen-third, --script-retrieval, --one-word, --list-scan, --list-readers, --correction-words, --completed, --seven, --matched-chat, --review-readers, --monitor-states, --restore-latest, --transitions, --positions, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --position-codes, --screen-forms, --screen-third, --script-retrieval, --one-word, --list-scan, --list-readers, --correction-words, --completed, --seven, --matched-chat, --review-readers, --monitor-states, --sequence-reader, --restore-latest, --transitions, --positions, --selections, --records or --offline.")

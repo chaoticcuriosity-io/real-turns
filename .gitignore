@@ -18,6 +18,9 @@
 !/audit.test.cjs
 !/chronology.test.cjs
 !/chronology.js
+!/relevance.js
+!/relevance.html
+!/relevance.test.cjs
 /private/
 /.venv/
 *.log

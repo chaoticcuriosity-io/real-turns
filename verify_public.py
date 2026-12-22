@@ -2662,7 +2662,7 @@ def run_order():
         ["program.py --review-readers","program.py --restore-latest","program.py --offline"],
         ["program.py --matched-chat","next_request.py --acquire","program.py --offline"],
         ["program.py --one-word","program.py --list-scan","program.py --list-readers"],
-        ["program.py --workstation","program.py --monitor-states","program.py --offline"],
+        ["program.py --workstation","program.py --monitor-states","program.py --sequence-reader","program.py --offline"],
         ["program.py --workstation","program.py --completed"]]:
         for a,b in zip(seq,seq[1:]):
             before(a,b)
@@ -2677,6 +2677,12 @@ def run_order():
                     for arg in args),"Unexpected acquisition stage in offline path")
     require(calls.index(["analysis02.py"])<calls.index(["replay_branches.py","--offline"]),
             "Reconstruct the transfer table before its branch bounds")
+    for name in ("independent_ratings.py", "blind_errors.py", "relevance_ratings.py"):
+        require([name,"--check"] in calls and all(z in ([name,"--check"], [name,"--inputs"])
+                for z in calls if z[0] == name), "Blind assessment files must stay closed")
+    require(calls.index(["blind_monitor.py","--offline"]) < calls.index(["relevance_paths.py","--offline"])
+            < calls.index(["relevance_scores.py","--offline"]) < calls.index(["relevance_ratings.py","--check"]),
+            "Rebuild first readings before other visible requests")
     print("Reproduction guide names all",len(actions),"entry points and",len(calls),"offline steps.")
 
 

@@ -367,6 +367,7 @@ Only after both device queues, the CPU stages and all input checks have complete
 ```powershell
 .\.venv\Scripts\python.exe program.py --script-retrieval
 .\.venv\Scripts\python.exe program.py --monitor-states
+.\.venv\Scripts\python.exe program.py --sequence-reader
 .\.venv\Scripts\python.exe program.py --restore-latest
 .\.venv\Scripts\python.exe program.py --offline
 ```
