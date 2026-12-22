@@ -3146,6 +3146,59 @@ def observed_lists():
     print("Checked first matches, list measurement bounds, retention and release masks.")
 
 
+def reply_index():
+    tag=one("list_change_sample",frame="changed")
+    n=count(tag,"n")
+    a=table("list_marker_coverage")
+    b=table("list_marker_flips")
+    c=table("list_marker_effects")
+    require((len(a),len(b),len(c),n)==(16,12,2,55),"Retrospective query roster")
+    full={}
+    for query in ("next","previous"):
+        for scheme in ("default","digits"):
+            for field in ("all","body"):
+                key=(query,scheme,field)
+                r,u=[one("list_marker_coverage",frame=f,query=query,scheme=scheme,field=field)
+                     for f in ("all","long")]
+                full[key]=r
+                require(count(r,"n")==n and count(r,"groups")==count(tag,"groups"),"Query denominator")
+                for v in (r,u):
+                    size=count(v,"n")
+                    require(v["withheld"]=="0" and size!=n-1 and size>=5 and count(v,"groups")>=3,"Long-list eligibility")
+                    require(0<=count(v,"strict")==count(v,"low1")<=count(v,"one")<=count(v,"three")<=size,"First place under ties")
+                    require(count(v,"zero")<=count(v,"tie")<=size and count(v,"one")-count(v,"strict")<=count(v,"tie"),"Tie count")
+                    require(count(v,"zero")<=count(v,"one")-count(v,"strict") and count(v,"low1")<=count(v,"low3")<=count(v,"three"),"Tie bounds")
+                    require(0<=count(v,"shared")<=count(v,"marker")<=size,"Position matching")
+                for k in ("low3","three"):
+                    require(count(r,k)-count(u,k)==n-count(u,"n"),"All short prefixes fit three")
+    replay=full["next","default","all"]
+    for key,slot in (("one","bm1"),("three","bm3")):
+        r=one("list_change_selectors",frame="changed",view=slot)
+        require(r["kept"]==replay[key],"List retrieval replay")
+    require(tag["zero"]==replay["zero"] and tag["tied"]==replay["tie"],"Original tie margins")
+    for z in b:
+        a1,a2=z["slot"],z["mode"]
+        if z["test"]=="markers":
+            p,q=full[a1,a2,"body"],full[a1,a2,"all"]
+            require(count(z,"switched")<=count(p,"shared") and count(z,"switched3")<=count(p,"shared"),"Feature overlap necessary")
+        elif z["test"]=="digits":
+            p,q=full[a1,"default",a2],full[a1,"digits",a2]
+        else:
+            require(z["test"]=="timing","Named query comparison")
+            p,q=full["previous",a2,a1],full["next",a2,a1]
+        require(sumcols(z,"kept lost gained neither")==n==count(z,"n") and
+                sumcols(z,"kept lost")==count(p,"one") and sumcols(z,"kept gained")==count(q,"one"),"Query transition margins")
+        require(sumcols(z,"lost gained")<=count(z,"switched")<=n-count(z,"kept") and
+                abs(count(p,"three")-count(q,"three"))<=count(z,"switched3")<=n,"Changed retrieval sets")
+    x,y=[count(full["next",s,"all"],"one")-count(full["next",s,"body"],"one") for s in ("default","digits")]
+    for name,net in (("default",x),("interaction",y-x)):
+        r=one("list_marker_effects",test=name)
+        require(net==count(r,"net") and count(r,"n")==n and count(r,"groups")==43,"Query contrast")
+        require(abs(float(r["delta"])-net/n)<1e-9 and float(r["omit_min"])<=float(r["delta"])<=float(r["omit_max"]),"Group omission range")
+        require(count(r,"draws")==20000 and count(r,"supported")==int(float(r["lower"])>0),"Query test status")
+    print("Verified query timing, marker indexing, inclusion and tie bounds.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -3246,6 +3299,7 @@ def main():
     absence_scores()
     review_overlap()
     observed_lists()
+    reply_index()
     from display_data import build
     build(check=True)
     checksums()

@@ -47,3 +47,25 @@ We reopened the original 560 groups in the [filtered WildChat-1M release by Ai2]
 * [Markdown token and tree counts](list_changes.py) were checked against a separate line scanner. Both had to give the same next count. The scanner requires consecutive positive numbers for numbered lists and can recognize bullet glyphs. Numbering can continue from an earlier offset. We also recomputed BM25 in a second order, reopened selected groups and regenerated the same evidence and model request commitments from a fresh checkout of the [public code](list_scoring.py). The [grouped analysis](list_counts.py) uses no reply texts. [How to reproduce](REPRODUCE.md#reading-changed-list-requirements)
 
 The most difficult part of the original question is still missing. This study checks a known turn against a count after the fact. Whether it replaces an old permission, conflicts with another rule, or bears on an action before execution requires separate evidence.
+
+## How much of retrieval comes from the list numbers?
+
+**Neither test met its criterion.** The [follow-up plan](https://github.com/chaoticcuriosity-io/real-turns/commit/eb9fcd1) came after the results above and before changing any term index. The [implementation](https://github.com/chaoticcuriosity-io/real-turns/commit/6d86d80) rechecked the original top-one and top-three assignments on every conversation. It used only the 55 changed numbers. Both messages and their observed outcomes stayed fixed.
+
+The usual tokenizer ignores one-letter or one-digit terms. We compared it with one that also indexes single digits in user messages and reply queries. For each, we indexed either the entire reply or just the body. The latter skips numeric markers in list positions. A term still contributes if it appears elsewhere in that reply. We counted how often the latest user request was first. Recency breaks ties, which favors the target by construction.
+
+| Reply used as query | Token rule | All | Body | Gains / losses from indexing markers | Strict first, all / body | Top three, all / body |
+|---|---|---:|---:|---:|---:|---:|
+| Next | Default | 20 | 17 | 3 / 0 | 16 / 8 | 53 / 53 |
+| Next | Keep single digits | 21 | 18 | 5 / 2 | 18 / 10 | 53 / 53 |
+| Previous | Default | 11 | 16 | 0 / 5 | 4 / 1 | 51 / 52 |
+| Previous | Keep single digits | 10 | 16 | 1 / 7 | 8 / 1 | 50 / 52 |
+
+* **Default, next reply.** Indexing markers raised first-place retention by 5.45 percentage points (97.5% grouped interval 0.00 to 14.00). The lower end had to exceed zero. Giving each group equal weight gave +6.98 points. Omitting one group at a time left a change of +3.70 to +6.25. The interval resamples groups with replacement and can omit more than one group.
+* **Additional effect of single digits.** The number of next-reply queries with a marker-only term also in the history rose from 14 to 28. There were now five gains and two losses. The net still came to three. The difference between the two net effects was 0.00 points (97.5% interval −7.02 to +8.89), +2.38 points weighting groups equally and −1.89 to +2.08 omitting one group. Both tests used the same 20,000 draws of 43 storage groups.
+* **Recency matters.** With default indexing on the next reply, the latest request was strictly ahead in 16 of 55 with markers and eight without them. With markers four top-one inclusions depended on tie breaking. Without markers nine did. The extra five wins from recency reduce an eight-case difference to three. Using the earlier reply instead, the full index got 11 and the body got 16, even though the earlier body put the latest request strictly first only once. The prior and next replies can differ in length and topic.
+* **Top three often covers everything.** Only 14 histories in 14 groups had more than three user messages. For these, default indexing on the next reply put the request in the top three **12 of 14** times in both settings. The lower bounds under arbitrary tie breaking were 11 and eight. Ranking first was harder. The same comparison gave seven versus four inclusions. The other 41 histories were guaranteed to fit in three slots.
+
+The measured hit rate depends on three design choices a reader can easily miss. They are the information available when issuing a query, how the term index treats answer formatting and how the retriever breaks ties. This test only changes an offline selector. A mechanical gain for a turn does not establish its importance to a decision.
+
+[Coverage and tie bounds](results/list_marker_coverage.csv) · [Paired changes](results/list_marker_flips.csv) · [Group uncertainty](results/list_marker_effects.csv) · [Rebuild and check](list_markers.py)

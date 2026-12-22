@@ -1,0 +1,13 @@
+test,slot,mode,n,kept,gained,lost,neither,switched,switched3
+markers,next,default,55,17,3,0,35,3,1
+markers,previous,default,55,11,0,5,39,5,1
+markers,next,digits,55,16,5,2,32,8,2
+markers,previous,digits,55,9,1,7,38,10,2
+timing,all,default,55,8,12,3,32,18,3
+timing,body,default,55,10,7,6,32,17,2
+timing,all,digits,55,8,13,2,32,17,4
+timing,body,digits,55,10,8,6,31,18,2
+digits,next,all,55,19,2,1,33,4,1
+digits,next,body,55,17,1,0,37,1,0
+digits,previous,all,55,6,4,5,40,11,1
+digits,previous,body,55,16,0,0,39,0,0
