@@ -610,3 +610,7 @@ To check the published work while two jobs were running, a local wrapper exclude
 ### Checking the short report
 
 The [first short report](https://github.com/chaoticcuriosity-io/real-turns/commit/fcebd5f) uses [d90d2a2](https://github.com/chaoticcuriosity-io/real-turns/tree/d90d2a2) as its source for the published results. The writing, emphasis and selection of tests are retrospective. A fresh Python environment rebuilt the eight pages byte for byte. [Checks on the written PDF](report_test.py) compare the chart coordinates, printed comparisons and selected interval endpoints against public cells. This is a check on the rendering. It does not replace a review of the assumptions, code, source material or prose.
+
+### Comparing two recorded proposals under one user history
+
+We fixed [77](https://github.com/chaoticcuriosity-io/real-turns/commit/afd54cd) before the new inference and before observing the second outcome of 74. The first [input audit](https://github.com/chaoticcuriosity-io/real-turns/commit/d1d3656) stopped before any inference. It compared the hexadecimal representation of an encoding digest with a set of byte strings. We converted the representation back to bytes for this check. The underlying token sequences, screening rules, scoring protocol and release requirements did not change.

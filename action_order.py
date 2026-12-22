@@ -125,7 +125,7 @@ def inputs(tag,rows,reader,notice):
             base=(row["key"],j)
             audit.one(base,q,size)
             d=token_digest(ids)
-            need(d in audit.seen[base] and d not in seen and 0<size<=3072 and not audit.failures)
+            need(bytes.fromhex(d) in audit.seen[base] and d not in seen and 0<size<=3072 and not audit.failures)
             seen.add(d)
             this[f"{j}-{k}"]=[digest(q),d,size]
         need(len(this)==len(seen)==len(row["acts"])*len(MAIN))
