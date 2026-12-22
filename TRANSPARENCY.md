@@ -251,3 +251,7 @@ At the 71-question checkpoint all 71 first-record links in the [register](STUDIE
 | 42 | [Withdrew claims of first use](https://github.com/chaoticcuriosity-io/real-turns/commit/04d2a0c) for two previously examined releases and corrected the attribution of export counts. |
 
 The [table inventory](CATALOG.csv) records exact schemas and byte digests for the current public tables. Its analysis links and study assignments are human-readable documentation prepared by the AI assistant. The consistency checks cannot certify every assignment, privacy guarantee or scientific interpretation.
+
+### Clean-checkout structural replay
+
+The [forward traversal plan](https://github.com/chaoticcuriosity-io/real-turns/commit/e70abf5) and [initial script](https://github.com/chaoticcuriosity-io/real-turns/commit/ce0479d) preceded the check. The first clean-checkout invocation stopped while importing the transfer code. Its subdirectory required the parent directory in the isolated workspace. We fixed the initialization order before any raw files were copied or traversed. The input inventories, traversal and comparison criteria did not change.

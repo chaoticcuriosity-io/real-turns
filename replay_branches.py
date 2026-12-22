@@ -92,7 +92,9 @@ def check_files(cache,source,facts):
 
 
 def reconstruct(cache):
-    from sources import P,load
+    from sources import P
+    # Imported modules can create their own subdirectory at import time.
+    P.mkdir(exist_ok=True)
     import events
     from split import split
     import transfer
@@ -106,7 +108,6 @@ def reconstruct(cache):
     for name in freeze.FILES:
         if not name.startswith("private/"):
             shutil.copyfile(validated_input(HERE,name),name)
-    P.mkdir(exist_ok=True)
     transfer.WORK.mkdir(exist_ok=True)
     results=[]
     for key in PARTS:
