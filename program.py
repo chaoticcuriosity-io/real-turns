@@ -167,6 +167,8 @@ def offline():
     step("word_analysis.py")
     step("form_analysis.py")
     step("one_word.py","--offline")
+    step("list_counts.py")
+    step("list_readers.py")
     step("request_analysis.py")
     step("evidence_budgets.py")
     step("file_mentions.py")
@@ -293,6 +295,13 @@ if __name__=="__main__":
         step("one_word.py","--plan")
         step("one_word.py","--acquire")
         step("one_word.py","--offline")
+    elif flags==["--list-scan"]:
+        step("list_changes.py","--acquire")
+        step("list_counts.py")
+        step("list_scoring.py","--verify-source")
+    elif flags==["--list-readers"]:
+        step("list_scoring.py","--compute")
+        step("list_readers.py")
     elif flags==["--correction-words"]:
         step("correction_words.py","--plan")
         step("correction_words.py","--compute")
@@ -347,4 +356,4 @@ if __name__=="__main__":
     elif flags==["--offline"]:
         offline()
     else:
-        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --one-word, --correction-words, --completed, --seven, --matched-chat, --review-readers, --transitions, --positions, --selections, --records or --offline.")
+        raise SystemExit("Choose --workstation, --late, --larger, --binding, --forms, --word-evidence, --one-word, --list-scan, --list-readers, --correction-words, --completed, --seven, --matched-chat, --review-readers, --transitions, --positions, --selections, --records or --offline.")

@@ -233,7 +233,7 @@ The pilot schedule must be fitted before the seven-project scoring. The first re
 
 ### 4. Further inference and measurement
 
-The first three commands send only the study's minimized prompts to the owner-controlled Spark. The single-word screen reuses the original chat draw. The matched-display stage reopens verified chat offsets, computes the two workstation grids and records only measurements and prompt references. The following correction-format test needs those references for both readers and uses the dedicated Spark. The two final grids use the workstation and must run separately. No preliminary result from a partial grid belongs in the comparison.
+The first three commands send only the study's minimized prompts to the owner-controlled Spark. The single-word screen reuses the original chat draw. The matched-display stage reopens verified chat offsets, computes the two workstation grids and records only measurements and prompt references. The following correction-format test needs those references for both readers and uses the dedicated Spark. The large grids and list-reader calls use the workstation and must run separately. The list scan can run on CPU after the single-word search. No preliminary result from a partial grid belongs in the comparison.
 
 ```powershell
 .\.venv\Scripts\python.exe program.py --binding
@@ -245,6 +245,8 @@ The first three commands send only the study's minimized prompts to the owner-co
 .\.venv\Scripts\python.exe program.py --correction-words
 .\.venv\Scripts\python.exe program.py --review-readers
 .\.venv\Scripts\python.exe program.py --positions
+.\.venv\Scripts\python.exe program.py --list-scan
+.\.venv\Scripts\python.exe program.py --list-readers
 ```
 
 ### 5. Rebuild on the private machine
@@ -582,3 +584,9 @@ python union_ratings.py text private-union-text.json
 ```
 
 Each writes a protected `union_*_private_summary.json` in `private/phase2/`. A differing file will not be overwritten. The scorer reports no individual answer to the terminal and never updates public counts. No response files are required for any published finding.
+
+### Reading changed list requirements
+
+Use the pinned Markdown parser offline on inert strings. After 46, run `python program.py --list-scan` on CPU. This rechecks release metadata, reopens the original 560 groups, retains only the measurements and linkage keys, recomputes all observed aggregates, and rebuilds selected prompts in memory a second time to verify their identities. No additional storage groups enter the sample. The exact code is in [list_changes.py](list_changes.py), [list_counts.py](list_counts.py), [list_scoring.py](list_scoring.py) and [list_readers.py](list_readers.py). The quantity cutoff is an integer from 2 through 20. No user-derived text is stored by this stage.
+
+After the other workstation jobs finish run `python program.py --list-readers`. It revalidates source inputs and performs the prespecified local inference only for qualifying frames. With no qualifying frame the stage still checks the empty rosters. `python list_counts.py` and `python list_readers.py` reconstruct the tables from private measurements and scores. The analysis omits single-record partitions and hides comparisons where a single changed judgment could be recovered from two margins. Order of priority for this test is full, top one, latest and previous. See [55](protocols/55-list-changes.md) and [55B](protocols/55b-list-readers.md).
