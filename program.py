@@ -269,6 +269,8 @@ def offline():
     step("next_request.py")
     step("check_coupling.py")
     step("unsupported_agreement.py")
+    step("alarm_error.py","--earlier")
+    step("alarm_error.py","--additional")
     step("absence_scores.py")
     step("check_absence.py")
     step("offers.py","--offline")

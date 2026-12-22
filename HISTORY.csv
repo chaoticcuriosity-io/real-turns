@@ -481,3 +481,4 @@ study,role,file,sequence,commit,utc,action,blob
 64,table,results/unsupported_contrasts.csv,316,df3301f10643cf806b0d5674300c18c43abfd3ce,2026-12-22T07:50:30Z,A,cfc4c435151fb4faf8b22bb142c1eb19746b14f4
 64,table,results/unsupported_counts.csv,316,df3301f10643cf806b0d5674300c18c43abfd3ce,2026-12-22T07:50:30Z,A,544f439a44fd23cbea40760f5f4c16a76fb3e53d
 64,table,results/unsupported_persistence.csv,316,df3301f10643cf806b0d5674300c18c43abfd3ce,2026-12-22T07:50:30Z,A,5917b9e4fb691c14ab5def80584234a1036c01d6
+65,plan,protocols/65-alarm-error.md,321,6ad5a7d10940bd84fb4cafd9c28350c1de6f76f0,2026-12-22T08:19:08Z,A,9908720b566cba055d21fff9c679c87b24af6e95

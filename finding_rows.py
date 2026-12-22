@@ -801,4 +801,9 @@ ENTRIES = {
         "round2:shared_pct",
         "57.13",
     ],
+    "65": [
+        "pending",
+        "The test asks which accuracy claims survive arbitrary unresolved cases and unknown answers.",
+        "A positive lower bound would require a fixed assessable fraction. The tool data provide no such fraction.",
+    ],
 }
