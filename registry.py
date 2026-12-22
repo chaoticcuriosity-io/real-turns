@@ -148,7 +148,8 @@ ADDITIONS={
     "24":(("Adjacency rule","24a-indexed-and-linked"),),
     "42":(("Syntax screen","42a-record-integrity"),("Source counts","42b-export-counts"),
           ("Correction","42c-prior-use")),
-    "72":(("Previous nominations and disclosure","72a-prior-nominations"),),
+    "48":(("Post-score alarm margins","48c-alarm-margins"),),
+    "72":(("Previous nominations and disclosure","72a-prior-nominations"),("Post-score alarm margins","48c-alarm-margins")),
     "47":(("Privacy amendment","47a-parent-size"),("Post-score release check","47b-answer-margins"))
 }
 
