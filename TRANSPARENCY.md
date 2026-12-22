@@ -221,3 +221,7 @@ While cross-checking the initially masked working tables, we found that the inte
 ### Additional observable reply checks
 
 The [short-reply plan](https://github.com/chaoticcuriosity-io/real-turns/commit/357dbbd) addresses the scarcity of measured mismatches in earlier tasks. We chose it after the direction, upper-bound and sentence or paragraph studies on the same 560 storage groups. The [response wording study](https://github.com/chaoticcuriosity-io/real-turns/commit/c89b390) fixed the old and new tasks, reader settings and scoring before searching for eligible short-answer instructions. It follows the behavior of these decoders on the unadjudicated tool proposals in [20](STRINGS.md). These are new analyses on a previously used release. We deliberately leave 28 other storage groups out, even for low yields.
+
+### Completed answers on the original interface
+
+The [protocol for 37](https://github.com/chaoticcuriosity-io/real-turns/commit/c80df35) and [code](https://github.com/chaoticcuriosity-io/real-turns/commit/267a8e9) follow earlier checks of score mass, format, pilot extremes and transfers. The [BF16 certificate](https://github.com/chaoticcuriosity-io/real-turns/commit/1bf9c2e) was public before FP32 decoding finished. We obtained a valid answer from all 23,616 presentations in the [new run](DECODE.md). We kept the original threshold results alongside completed answers. The four selected comparisons passed their registered minimum test. This is a measurement check on the existing cases, with no adjudicated reference.

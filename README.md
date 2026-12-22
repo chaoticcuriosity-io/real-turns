@@ -27,13 +27,14 @@ Across all four transfers, swapping two adjacent verdicts flipped more alarms at
 
 A cutoff set by the 17th pilot score reduced the average error in review counts on all four transfers. Three of four exceeded capacity more often. This retrospective check used no conflict labels. [Recompute the change in alarm counts](VOLUME.md)
 
-For comparisons of the **score change**, using the same four displays in both evidence conditions reduced mean squared error by 62–89% against a disjoint 480-display reference, relative to choosing the four-display schedules independently. This measures reproducibility. [Inspect all four-call schedules](https://chaoticcuriosity-io.github.io/real-turns/matching.html#excel-phi-154) · [The schedule and direct check](MATCHING.md) · [Can a free response begin with a different token?](DECODE.md)
+For comparisons of the **score change**, using the same four displays in both evidence conditions reduced mean squared error by 62–89% against a disjoint 480-display reference, relative to choosing the four-display schedules independently. This measures reproducibility. [Inspect all four-call schedules](https://chaoticcuriosity-io.github.io/real-turns/matching.html#excel-phi-154) · [The schedule and direct check](MATCHING.md) · [What did the readers actually answer?](DECODE.md)
 
 ## Five places to challenge the result
 
 | Question | Finding | Inspect |
 |---|---|---|
 | Did the most extreme orders carry over? | In a prospective transfer at FP32, conflict scores rose on all 164 proposals for each reader. We selected the orders on the pilot. | [Replication](REPLICATION.md) · [Cutoff and dependence checks](THRESHOLDS.md) |
+| Did the effect survive completed answers? | Yes on all four transfers. Every one of 23,616 greedy responses was a letter followed by a stop. Using the returned letter raised the flag count from 8,627 to 9,579 across presentations. | [Scoring versus completed answers](DECODE.md) |
 | Does it persist with other interfaces? | Qwen 32B answered “insufficient” 164/164 times with the four allowed words, 55/164 without enforcement. Explicitly requesting JSON reduced both to 24/164. One generic-string setting lost all 164 responses. | [Larger readers](LARGER_READERS.md) · [Response constraints](CONSTRAINT.md) · [Request wording](STRINGS.md) |
 | Can four calls improve list stability? | Balancing the conflict letter and position reduced average replacements by 1.30–4.33 percentage points against a disjoint reference. A stricter design gave mixed incremental benefit. | [All subsets](DISJOINT.md) · [Orthogonal designs](ORTHOGONAL.md) |
 | Who could settle the safety comparison? | At 20% review, 51 unique proposals can affect four paired differences between full history and BM25 top one. Absolute yields need 68. | [Bounds and private review](REVIEW_SETS.md) · [Sampling frame](AUDIT.md) |

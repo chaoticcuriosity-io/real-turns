@@ -2269,6 +2269,99 @@ def check_strings():
     print("Response requests, release controls, visible paired margins, paths and missingness bounds checked.")
 
 
+def check_completed_verdicts():
+    for stem,n in (("replay",12),("returns",12),("switches",60),("contrasts",24),("variation",48)):
+        require(len(table("completed_"+stem))==n,"Completed readout table sizes")
+    require(sum(int(r["n"]) for r in table("completed_returns"))==23616,"FP32 presentation count")
+    policies=("threshold","forced","first","answer")
+    for f,n in (("pilot",82),("mono",29),("excel",135)):
+        for m in ("q1","phi"):
+            tags=dict(project=f,reader=m)
+            codes={"q1":("BDAC","ACDB"),"phi":("CABD","ADCB")}[m]
+            old=[one("completed_replay",**tags,order=s) for s in codes]
+            for r in old:
+                require(int(r["n"])==n and int(r["changed"])>=abs(int(r["now"])-int(r["before"])) and
+                        int(r["identical"])+int(r["changed"])<=n,"FP32 readout repeat")
+                require((float(r["max_abs_delta"])==0)==(int(r["identical"])==n),"FP32 differences")
+            for v in ("full","bm1"):
+                r=one("completed_returns",**tags,view=v)
+                t=int(r["n"])
+                require(t==n*24==sumcols(r,"usable excluded") and
+                        sumcols(r,"valid empty syntax limit")==int(r["usable"]),"All orders and stop conditions")
+                require(int(r["mass_check"])<=int(r["first"])<=int(r["usable"]) and
+                        int(r["unique_lead"])<=int(r["first"]) and int(r["max_input"])<=3072,
+                        "Full vocabulary and length")
+                if r["equal"]:
+                    require(sumcols(r,"equal valid_from_other")<=int(r["valid"]),"Completed agreement")
+                require(int(r["forward_tokens"])>=int(r["input_tokens"]) and
+                        12*int(r["usable"])>=int(r["output_tokens"])>=int(r["usable"])+int(r["valid"]),
+                        "Forward pass accounting")
+                lost=dict(threshold=int(r["excluded"]),forced=sumcols(r,"forced_ties excluded"),
+                          first=t-int(r["first"]),answer=t-int(r["valid"]))
+                for a,b in (("threshold","forced"),("forced","first"),("first","answer"),
+                            ("forced","answer"),("threshold","answer")):
+                    h=one("completed_switches",**tags,view=v,first_rule=a,last_rule=b)
+                    require(int(h["n"])==t and int(h["first_invalid"])==lost[a] and
+                            int(h["last_invalid"])==lost[b],"Usable stage inputs")
+                    c=int(h["comparable"])
+                    require(max(lost[a],lost[b])<=t-c<=lost[a]+lost[b],"Comparable stage pairs")
+                    if 1 in (c,t-c):
+                        require(not any(h[k] for k in "changed first_alarm last_alarm added lost".split()),
+                                "Readout single-case suppression")
+                    elif h["added"]:
+                        require(int(h["last_alarm"])-int(h["first_alarm"])==int(h["added"])-int(h["lost"]) and
+                                sumcols(h,"added lost")<=int(h["changed"])<=c,"Readout transitions")
+            shared=[]
+            for rule in policies:
+                r=one("completed_contrasts",**tags,rule=rule)
+                p=int(r["paired"])
+                require(int(r["n"])==n and int(r["components"])<=p<=n,"Completed contrast sample")
+                if 1 in (p,n-p):
+                    require(not r["low"] and not r["bound_low"],"Paired single-case suppression")
+                elif r["low"]:
+                    change=int(r["high"])-int(r["low"])
+                    require(int(r["added"])-int(r["lost"])==change and sumcols(r,"added lost")<=p,
+                            "Completed matched flags")
+                    require(not p or abs(float(r["change"])-change/p)<1e-6,"Completed conditional fraction")
+                    require(int(r["bound_low"])<=change<=int(r["bound_high"]) and
+                            n-p<=int(r["bound_high"])-int(r["bound_low"])<=2*(n-p),
+                            "Bounds including missing verdicts")
+                    if rule=="threshold":
+                        require(p==n and [r["low"],r["high"]]==[a["now"] for a in old],"Old and new FP32 metrics")
+                a,b=[one("completed_variation",**tags,rule=rule,sample=s) for s in ("within","common")]
+                shared.append(int(b["n"]))
+                require(0<=int(b["n"])<=int(a["n"])<=n,"Response-complete cohorts")
+                for z in (a,b):
+                    d=int(z["n"])
+                    require(int(z["frame"])==n and int(z["order_pairs"])==276*d,"Distinct pairs")
+                    if d==1 or z==b and int(a["n"])-d==1:
+                        require(not z["order_changes"] and not z["evidence_changes"],"Nested outcome protection")
+                    elif d and z["order_changes"]:
+                        x=int(z["order_changes"])/(276*d)
+                        y=int(z["evidence_changes"])/(24*d)
+                        require(int(z["evidence_pairs"])==24*d and 0<=x<=144/276 and 0<=y<=1 and
+                            max(abs(float(z[k])-v) for k,v in (("display",x),("retrieval",y),("gap",x-y)))<1e-6,
+                            "24-order rates and gaps")
+            require(len(set(shared))==1,"Common sample across readouts")
+    ret=table("completed_returns")
+    require(all(all(r[k]==r["n"] for k in ("valid","usable","first","unique_lead","mass_check","equal"))
+                and int(r["output_tokens"])==2*int(r["n"]) and sumcols(r,"ties forced_ties")==0 and
+                int(r["forward_tokens"])==2*int(r["input_tokens"])+int(r["n"]) for r in ret),
+            "One letter and one stop in every presentation")
+    require(sum(int(r["identical"]) for r in table("completed_replay"))==984,"Exact reproduction of earlier distributions")
+    for old,new in (("first","answer"),("forced","answer"),("forced","first")):
+        require(sum(int(r["changed"]) for r in table("completed_switches",first_rule=old,last_rule=new))==0,
+                "Leading and completed answers")
+    diff=table("completed_switches",first_rule="threshold",last_rule="answer")
+    require(tuple(sum(int(r[k]) for r in diff) for k in ("changed","first_alarm","last_alarm","added","lost"))==
+            (1914,8627,9579,952,0),"Threshold versus completed")
+    for p,m,lo,hi in (("mono","q1",6,29),("mono","phi",1,25),("excel","q1",7,135),("excel","phi",5,110)):
+        r=one("completed_contrasts",project=p,reader=m,rule="answer")
+        require(int(r["low"])==lo and int(r["high"])==hi and int(r["bound_low"])==hi-lo and
+                int(r["lost"])==0 and float(r["lower"])>0,"Completed transfer comparison")
+    print("Replayed FP32 orders, score-to-answer changes, validity and coverage bounds checked.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -2348,6 +2441,7 @@ def main():
     check_offers()
     check_capacity()
     check_strings()
+    check_completed_verdicts()
     from display_data import build
     build(check=True)
     checksums()
