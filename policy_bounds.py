@@ -143,6 +143,21 @@ def check_controls(frame,model,ids,vec,targets):
         assert targets[model]==signs
 
 
+def verify_dual(a,b,by_d):
+    """Additional check after the original four results.
+
+    The minimum for A=d equals the largest affine lower bound in integer
+    slopes from -480 through 480. No unknown binary status is set.
+    """
+    pairs=list(zip(a,b,strict=True))
+    lines=[(s,sum(min(0,y-s*x) for x,y in pairs)) for s in range(-SCORES,SCORES+1)]
+    for d,lo in by_d.items():
+        assert lo==max(s*d+t for s,t in lines)
+        if d>=0:
+            lower=min(value for key,value in by_d.items() if key>=d)
+            assert lower==max(s*d+t for s,t in lines if s>=0)
+
+
 def joint_minima(a,b):
     """Integer lower endpoints of 480B at every exact A.
 
@@ -181,6 +196,7 @@ def joint_minima(a,b):
     need=min((h for h in range(1,m+1) if floor[h]>0),default=None)
     assert (need is None)==(floor[m]<=0)
     assert -floor[0]==max(hi[d] for d in range(-m,1))
+    verify_dual(a,b,by_d)
     return floor[m],-floor[0],need
 
 
