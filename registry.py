@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 from findings import collect, LABELS
+import study_links
 import sys
 
 ROOT=Path(__file__).resolve().parent
@@ -199,6 +200,8 @@ def contents():
 <p class="fine">First record opens the earliest public version. Changes are linked with each plan. Data opens a key table. See <a href="{MAIN}SOURCE_REGISTER.md">source reuse and model revisions</a> before comparing studies.</p>"""]
     # Group checked findings by scientific topic
     records, findings_csv = collect(GROUPS)
+    ancestry=study_links.parse(records)
+    additions,sources=study_links.options(ancestry)
     measured = sum(bool(r["source_table"]) for r in records.values())
     note = (f"{measured} of {len(records)} questions have results. "
             "For each published result the build checks one number against public data. "
@@ -209,16 +212,19 @@ def contents():
                       for status, name in LABELS.items() if counts[status])
     topics = "".join(f'<option value="{tag}">{title}</option>' for tag, title, _ in GROUPS)
     page.append(f"""<p class="fine">{note} <a href="{REPO}/raw/refs/heads/main/FINDINGS.csv">Download findings CSV</a> · <a href="{MAIN}REPRODUCE.md#study-register">Check a number</a></p>
+<p class="trace-intro"><strong>Which studies share evidence?</strong> Trace the records, measurements and designs behind each question. The source filter includes earlier releases used only for exclusions or development. <a href="{MAIN}EVIDENCE_MAP.md">How to read the links ↗</a> · <a href="{REPO}/raw/refs/heads/main/EVIDENCE_MAP.csv">CSV ↗</a></p>
 <div id="refine" hidden>
 <div class="controls">
 <label>Find a question or result<input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Try BM25 or 02"></label>
 <label>Topic<select id="topic"><option value="">All topics</option>{topics}</select></label>
 <label>Finding<select id="status"><option value="">All findings</option>{options}</select></label>
+<label>Main addition<select id="addition"><option value="">All contributions</option>{additions}</select></label>
+<label>Source<select id="source"><option value="">All sources</option>{sources}</select></label>
 <button type="button" id="reset">Reset</button></div>
 <p class="fine" role="status" id="matches"></p></div>""")
     page.append('<nav id="topics" aria-label="Sections">'+"".join(f'<a href="#{tag}">{title}</a>' for tag,title,_ in GROUPS)+'</nav>')
     md=["# Study register","",INTRO,"",note,"",
-        "[Search the findings](https://chaoticcuriosity-io.github.io/real-turns/studies.html) · [Download findings CSV](FINDINGS.csv) · [Check a number](REPRODUCE.md#study-register)","",
+        "[Search the findings](https://chaoticcuriosity-io.github.io/real-turns/studies.html) · [Download findings CSV](FINDINGS.csv) · [Shared evidence](EVIDENCE_MAP.md) · [Check a number](REPRODUCE.md#study-register)","",
         "First record opens the first public version. Changes are linked with each plan. Data opens one key table. See the [decision log](TRANSPARENCY.md), [commit history](HISTORY.md), [searchable table index](https://chaoticcuriosity-io.github.io/real-turns/tables.html), [field guide](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md)."]
     for tag,title,items in GROUPS:
         page.append(f'<section id="{tag}"><h2>{title}</h2>')
@@ -241,10 +247,12 @@ def contents():
                          f'<a href="{MAIN}REPRODUCE.md#study-register">How to check</a></p></details>')
             mlinks=" · ".join(f"[{name}]({href})" for name,href in paths)
             md.append(f"| [{code}](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-{code}) | **{q}**<br>{scope} | **{label}**<br>{answer}<br><em>{limit}</em> | {mlinks} |")
-            page.append(f'<article id="study-{code}" data-status="{status}"><a class="number" href="#study-{code}" aria-label="Study {code}">{code}</a>'
+            a=ancestry[code]
+            links_html=study_links.inline(a,records)
+            page.append(f'<article id="study-{code}" data-status="{status}" data-addition="{a["addition"]}" data-sources="{a["source_keys"]}"><a class="number" href="#study-{code}" aria-label="Study {code}">{code}</a>'
                 f'<div class="summary"><h3>{escape(q)}</h3><p class="design">{escape(scope)}</p>'
                 f'<p class="result"><strong>{label}</strong> {escape(answer)}</p>'
-                f'<p class="limit">{escape(limit)}</p>{check}</div>'
+                f'<p class="limit">{escape(limit)}</p>{links_html}{check}</div>'
                 f'<div class="docs" role="group" aria-label="Study {code} materials">{hlinks}</div></article>')
         page.append('<a class="up" href="#topics">Back to sections ↑</a></section>')
 
@@ -256,7 +264,8 @@ def contents():
 <a href="{MAIN}RELATED.md">source ledger</a> covers rights and exclusions.</p></aside>
 </main><footer><div class="wrap">Real Turns &nbsp; / &nbsp; Independent technical AI safety research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
 </body></html>""")
-    return {"FINDINGS.csv":findings_csv,"STUDIES.md":"\n".join(md)+"\n","docs/studies.html":"\n".join(page)+"\n"}
+    return {"EVIDENCE_MAP.csv":study_links.generate(ancestry),"EVIDENCE_MAP.md":study_links.markdown(ancestry),
+            "FINDINGS.csv":findings_csv,"STUDIES.md":"\n".join(md)+"\n","docs/studies.html":"\n".join(page)+"\n"}
 
 
 def build(check):

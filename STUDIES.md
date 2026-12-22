@@ -4,7 +4,7 @@ The first pilot had a local analysis lock. Later commitments have dated public G
 
 98 of 104 questions have results. For each published result the build checks one number against public data. AI wrote these summaries after seeing the results. The status describes each finding, without scoring the research program as a whole.
 
-[Search the findings](https://chaoticcuriosity-io.github.io/real-turns/studies.html) · [Download findings CSV](FINDINGS.csv) · [Check a number](REPRODUCE.md#study-register)
+[Search the findings](https://chaoticcuriosity-io.github.io/real-turns/studies.html) · [Download findings CSV](FINDINGS.csv) · [Shared evidence](EVIDENCE_MAP.md) · [Check a number](REPRODUCE.md#study-register)
 
 First record opens the first public version. Changes are linked with each plan. Data opens one key table. See the [decision log](TRANSPARENCY.md), [commit history](HISTORY.md), [searchable table index](https://chaoticcuriosity-io.github.io/real-turns/tables.html), [field guide](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md).
 

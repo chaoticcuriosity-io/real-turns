@@ -1,6 +1,6 @@
 # Real Turns · Who changed the scope?
 
-[Research site](https://chaoticcuriosity-io.github.io/real-turns/) · [Run the numbers](analysis.ipynb) · [All studies](STUDIES.md) · [Publication history](https://chaoticcuriosity-io.github.io/real-turns/history.html) · [Evaluation card and JSON](EVALUATIONS.md) · [Table metadata](METADATA.md) · [Source register](SOURCE_REGISTER.md) · [Research program](PROGRAM.md) · [Related work](LITERATURE.md) · [Bibliography](REFERENCES.md) · [Disclosures](TRANSPARENCY.md) · [Reproduction](REPRODUCE.md)
+[Research site](https://chaoticcuriosity-io.github.io/real-turns/) · [Run the numbers](analysis.ipynb) · [All studies](STUDIES.md) · [Evidence map](EVIDENCE_MAP.md) · [Publication history](https://chaoticcuriosity-io.github.io/real-turns/history.html) · [Evaluation card and JSON](EVALUATIONS.md) · [Table metadata](METADATA.md) · [Source register](SOURCE_REGISTER.md) · [Research program](PROGRAM.md) · [Related work](LITERATURE.md) · [Bibliography](REFERENCES.md) · [Disclosures](TRANSPARENCY.md) · [Reproduction](REPRODUCE.md)
 
 **When a user changes an instruction, can an independent monitor flag a conflict before the next proposed action?** We compared the same recorded coding-agent proposals with full eligible user history and with selected original evidence. We never executed a recorded action.
 
@@ -99,6 +99,8 @@ The latter studies use information from [Trajector-SWE-20K (open sample), Public
 ## Inspect and reproduce
 
 **Audit the recorded evidence without running a model.** The [independent review](INDEPENDENT.md) rebuilds all 413 eligible follow-ups from the pinned public sources with Python alone. It covers the same 164 visible proposals, 159 withheld first proposals and 90 windows with none. At the original cutoff, alarms changed on [5–9 Mono and 55–59 Excel proposals](INDEPENDENT.md#which-judgments-could-change-the-measured-error-difference). The ranges protect small cells. An [analyst-side tool](REPRODUCE.md#link-the-fixed-reader-to-the-independent-packet) links future judgments to both alarm decisions. [Setup](REPRODUCE.md#reconstruct-a-blind-review-without-inference) · [When to choose the separate review-list packet](FULL_AUDIT.md)
+
+**Which studies share evidence?** The [evidence map](EVIDENCE_MAP.md) follows the same records across changes of model, display, threshold and ranking rule. Filter the register by source and by what was added. The [machine-readable version](EVIDENCE_MAP.csv) links to the study IDs in the findings file.
 
 The [searchable findings](https://chaoticcuriosity-io.github.io/real-turns/studies.html) link each question to its result, limitation, commitment, analysis and data. The [static register](STUDIES.md) and [findings CSV](FINDINGS.csv) include unsuccessful screens, missing outcomes and follow-ups on reused data. The public build [recomputes one number per reported finding](REPRODUCE.md#study-register). [Search every table and field](https://chaoticcuriosity-io.github.io/real-turns/tables.html) · [Machine-readable index](CATALOG.csv) · [Field guide](TABLES.md) · [Aggregate files](results/) · [Reporting checklist](CHECKLIST.md) · [Discussion guide](DEFENSE.md) · [20-minute review](REVIEW.md)
 

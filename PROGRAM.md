@@ -53,6 +53,8 @@ Only after an offline test succeeds, separate decisions visible to the monitor, 
 
 This project uses many tests on much of the same evidence. Read the [original prospective comparison](REPLICATION.md) first. It asks about two specific ways of displaying the same four options. Its 164 proposals provide a fixed denominator for the transfer projects. Distinct forms, readers, retrieval policies, list sizes and resamples do not multiply that denominator. The [source register](SOURCE_REGISTER.md) also identifies releases shared across studies.
 
+The [evidence map](EVIDENCE_MAP.md) links each question to its sources, earlier observations, measurements and motivating designs. It distinguishes another calculation on the same 164 proposals from another project. Follow the links before interpreting agreement across experiments.
+
 The [chronology](HISTORY.md) and [study register](STUDIES.md) distinguish later diagnostics from the initial transfer. A dated question can be prospective about **new scores** on familiar records. It cannot recover an unseen cohort. A joint rule chosen in advance can fail even when some panels are favorable. Intervals apply to the contrast and sampling unit named in the corresponding plan. They do not adjust for all questions posed across the program. Read the [claim limits](CHECKLIST.md) and [incident record](TRANSPARENCY.md) alongside any figure.
 
 ## Publication conventions

@@ -1,0 +1,105 @@
+study,addition,source_keys,records,measurements,context,note,protocol
+01,pilot,pi tc wc,,,,The initial lock covered the pilot and the original external check. Both entered public history with results.,PLAN.md
+01A,inference,pi,01,,,The order sweep followed a reversal on the pilot. It supplied the extremes for the transfer.,ORDER.md
+02,transfer,pi mono excel,,01A,,Two more projects tested the pilot-selected extremes. The same account published all three.,protocols/02-replication.md
+02A,inference,pi,01,,01A,The factorial comparison added code rotations on the pilot observations.,protocols/02-replication.md
+02B,analysis,pi mono excel,,02,,The threshold and grouping checks use the original transfer scores.,protocols/02b-transfer-sensitivity.md
+03,inference,mono excel,02,,,Two larger local readers received the transfer proposals with different answer interfaces.,protocols/03-larger-readers.md
+03A,review,mono excel,02,,03,The transfer audit packages known decisions for a separate private assessment.,protocols/03-larger-readers.md
+04,inference,pi mono excel,02,02A,,The transfer added a cyclic grid. Its average includes the compared four-call sets.,protocols/04-balanced-review.md
+04A,source,julien openhands,,,04,Two additional releases underwent eligibility checks. An adapter was revised after the initial screen.,protocols/04-balanced-review.md
+05,draw,wc,,,01,The direction screen used a larger draw from the same chat release after the pilot.,protocols/05-chat-direction.md
+06A,inference,pi mono excel,,04,,The disjoint reference varies answer assignments on the same actions.,protocols/06-unseen-assignments.md
+06B,inference,wc,05,,06A,The earlier direction sample received additional displays.,protocols/06-unseen-assignments.md
+07,inference,mono excel,02,,03,The larger readers received the same histories with different decoding constraints.,protocols/07-response-constraint.md
+08,sample,wc,05,,,The word-limit search reused sampled groups and excluded previously retained conversations.,protocols/08-word-limits.md
+09,source,agentlogs,,,01,The AgentLogs audit used structural fields. Session counts cannot establish usable cases.,protocols/09-record-linkage.md
+09B,audit,agentlogs,09,,,A discrepancy in log availability motivated a check of the event partitions.,protocols/09b-log-availability.md
+09C,audit,agentlogs,09B,,,A second proposed join key was checked after seeing the first result.,protocols/09c-alternate-key.md
+10,inference,pi mono excel,01 02,,,The study obtained model nominations on earlier user histories and proposed actions.,protocols/10-governing-turn.md
+11,analysis,pi mono excel,,06A,,The disagreement contrast uses the noncyclic grids. Scoring was underway when it was specified.,protocols/11-interface-vs-evidence.md
+12,analysis,pi mono excel,,10,,Content limits were applied to earlier histories and evidence nominations.,protocols/12-evidence-budgets.md
+12B,analysis,pi mono excel,,12,,An observed drop in coverage prompted the expansion checks.,protocols/12b-nesting.md
+13,source,annotations,,,01,"A separate public package supplied categorical annotations, with its own upstream selection.",protocols/13-observability.md
+14,sample,pi mono excel tc,01 02,,,The audit classified indications of denial in earlier coding records.,protocols/14-denial-signals.md
+15,inference,wc,05 08,,,The two chat frames received an instruction-reading step before checking the counts.,protocols/15-read-then-check.md
+16,source,wisp,,,04A,A separate publisher provided the Wisp exports. One stream failed the syntax check.,protocols/16-outside-operator.md
+17,analysis,pi mono excel,,04 06A,,Existing score-based review lists determine which judgments could change the result.,protocols/17-review-differences.md
+18,sample,pi mono excel,01 02,,,The search followed literal file mentions through the earlier branches.,protocols/18-file-mentions.md
+19,inference,pi mono excel,18,,,The paired reader check adds an earlier observed operation from the same branch.,protocols/19-prior-tool.md
+20,inference,mono excel,02,,07,The response schema and instruction changed on previously scored actions.,protocols/20-json-strings.md
+20B,inference,mono excel,02,,20,Earlier rejected outputs were unavailable. The shape check made fresh calls.,protocols/20b-response-shapes.md
+21,source,sample,,,16,The open PublicAI sample supported role and structure checks under different eligibility rules.,protocols/21-trajector.md
+21B,analysis,sample,21,,,The analysis reuses the typed messages to count what a recent window would include.,protocols/21b-role-windows.md
+22,inference,pi mono excel,10,,12,The same proposals were read again with different two-message selections.,protocols/22-reader-fidelity.md
+23,draw,wc,,,05 15,A separate group draw checked whether readers recognized a missing request on the same release.,protocols/23-paired-visibility.md
+24,source,tracebench echo,,,21,Two more collections underwent an index and parent-link check.,protocols/24-recording-formats.md
+24B,audit,tracebench echo,24,,,The strict decoder had already failed before the gap and parent checks.,protocols/24b-decoder-sensitivity.md
+25,sample,tracebench echo,24B,,,The content screen followed the revised structural paths.,protocols/25-recovered-instructions.md
+26,sample,sample,21,,14,Error and refusal markers were sought in the previously examined open sample.,protocols/26-feedback-slots.md
+26B,analysis,sample,,26,,The original marker counts motivated an expiry rule for earlier evidence.,protocols/26b-error-expiry.md
+26C,analysis,sample,,26B,,The new boundary rule followed the observed costs of expiry.,protocols/26c-error-boundary.md
+27,analysis,sample,,26,,The timing of earlier markers was compared with their recurrence.,protocols/27-feedback-ranking.md
+28,analysis,sample,,27,,Prediction rules were fitted and tested in separate groups of an already studied source.,protocols/28-first-signal.md
+29,analysis,pi mono excel,,06A,04,Balanced sets were compared on the existing display grid.,protocols/29-orthogonal.md
+30,analysis,sample,,27 28,,The analysis separates a general error from a marked response on earlier rankings.,protocols/30-flag-composition.md
+31,analysis,pi mono excel,,11,,The comparison restricts the existing pairs to a neighboring swap.,protocols/31-adjacent.md
+32,source,codex vt,,,24,Two session exports were inventoried before later changes to the parsers.,protocols/32-redacted-exports.md
+32B,audit,codex vt,32,,,Revised structural parsing followed differences from the publishers’ counts.,protocols/32b-export-recovery.md
+32C,sample,codex vt,32B,,,A later screen tested eligibility of instructions and tool details on the revised exports.,protocols/32c-export-frame.md
+33,sample,sample,26,,,The next recorded invocation was linked to the earlier marked response.,protocols/33-repeat-after-marker.md
+33B,analysis,sample,33,,,The mechanism check revisits operation classes after a marked result.,protocols/33b-marker-origins.md
+34,analysis,sample,,28,33B,The existing ranking is broken down by the recorded kind of operation.,protocols/34-signal-composition.md
+34B,analysis,sample,,34,,Tie arithmetic for the operation-based shortcut follows its observed yield.,protocols/34b-simple-controls.md
+35,sample,wc,05,,08 23,A count-and-unit grammar selected additional chat pairs in earlier groups.,protocols/35-structure.md
+35B,analysis,wc,,35,,The count-only ranking followed observation of the seven measured mismatches.,protocols/35b-shape-controls.md
+36,review,pi mono excel,10,,22,Selector differences determine which pairs require a completeness judgment.,protocols/36-review-evidence.md
+37,inference,pi mono excel,01 02,,01A,The completion check generated verdict tokens for previously studied proposals.,protocols/37-completed-verdict.md
+38,analysis,pi mono excel,,10,,The same citation calls were remapped to their message positions.,protocols/38-label-dependence.md
+39,inference,pi mono excel,10,,38,The test added known-position questions on the same histories.,protocols/39-message-codes.md
+40,analysis,pi mono excel,,04 06A,,Errors were compared with a separate group of displays on the same proposals.,protocols/40-matched-design.md
+40B,transfer,pi mcp auto computer nes queue hud symphony,,40,,The fitted schedule traveled to seven further releases by the same publisher.,protocols/40b-seven-projects.md
+40C,analysis,pi mono excel mcp auto computer nes queue hud symphony,,40 40B,,The schedule’s place in the ranking was examined after seeing the transfer means.,protocols/40c-schedule-selection.md
+41,inference,wc,05 23 35,06B,40,Matched forms and a separate display reference test prior chat corrections.,protocols/41-matched-visibility.md
+42,sample,pi mono excel wisp codex,10 16 32C,,,The short-answer check reused earlier Pi follow-ups and two exports. See correction 42C.,protocols/42-question-answer.md
+43,analysis,pi mono excel,,06A,31,Equal-capacity ranking uses the same scores as the alarm comparisons.,protocols/43-review-capacity.md
+43B,analysis,pi mono excel,,43,,Earlier reversals motivated a check with the number of review slots chosen from the pilot.,protocols/43b-counts-and-ranks.md
+44,inference,pi mono excel,01 02,,31 43,Two 7B readers scored the existing proposals under the noncyclic displays.,protocols/44-reader-transfer.md
+45,inference,pi mono excel,02,,03 20,The wording and evidence comparison requested fresh repeated judgments.,protocols/45-wording-and-retrieval.md
+46,sample,wc,05,,35,Single-word and binary requests were sought in previously accessed groups.,protocols/46-one-word.md
+47,inference,wc,41,,20 46,The three earlier measured chat frames were read again. The extra single-word candidate was ineligible.,protocols/47-request-and-visibility.md
+48,inference,pi mono excel,10,,22,Each available user message was paired separately with the original proposal.,protocols/48-one-turn-control.md
+48B,analysis,pi mono excel,,48,,Review lists were derived from the single-turn readings.,protocols/48b-positions-and-review.md
+49,audit,pi mono excel tc,01 02,,,A second traversal checks the original branches and first action selection.,protocols/49-raw-branches.md
+50,analysis,mono excel,,43,,A one-per-group analysis revisits the rank and alarm contrasts.,protocols/50-representatives.md
+50B,analysis,mono excel,,50,,The group and review-count changes were separated after a reversal.,protocols/50b-three-or-four.md
+51,audit,pi mono excel tc,01 02,,,An overlap filter was rechecked against the intended rule on the same releases.,protocols/51-trigram-links.md
+52,transfer,pi mono excel tc mcp auto computer nes queue hud symphony kobold slides tui glass pinet,,,02 51,The transition comparison used five further releases after checking overlap. Only one had a different publisher.,protocols/52-alarm-transitions.md
+53,analysis,pi mono excel,,06A 44,,Fixed lists were compared with the earlier readers and the added reader grids.,protocols/53-votes-and-ranks.md
+54,review,kobold slides tui glass pinet,52,,,A chronological check tests if a review item could reveal later evidence on the new projects.,protocols/54-blind-transfer.md
+54B,review,pi mono excel tc,01 03A 36,,54,Existing review packets were compared for overlap and potential disclosure.,protocols/54b-overlapping-packets.md
+55,sample,wc,05,,35 46,A new search in previous chat groups located changed list requirements.,protocols/55-list-changes.md
+55B,inference,wc,55,,,The readers scored the eligible lists from that search.,protocols/55b-list-readers.md
+56,analysis,mono excel,,17 43 44,,Shared proposal identities link what different review policies could yield.,protocols/56-review-bounds.md
+56B,review,pi mono excel tc,,56,,The expanded review instrument covers the judgments required by the policy comparisons.,protocols/56b-transfer-census.md
+57,source,normalized orchestra,,,14,Two more project releases were checked for linked permission records. The mapping followed schema inspection.,protocols/57-permission-links.md
+58,analysis,pi mono excel,,06A 44,,The smaller readers informed the adjustment. The additional reader comparison was fixed before opening their panels.,protocols/58-display-adjustment.md
+59,sample,wc,05 23,,,The next recorded user slot was examined following the earlier corrections.,protocols/59-after-correction.md
+60,inference,pi mono excel,10 39,,,Position labels were added after observing retrieval of known positions.,protocols/60-position-labels.md
+61,sample,wc,05,,55,Earlier sampled groups were searched for explicit replacement and removal instructions.,protocols/61-lexical-change.md
+62,analysis,sample,,28,34,Cutoffs chosen on earlier groups were evaluated after the ranking results were known.,protocols/62-proposal-threshold.md
+62B,analysis,sample,,62,,Sensitivity to calibration groups was assessed after observing the cutoff result.,protocols/62b-development-rotation.md
+63,inference,pi mono excel,10,,,Earlier user-only screens supplied the 609 follow-ups for the new answer forms.,protocols/63-shared-screen.md
+64,analysis,wc,,41,,The earlier paired responses were compared across readers when the correction was absent.,protocols/64-shared-absence.md
+65,analysis,mono excel wc,,11 41 44,,Bounds use the same tool grids and a separate comparison on chat records with measured outcomes.,protocols/65-alarm-error.md
+66,sample,sample,21,,26,Editing restrictions were sought in the previously counted user-role fields.,protocols/66-edits.md
+67,sample,wc,05,,66,A different script and retrieval question motivated another search in earlier chat groups.,protocols/67-script-retrieval.md
+68,analysis,pi mono excel,,06A 44,,Equal prompts limit agreement with the full-history calls on existing display grids.,protocols/68-identical-inputs.md
+69,inference,pi mono excel,44,,68,The reader comparison adds the newest message after measuring prompt collisions.,protocols/69-restore-latest.md
+70,analysis,sample,,28 62,,The recorded position of the first alarm is compared with the first marked response.,protocols/70-alarm-timing.md
+71,review,pi mono excel tc,02,,49,The blind packet reconstructs the same eligible transfer histories. The linked reader uses a separate local build.,protocols/71-independent-review.md
+72,analysis,pi mono excel,,10 48,,Earlier citations choose among the measured single-message inputs.,protocols/72-citation-selection.md
+73,inference,pi mono excel,01 02,,02B,The main forms were replayed and new crossed forms were read with internal states saved locally.,protocols/73-monitor-states.md
+74,review,pi mono excel tc,71,,49,The same follow-ups are examined along a longer sequence. Additional model readings reuse the first decisions.,protocols/74-first-relevant.md
+75,inference,pi mono excel,10,,63,The change question is asked again with the proposed request shown or hidden.,protocols/75-proposal-screen.md
+76,inference,wc,41,47,75,New correction questions reuse the three chat frames. The filter uses previously measured verdicts.,protocols/76-cue-visibility.md

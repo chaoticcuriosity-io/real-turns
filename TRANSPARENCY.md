@@ -594,3 +594,9 @@ We updated the [test](test_study.py) to recognize exactly the specified columns,
 ### Number formatting in study 73
 
 Before the state extraction, we changed only the rendering of its rounded real-valued fields. The [73 analysis](state_analysis.py) now prints all eight decimal places and checks that reading the field back recovers the original rounded value. The pilot export check would otherwise reject a possible small nonzero measurement in exponent form. This was a preparation check. No activation, score or contrast from 73 had been observed. No decision rule or precision changed.
+
+### Counting questions and tracing evidence
+
+The [evidence map](EVIDENCE_MAP.md) was compiled on 22 December 2026 UTC after seeing most results. An AI assistant chose one primary contribution for each question and identified material links to earlier records, analyses and study designs. Only the check of keys, coverage, cycles and register agreement is automated. An entry for a measurement can point to a shared experiment whose scores were still being calculated when the linked question was posed. The indication of dependence is separate from the [chronology of publication](HISTORY.md).
+
+This is a reading aid. It is incomplete as a provenance graph and cannot certify a new independent sample. The source filter includes studies for which a release was used only to exclude previously seen material. These distinctions are important for 52 and for the [corrected description](protocols/42c-prior-use.md) of already studied releases in 42.

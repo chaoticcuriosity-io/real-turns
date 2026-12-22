@@ -958,6 +958,50 @@ dom.window.close();
   win.dispatchEvent(new win.Event("hashchange"));
   assert.equal(visible().length,items.length);
   assert.ok(!get("study-41").hidden);
+  const additions=[...get("addition").options].map(opt=>opt.value);
+  const sources=[...get("source").options].map(opt=>opt.value);
+  assert.equal(sources.length,30);
+  assert.equal(additions.length,10);
+  let linked=0;
+  const bySource=new Map(sources.map(id=>[id,items.filter(r=>!id||r.dataset.sources.split(" ").includes(id))]));
+  for(const item of items){
+    const parents=[...item.querySelectorAll(".lineage a")];
+    const ids=parents.map(a=>a.hash);
+    assert.ok(additions.includes(item.dataset.addition));
+    assert.equal(ids.length,new Set(ids).size);
+    assert.equal(parents.length===0,item.id==="study-01");
+    assert.ok(item.dataset.sources.split(" ").every(k=>k&&sources.includes(k)));
+    for(const a of parents){
+      const parent=get(a.hash.slice(1));
+      assert.ok(parent&&parent!==item&&parent.matches("article"));
+      assert.ok(a.getAttribute("aria-label").includes(parent.querySelector("h3").textContent));
+      linked++;
+    }
+  }
+  for(const src of sources){
+    assert.ok(bySource.get(src).length>0);
+    change("source",src);
+    for(const key of additions){
+      change("addition",key);
+      const expected=bySource.get(src).filter(r=>!key||r.dataset.addition===key);
+      assert.deepEqual(visible().map(x=>x.id),expected.map(x=>x.id));
+    }
+  }
+  get("reset").click();
+  change("addition","transfer");
+  assert.deepEqual(visible().map(x=>x.id).sort(),["study-02","study-40B","study-52"]);
+  change("source","mono");
+  assert.deepEqual(visible().map(x=>x.id),["study-02","study-52"]);
+  change("search","02");
+  assert.deepEqual(visible().map(x=>x.id),["study-02"]);
+  assert.ok(get("study-01A").hidden);
+  const path=get("study-02").querySelector('.lineage a[href="#study-01A"]');
+  path.addEventListener("click",e=>e.preventDefault());
+  path.click();
+  assert.ok(!get("study-01A").hidden);
+  assert.equal(visible().length,items.length);
+  assert.equal(linked,176);
+  console.log("Checked",linked,"study links and",sources.length*additions.length,"source and contribution filters.");
   win.close();
   console.log("Checked",items.length,"questions, aggregate links, filter combinations and direct navigation.");
 }

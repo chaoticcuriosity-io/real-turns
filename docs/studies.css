@@ -55,3 +55,14 @@ article code{font-family:var(--mono)}
 @media(max-width:700px){.controls{grid-template-columns:1fr}}
 @media(max-width:620px){article{grid-template-columns:35px minmax(0,1fr)}article .result{font-size:15px}}
 @media print{#refine,article details{display:none}article .result{font-size:10pt}}
+
+.trace-intro{font-size:15px;line-height:1.6;background:var(--soft);padding:15px 20px;border-left:3px solid var(--accent);margin-top:25px}
+.lineage{display:flex;gap:.34rem .45rem;align-items:baseline;flex-wrap:wrap;font-size:13px;margin-top:.7rem}
+.lineage a{font-family:var(--mono);font-weight:650;min-width:2ch}
+.lineage span{width:1px;height:.8em;align-self:center;background:#b0c0bb;margin-inline:.18rem}
+.controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.controls input,.controls select{padding-right:.25rem}
+@media(min-width:961px){.controls button{width:auto;justify-self:start;padding-inline:1.6rem}}
+@media(min-width:621px) and (max-width:960px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.controls{grid-template-columns:1fr;gap:.75rem}.lineage{gap:.4rem .6rem}.lineage a{line-height:1.8}.trace-intro{padding:12px 15px}}
+@media print{.lineage{font-size:9pt}}

@@ -465,7 +465,9 @@ Use `python file_mentions.py --counts` to generate role-specific file mention co
 
 ## Study register
 
-Run `python -S registry.py --check` to check the [static register](STUDIES.md), [searchable version](https://chaoticcuriosity-io.github.io/real-turns/studies.html) and [findings CSV](FINDINGS.csv) without writing. The public verifier includes this check. Run `python -S registry.py` to regenerate all three. Import the study identifier as text to preserve leading zeroes. The report links, amendments and date of first publication matter when interpreting the result.
+Run `python -S registry.py --check` to check the [static register](STUDIES.md), [searchable version](https://chaoticcuriosity-io.github.io/real-turns/studies.html) and [findings CSV](FINDINGS.csv) without writing. This also verifies the retrospective [evidence map](EVIDENCE_MAP.md) and [machine-readable links](EVIDENCE_MAP.csv). The public verifier includes this check. Run `python -S registry.py` to regenerate all five files. Import the study identifier as text to preserve leading zeroes. The report links, amendments and date of first publication matter when interpreting the result.
+
+Use the source filter to include material used only in development or for removing duplicates. For instance, studies 02 and 52 both reference Mono. The new decisions scored in 52 were drawn from five other releases. The contribution filter describes the primary addition to the program. A selected link on a study leads to an earlier record, measured input or design, with no claim that it lists every upstream dependency. [Definitions](EVIDENCE_MAP.md#how-to-read-a-link)
 
 Each published entry has one numerical check. Read the source table as CSV, keep rows meeting all space-separated conditions in `row_filter` and accept any comma-separated value for that field. A blank filter keeps every row. The retained count must equal `rows_used`. Use the named column in `operation`. For study 02 keep Excel and reader q1 in the transfer table. The single remaining row has 135 high-order flags. The second reader and intervals require additional rows.
 
