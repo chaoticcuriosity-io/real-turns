@@ -228,8 +228,8 @@ def scan():
         visits.update(set(r.group for r in cal))
         weights,details=base.learn(train)
         gradients.extend(float(f["gradient_billionths"]) for f in details)
-        values=base.read(weights,cal)
-        cuts=base.cutoffs(cal,values)
+        calibration_scores=base.read(weights,cal)
+        cuts=base.cutoffs(cal,calibration_scores)
         scores=base.read(weights,test)
         flags,pts=base.status("test",test,scores,cuts)
         if j==0:
