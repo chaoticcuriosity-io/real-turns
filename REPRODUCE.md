@@ -12,10 +12,15 @@ Run from a public Git checkout with CPython 3.12. The builder uses local aggrega
 python -m venv .pdf
 .\.pdf\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: -r paper-requirements.txt
 .\.pdf\Scripts\python.exe brief.py --draft
+.\.pdf\Scripts\python.exe poster.py --draft
 .\.pdf\Scripts\python.exe report_test.py
 ```
 
-`--draft` keeps the new file under `output/pdf` for comparison. [The check](report_test.py) reads the written document, checks the page count and navigation, validates link types and repository paths, and compares table entries to the CSVs. It measures the two charts directly from the drawn coordinates against their axes. It does not contact any link target or verify all numerical statements in the prose. The [broader arithmetic checks](#verify-public-results-without-reconstructing-conversations) and the separate model replays below address different questions.
+`--draft` keeps the new file under `output/pdf` for comparison. [The check](report_test.py) reads the written document, checks the page count and navigation, validates link types and repository paths, and compares table entries to the CSVs. It checks the report’s two charts against their axes and the poster’s figures against the alarm counts, changes and list turnovers. It does not contact any link target or verify all numerical statements in the prose. The [broader arithmetic checks](#verify-public-results-without-reconstructing-conversations) and the separate model replays below address different questions.
+
+### Print the poster
+
+[The single-page poster](docs/poster.pdf) is A0 portrait, 841 × 1,189 mm. Print at full size or scale proportionally for a smaller sheet. The [editable source](poster.py) draws vector marks and selectable text from public counts. The QR code opens the research site and sends no case data. We decoded it from three rendered image sizes. No physical print test was performed. Read the underlying [primary comparisons](REPLICATION.md), [selection counts](INDEPENDENT.md), [neighboring swaps](ADJACENT.md), [fixed quotas](CAPACITY.md) and [additional readers](READERS.md) in text and tables.
 
 ## Present or rebuild the talk
 

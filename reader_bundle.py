@@ -278,7 +278,7 @@ Use read/analysis.ipynb.html to read the notebook and saved outputs.
 The unmodified notebook is analysis.ipynb in the top folder.
 The eight-page working report is brief.pdf. In-PDF links use online references.
 Open talk.html for the seminar. N opens the notes, F enters full screen.
-The slide PDF is talk.pdf.
+The slide PDF is talk.pdf. Open poster.pdf for the A0 conference poster.
 For offline links to the analyses, start from index.html or studies.html.
 
 Local figures use JavaScript and work offline. The rendered articles, code

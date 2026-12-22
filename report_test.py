@@ -137,6 +137,67 @@ def main_results(pdf, pages):
     print("Both plots, paired rates, intervals, review sizes, reader transfers and schedule errors checked.")
 
 
+def poster(files):
+    """Verify the A0 page, links and plot endpoints using the integer counts."""
+    path=ROOT/"docs"/"poster.pdf"
+    check(path.read_bytes()==(ROOT/"output"/"pdf"/"poster.pdf").read_bytes(),"Poster changed")
+    pdf=PdfReader(path,strict=True)
+    check(len(pdf.pages)==1 and not pdf.attachments and "/OpenAction" not in pdf.root_object,"Poster")
+    check("Copyright (c) 2003 by Bitstream, Inc." in pdf.xmp_metadata.dc_rights["x-default"],
+          "Poster typeface notice")
+    page=pdf.pages[0]
+    box=page.mediabox
+    check(abs(float(box.width)*25.4/72-841)<.01 and abs(float(box.height)*25.4/72-1189)<.01,
+          "A0 portrait")
+    text=" ".join(page.extract_text().split()).replace("−","-")
+    check("Same proposal, different alarm" in text and "No human judgments" in text and
+          "left all 14 unresolved" in text and "\ufffd" not in text, "Poster text")
+    for r in tables("review_census_frames"):
+        check(f"{r['shown']} {r['censored']} {int(r['n'])-int(r['absent'])}" in text, "Request flow")
+    urls=[]
+    for entry in page["/Annots"]:
+        annotation=entry.get_object()
+        action=annotation["/A"]
+        check(action["/S"]=="/URI" and annotation["/Subtype"]=="/Link","Poster link")
+        x,y,u,v=annotation["/Rect"]
+        check(0<x<u<box.width and 0<y<v<box.height,"Poster link extent")
+        file_links(action["/URI"],files)
+        urls.append(action["/URI"])
+    check(len(urls)==7 and urls.count(SITE)==2,"Poster links")
+    ops=page.get_contents().operations
+    lines=[tuple(float(v) for v in a+c) for (a,b),(c,d) in zip(ops,ops[1:])
+           if b==b"m" and d==b"l"]
+    grid=sorted(x for x,y,u,v in lines if x==u and abs(y-v)==161)
+    check(len(grid)==5 and all(abs((x-grid[0])/(grid[-1]-grid[0])-i/4)<.0001
+                              for i,x in enumerate(grid)), "Poster tick placement")
+    connectors=[(x,u) for x,y,u,v in lines if y==v and grid[0]<=x<u<=grid[-1] and y>1300]
+    for r,(x,u) in zip(tables("transfer_primary"),connectors,strict=True):
+        a,b,n=(int(r[k]) for k in ("low_flags","high_flags","n"))
+        lo,hi=(100*float(r[k]) for k in ("lower_9875","upper_9875"))
+        check(f"{a} to {b} of {n} {100*(b-a)/n:+.1f} [{lo:.1f}, {hi:.1f}]" in text,"Poster intervals")
+        for top,k in ((x,a),(u,b)):
+            check(abs((top-grid[0])/(grid[-1]-grid[0])-k/n)<.00001,"Poster alarm marks")
+    painted=[(x,u) for x,y,u,v in lines if y==v and 330<y<670 and u-x not in (383,1350)]
+    gaps=[]
+    for m in ("q1","phi","q7","m7"):
+        for f in ("mono","excel"):
+            if m in ("q1","phi"):
+                r=row("adjacent_effects",reader=m,project=f,family="new",part="any")
+                alarm=(int(r["swap_changes"])-int(r["evidence_changes"]))/int(r["comparisons"])
+                name="capacity_summary"
+            else:
+                r=row("readers_alarms",reader=m,frame=f)
+                alarm=(int(r["adjacent"])-3*int(r["evidence"]))/(1440*int(r["n"]))
+                name="readers_summary"
+            z=row(name,reader=m,frame=f,family="noncyclic",edit="neighbor")
+            quota=(int(z["changed"])-3*int(z["evidence"]))/(1440*int(z["slots"]))
+            check(f"{f.title()} {100*alarm:+.2f} {100*quota:+.2f}" in text,"Poster gaps")
+            gaps.extend((alarm,quota))
+    for (x,u),k in zip(painted,gaps,strict=True):
+        check(abs((u-x)/383*.50-k)<.00001, "Poster bar length")
+    print("Checked the A0 poster, disclosure, links and all 24 comparison endpoints.")
+
+
 def talk(files, compare_build=False):
     from research_talk import build, sections
     build(True)
@@ -185,6 +246,7 @@ def main():
     main_results(brief, text)
     import sys
     talk(files,"--slides" in sys.argv)
+    poster(files)
 
 
 if __name__ == "__main__":
