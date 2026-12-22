@@ -4268,6 +4268,77 @@ def script_retrieval():
     print("67 • Checked paired retrieval, tie attribution, missing replies and script thresholds.")
 
 
+def identical_inputs():
+    families=(("identical_",("q1","phi")),)
+    views=("retrieved","indicator","latest","full")
+    def safe(*values):
+        v=sorted(set(values))
+        return all(y-x!=1 for x,y in zip(v,v[1:]))
+    def ratio(value,a,b):
+        if not b:
+            return not value and a==0
+        return (value and 0<=float(value)<=1 and abs(float(value)*b-a)<2e-10)
+    for prefix,readers in families:
+        require(len(table(prefix+"scores"))==len(table(prefix+"alarms"))==24,"Reconstruction limits grid")
+        for project,n in (("pilot",82),("mono",29),("excel",135)):
+            for model in readers:
+                if prefix=="identical_":
+                    row=one("variation_fractions",project=project,reader=model,family="new",view="full")
+                    observed,groups=int(row["evidence_changes"]),int(row["components"])
+                else:
+                    row=one("readers_alarms",frame=project,reader=model)
+                    observed,groups=int(row["evidence"]),int(row["groups"])
+                for mode in ("alarms","scores"):
+                    rows=[one(prefix+mode,project=project,reader=model,view=v) for v in views]
+                    require(all(int(r["n"])==n and int(r["groups"])==groups and
+                                int(r["presentations"])==480*n for r in rows),"Input partitions denominator")
+                    require(len({r["withheld"] for r in rows})==1,"Mixed disclosure")
+                    if mode=="alarms":
+                        w=rows[0]["withheld"]
+                        require(w in ("0","1"),"Reconstruction limit privacy flag")
+                    else:
+                        require(w==rows[0]["withheld"],"Inconsistent score disclosure")
+                    if w=="1":
+                        require(all(r[k]=="" for r in rows for k in r if
+                                k not in ("n","project","reader","view","groups","presentations","withheld")),
+                                "Unmasked reconstruction totals")
+                        continue
+                    alarms=mode=="alarms"
+                    number=int if alarms else float
+                    suffix="" if alarms else "_mse"
+                    ref=number(rows[0]["observed"+suffix])
+                    mins=[number(r["minimum"+suffix]) for r in rows]
+                    require(mins==sorted(mins,reverse=True) and mins[-1]==0 and
+                            (project!="mono" or mins[0]==0),"Nesting or control")
+                    for j,r in enumerate(rows):
+                        cost=mins[j]
+                        residual=number(r["unexplained"+suffix])
+                        require(number(r["observed"+suffix])==ref and ref>=cost>=0 and
+                                residual>=0 and abs(ref-residual-cost)<5e-14,"Finite decomposition")
+                        require(ratio(r["fraction"],cost,ref),"Forced portion of loss")
+                        if j:
+                            require(not r["indicator_fraction"] and not r["latest_fraction"],"Repeating reductions")
+                        else:
+                            require(ratio(r["indicator_fraction"],mins[0]-mins[1],mins[0]) and
+                                    ratio(r["latest_fraction"],mins[1]-mins[2],mins[0]),"Side information")
+                        if alarms:
+                            drop=int(r["min_delete"])
+                            count=int(r["display_count"])
+                            require(ref==observed and 0<=drop<=cost and 0<=count<=min(480,cost) and
+                                    (count>0)==(cost>0) and int(r["positive"])==int(cost>0) and
+                                    int(r["survives"])==int(drop>0) and safe(0,count,cost),
+                                    "Exact minima and omitted groups")
+                        else:
+                            require(ref<=1 and (not a[j] or cost>0),"Positive minimum alarm implies score variation")
+                    if alarms:
+                        a=mins
+                        drop=[int(r["min_delete"]) for r in rows]
+                        counts=[int(r["display_count"]) for r in rows]
+                        require(drop==sorted(drop,reverse=True) and counts==sorted(counts,reverse=True)
+                                and safe(0,ref,n*480,*mins,*drop) and safe(0,480,*counts),"Nested total disclosure")
+    print("68 • Checked finite reconstruction limits, score decomposition, group sensitivity and baselines.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -4399,6 +4470,7 @@ def main():
     alarm_error()
     edit_scope()
     script_retrieval()
+    identical_inputs()
     from display_data import build
     build(check=True)
     checksums()

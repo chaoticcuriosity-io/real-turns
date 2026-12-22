@@ -780,3 +780,9 @@ python -B query_analysis.py --verify-source
 ```
 
 The second command reads the allowed columns twice for retained groups and compares the five published tables field by field. Its discovery pass checks the seed selection against the previous digest. It uses the next message for no inclusion or deduplication decision. With network access the alternative `python -B program.py --script-retrieval` also saves local counters and commitments under `private/`. Send logs there. With those counters, run `python -B script_query.py --offline` and `python -B query_analysis.py --check`. [How to interpret the results](SCRIPT_RETRIEVAL.md)
+
+## Identical retrieved prompts
+
+[Study 68](IDENTICAL.md) reuses the full and top-one displays. In the protected workspace after [11](INTERFACE.md), run `python -B identical_inputs.py --earlier`. Only after completion and original checks of both 7B readers, run `python -B identical_inputs.py --additional`. The commands are part of the offline rebuild. They use the observed scores and the source-derived prompt templates. No network or model inference is needed. For the older pair, rebuilding `interface_effects.py` first supplies the parent alarm totals. For the newer pair this dependency is `reader_transfer.py`. Keep logs in `private/`.
+
+The public verifier joins to the earlier alarm totals, checks nesting, score decomposition, the controls and the small-cell rule. The exact input partitions and every comparison against the scoring keys require the private reconstruction.

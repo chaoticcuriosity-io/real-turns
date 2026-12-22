@@ -829,8 +829,12 @@ ENTRIES = {
         "29.03",
     ],
     "68": [
-        "pending",
-        "We ask how often repeated retrieved inputs would force any reader to disagree with the full-history alarm.",
-        "This is fidelity to a fixed reader on recorded decisions. The correct verdict is unknown.",
+        "observed",
+        "On Excel, identical retrieved prompts forced at least @ of 10,046 alarm differences for Qwen 1.5B and 198 of 6,741 for Phi.",
+        "These are best possible reconstructions on the same records. The pilot Phi breakdown is withheld. Additional readers are pending.",
+        "identical_alarms",
+        "reader=q1 project=excel view=retrieved",
+        "one:minimum",
+        "193",
     ],
 }
