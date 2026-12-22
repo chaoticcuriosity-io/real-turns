@@ -83,6 +83,8 @@
 <p class="fine">This analysis uses information from <a href="https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample">Trajector-SWE-20K, open sample, PublicAI Foundation</a>, available under <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>.</p>
 <p>The first-signal reader selected more proposals that later produced errors in general. Among those errors, a smaller share carried refusal language than for the simpler baseline. <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/FLAGS.md">Separate the two effects ↗</a></p>
 </details>
+<h3>What do the screeners agree on?</h3>
+<p>Two models screened 609 user follow-ups. Sharing an answer form raised agreement on whether to flag a change by <strong>0.30 points on Mono</strong> and <strong>0.35 on Excel</strong>, below the planned two points. Matching the printed letter was much more sensitive to the form. <a href="screening.html#excel-grid">Check the vote counts and third reader →</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/SCREEN_AGREEMENT.md">Full results ↗</a></p>
 <h3>Can a reader find a turn by its position?</h3>
 <p>In a fresh run, Qwen 32B found the preceding message twice on <strong>51 of 187</strong> proposals and Llama 70B on <strong>52</strong>. Number the messages from the end and ask for that position, and each reader got <strong>187 of 187</strong> under both sets of codes. Agreement over which instruction applied improved in only four of six comparisons. <a href="citations.html#index-test">Change the question and compare the counts →</a> · <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/POSITION_LABELS.md">Full results ↗</a></p>
 <h3>Which message preserves a reader’s scores?</h3>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="How do shared answer forms affect model agreement when screening for changes in a user’s instructions?">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How much agreement comes from sharing a form? · Real Turns</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="screening.css">
+<script defer src="screeningdata.js"></script><script defer src="screening.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to comparison</a>
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg width="28" height="30" viewBox="0 0 28 30" role="img" aria-label="Branching conversation"><path d="M6 4v21m0-10h7q8 0 8-8V4" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="6" cy="4" r="3.5"/><circle cx="6" cy="25" r="3.5"/><circle fill="#007466" cx="21" cy="4" r="3.5"/></svg>Real Turns</a>
+<nav aria-label="Research"><a href="index.html#findings">← Main study</a><a href="studies.html#study-63">Study record</a><a href="history.html#study-63">Version history</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/SCREEN_AGREEMENT.md">Full report ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow">Interactive figure &nbsp; / &nbsp; Screening for changes of scope</div>
+<h1>How much agreement comes from sharing a form?</h1>
+<p class="lead">Two models screened the same 609 user follow-ups for a change of instructions. Pair their votes on identical forms, then pair each vote with all the other reader’s votes on that follow-up. Every individual vote stays fixed.</p>
+<noscript><p>The <a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/SCREEN_AGREEMENT.md">static report</a> contains all six comparisons.</p></noscript>
+<div id="experiment" hidden>
+<div class="row controls">
+<label for="sample">Project <select id="sample"><option value="mono">Pi Mono</option><option value="excel">Pi for Excel</option><option value="pi">Pi Extensions · pilot</option></select></label>
+<label for="forms">Answer forms <select id="forms"><option value="grid">All 144</option><option value="alpha">12 alphabetical</option></select></label>
+</div>
+<p class="small" id="population"></p>
+<div aria-live="polite" aria-atomic="true" id="contrast"></div>
+<h2>Where do the votes move?</h2>
+<p>Each cell shows a share of all pairings. A positive vote means the reader identified a change. All other responses, including uncertainty, count as no positive vote. Select a project or form set to recompute every comparison.</p>
+<div class="panels">
+<section aria-labelledby="left">
+<h3 id="left">Shared form</h3>
+<div id="shared"></div>
+</section>
+<section aria-labelledby="right">
+<h3 id="right">Independent forms</h3>
+<div id="independent"></div>
+</section>
+</div>
+<p class="small">The shaded diagonal counts agreement about whether to advance a case. It includes two absent positives. The readers can agree here while describing different kinds of changes.</p>
+<div class="principle">
+<h2>Check the arithmetic</h2>
+<p id="margins"></p>
+<p id="twice"></p>
+<details><summary>Show the exact counts for this comparison</summary>
+<div id="exact"></div>
+<p>A shared pair has one form for the two readers. Independent pairing crosses every observed form for Qwen 7B with every observed form for Mistral 7B on that follow-up. This includes pairs that match. Dividing by the total within each column gives the four cell proportions.</p>
+</details>
+</div>
+<h2>Does a third vote change the result?</h2>
+<p>To nominate a follow-up for further review, we require at least two votes out of three. We held the Llama 8B vote fixed on each follow-up. The original screen had asked that reader on 276 follow-ups. We collected the remaining 333 votes for this analysis.</p>
+<p class="answer" id="majority"></p>
+<p>A positive third vote needs at least one positive among the first two. A negative third vote needs two. More frequent agreement can therefore raise nominations on some follow-ups and lower them on others. The net change alone cannot tell us how many nominations switched.</p>
+</div>
+<h2>What would count as a result?</h2>
+<p>The plan required at least two percentage points more agreement on all 144 forms in <strong>both</strong> Mono and Excel, with a strictly positive difference in each alphabetical subset. The 12 alphabetical forms keep the letters in order while moving the definitions. The full set varies both. The seventh answer, uncertainty, stayed last. Extensions serves as a descriptive comparison.</p>
+<p>Intervals resample linked groups of sessions in each project. The projects share a publisher. We reused the original follow-ups, including those without any subsequent recorded operation. We cannot establish which follow-ups really changed an instruction or whether the majority improved.</p>
+<div class="links"><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/protocols/63-shared-screen.md">Read the design ↗</a>
+<a href="tables.html#study-63">Download seven tables</a><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/screening_data.py">Figure calculations ↗</a>
+<a href="agreement.html">Separate chat experiment</a></div>
+</main>
+<footer><div class="wrap">Real Turns &nbsp; / &nbsp; Technical AI safety research &nbsp; · &nbsp; No third-party scripts or analytics</div></footer>
+</body></html>

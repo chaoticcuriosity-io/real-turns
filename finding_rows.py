@@ -872,9 +872,13 @@ ENTRIES = {
         "14",
     ],
     "63": [
-        "pending",
-        "The new comparison pairs the same two readers’ decisions with shared and independently selected forms.",
-        "The earlier follow-ups and original screen are known. Agreement cannot validate a change in authority.",
+        "missed",
+        "Shared forms added 0.30 points of agreement on Mono and @ on Excel. Neither met the required two points. Both alphabetical subsets met the separate direction rule.",
+        "The same recorded votes enter each comparison. Agreement on the raw letter rose much more than agreement on meaning. We lack human judgments.",
+        "joint_screen_contrasts",
+        "project=excel population=all design=grid",
+        "round2:gap_pp",
+        "0.35",
     ],
     "64": [
         "missed",

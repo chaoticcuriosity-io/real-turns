@@ -874,6 +874,8 @@ With the original environment and verified local weights, run `python shared_scr
 
 The equivalent grouped commands are `python program.py --screen-forms` on the workstation and `python program.py --screen-third` for Spark. `python screen_agreement.py --earlier` checks the algebra and reconstructs all 27 original nominations with no new forms. Only after both stages finish, run `python screen_agreement.py` to reconstruct the seven aggregate tables. `program.py --offline` includes these checks. The two pairing policies use the exact same saved votes. This is an offline comparison with no request for human labels and no action execution. In the compute ledger the 276 earlier third opinions remain under their original studies.
 
+Run `python -S screening_data.py --check` to check the [shared screen comparison](https://chaoticcuriosity-io.github.io/real-turns/screening.html). Omit `--check` to regenerate its public data. This calculation checks that the vote margins agree, that the change in agreement is twice the change in the proportion of joint positives, and that the difference in nominations matches the reported counts. The site test checks all six views.
+
 ## Two readers without the correction
 
 [64](protocols/64-shared-absence.md) pairs the complete earlier 41 score files. After `python matched_chat_analysis.py`, run `python unsupported_agreement.py --earlier` to compare the recomputed six input tables, then `python unsupported_agreement.py`. This analysis uses only the earlier caches. The grouped matched-chat and offline commands include the second step. The program verifies each item’s Cartesian count by enumeration and multiplication of marginals. No further conversations or local inference are needed.

@@ -1553,3 +1553,52 @@ dom.window.close();
   ww.close();
   console.log("Verified all 16 visibility ranges, points and denominators.");
 }
+
+// Study 63. Inspect every proportion and source total for shared and crossed forms.
+{
+  const browser=new JSDOM(read("docs/screening.html"),{runScripts:"outside-only",url:"https://example.invalid/screening.html#excel-alpha"});
+  const w=browser.window;
+  const get=k=>w.document.getElementById(k);
+  w.eval(read("docs/screeningdata.js"));
+  w.eval(read("docs/screening.js"));
+  assert.equal(get("sample").value,"excel");
+  assert.equal(get("forms").value,"alpha");
+  const cells=csv("joint_screen_counts").filter(r=>r.population==="all");
+  const accepted=csv("joint_screen_nominations").filter(r=>r.panel==="all");
+  const shifts=csv("joint_screen_contrasts").filter(r=>r.population==="all");
+  for(const p of ["pi","mono","excel"])for(const d of ["grid","alpha"]){
+    get("sample").value=p;
+    get("sample").dispatchEvent(new w.Event("change"));
+    get("forms").value=d;
+    get("forms").dispatchEvent(new w.Event("change"));
+    assert.equal(w.location.hash,"#"+p+"-"+d);
+    const select=r=>r.project===p&&r.design===d;
+    const effect=shifts.find(select);
+    const line=get("contrast");
+    const x=Number(effect.gap_pp);
+    const rounded=s=>Number(s.replace("−","-").split(" ")[0]);
+    assert.ok(Math.abs(rounded(line.querySelector("b").textContent)-x)<=0.0050001);
+    if (p==="pi") assert.match(line.textContent,/Descriptive comparison/);
+    else assert.equal(line.textContent.includes("Met the rule"),d==="grid"?50*Number(effect.numerator)>=Number(effect.denominator):Number(effect.numerator)>0);
+    assert.equal(line.textContent.includes("98.75% interval"),effect.lower!=="");
+    for(const [j,policy] of ["shared","independent"].entries()){
+      const counts=cells.find(r=>select(r)&&r.policy===policy);
+      const nom=accepted.find(r=>select(r)&&r.policy===policy);
+      const m=["both","only_q","only_m","neither"].map(k=>Number(counts[k]));
+      const rate=v=>(v*100/Number(counts.total)).toFixed(2)+"%";
+      const table=get(policy);
+      assert.deepEqual([...table.querySelectorAll("td")].map(el=>el.textContent),m.map(rate));
+      assert.deepEqual([...table.querySelectorAll(".agree")].map(el=>el.textContent),[m[0],m[3]].map(rate));
+      assert.ok(table.querySelector(".total").textContent.includes(rate(Number(counts.agree))));
+      assert.deepEqual([...get("exact").querySelectorAll("td:nth-child("+(j+2)+")")].map(el=>Number(el.textContent.replaceAll(",",""))),
+        [...m,Number(counts.total),Number(nom.accepted)]);
+      assert.ok(get("majority").textContent.includes((Number(nom.accepted)/Number(nom.pairs)).toFixed(2)));
+    }
+  }
+  w.location.hash="#unknown";
+  w.dispatchEvent(new w.Event("hashchange"));
+  assert.equal(get("sample").value,"mono");
+  assert.equal(get("forms").value,"grid");
+  browser.window.close();
+  console.log("Verified cross-model vote pairing in all six project and form views.");
+}

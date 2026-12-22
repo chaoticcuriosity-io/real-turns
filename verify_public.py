@@ -5357,6 +5357,144 @@ def position_labels():
     print("Valid position codes and input tokens",valid,prompt)
 
 
+def screen_forms():
+    """Independently recover agreement from published margins and crossed assignments."""
+    import screen_release
+    require(__debug__,"Run the disclosure checks without -O")
+    names="work checks votes counts contrasts nominations bounds".split()
+    t={k:table("joint_screen_"+k) for k in names}
+    require(screen_release.guard(t),"Vote release checks")
+    def match(name,**tags):
+        return one("joint_screen_"+name,**tags)
+    def close(x,y):
+        return abs(float(x)-y)<5e-10
+    def num(r,k):
+        return int(r[k])
+    def split_check(p,d,s,pop):
+        r=match("contrasts",project=p,design=d,forms=s,population=pop)
+        n=int(r["n"])
+        common=dict(project=p,design=d,population=pop)
+        if int(r["withheld"]):
+            require(pop=="valid" and not table("joint_screen_counts",**common),"No subordinate suppressed totals")
+            return 0
+        require(n>=10 and 2<=int(r["groups"])<=int(r["sessions"])<=n,"Follow-up panel size")
+        modes={"shared":s,"independent":s*s}
+        if s==144:
+            modes.update(rows=s*12,codes=s*12,different=s*(s-1))
+        margins={}
+        values={}
+        for mode,w in modes.items():
+            z=match("counts",policy=mode,forms=s,pairs=w,n=n,**common)
+            values[mode]=z
+            require(sumcols(z,"neither both only_q only_m")==int(z["total"])==w*n,"Binary partition")
+            require(sumcols(z,"both neither")==int(z["agree"]),"Binary agreement")
+            require(0<=int(z["same_positive"])<=min(int(z["both"]),int(z["same_meaning"]))
+                    and max(int(z["same_letter"]),int(z["same_meaning"]))<=int(z["valid_pair"])<=n*w,
+                    "Shared substantive answers")
+            union=n*w-int(z["neither"])
+            require((close(z["overlap"],int(z["both"])/union) if union else not z["overlap"]),
+                    "Positive overlap")
+            for m,k in (("q7","only_q"),("m7","only_m")):
+                x=sumcols(z,"both "+k)
+                if mode=="shared":
+                    margins[m]=x
+                require(x*s==margins[m]*w,"Marginal votes fixed by pairing")
+        left,right=values["shared"],values["independent"]
+        num1=int(left["agree"])*s-int(right["agree"])
+        num2=2*(int(left["both"])*s-int(right["both"]))
+        require(num1==num2==int(r["numerator"]) and int(r["denominator"])==s*s*n,
+                "Binary agreement and joint-positive contrast agree")
+        def change(kind="agree",name="shared"):
+            a,b=values[name],right
+            return 100*(int(a[kind])/int(a["total"])-int(b[kind])/int(b["total"]))
+        for fld,k in (("gap_pp","agree"),("letter_pp","same_letter"),("meaning_pp","same_meaning"),
+                      ("subtype_pp","same_positive")):
+            require(close(r[fld],change(k)),"Matched screen contrast")
+        if s==144:
+            require(close(r["row_pp"],change(name="rows")) and close(r["code_pp"],change(name="codes")) and
+                    close(r["interaction_pp"],change()-change(name="rows")-change(name="codes")) and
+                    close(r["distinct_pp"],change()*s/(s-1)),"Sharing one form attribute")
+            for k in ("both","only_q","only_m","agree","neither","same_letter","same_meaning","same_positive"):
+                require(int(right[k])==int(left[k])+int(values["different"][k]),"Exact off-diagonal pairs")
+        if pop=="all" and d in ("grid","alpha"):
+            for m,total in {**margins,"both":int(left["both"])}.items():
+                z=match("votes",project=p,design=d,reader=m,n=n,forms=s)
+                require(int(z["positives"])==total,"Votes and joint counts by form")
+            require(bool(r["lower"])==bool(r["upper"])==(int(r["groups"])>=10),"Group interval threshold")
+            require(float(r["leave_low"])-1e-8<=change()<=float(r["leave_high"])+1e-8,"Group deletion limits")
+        return n
+
+    def membership(p,h,d,s,n):
+        cfg=dict(project=p,panel=h,design=d,forms=s,n=n)
+        r=match("bounds",**cfg)
+        shared,independent=[match("nominations",policy=y,pairs=k,**cfg)
+                            for y,k in (("shared",s),("independent",s*s))]
+        for row in (shared,independent):
+            require(close(row["mean"],int(row["accepted"])/int(row["pairs"])),"Mean nominations")
+        v=int(shared["accepted"])*s-int(independent["accepted"])
+        require(v==int(r["shared_minus_independent"]) and int(r["denominator"])==s*s and
+                close(r["net"],v/(s*s)),"Actual nomination change")
+        if not int(r["withheld"]):
+            known,miss=int(r["known"]),int(r["radius"])
+            require(close(r["lower"],(known-miss)/(s*s)) and close(r["upper"],(known+miss)/(s*s)),
+                    "Bounds over unknown third votes")
+            require(miss*4<=int(r["missing"])*s*s and abs(known)*4<=int(r["fixed"])*s*s,
+                    "Bounded within-follow-up covariance")
+            if h=="linked":
+                require(int(r["missing"])==0 and known==v,"All nominated follow-ups previously scored")
+        if h=="linked" and not int(shared["withheld"]):
+            require(int(shared["old"])==n and int(independent["old"])==n,"Original tool nominations")
+    require([len(t[k]) for k in names if k!="counts"]==[14,21,18,24,28,14],"Screen comparison dimensions")
+    for run,total in (("earlier",276),("completion",333)):
+        m=match("work",project="all",reader="ll8",run=run,requests=total)
+        require(sumcols(m,"valid skipped")==total,"Third vote coverage")
+    pass_point=[]
+    pass_interval=[]
+    complete=True
+    for p,n,active,original in (("pi",196,82,8),("mono",83,29,4),("excel",330,135,15)):
+        majority=match("checks",project=p,n=n,reader="majority",run="historical")
+        require(int(majority["old"])==original,"Original nominations")
+        if not int(majority["withheld"]):
+            require(int(majority["new"])==original+int(majority["gains"])-int(majority["losses"]) and
+                    int(majority["changed"])==sumcols(majority,"gains losses"),"Canonical majority repeat")
+        for reader in ("q7","m7"):
+            for run,w in (("controls",3),("grid",144)):
+                r=match("work",project=p,n=n,reader=reader,run=run)
+                require(sumcols(r,"skipped valid ties")==int(r["requests"])==w*n and
+                        0<=int(r["uncertain"])<=int(r["valid"]),"All fresh form readings")
+                if run=="grid":
+                    complete=complete and int(r["skipped"])==0
+                    z=match("votes",project=p,reader=reader,design=run)
+                    require(z["uncertain"]==r["uncertain"] and int(z["unusable"])==sumcols(r,"skipped ties"),
+                            "Grid abstentions")
+            for run in ("historical","exact","batch"):
+                r=match("checks",run=run,reader=reader,n=n,project=p)
+                if r["presence"]:
+                    require(0<=int(r["presence"])<=int(r["changed"])<=n,"Positive vote change")
+        for d in ("first_first","first_second","second_first","second_second"):
+            require(split_check(p,d,36,"all")==n,"Crossed form block")
+        for d,s in (("grid",144),("alpha",12)):
+            require(split_check(p,d,s,"all")==n,"Unconditional comparisons")
+            require(split_check(p,d,s,"valid")<=n,"Valid-only comparisons")
+            membership(p,"all",d,s,n)
+            membership(p,"tools",d,s,active)
+            if p!="pi":
+                r=match("contrasts",design=d,population="all",project=p)
+                pass_point.append(50*int(r["numerator"])>=int(r["denominator"]) if d=="grid"
+                                  else int(r["numerator"])>0)
+                pass_interval.append(bool(r["lower"]) and float(r["lower"])>0)
+        full=match("counts",project=p,population="all",design="grid",policy="shared")
+        sub=[z for z in t["counts"] if z["population"]=="all" and z["project"]==p and
+             z["policy"]=="shared" and z["forms"]=="36"]
+        require(len(sub)==4 and all(int(full[k])==sum(int(z[k]) for z in sub)
+                for k in ("both","only_q","only_m","neither","same_letter","same_meaning","same_positive")),
+                "Four display blocks recover shared full counts")
+    for d,s in (("grid",144),("alpha",12)):
+        membership("all","linked",d,s,14)
+    print("Screen coverage complete, margins met and positive lower limits out of four",
+          complete,sum(pass_point),sum(pass_interval))
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -5472,6 +5610,8 @@ def main():
     paired_figure(check=True)
     check_followup()
     check_binding()
+    from screening_data import build as vote_figure
+    vote_figure(check=True)
     from citation_data import build as citation_figure
     citation_figure(check=True)
     from cutoff_data import build as cutoff_figure
@@ -5517,6 +5657,7 @@ def main():
     import margins_figure
     margins_figure.build(True)
     position_labels()
+    screen_forms()
     from display_data import build
     build(check=True)
     checksums()
