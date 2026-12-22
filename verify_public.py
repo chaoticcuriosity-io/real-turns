@@ -2500,6 +2500,8 @@ def main():
     registry.build(check=True)
     import catalog
     catalog.build(check=True)
+    from review_validation import check_template
+    check_template(ROOT)
     import source_register
     source_register.build(check=True)
     threshold_stress()

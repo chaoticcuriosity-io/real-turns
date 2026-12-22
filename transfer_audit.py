@@ -61,6 +61,7 @@ def supplement(key, frame):
 def compile_page(template, path, payload):
     html = Path(template).read_text(encoding="utf-8-sig")
     if template == "review.html":
+        html = html.replace('data-guide="pilot"', 'data-guide="transfer"')
         html = html.replace("20-minute walkthrough", "Transfer review")
         html = html.replace("Spend two minutes reading the rubric, five on each of the first three records and three comparing your decisions. The three are selected for discussion. The remaining audit is shuffled.",
             "Review these retained candidates only after completing the blinded audit. This set is selected by model nomination. It cannot estimate prevalence.")

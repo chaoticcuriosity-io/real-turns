@@ -38,7 +38,7 @@ def compute():
   run('order.py',m);run('precision.py',m)
 def assemble():
  run('freeze.py');run('audit_sources.py');run('tables.py');run('ledger.py');run('figures.py');run('viewer.py')
- run('test_study.py');run('node','viewer.test.cjs')
+ run('review_validation.py');run('test_study.py');run('node','viewer.test.cjs')
  print('Verified. Open REPORT.md and private/review.html. No human review was recorded.')
 if __name__=='__main__':
  if Path.cwd()!=Path(__file__).resolve().parent:raise SystemExit('Run from real-turns.')

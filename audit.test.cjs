@@ -63,6 +63,7 @@ for(const kind of kinds){
 const summary=tidy(fs.readFileSync("private/transfer_review.html","utf8"));
 check(!summary.includes("The first three")&&!summary.includes("20-minute walkthrough"),"retained-case sample description");
 check(summary.includes("private-transfer-review.json"),"separate export");
+check(summary.includes('data-guide="transfer"')&&!summary.includes('data-guide="pilot"'),"disable pilot guidance on the transfer set");
 const retained=JSON.parse(Buffer.from(summary.match(/const data="([A-Za-z0-9+/=]+)"/)[1],"base64").toString("utf8"));
 check(retained.length===15&&retained.every(r=>r.arms.length===6&&r.outcome),"missing transfer linkage");
 console.log("Selected review",retained.length,"records checked");

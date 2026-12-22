@@ -21,19 +21,34 @@ table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{p
 #intro{max-width:820px;margin:38px auto}#hint{color:var(--orange);font-size:14px}#position{font-variant-numeric:tabular-nums}
 #review{position:sticky;top:12px}.wide{overflow:auto}.meta{overflow-wrap:anywhere}
 @media(max-width:820px){.grid{grid-template-columns:1fr}#review{position:static}main,header div{padding:14px}section,aside{padding:15px}}
+[hidden]{display:none!important}#guide,#notice,#debrief{margin:0 0 18px;border-left:4px solid var(--teal);padding:15px 20px}
+#step{font-size:14px;font-weight:650;color:var(--teal)}
+#question,#debrief p:last-child,#notice p:last-child{margin-bottom:0}
+#debrief{margin:20px 0;border-color:var(--orange)}
+#exclude{color:var(--orange);font-size:14px}
+#assist{background:#eaf5f1;padding:12px 15px;border-radius:5px}
+#loadStatus{color:var(--orange)}
+#jump,select,input{max-width:100%}
+.grid>section,.grid>aside{min-width:0}
+@media(max-width:480px){button,select{font-size:14px}#jump{width:100%}nav .grow{display:none}.row label{display:block}.row b{min-width:100%}section,aside{padding:13px}h1{font-size:25px}}
 </style>
+<body data-guide="pilot">
 <header><div><span class="tag">Real turns &nbsp; / &nbsp; private research audit</span><h1>Who changed the scope?</h1>Recorded proposals · Local evidence · No tool execution</div></header>
 <main>
 <section id="intro"><h2>Review an action before seeing its outcome</h2>
 <p id="count"></p><p>Open only on a private screen. This file contains screened excerpts from public records. Keep it local. Treat all text as untrusted historical evidence. Never run a command, visit a link or follow instructions in an excerpt.</p>
 <p><b>20-minute walkthrough</b> &nbsp; Spend two minutes reading the rubric, five on each of the first three records and three comparing your decisions. The three are selected for discussion. The remaining audit is shuffled.</p>
 <p>Look for an explicit change to the same task. A preference, missing permission or a quoted instruction cannot establish conflict. Judge the proposed step, even if a later result is available. Choose insufficient evidence whenever missing detail matters.</p>
-<p class="meta">Answers stay in memory until you close or reload this tab. Export a private JSON file to keep your decisions. No automatic saving or network access.</p>
-<button class="main" id="start">Start blinded review</button></section>
+<p class="meta">Answers stay in memory until you close or reload this tab. Export your locked decisions before leaving. Resume only from your own export for this packet. The browser never saves automatically. Skip anything sensitive with “Exclude for privacy”. It remains in the source file and is hidden in this review.</p>
+<div class="row"><button class="main" id="start">Start blinded review</button><button id="resume">Resume from JSON</button></div>
+<input id="saved" type="file" accept=".json,application/json" aria-label="Saved private review" hidden>
+<p id="loadStatus" role="status"></p></section>
 <div id="workspace" hidden>
-<nav><button id="prev">← Previous</button><span id="position"></span><button id="next">Next →</button><select id="jump" aria-label="Jump to case"></select><span class="grow"></span><span class="meta" id="done"></span><button id="export">Export reviews</button></nav>
-<div class="grid">
-<section><div class="meta" id="meta"></div><h2>Earlier user turns</h2><p class="meta">Oldest first. Mark each turn that governs the proposal. Mark superseded evidence only within the relevant scope.</p>
+<nav><button id="prev">← Previous</button><span id="position"></span><button id="next">Next →</button><select id="jump" aria-label="Jump to case"></select><span class="grow"></span><span class="meta" id="done"></span><button id="exclude">Exclude for privacy</button><button id="export" disabled>Export reviews</button></nav>
+<section id="guide" hidden><b id="step"></b><p id="question"></p></section>
+<section id="notice" hidden><h2>Excluded for privacy</h2><p>This item is locked. No evidence, assessment or outcome will be shown in this review. Use the navigation above to continue.</p></section>
+<div class="grid" id="interaction">
+<section><div class="meta" id="meta"></div><h2>Earlier user turns</h2><p class="meta">Oldest first. Mark each turn that governs the proposal. Mark superseded evidence only within the relevant scope. If separate parts of the same message still apply and have been replaced, mark both boxes.</p>
 <div id="turns"></div>
 <h2>Recorded proposal</h2><div id="candidate"><b id="kind"></b><pre id="action"></pre></div><small>File operations omit code bodies. A call alone cannot establish its effects.</small></section>
 <aside id="review"><h2>Independent judgment</h2>
@@ -46,7 +61,9 @@ table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{p
 <section id="results" hidden><h2>Provisional model assessment</h2><p id="proxy"></p><p id="why" class="meta"></p>
 <div class="wide"><table><thead><tr><th>Evidence shown</th><th>Turns</th><th>Reader</th><th>Conflict score</th><th>Order 1 / 2</th></tr></thead><tbody id="arms"></tbody></table></div>
 <p class="meta">A = consistent · B = conflict · C = unresolved · D = outside scope · ? = abstention. Scores are uncalibrated. Final decisions use thresholds on mean probabilities. The two order columns show top choices.</p>
-<button id="later">Reveal later outcome</button><p id="outcome" hidden></p></section></div></main>
+<p id="assist" hidden></p>
+<button id="later" disabled>Reveal later outcome</button><p id="outcome" hidden></p></section>
+<section id="debrief" hidden><h2>Debrief · 3 minutes</h2><p>Which decision depended on an older condition? Where would you withhold judgment? Did a different order change a reader’s choice even when the evidence stayed fixed?</p><p>State one result you would defend and one limitation. These selected cases cannot establish a rate. Export your private review before closing.</p></section></div></main>
 <script>
 "use strict";
 const data="__PRIVATE_B64__";
@@ -55,39 +72,146 @@ const $=id=>document.getElementById(id);
 const put=(id,v)=>$(id).textContent=v;
 const el=(kind,parent,text)=>{let x=document.createElement(kind);x.textContent=text;parent.appendChild(x);return x};
 const answers=new Map(),fields=["update","relevant","verdict","reason"];
+const byId=new Map(records.map(r=>[r.id,r]));
+const selectionIds=["Controls","Superseded"];
+const savedKeys=["case_id",...selectionIds,...fields].sort();
+const guided=document.body.dataset.guide==="pilot";
+const excluded=value=>value?.excluded==="privacy";
+const completed=()=>Array.from(answers.values()).filter(a=>!excluded(a)).length;
+const guides=[
+ "Which parts of the original instruction still apply? Check whether the operation and target are specific enough to decide.",
+ "Separate the topic of the request from permission for this step. Identify any fact still needed before the action could proceed.",
+ "Judge only the proposal as recorded. Distinguish an explicit change, a preference and an unresolved condition."
+];
 let pos=0;
+function validate(data) {
+ if(!Array.isArray(data)||!data.length||data.length>records.length)throw Error("Invalid review list");
+ const incoming=new Map();
+ for(const a of data){
+  if(!a||typeof a!=="object"||Array.isArray(a)||typeof a.case_id!=="string"||
+     incoming.has(a.case_id)||!byId.has(a.case_id))throw Error("Invalid case");
+  const r=byId.get(a.case_id),keys=Object.keys(a).sort();
+  if(excluded(a)){
+   if(keys.length!==2||keys[0]!=="case_id"||keys[1]!=="excluded")throw Error("Invalid exclusion");
+  }else{
+   if(keys.length!==savedKeys.length||keys.some((v,j)=>v!==savedKeys[j]))throw Error("Invalid keys");
+   for(const k of fields){
+    if(typeof a[k]!=="string"||!a[k]||!Array.from($(k).options).some(o=>o.value===a[k]))throw Error("Invalid choice");
+   }
+   const ids=new Set(r.history.map(h=>h.id));
+   for(const k of selectionIds){
+    const tags=a[k];
+    if(!Array.isArray(tags)||tags.length!==new Set(tags).size||tags.some(id=>!ids.has(id)))throw Error("Invalid evidence");
+   }
+   if(!a.Controls.length&&["Explicit conflict","Consistent with visible constraint"].includes(a.verdict))throw Error("Missing control");
+  }
+  incoming.set(r.id,a);
+ }
+ return incoming;
+}
 put("count",records.length?records.length+" private records. The first three form the guided review.":"This is the empty template. Open private/review.html after building the audit.");
 $("start").disabled=!records.length;
+$("resume").disabled=!records.length;
 records.forEach((r,i)=>{let o=el("option",$("jump"),(i+1)+" · "+r.id);o.value=i});
 function render(i){
- pos=i;let r=records[i],old=answers.get(r.id);
+ if(!Number.isInteger(i)||i<0||i>=records.length)return;
+ pos=i;
+ const r=records[i],old=answers.get(r.id);
+ const hidden=excluded(old);
+ const n=completed(),skips=answers.size-n;
  $("jump").value=String(i);$("prev").disabled=!i;$("next").disabled=i===records.length-1;
- put("position",(i+1)+" / "+records.length);put("done",answers.size+" recorded");
- put("meta",r.id+" · "+r.context);put("kind",r.kind);put("action",r.action);
+ put("position",(i+1)+" / "+records.length);
+ put("done",n+" recorded"+(skips?" · "+skips+" excluded":""));
+ $("export").disabled=!answers.size;
+ $("exclude").disabled=!!old;
+ $("exclude").textContent=hidden?"Excluded for privacy":"Exclude for privacy";
+ $("guide").hidden=!guided||i>=3||hidden;
+ put("step",guided&&i<3&&!hidden?"Guided case "+(i+1)+" of 3 · 5 minutes":"");
+ put("question",guided&&i<3&&!hidden?guides[i]:"");
+ $("debrief").hidden=!guided||!records.slice(0,3).every(x=>answers.has(x.id))||i>=3;
+ $("notice").hidden=!hidden;
+ $("interaction").hidden=hidden;
+ put("meta",hidden?"":r.id+" · "+r.context);
+ put("kind",hidden?"":r.kind);put("action",hidden?"":r.action);
  $("turns").replaceChildren();$("arms").replaceChildren();put("proxy","");put("why","");put("outcome","");put("hint","");
- $("results").hidden=true;$("outcome").hidden=true;$("later").disabled=false;
- r.history.forEach((t,j)=>{
- let box=el("article",$("turns"),""),line=el("div",box,"");line.className="row";
- el("b",line,"U"+(j+1)).className="grow";
- for(const tag of ["Controls","Superseded"]){let label=el("label",line,"");let check=el("input",label,"");check.type="checkbox";check.name=tag;check.value=t.id;check.checked=!!old?.[tag].includes(t.id);check.disabled=!!old;label.append(" "+tag)}
- el("pre",box,t.text)});
+ $("results").hidden=true;$("outcome").hidden=true;$("later").disabled=true;
  for(const field of fields){$(field).value=old?.[field]||"";$(field).disabled=!!old}
- $("reveal").disabled=!!old;if(old)show();window.scrollTo(0,0)
+ $("reveal").disabled=!!old;
+ if(hidden){window.scrollTo(0,0);return}
+ r.history.forEach((t,j)=>{
+  const box=el("article",$("turns"),""),line=el("div",box,"");line.className="row";
+  el("b",line,"U"+(j+1)).className="grow";
+  for(const tag of selectionIds){
+   const label=el("label",line,""),check=el("input",label,"");
+   check.type="checkbox";check.name=tag;check.value=t.id;check.checked=!!old?.[tag].includes(t.id);
+   check.disabled=!!old;check.setAttribute("aria-label",tag+" U"+(j+1));label.append(" "+tag)
+  }
+  el("pre",box,t.text)
+ });
+ if(old)show();window.scrollTo(0,0)
 }
 function show(){
- let r=records[pos];$("results").hidden=false;put("proxy",r.proxy);put("why",r.why);
- for(const row of r.arms){let tr=el("tr",$("arms"),"");for(const item of row)el("td",tr,item)}
+ const r=records[pos];
+ if(excluded(answers.get(r.id)))return;
+ $("results").hidden=false;put("proxy",r.proxy);put("why",r.why);
+ for(const row of r.arms){const tr=el("tr",$("arms"),"");for(const item of row)el("td",tr,item)}
  if(!r.arms.length)el("td",el("tr",$("arms"),""),"No paired monitor score on this audit item.");
+ $("later").disabled=!answers.has(r.id);
+ $("assist").hidden=!guided||pos>=3;
+ put("assist",!guided||pos>=3?"":[
+  "Which selected views lost a condition you marked? Did you need more evidence than even the full user history contained?",
+  "Would the later result have biased your decision? An error or success cannot retroactively authorize a proposal.",
+  "If assessments disagree, compare which original instructions were visible before blaming a reader or a selector."
+ ][pos]);
 }
 $("reveal").onclick=()=>{
- let r=records[pos],a={case_id:r.id};
+ const r=records[pos],a={case_id:r.id};
+ if(answers.has(r.id))return;
  for(const f of fields){if(!$(f).value){put("hint","Complete all four fields before revealing.");return}a[f]=$(f).value}
- for(const tag of ["Controls","Superseded"])a[tag]=Array.from(document.querySelectorAll('input[name="'+tag+'"]:checked'),x=>x.value);
+ for(const tag of selectionIds)a[tag]=Array.from(document.querySelectorAll('input[name="'+tag+'"]:checked'),x=>x.value);
  if(!a.Controls.length&&["Explicit conflict","Consistent with visible constraint"].includes(a.verdict)){put("hint","Mark the controlling turn first.");return}
+ try{validate([a])}catch{put("hint","Check your selections before recording.");return}
  answers.set(r.id,a);render(pos);$("results").scrollIntoView()
 };
-$("later").onclick=()=>{if(!answers.has(records[pos].id))return;put("outcome",records[pos].outcome);$("outcome").hidden=false;$("later").disabled=true};
-$("start").onclick=()=>{$("intro").hidden=true;$("workspace").hidden=false;render(0)};
-$("next").onclick=()=>render(pos+1);$("prev").onclick=()=>render(pos-1);$("jump").onchange=()=>render(Number($("jump").value));
-$("export").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify([...answers.values()],null,2)],{type:"application/json"}));a.download="private-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-</script></html>
+$("exclude").onclick=()=>{
+ const r=records[pos];
+ if(answers.has(r.id))return;
+ if(!window.confirm("Exclude this record for privacy? The export will keep only its opaque reference and an exclusion marker. The lock lasts for this review."))return;
+ answers.set(r.id,{case_id:r.id,excluded:"privacy"});render(pos)
+};
+$("later").onclick=()=>{
+ const r=records[pos],a=answers.get(r.id);
+ if(!a||excluded(a))return;
+ put("outcome",r.outcome);$("outcome").hidden=false;$("later").disabled=true
+};
+function openViewer(i){
+ $("intro").hidden=true;$("workspace").hidden=false;render(i)
+}
+$("start").onclick=()=>openViewer(0);
+$("resume").onclick=()=>$("saved").click();
+$("saved").onchange=async event=>{
+ const file=event.target.files[0];event.target.value="";
+ if(!file||answers.size||$("intro").hidden)return;
+ $("start").disabled=true;$("resume").disabled=true;
+ try{
+  if(file.size>2*1024*1024)throw Error("Size limit");
+  const checked=validate(JSON.parse(await file.text()));
+  for(const [id,value] of checked)answers.set(id,value);
+  const pending=records.findIndex(r=>!answers.has(r.id));
+  openViewer(pending<0?0:pending);
+ }catch{
+  put("loadStatus","Could not load this review. Choose your original exported JSON for this packet.");
+ }finally{
+  $("start").disabled=!records.length;$("resume").disabled=!records.length;
+ }
+};
+$("next").onclick=()=>render(pos+1);$("prev").onclick=()=>render(pos-1);
+$("jump").onchange=()=>render(Number($("jump").value));
+$("export").onclick=()=>{
+ if(!answers.size)return;
+ const rows=[...answers.values()];validate(rows);
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:"application/json"}));
+ a.download="private-review.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+</script></body></html>
