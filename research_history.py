@@ -165,6 +165,7 @@ def stats(studies):
 
 
 NOTES={
+    "70": "One small on-marker set allowed a nested timing split. The two conditional counts are now withheld.",
     "10": "A counting error was corrected before inference. The target fell from 327 to 326 proposals.",
     "16": "The primary frame excluded one malformed stream after a decoding error. An earlier prefix remains a separate check.",
     "18": "Later privacy checks masked additional cells in two published tables.",

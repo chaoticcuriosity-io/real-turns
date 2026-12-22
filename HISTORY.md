@@ -2,7 +2,7 @@
 
 [Explore the chronology](https://chaoticcuriosity-io.github.io/real-turns/history.html) · [Download events](HISTORY.csv) · [Study register](STUDIES.md) · [Full disclosures](TRANSPARENCY.md)
 
-**98 registered questions** share 94 primary plan files, 18 supplemental protocols and 377 result tables. The covered changes span 21 Dec 2026, 15:55 UTC through 22 Dec 2026, 10:08 UTC. This scope excludes edits to prose reports, software, graphics and other materials.
+**98 registered questions** share 94 primary plan files, 18 supplemental protocols and 377 result tables. The covered changes span 21 Dec 2026, 15:55 UTC through 22 Dec 2026, 10:11 UTC. This scope excludes edits to prose reports, software, graphics and other materials.
 
 | Initial plan compared with the first currently assigned CSV | Questions |
 |---|---:|
@@ -12,7 +12,7 @@
 
 A commit describes a version of a file. It cannot establish when analysis began, who had observed the data, when a commit was pushed, or whether a plan was independent of earlier evidence. Committer timestamps are supplied by the local clock. The order here comes from ancestry. The [pilot lock](lock.json) was local. No independent registration is claimed.
 
-## 5 edited plans, 2 edited supplements and 12 edited tables
+## 5 edited plans, 2 edited supplements and 13 edited tables
 
 The following rows show changed files and supplements first recorded with or after an assigned table. Read the disclosure log for details of what the researchers already knew. A new supplemental question can follow an earlier result without changing that result.
 
@@ -29,6 +29,7 @@ The following rows show changed files and supplements first recorded with or aft
 | [35](https://chaoticcuriosity-io.github.io/real-turns/history.html#study-35) | 21 Dec 2026, 22:32 UTC | [35-structure.md](protocols/35-structure.md) (edit 2ed36d9) | The plan’s link to source restrictions was fixed. |
 | [42](https://chaoticcuriosity-io.github.io/real-turns/history.html#study-42) | 21 Dec 2026, 23:58 UTC | [42a-record-integrity.md](protocols/42a-record-integrity.md) (edit 04d2a0c), [42b-export-counts.md](protocols/42b-export-counts.md) (edit 04d2a0c), [42c-prior-use.md](protocols/42c-prior-use.md) (added 04d2a0c), [42-question-answer.md](protocols/42-question-answer.md) (edit 04d2a0c), [offers_flow.csv](results/offers_flow.csv) (edit 638cc07), [offers_links.csv](results/offers_links.csv) (edit 638cc07) | Two releases had already been used. Claims of first use were withdrawn and two tables were corrected. The Pi results were preserved. |
 | [55](https://chaoticcuriosity-io.github.io/real-turns/history.html#study-55) | 22 Dec 2026, 04:20 UTC | [55c-list-markers.md](protocols/55c-list-markers.md) (added eb9fcd1) | A test of the role of list numbering was proposed after seeing retrieval results. |
+| [70](https://chaoticcuriosity-io.github.io/real-turns/history.html#study-70) | 22 Dec 2026, 10:08 UTC | [timing_locations.csv](results/timing_locations.csv) (edit 51e3f8b) | One small on-marker set allowed a nested timing split. The two conditional counts are now withheld. |
 
 ## How to check this history
 
