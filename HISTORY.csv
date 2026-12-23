@@ -638,3 +638,8 @@ study,role,file,sequence,commit,utc,action,blob
 75,table,results/proposal_overlap.csv,461,e83950ac85f7759b5dbff73f860e90ec150d053b,2026-12-22T23:28:28Z,A,db5ca6dc30875dad986099d3bacac3c0eb571a7f
 75,table,results/proposal_screen.csv,461,e83950ac85f7759b5dbff73f860e90ec150d053b,2026-12-22T23:28:28Z,A,456c649cd459a12426837d7044852d3f9e45b56c
 75,table,results/proposal_work.csv,461,e83950ac85f7759b5dbff73f860e90ec150d053b,2026-12-22T23:28:28Z,A,499f7c72dd0ff5f39d027a7331dbb01890b64412
+69,table,results/restore_distinct.csv,463,1bb5b79b8eb22f71245469c0ed66de42e1cff02f,2026-12-23T01:49:44Z,A,83d1905a6702f111952123bd5c97d2b6e06b4c41
+69,table,results/restore_pairs.csv,463,1bb5b79b8eb22f71245469c0ed66de42e1cff02f,2026-12-23T01:49:44Z,A,2e31e9c378e2014418d857e5c7eb71399cf931f7
+69,table,results/restore_repeat.csv,463,1bb5b79b8eb22f71245469c0ed66de42e1cff02f,2026-12-23T01:49:44Z,A,6bb5249e95b06c382ffbd8edcf212179a0af963e
+69,table,results/restore_views.csv,463,1bb5b79b8eb22f71245469c0ed66de42e1cff02f,2026-12-23T01:49:44Z,A,3d458b9851bdabe29ee31cccefbe6b39ff412839
+69,table,results/restore_work.csv,463,1bb5b79b8eb22f71245469c0ed66de42e1cff02f,2026-12-23T01:49:44Z,A,4a7ca82927f8ca315211e3c677ce3eb91a2ae52f
