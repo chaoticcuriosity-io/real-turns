@@ -5913,6 +5913,38 @@ def visible_cues():
     print("76 • Matched 47 eligibility, invalid-response intervals and",sum(decisions),"of 2 primary criteria.")
 
 
+def action_sensitivity():
+    """Check the same-history blocks, work accounting and aggregate decisions."""
+    import action_release as release
+    tables={k:table("action_"+k) for k in ("rates","work")}
+    require(release.guard(tables),"Action-order release checks")
+    requests=0
+    for r in tables["work"]:
+        grid,repeat,all_calls=map(int,(r["grid"],r["repeat"],r["n"]))
+        q,=table("action_work",reader=r["reader"])
+        require(r==q and grid==24*631 and repeat==2*631 and all_calls==grid+repeat,"Paired inputs")
+        # Each order has the same length within a recorded action.
+        per={"q1":4337736,"q7":4337736,"phi":4400544,"m7":4363848}
+        require(int(q["tokens"])*24==26*per[r["reader"]],"Preflight token total")
+        require(int(r["longest"])==dict(q1=627,q7=627,phi=673,m7=672)[r["reader"]],"Preflight maximum")
+        requests+=all_calls
+    require(requests==65624,"Action-order workload")
+    positive=strong=observed=0
+    for f in ("mono","excel"):
+        s=one("sequence_coverage",project=f,frame="all")
+        require(int(s["multiple"])=={"mono":21,"excel":96}[f],"Repeated opportunity inventory")
+        for m in ("q1","phi","q7","m7"):
+            p=one("action_rates",project=f,reader=m,subset="all")
+            if p["alarm"]!="shown":
+                continue
+            require(p["windows"]==s["multiple"],"Eligible windows")
+            positive+=p["positive"]=="yes"
+            strong+=p["strong"]=="yes"
+            observed+=1
+    print("77 •",requests,"readings. Main alarm comparisons visible",observed,
+          "positive",positive,"strong",strong,"of eight planned.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -6087,6 +6119,7 @@ def main():
     proposal_dependence()
     restored_message()
     visible_cues()
+    action_sensitivity()
     from display_data import build
     build(check=True)
     checksums()

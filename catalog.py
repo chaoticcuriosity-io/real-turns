@@ -147,6 +147,7 @@ RULES="""
 58 - adjustment_*
 75 - proposal_screen proposal_work proposal_overlap proposal_checks
 76 - cue_work cue_pairs cue_diagnostics cue_filter
+77 action_analysis action_rates action_work
 All workload compute_ledger
 """.strip()
 

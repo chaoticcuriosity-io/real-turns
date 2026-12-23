@@ -676,3 +676,11 @@ A separate post-run encoding check also rebuilt all 635,520 input sequences with
 A local session restart interrupted [76](protocols/76-cue-visibility.md) and [77](protocols/77-same-history.md) at about 02:16 UTC on 23 December 2026. We verified the processes had stopped, saved the interrupted logs locally and checked completion counts without inspecting the partial responses. Study 76 had 2,928 Qwen and 2,880 Llama entries. Study 77 had finished Qwen 1.5B and Phi and saved 68 main Qwen 7B blocks. No Mistral block had been written.
 
 Both resumed with the same models and inputs. The [chat worker](cue_visibility.py) checked the saved request identities and resumed Llama at 2,881. The [tool worker](action_order.py) verified already completed blocks and computed only missing blocks. A request or block interrupted before it was saved could have run twice. The analyses count saved entries only. All 5,856 [chat readings](CUE_VISIBILITY.md) were valid.
+
+### Same-history comparison and release checks
+
+[Study 77](SAME_HISTORY.md) completed all 65,624 readings after the [session restart](#recovering-the-chat-and-tool-panels). Two of eight primary comparisons were withheld as complete blocks. There is no directional claim for either. No run changed the registered window weights or the all-eight criterion.
+
+An extra publication check stopped the transfer because the column named `score` resembled an individual model output. We confirmed with [the release checker](action_release.py) that this column only indicates whether the two aggregate score distances and their contrast are shown or withheld. We restricted the exception to those two exact markers in that one public table. No individual score was exported.
+
+A second reconstruction in an isolated working directory recreated the request windows and the input checks, regenerated both tables from the complete model grids, and matched the two release files. This reuses the saved readings.

@@ -78,9 +78,13 @@ ENTRIES = {
         "65",
     ],
     "77": [
-        "pending",
-        "Four readers compare real tool requests after the same user turn under all 24 orders of the verdicts.",
-        "Two different steps can warrant the same verdict. This tests variation in a reader without judging applicability.",
+        "missed",
+        "In @ of six reportable comparisons, a neighboring answer swap changed alarms more often than a different recorded request under the same user history.",
+        "The other two reportable comparisons went the opposite way. Two of eight were withheld. We do not know which actions required different treatment.",
+        "action_rates",
+        "subset=all positive=no",
+        "count",
+        "4",
     ],
     "78": [
         "pending",
