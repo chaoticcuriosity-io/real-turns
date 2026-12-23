@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 from findings import collect, LABELS
 import study_links
+import reading_links
 import sys
 
 ROOT=Path(__file__).resolve().parent
@@ -200,9 +201,10 @@ def contents():
 <main id="main" class="wrap">
 <div class="eyebrow">Research record &nbsp; / &nbsp; Methods and results</div>
 <h1>Study register</h1><p class="intro">Find a result, see its limits and check the plan against the analysis. Several questions reuse the same decisions.</p>
-<p class="fine">First record opens the earliest public version. Changes are linked with each plan. Data opens a key table. See <a href="{MAIN}SOURCE_REGISTER.md">source reuse and model revisions</a> before comparing studies.</p>"""]
+<p class="fine">First record opens the earliest public version. Changes are linked with each plan. Data opens a key table. Page links point to the <a href="real-turns.pdf">paper and supplement</a>. Transcript times link to selected sections of the <a href="conference.html">film</a>. See <a href="{MAIN}SOURCE_REGISTER.md">source reuse and model revisions</a> before comparing studies.</p>"""]
     # Group checked findings by scientific topic
     records, findings_csv = collect(GROUPS)
+    destinations=reading_links.destinations(records)
     ancestry=study_links.parse(records)
     additions,sources=study_links.options(ancestry)
     measured = sum(bool(r["source_table"]) for r in records.values())
@@ -228,7 +230,7 @@ def contents():
     page.append('<nav id="topics" aria-label="Sections">'+"".join(f'<a href="#{tag}">{title}</a>' for tag,title,_ in GROUPS)+'</nav>')
     md=["# Study register","",INTRO,"",note,"",
         "[Search the findings](https://chaoticcuriosity-io.github.io/real-turns/studies.html) · [Download findings CSV](FINDINGS.csv) · [Shared evidence](EVIDENCE_MAP.md) · [Check a number](REPRODUCE.md#study-register)","",
-        "First record opens the first public version. Changes are linked with each plan. Data opens one key table. See the [decision log](TRANSPARENCY.md), [commit history](HISTORY.md), [searchable table index](https://chaoticcuriosity-io.github.io/real-turns/tables.html), [field guide](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md)."]
+        "First record opens the first public version. Changes are linked with each plan. Data opens one key table. Page links locate the corresponding discussion in the [paper and supplement](docs/real-turns.pdf). Selected questions also link to the [film transcript](docs/conference.html#transcript). See the [decision log](TRANSPARENCY.md), [commit history](HISTORY.md), [searchable table index](https://chaoticcuriosity-io.github.io/real-turns/tables.html), [field guide](TABLES.md), [source reuse and model revisions](SOURCE_REGISTER.md) and [replication commands](REPRODUCE.md)."]
     for tag,title,items in GROUPS:
         page.append(f'<section id="{tag}"><h2>{title}</h2>')
         md.extend(["","## "+title,"","| Study | Question and design | Finding and limitation | Materials |","|---|---|---|---|"])
@@ -248,6 +250,8 @@ def contents():
                          f'<p>Filter <code>{escape(filt)}</code> · Rows used {r["rows_used"]}</p>'
                          f'<p>Operation <code>{escape(r["operation"])}</code> · '
                          f'<a href="{MAIN}REPRODUCE.md#study-register">How to check</a></p></details>')
+            hlinks+="".join(f'<a href="{url}">{label}</a>' for label,url in destinations[code])
+            paths.extend((name,reading_links.SITE+url) for name,url in destinations[code])
             mlinks=" · ".join(f"[{name}]({href})" for name,href in paths)
             md.append(f"| [{code}](https://chaoticcuriosity-io.github.io/real-turns/studies.html#study-{code}) | **{q}**<br>{scope} | **{label}**<br>{answer}<br><em>{limit}</em> | {mlinks} |")
             a=ancestry[code]

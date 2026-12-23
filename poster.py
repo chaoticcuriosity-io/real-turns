@@ -10,7 +10,7 @@ from paper_layout import (ROOT, SITE, GH, INK, TEAL, MUTE, RUST, LINE, PALE, WHI
                           DATE, HexColor, data, one, project, reader, font_notice)
 
 # Set to a public revision when drafting so printed links stay stable.
-REV="9866469"
+REV="v0.3.0"
 W=1500
 S=A0[0]/W
 H=A0[1]/S

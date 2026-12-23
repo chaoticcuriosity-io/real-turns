@@ -2,21 +2,24 @@
 
 Read [REPORT.md](REPORT.md) for findings, [REVIEW.md](REVIEW.md) for the 20-minute walkthrough, and [PLAN.md](PLAN.md) for the locked protocol. The private compiled viewer (`private/review.html`) is local to this workstation. See [RELATED.md](RELATED.md) for provenance, public sources, limitations and the landing-page preview incident.
 
-## Rebuild the short technical report
+The [release verification log](TRANSPARENCY.md#research-edition-checks-on-23-december-2026-utc) distinguishes checks on the public files from calculations that need the original protected inputs. It also records failures encountered while preparing this edition.
 
-[Read the eight-page draft](docs/brief.pdf). The footer identifies the public revision used for its results. The linked files point to that revision. The site and the full register can change as later analyses finish.
+## Rebuild the paper and short technical report
+
+Read the [eight-page technical report](docs/brief.pdf) or the [working paper and supplement](docs/real-turns.pdf). The footers identify the public release. Contents on pages 21 and 22 link to every section. The numbered study links in the footers return to the online register.
 
 Run from a public Git checkout with CPython 3.12. The builder uses local aggregate tables and public text only. In a fresh environment on Windows x64 the following commands reproduced the exact PDF bytes. Other platforms can differ in compression or layout. Replace `Scripts` with `bin` and use forward slashes on Unix.
 
 ```powershell
 python -m venv .pdf
 .\.pdf\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: -r paper-requirements.txt
+.\.pdf\Scripts\python.exe paper.py --draft
 .\.pdf\Scripts\python.exe brief.py --draft
 .\.pdf\Scripts\python.exe poster.py --draft
 .\.pdf\Scripts\python.exe report_test.py
 ```
 
-`--draft` keeps the new file under `output/pdf` for comparison. [The check](report_test.py) reads the written document, checks the page count and navigation, validates link types and repository paths, and compares table entries to the CSVs. It checks the report’s two charts against their axes and the poster’s figures against the alarm counts, changes and list turnovers. It does not contact any link target or verify all numerical statements in the prose. The [broader arithmetic checks](#verify-public-results-without-reconstructing-conversations) and the separate model replays below address different questions.
+`--draft` keeps the new file under `output/pdf` for comparison. [The check](report_test.py) reads the written document, checks the page count and navigation, validates link types and repository paths, and compares table entries to the CSVs. It checks all 103 pages against the contents, verifies the study links and caption numbering, and measures selected figures directly in the PDF. It also checks the short report’s two charts against their axes and the poster’s figures against the alarm counts, changes and list turnovers. It does not contact any link target or verify all numerical statements in the prose. The [broader arithmetic checks](#verify-public-results-without-reconstructing-conversations) and the separate model replays below address different questions.
 
 ### Print the poster
 
@@ -36,7 +39,7 @@ Use [the production and verification instructions](FILM.md) for the animated tal
 
 ## Read the project offline
 
-Both early preview archives are superseded. Use the commands below in a new clone of the current branch to build `output/real-turns-reader.zip` locally. Extract the complete folder and open `index.html` in a browser. Use `studies.html` to look up a comparison, its limitations, plan and analysis. Open `tables.html` to browse the aggregate files. `read/analysis.ipynb.html` displays the saved notebook results. The ZIP includes the original notebook and CSV files. Local interactive figures use JavaScript. The rendered articles, source listings and tables work without it. Original repositories, external publications and historical commits still require a connection.
+Both early preview archives are superseded. [Download the offline edition](https://github.com/chaoticcuriosity-io/real-turns/releases/download/v0.3.0/real-turns-reader.zip) or use the commands below in a clean checkout of tag `v0.3.0` to build `output/real-turns-reader.zip` locally. Extract the complete folder and open `index.html` in a browser. Use `studies.html` to look up a comparison, its limitations, plan and analysis. Open `tables.html` to browse the aggregate files. `read/analysis.ipynb.html` displays the saved notebook results. The ZIP includes the original notebook and CSV files. Local interactive figures use JavaScript. The rendered articles, source listings and tables work without it. Original repositories, external publications and historical commits still require a connection.
 
 The archive contains the results available at its source revision. GitHub also provides the source code for that revision. Never transfer the private working directory. To build a portable copy from a clean public Git checkout, use Python 3.12 and a separate environment. Run from the repository root.
 
@@ -857,7 +860,8 @@ Use the same protected records and completed [position-label study](POSITION_LAB
 
 1. `python missing_turns.py --plan` reconstructs 4,488 requests per reader. It checks the original user strings, proposed action, prior scores’ input keys, indices before selection, target codes under both assignments and identical choices across orientations. `python missing_analysis.py --check-inputs` checks the two full cross-products by proposal, membership in linked groups and the structural absence rule without opening the new answers.
 2. With exclusive use of the same Spark service, `python program.py --missing-turns` repeats both checks, collects missing responses only, checks the source state again and analyzes the complete set. A valid earlier response in this experiment can be resumed. No answer from the positive controls in study 60 substitutes for a new one.
-3. After all requests finish, run `python missing_analysis.py` to reproduce the three summaries offline. It validates inputs against all outputs, retains false citations, correct citations, unclear and invalid attempts separately in the protected analysis and accounts for work. The public files carry no individual answers or identified groups. `python -S missing_release.py` checks the three released files without a model or private data once those results are available.
+3. After all requests finish, run `python missing_analysis.py` to reproduce the three summaries offline. It validates inputs against all outputs, retains false citations, correct citations, unclear and invalid attempts separately in the protected analysis and accounts for work. The public files carry no individual answers or identified groups. `python -S missing_release.py` checks the three released files without a model or private data.
+4. From the protected checkout, run `python -B recheck_missing.py` after step 3. This [post-result check](recheck_missing.py) locates each target in the displayed codes and recounts passes and the always-absent baseline across all 24 rows. The check uses the same examples and saved answers as the original analysis. It adds no new observations.
 
 The disclosure check links Full, One, Two and joint success for each reader and project. It checks intersection and union counts, both directions of change, their sum, and the corresponding One and Two counts for always reporting absence. This conservative extension of the singleton guard was specified in code before inference. Conditional diagnostics use a separate shared release decision across the two retrieved views, both orientations and both target-presence conditions. Rates round outwards after taking ratios. These limits restrict the detail released in these columns. Exact success margins can still constrain other quantities. For example, on a one-message display the always-absent rule determines how many proposals have any target in view. These safeguards do not imply anonymity or differential privacy.
 
@@ -898,6 +902,8 @@ Run `python -S screening_data.py --check` to check the [shared screen comparison
 A clean temporary checkout regenerated the seven pilot schedule tables, the six coupled measurement tables and all three unsupported-agreement tables offline. In a targeted run from empty results, execute `python paired_schedule.py --previous` before `python matched_chat_analysis.py` because the latter consumes the pilot fit. The first targeted command omitted this dependency and stopped. The full offline sequence already contains it. Rebuild the [36 interactive comparisons](https://chaoticcuriosity-io.github.io/real-turns/agreement.html) from public counts with `python -S agreement_data.py`, check with `python -S agreement_data.py --check` and run `node site.test.cjs` after the locked JavaScript test install.
 
 ## Paper metadata
+
+[Citation File Format](CITATION.cff) and [BibTeX](CITATION.bib) identify the versioned paper. The [release](https://github.com/chaoticcuriosity-io/real-turns/releases/tag/v0.3.0) includes a [SHA-256 manifest](https://github.com/chaoticcuriosity-io/real-turns/releases/download/v0.3.0/SHA256SUMS) for the tracked files other than the manifest itself. Run `python -S verify_public.py` in a release checkout. A file digest tests the bytes that were published. It cannot verify the scientific interpretation.
 
 The [reference index](REFERENCES.md) and [BibTeX file for related work](REFERENCES.bib) are generated with `python -S bibliography.py`. Use `python -S bibliography.py --check` to verify both files offline against the versioned records and the Markdown documents that cite them. The generator checks academic links on the publication hosts listed in its source. It treats the venue version and archived preprint of a matched paper as two records for the same work. It deliberately does not download papers or check results in them. Web documentation and dataset cards are cited separately. As an extra format check, the BibTeX file was parsed locally with Pybtex 0.25.1 and compared against the metadata by entry, title, URL, author count, year and archive version.
 

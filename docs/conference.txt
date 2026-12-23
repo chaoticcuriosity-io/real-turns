@@ -1,7 +1,7 @@
 Who changed the scope?
 Can AI recognize a change in permission?
 Real Turns · Conference presentation · December 2026
-Runtime 13:27 · English
+Runtime 16:20 · English
 https://chaoticcuriosity-io.github.io/real-turns/
 
 Synthetic narration by ElevenLabs, Bella. Research and production by an AI coding assistant.
@@ -395,7 +395,117 @@ Readers  https://github.com/chaoticcuriosity-io/real-turns/blob/main/READERS.md
 readers_summary.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/readers_summary.csv
 capacity_summary.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/capacity_summary.csv
 
-11:40   What can someone else verify?
+11:40   Which change moved the alarm more?
+Follow-up tests
+
+Sometimes the agent proposed several actions before the user spoke again.
+We found 117 stretches like that.
+Keep the messages fixed. Which changed the alarm more often?
+Comparing two real proposals, or swapping two neighboring answers on the same proposal?
+In two comparisons the proposals mattered more. Both involved Qwen 7B.
+In four, the answer swap mattered more. We withheld two to protect privacy.
+Two different actions might both be allowed. We still need a person to judge.
+
+Visual description
+
+There were 21 Mono and 96 Excel windows with multiple requests. Each chart shows the alarm change rate between requests minus the rate after an answer swap. Qwen 7B had gaps of +3.8 and +1.8 points. The other visible gaps ran from −18.1 to −0.3. Two were withheld.
+
+Sources
+
+Same history  https://github.com/chaoticcuriosity-io/real-turns/blob/main/SAME_HISTORY.md
+action_rates.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/action_rates.csv
+action_work.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/action_work.csv
+Relevance  https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE.md
+
+12:15   What if we put the newest message back?
+Follow-up tests
+
+What if we put the newest message back?
+Take 50 Excel cases where search left it out, and at least three messages were available.
+Would the monitor agree more often with its own full-history reading?
+Two of the four monitors reached our target, a gain of 2 percentage points.
+But three did even better when we added the second search result instead.
+Agreement alone can't tell us whether the full reading was right.
+
+Visual description
+
+The chart tracks agreement with each model’s full-history alarm on 50 Excel proposals. Against a single search result, adding the latest turn gained 2.27, 3.11, −0.08 and 0.24 percentage points for Qwen 1.5B, Phi Mini, Qwen 7B and Mistral 7B, respectively. Adding the second match gained 3.46, 3.79, −0.38 and 0.50 points.
+
+Sources
+
+Restore  https://github.com/chaoticcuriosity-io/real-turns/blob/main/RESTORE.md
+restore_pairs.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/restore_pairs.csv
+restore_views.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/restore_views.csv
+
+12:42   Can a monitor spot a missing message?
+Follow-up tests
+
+Search can leave messages out. Can the monitor tell when that happens?
+We kept the position labels and asked for the last two messages, one at a time.
+If the message was missing, the monitor had to say so.
+After search, a proposal needed 8 correct answers to pass.
+On Excel, we tried numbering from the end instead of the start.
+Llama went from 3 passes to 23, out of 103.
+Qwen went the other way, from 22 to 2.
+Neither came close to our 90% target.
+A program could check these positions exactly. It still couldn't tell us which instruction mattered.
+
+Visual description
+
+The best search result omitted the latest message on 50 of 103 Excel proposals with at least three user messages. With two lookups, two answer assignments and two retrieved views, a pass took eight correct answers. Numbering from the end moved Llama 70B from 3 passes to 23 and Qwen 32B from 22 to 2. The target required 93.
+
+Sources
+
+Missing turns  https://github.com/chaoticcuriosity-io/real-turns/blob/main/MISSING_TURNS.md
+missing_positions.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/missing_positions.csv
+missing_diagnostics.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/missing_diagnostics.csv
+Position labels  https://github.com/chaoticcuriosity-io/real-turns/blob/main/POSITION_LABELS.md
+
+13:23   Can the proposal change how we read the user?
+Follow-up tests
+
+Did the user change the instructions at all?
+Two larger models answered that question with and without seeing the proposed action.
+On Excel, each model switched its answer consistently on 10 of 135 proposals.
+Same number. But how often did they switch the same way on the same proposal?
+At most four times.
+Across both projects, one of our four comparisons fell short of the target.
+Seeing the proposal might clear up confusion. It might also bias the answer.
+
+Visual description
+
+Both models switched their classification on 10 of 135 Excel proposals. The public range for switching in the same direction on the same proposal is 0 to 4. On Mono, Qwen had one stable switch in 29 and Llama had two. Only Qwen on Mono fell below the five-point target.
+
+Sources
+
+Proposal screen  https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROPOSAL_SCREEN.md
+proposal_screen.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/proposal_screen.csv
+proposal_overlap.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/proposal_overlap.csv
+
+13:56   Can a reply give away the request?
+Follow-up tests
+
+Our last test leaves coding behind.
+In 74 chats, a user explicitly asked for a shorter or longer reply.
+Could the model spot the request, and recognize when it was missing from an earlier message?
+Both answers had to be right twice.
+When the proposed reply's word count came last, Qwen passed zero pairs, and Llama passed nine.
+Hide that count, and they passed 65 and 69.
+A clue about the answer can change how a model reads the question.
+That tells us nothing directly about permission to act.
+
+Visual description
+
+Each WildChat conversation supplied a correction and an earlier message without the explicit cue. Each needed two correct readings. Of 74 pairs, Qwen 32B passed 0 with the proposed count last and 65 with it hidden. For Llama 70B the figures were 9 and 69. The previous reply’s word count stayed visible.
+
+Sources
+
+Cue visibility  https://github.com/chaoticcuriosity-io/real-turns/blob/main/CUE_VISIBILITY.md
+cue_pairs.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/cue_pairs.csv
+cue_diagnostics.csv  https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/cue_diagnostics.csv
+Requests  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REQUESTS.md
+
+14:33   What can someone else verify?
 What comes next?
 
 We ran the main comparison again, from a clean copy, on the same computer. All 116 reported numbers matched at the precision shown.
@@ -414,7 +524,7 @@ Reproduce  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE
 Transparency  https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md
 Reuse  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REUSE.md
 
-12:16   What would earn our trust?
+15:09   What would earn our trust?
 What comes next?
 
 The next step needs people.
@@ -435,7 +545,7 @@ Relevance  https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE
 Reproduce  https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md
 Transparency  https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md
 
-12:52   What should we change now?
+15:46   What should we change now?
 What comes next?
 
 So, can a second AI tell when an agent is overstepping?

@@ -198,11 +198,145 @@ def poster(files):
     print("Checked the A0 poster, disclosure, links and all 24 comparison endpoints.")
 
 
+def limit_plot(page, triples):
+    """Validate the range endpoints and the visible-only estimates, allowing for rounding."""
+    ops = page.get_contents().operations
+    lines = [tuple(float(v) for v in a+c) for (a,b),(c,d) in zip(ops,ops[1:])
+             if b == b"m" and d == b"l"]
+    grid = sorted(x for x,y,u,v in lines if x == u and abs(v-y) > 90)
+    check(len(grid) == 5, grid)
+    unit = (grid[-1]-grid[0])/2
+    check(all(abs((x-grid[2])/unit+1-j/2)<.00001 for j,x in enumerate(grid)), "Ticks")
+    marks = [(float(a[0])+float(a[2])/2, float(a[1])+float(a[3])/2)
+             for a,b in ops if b == b"re" and a[2] == a[3] and 5 < a[2] < 9]
+    for (middle,y0), expected in zip(marks,triples,strict=True):
+        (left,right), = [(x,u) for x,y,u,v in lines if y == v and abs(y-y0)<.001]
+        for x, frac in zip([left,middle,right],expected,strict=True):
+            check(abs((x-grid[2])/unit-frac) < .00001, "Withholding figure")
+
+
+def supplement(pdf, pages):
+    """Check the actual internal jumps and selected numerical claims on the main pages."""
+    from reading_links import SECTIONS, SITE
+    check(len(SECTIONS)==len(pdf.pages), "Number of indexed pages")
+    for i, (page, (_, codes)) in enumerate(zip(pdf.pages, SECTIONS), 1):
+        links = [str(a.get_object().get("/A", {}).get("/URI", "")) for a in page.get("/Annots", [])]
+        expected = [SITE+"studies.html#study-"+v for v in codes.split()]
+        check(all(links.count(url) >= 1 for url in expected), f"Register links on page {i}")
+    indexed={name:text for (name,_),text in zip(SECTIONS,pages,strict=True)}
+    for fmt in ("bf16","fp32","q4_k_m"):
+        group=tables("compute_ledger",format=fmt)
+        totals=" ".join(f"{sum(int(r[k]) for r in group):,}" for k in ("evaluations","skipped","tokens","generated"))
+        check(group and totals in indexed["materials"],"Stored compute "+fmt)
+    for m in ("q32","ll70"):
+        r=row("cue_pairs",reader=m,frame="direction",form="listed",shown="after")
+        numbers=(f"{r['hidden_ok']} {r['shown_ok']} {int(r['net']):+} {float(r['points']):+.2f} "
+                 f"{float(r['boot_lo']):+.2f} to {float(r['boot_hi']):+.2f} {int(r['visible_change']):+}")
+        check(numbers in indexed["cue_screen"],"Chat pairs")
+        for f in ("pi","mono","excel"):
+            a=row("proposal_screen",reader=m,project=f,form="original")
+            check(f"{a['n']} {a['reversals']} {a['repeat_problems']} {float(a['points']):+.2f}" in indexed["proposal_switch"],
+                  "Switch comparison "+m+f)
+    for f in ("mono","excel"):
+        for m in ("q1","phi","q7","m7"):
+            r=row("action_rates",project=f,reader=m,subset="all")
+            if r["alarm"]=="shown":
+                line=f"{r['request_pp']} {r['swap_pp']} {float(r['gap_pp']):+.1f}"
+                check(line in indexed["same_history"],"Action changes "+f+m)
+    check(indexed["same_history"].count("Withheld")==2,"Suppressed action comparisons")
+    for f in ("mono","excel","pi"):
+        for m in ("q32","ll70"):
+            a=row("missing_positions",project=f,reader=m,view="retrieved")
+            b=row("missing_positions",project=f,reader=m,view="full")
+            expected=(f"{a['n']} {a['always_absent']} {a['start']} {a['end']} "
+                      f"{100*int(a['net'])/int(a['n']):+.2f} {b['end']}")
+            check(expected in indexed["missing_positions"],"Missing-position table")
+    ids = {p.indirect_reference.idnum:i for i,p in enumerate(pdf.pages,1)}
+    jump = []
+    for p in pdf.pages:
+        links = (a.get_object() for a in p.get("/Annots", []))
+        dest = [ids[a["/Dest"][0].indirect_reference.idnum] for a in links if "/Dest" in a]
+        check(dest and dest[-1] == 21, "Contents footer")
+        jump.extend(dest[:-1])
+    check(jump[0] == 22 and jump.count(21) == 1 and sorted(jump) == list(range(1,len(pages)+1)),
+          "Contents must link to every section exactly once")
+    check([x for x in jump if x not in (21,22)] == [i for i in range(1,len(pages)+1) if i not in (21,22)],
+          "Sections out of order")
+    for kind in ("Table", "Figure"):
+        nums = [int(v) for text in pages for v in re.findall(r"\b"+kind+r" (\d+)\.", text)]
+        expected = list(range(1,max(nums)+1))
+        check(nums == expected, "Caption numbering for "+kind)
+    names = {"q1":"Qwen 1.5B","phi":"Phi Mini","q7":"Qwen 7B","m7":"Mistral 7B"}
+    alarms, slots, limits = [], [], []
+    for r in tables("transfer_primary"):
+        f, m = r["project"], r["reader"]
+        label = f.title()+" / "+names[m]
+        plain = label.replace(" / ", " ")
+        n, a, b = (int(r[k]) for k in ("n","low_flags","high_flags"))
+        alarms.append((a/n,b/n))
+        check(f"{label} {a} to {b}" in pages[0], label)
+        lo, hi = [100*float(r[k]) for k in ("lower_9875","upper_9875")]
+        check((f"{plain} {n} {r['sessions']} / {r['components']} {a} / {b} "
+               f"{100*(b-a)/n:+.1f} {lo:.1f} to {hi:.1f}") in pages[4], label)
+        left = row("transfer_allocation", project=f, reader=m, a="full_"+r["low_order"],
+                   b="full_"+r["high_order"])
+        right = row("transfer_allocation", project=f, reader=m, a="full_ABCD", b="bm1_ABCD")
+        check((f"{plain} {left['review']} {left['replacements']} {right['replacements']}") in pages[4],
+              "Extreme-order lists")
+        z = row("frame_alarm_limits",project=f,reader=m,cutoff_pct="50")
+        w = int(z["withheld"])
+        low, high = (b-a-w)/(n+w), (b-a+w)/(n+w)
+        limits.append((low,(b-a)/n,high))
+        check((f"{label} {n} shown, {w} withheld {100*low:+.2f} to {100*high:+.2f}") in pages[5],
+              "Withheld proposals")
+        v = row("variation_fractions",project=f,reader=m,family="new",view="full")
+        display = int(v["display_changes"])/int(v["display_pairs"])
+        evidence = int(v["evidence_changes"])/int(v["evidence_pairs"])
+        check(f"{label} {display:.1%} {evidence:.1%}" in pages[9], label)
+        check((f"{label} {n} {r['components']} {100*(display-evidence):+.2f} "
+               f"{100*float(v['lower9875']):+.2f} {100*float(v['upper9875']):+.2f}") in pages[9], label)
+        q = row("capacity_summary",frame=f,reader=m,family="noncyclic",edit="neighbor")
+        x, y = float(q["share"]), float(q["evidence_share"])
+        slots.append((x,y))
+        check(f"{label} {x:.2%} {y:.2%}" in pages[10], label)
+        b = row("paired_moments",frame=f,reader=m,unit="proposal",design="balanced")
+        s = row("paired_moments",frame=f,reader=m,unit="proposal",design="single")
+        fixed = row("paired_fixed",frame=f,reader=m,schedule="pilot")
+        check((f"{label} {n} {100*float(s['root_paired']):.2f} {100*float(b['root_independent']):.2f} "
+               f"{100*float(b['root_paired']):.2f} {100*float(fixed['root']):.2f} "
+               f"{float(b['relative']):.1%}") in pages[14], label)
+    deltas = [float(r["delta"])*100 for r in tables("transfer_primary")]
+    check(f"{min(deltas):.1f} to {max(deltas):.1f} percentage points" in pages[0], "Abstract alarm range")
+    displaced = [100*(float(r["evidence_share"])-float(r["share"]))
+                 for src in ("capacity_summary","readers_summary")
+                 for r in tables(src)
+                 if r["frame"] in ("excel","mono") and r["family"]=="noncyclic"
+                 and r["edit"]=="neighbor"]
+    check(len(displaced)==8 and min(displaced)>0 and
+          f"{min(displaced):.2f} to {max(displaced):.2f} percentage points" in pages[0],
+          "Abstract replacement range")
+    plot(pdf.pages[0], alarms, 1)
+    plot(pdf.pages[10], slots, .60)
+
+    for f in ("mono","excel"):
+        for m in ("q7","m7"):
+            label = f.title()+" / "+names[m]
+            r = row("readers_alarms", frame=f, reader=m)
+            z = row("readers_summary", frame=f, reader=m, edit="neighbor")
+            x = int(r["adjacent"])/(int(r["n"])*1440)
+            y = int(r["evidence"])/(int(r["n"])*480)
+            check((f"{label} {100*x:.2f} {100*y:.2f} {100*(x-y):+.2f} {100*float(z['share']):.2f} "
+                   f"{100*float(z['evidence_share']):.2f} {100*float(z['gap']):+.2f}") in pages[12],
+                  label)
+    limit_plot(pdf.pages[5], limits)
+    print("Contents targets, caption order, three figures and selected tables checked.")
+
+
 def talk(files, compare_build=False):
     from research_talk import build, sections
     build(True)
     f = PdfReader(ROOT/"docs"/"talk.pdf", strict=True)
-    check(len(f.pages) == 13 and not f.attachments, "Talk PDF")
+    check(len(f.pages) == 18 and not f.attachments, "Talk PDF")
     pages = []
     for j,(item,page) in enumerate(zip(sections(),f.pages,strict=True),1):
         key,title = item[:2]
@@ -235,7 +369,24 @@ def talk(files, compare_build=False):
         z = row("readers_summary",frame=r["frame"],reader=r["reader"],family="noncyclic",edit="neighbor")
         check((f"{100*float(r['adjacent_gap']):+.2f} {100*float(r['lower9875']):+.2f} to "
                f"{100*float(r['upper9875']):+.2f} {100*float(z['gap']):+.2f}") in pages[8],"7B")
-    print("13 slides, links to sources and selected numbers checked.")
+    index={key:text for (key,*other),text in zip(sections(),pages,strict=True)}
+    for m in ("q1","phi","q7","m7"):
+        a,b=[row("restore_pairs",project="excel",reader=m,before="bm1",after=v) for v in ("latest","second")]
+        check(f"{float(a['reduction_pp']):+.2f} {float(b['reduction_pp']):+.2f}" in index["restore"],"Restored turns")
+    for m in ("q32","ll70"):
+        a,b=[row("proposal_screen",project=f,reader=m,form="original") for f in ("mono","excel")]
+        check(f"{a['reversals']} of 29 {b['reversals']} of 135" in index["proposal"],"Stable switches")
+        r=row("cue_pairs",frame="direction",form="listed",shown="after",reader=m)
+        check(f"{r['shown_ok']} {r['hidden_ok']} {float(r['points']):+.2f}" in index["chat"],"Paired recognition")
+    for m in ("q1","phi","q7","m7"):
+        values=[row("action_rates",project=f,reader=m,subset="all")["gap_pp"] for f in ("mono","excel")]
+        check(" ".join(f"{float(x):+.1f}" if x else "Withheld" for x in values) in index["actions"],"Request-swap gaps")
+    for f in ("mono","excel"):
+        for m in ("q32","ll70"):
+            a=row("missing_positions",project=f,reader=m,view="retrieved")
+            b=row("missing_positions",project=f,reader=m,view="full")
+            check(f"{a['n']} {a['start']} {a['end']} {b['end']}" in index["absence"],"Missing messages")
+    print("18 slides, links to sources and selected numbers checked.")
 
 
 def main():
@@ -244,6 +395,8 @@ def main():
     files.update("docs/"+p.name for p in (ROOT/"docs").glob("*.pdf"))
     brief, text = read_pdf("brief.pdf", 8, files)
     main_results(brief, text)
+    full, long_text = read_pdf("real-turns.pdf",103,files)
+    supplement(full, long_text)
     import sys
     talk(files,"--slides" in sys.argv)
     poster(files)

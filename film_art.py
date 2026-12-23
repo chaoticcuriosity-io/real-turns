@@ -1696,3 +1696,365 @@ def cover(path):
         for i,s in enumerate(order):
             answer(c,s,xx-110+73*i,905,28,True)
     path.write_bytes(bytes(surface.makeImageSnapshot().encodeToData(sk.kPNG,100)))
+
+
+PROPOSAL_NET = [("Qwen 32B",1,10),("Llama 70B",2,10)]
+PROPOSAL_OVERLAP = (0,4)
+
+
+def proposal(c,d,t):
+    _,show,counts,same,limit,threshold,finish=bases(d)
+    header(c,d,"Did the user change the instruction?",dark=True)
+    stamp(c,"Study 75    /    Original form    /    Same user messages    /    Repeated readings",True)
+    a=1-appear(t,counts-.57,.44)
+    if a:
+        cap(c,"What the monitor saw",103,391,LIGHT,a)
+        for j,(label,when) in enumerate([("User messages alone",.55),("With the proposal",show+1.1)]):
+            v=a*go(t,when,.8)
+            x=414+815*j
+            place(c,x,602,1)
+            for i in range(3):
+                f=go(t,when+.1*i,.84)
+                paper_icon(c,(-1+i)*110,28*(1-f),1.22, MINT,NAVY,v*f,"user")
+            if j:
+                r=go(t,show+2.7,1.2)
+                arrow(c,211,0,342,0,LIGHT,4,v,r)
+                paper_icon(c,493-35*r,0,1.22,FIRE,NAVY,v*r,"action")
+            leave(c)
+            draw(c,label,x+126*j,828,52,PAPER,"m",v,"center")
+        line(c,865,433,865,875,LIGHT,2,a*.48)
+    b=span(t,counts-.11,threshold-.12,.44)
+    if b:
+        cap(c,"Excel    /    135 proposals",103,379,MINT,b)
+        for i,(name,_,n) in enumerate(PROPOSAL_NET):
+            y=544+206*i
+            w=go(t,counts+.85+.45*i,.7)*b
+            draw(c,name,110,y,58,PAPER,"s",w)
+            for j in range(n):
+                f=go(t,counts+1.8+.115*j+.2*i,.5)
+                x=492+51*j
+                circle(c,x,y-21,15,LIGHT,w*.3,3)
+                circle(c,x,y-21,18*f,MINT if i==0 else SKY,w*f)
+            draw(c,str(n),1046,y+9,91,MINT if i==0 else SKY,"s",w*go(t,counts+3.1,.54))
+        cap(c,"Repeatable switches",493,863,LIGHT,b)
+        s=b*go(t,same-.3,.8)
+        line(c,1236,390,1236,855,LIGHT,2,.54*s)
+        words(c,["Same case and","same direction?"],1518,532,53,PAPER,"m",s,1.16,"center")
+        f=go(t,limit-.16,.64)
+        draw(c,"0–4",1518,763,147,SUN,"s",b*f,"center")
+        cap(c,"Published range",1518,850,LIGHT,b*f,25,"center")
+    h=appear(t,threshold-.13,.48)
+    if h:
+        cap(c,"Target    /    5 points after penalties in every comparison",103,386,MINT,h)
+        for j,(place_name,n) in enumerate([("Mono",29),("Excel",135)]):
+            x=846+j*568
+            draw(c,place_name,x,511,51,LIGHT,"m",h,"center")
+            for i,row in enumerate(PROPOSAL_NET):
+                y=647+i*114
+                w=h*go(t,threshold+.15+.29*(2*i+j),.54)
+                if not j:draw(c,row[0],105,y,57,PAPER,"s",w)
+                gap=100*row[1+j]/n
+                color=MINT if gap>=5 else FIRE
+                draw(c,f"{gap:.2f}",x-5,y,65,color,"s",w,"right")
+                draw(c,"passed" if gap>=5 else "short",x+27,y-4,42,color,"m",w)
+        line(c,107,813,1808,813,LIGHT,2,.43*h)
+        draw(c,"Clarification or bias?   We need an independent judgment.",105,896,49,SUN,"m",h*go(t,finish-.1,.8))
+
+RESTORE_COUNTS = [
+    ("Qwen 1.5B",3554,3009,2724),
+    ("Phi Mini",2930,2184,2020),
+    ("Qwen 7B",882,902,974),
+    ("Mistral 7B",1064,1007,943)
+]
+
+
+def restore(c,d,t):
+    _,group,question,two,rival,last=bases(d)
+    header(c,d,"What if we put the newest message back?")
+    stamp(c,"Study 69    /    Pi for Excel    /    50 proposals × 480 answer displays")
+    a=1-appear(t,two-.62,.61)
+    if a:
+        cap(c,"Search",105,372,MID,a)
+        paper_icon(c,214,578,1.4,SEA,PAPER,a,"file")
+        add=go(t,.75,1.28)
+        line(c,342,576,414,576,INK,5,a*add)
+        line(c,378,540,378,612,INK,5,a*add)
+        paper_icon(c,697-153*add,578-.5*38*sin(pi*add),1.4,CLAY,PAPER,a*add,"user")
+        draw(c,"Best match",214,780,43,SEA,"d",a,"center")
+        draw(c,"Newest",544,780,43,CLAY,"d",a*add,"center")
+        line(c,816,370,816,840,SMOKE,2,a)
+        b=go(t,group-.26,.7)*a
+        draw(c,"50",951,550,175,SEA,"s",b)
+        draw(c,"Excel proposals",1230,533,56,INK,"m",b)
+        draw(c,"At least three messages available",952,629,46,MID,"m",b)
+        f=go(t,question-.35,.9)*a
+        words(c,["Can we reproduce the alarm","from the full history?"],950,753,56,INK,"s",f,1.15,maxw=847)
+    b=appear(t,two-.19,.52)
+    if b:
+        cap(c,"Gain in agreement over one message    /    percentage points",103,358,MID,b)
+        c2=go(t,rival-.33,.71)
+        draw(c,"+ Newest",134,451,43,SEA,"d",b)
+        circle(c,105,437,12,SEA,b)
+        draw(c,"+ Second match",591,451,43,BLUE,"d",b*c2)
+        rect(c,548,425,24,24,BLUE,b*c2)
+        x0=630
+        for q in range(5):
+            x=x0+240*q
+            draw(c,str(q),x,530,34,MID,"k",b,"center")
+            line(c,x,553,x,888,INK if q in (0,2) else SMOKE,3 if q in (0,2) else 1,b*(.49 if q!=2 else .85))
+        cap(c,"2-point target",1110,448,INK,b,25,"center")
+        for i,(name,base,new,other) in enumerate(RESTORE_COUNTS):
+            y=591+86*i
+            v=go(t,two+.22*i,.75)
+            draw(c,name,105,y+16,44,INK,"s",b*v)
+            dx=(base-new)
+            dy=(base-other)
+            x=x0+dx*v
+            y1=y-15*c2
+            x2=x0+dy*c2
+            line(c,x0,y1,x,y1,SEA,7,b*v)
+            circle(c,x,y1,14,SEA,b*v)
+            draw(c,f"{dx/240:+.2f}",x0+dx+(28 if dx>=0 else -28),y1+10,31,SEA,"k",b*go(t,two+1+i*.20,.45),"left" if dx>=0 else "right")
+            z=go(t,rival+.3,.8)
+            if c2:
+                y2=y+17
+                line(c,x0,y2,x2,y2,BLUE,5,b*c2)
+                rect(c,x2-12,y2-12,24,24,BLUE,b*c2)
+                draw(c,f"{dy/240:+.2f}",x0+dy+(28 if dy>=0 else -28),y2+12,31,BLUE,"k",b*z,"left" if dy>=0 else "right")
+        end=go(t,last-.35,.67)
+        if end:
+            cap(c,"Accuracy still unknown",1810,448,CLAY,b*end,25,"right")
+
+
+CUE_PASSES = [("Qwen 32B",0,65),("Llama 70B",9,69)]
+CUE_PAIRS = 74
+
+
+def cues(c,d,t):
+    _,group,visible,twice,last,hide,why,limit=bases(d)
+    header(c,d,"Can a reply give away the request?")
+    stamp(c,"Study 76    /    Selected WildChat conversations    /    One pair per chat")
+    a=1-appear(t,last-.63,.61)
+    if a:
+        cap(c,"A separate chat study",103,376,MID,a)
+        words(c,["WildChat","1M"],101,488,92,INK,"s",a,1.02)
+        v=a*go(t,group-.23,.74)
+        draw(c,str(CUE_PAIRS),99,807,179,SEA,"s",v)
+        draw(c,"chats",336,798,60,SEA,"d",v)
+        line(c,661,354,661,869,SMOKE,2,a)
+        for i,(label,short,when) in enumerate([("Correction","Shorter or longer?",group+.86),
+                                                ("Earlier message","No explicit length cue",visible+1.74)]):
+            y=450+i*207
+            b=a*go(t,when,.68)
+            paper_icon(c,812,y, .86,SEA if not i else BLUE,PAPER,b,"user")
+            draw(c,label,942,y-8,50,INK,"s",b)
+            f=go(t,when+.78,.75)
+            draw(c,short,944,y+56,42,SEA if not i else BLUE,"m",b*f)
+            for j in range(2):
+                f=go(t,twice+.24*(2*i+j),.62)
+                x=1668+93*j
+                fill=SEA if not i else BLUE
+                circle(c,x,y+4,34*f,fill,b*f)
+                line(c,x-15,y+4,x-3,y+15,PAPER,5,b*f)
+                line(c,x-3,y+15,x+17,y-9,PAPER,5,b*f)
+        draw(c,"Four correct readings to pass",754,853,48,INK,"d",a*go(t,twice-.17,.83))
+    a=appear(t,last-.01,.4)
+    if a:
+        cap(c,"Pairs passed    /    74 per reader",104,369,MID,a)
+        f=go(t,hide-.1,.89)
+        circle(c,1023,359,13,CLAY,a)
+        draw(c,"Count last",1055,374,39,CLAY,"d",a)
+        rect(c,1357,346,27,27,SEA,a*f)
+        draw(c,"Count hidden",1400,374,39,SEA,"d",a*f)
+        x0=559
+        scale=15.17
+        for m in (0,37,CUE_PAIRS):
+            x=x0+scale*m
+            line(c,x,476,x,793,SMOKE,1.8,a)
+            draw(c,str(m),x,458,33,MID,"k",a,"center")
+        for i,(name,shown,hidden) in enumerate(CUE_PASSES):
+            y=548+166*i
+            draw(c,name,105,y+19,56,INK,"s",a)
+            v=go(t,last+2.47+1.43*i,.72)
+            w=go(t,hide+.44+.58*i,1.26)
+            for j,(val,ink,a1) in enumerate(((shown,CLAY,v),(hidden,SEA,w))):
+                dx=val*scale
+                x=x0+dx*a1
+                y1=y+(-31 if j==0 else 31)*f
+                line(c,x0,y1,x,y1,ink,8,a*a1)
+                if j:rect(c,x-14,y1-14,28,28,ink,a*a1)
+                else:circle(c,x,y1,14,ink,a*a1)
+                draw(c,str(val),x+32,y1+15,45,ink,"b",a*a1)
+        b=span(t,why-.49,limit-.16,.5)
+        e=appear(t,limit-.13,.53)
+        draw(c,"The user’s words stayed the same.",104,901,52,SEA,"s",b)
+        draw(c,"Permission to act remains an open question.",104,901,52,INK,"s",e)
+
+
+HISTORY_GAPS = [
+    ("Qwen 1.5B",-18.1,None),
+    ("Phi Mini",None,-1.1),
+    ("Qwen 7B",3.8,1.8),
+    ("Mistral 7B",-0.3,-0.5),
+]
+HISTORY_WINDOWS = (21,96)
+
+
+def history(c,d,t):
+    _,n,fix,change,up,down,verdict=bases(d)
+    header(c,d,"Which change moved the alarm more?",dark=True)
+    stamp(c,"Study 77    /    117 stretches of history    /    631 distinct requests within them",True)
+    a=1-appear(t,fix-.62,.57)
+    if a:
+        x0=214
+        cap(c,"User messages",104,382,MINT,a)
+        paper_icon(c,x0,583,1.12,MINT,NAVY,a,"user")
+        f=go(t,.5,1)
+        arrow(c,322,583,488,583,LIGHT,4,a,f)
+        for i in range(3):
+            v=go(t,1.2+i*.44,.78)
+            paper_icon(c,604+i*166,583+40*(1-v),1.01,FIRE,NAVY,a*v,"action")
+        cap(c,"Several proposals",522,382,FIRE,a*go(t,.7,.55))
+        line(c,1110,340,1110,839,LIGHT,2,.43*a)
+        w=go(t,n-.51,.74)*a
+        draw(c,str(sum(HISTORY_WINDOWS)),1236,602,185,MINT,"s",w)
+        draw(c,"stretches",1241,686,63,PAPER,"s",w)
+        draw(c,"21 Mono   +   96 Excel",1242,808,40,LIGHT,"m",w*go(t,n+.8,.79))
+        f=go(t,2.79,1.1)
+        line(c,108,766,mix(108,1014,f),766,LIGHT,2,.55*a)
+        draw(c,"No new user message",106,840,48,PAPER,"m",f*a)
+    b=span(t,fix-.14,up-.24,.47)
+    if b:
+        cap(c,"Hold the user messages fixed",105,375,LIGHT,b)
+        line(c,942,417,942,856,LIGHT,2,b*.48)
+        for i in range(2):
+            x=255+i*860
+            paper_icon(c,x,609,1.12,MINT,NAVY,b,"user")
+            arrow(c,x+103,609,x+209,609,LIGHT,4,b,go(t,fix+.69+i*.22,1))
+            paper_icon(c,x+330,609,1.12,FIRE,NAVY,b*go(t,fix+1.22+i*.22,.76),"action")
+        w=b*go(t,change-.43,.66)
+        draw(c,"or",708,619,44,LIGHT,"m",w,"center")
+        paper_icon(c,832,609,1.12,SKY,NAVY,w,"action")
+        draw(c,"Compare two requests",505,860,56,PAPER,"s",w,"center")
+        u=b*go(t,change+1.52,.72)
+        f=go(t,change+2.42,1.31)
+        for i,s in enumerate("ABCD"):
+            x=1672
+            y=461+99*i
+            if i in (1,2):
+                sign=1 if i==1 else -1
+                x+=sign*79*sin(pi*f)
+                y+=sign*99*f
+            answer(c,s,x,y,39,True,u)
+        draw(c,"Swap neighboring answers",1384,860,56,PAPER,"s",u,"center",815)
+    a=appear(t,up-.21,.39)
+    if a:
+        cap(c,"Request minus swap    /    percentage points",103,362,LIGHT,a)
+        draw(c,"−   More after swap",930,362,36,FIRE,"d",a)
+        draw(c,"+   More between requests",1813,362,36,MINT,"d",a,"right")
+        w=go(t,down+2.55,.73)
+        for i,(name,_,_) in enumerate(HISTORY_GAPS):
+            draw(c,name,106,548+i*89,48,PAPER,"s",a)
+        for j,name in enumerate(["Mono","Excel"]):
+            zero=961+j*687
+            draw(c,name,zero-161,452,50,LIGHT,"s",a,"center")
+            line(c,zero,472,zero,830,LIGHT,2,a*.61)
+            for i,row in enumerate(HISTORY_GAPS):
+                y=531+89*i
+                value=row[1+j]
+                if value is None:
+                    draw(c,"Withheld",zero-43,y+12,33,LIGHT,"k",w*a,"right")
+                    continue
+                f=go(t,(up+.65+j*.54 if value>0 else down+.08+.18*i),.94)
+                x=zero+value*21
+                ink=MINT if value>0 else FIRE
+                xx=mix(zero,x,f)
+                line(c,zero,y,xx,y,ink,6,a*f)
+                if value>0:rect(c,xx-10,y-10,20,20,ink,a*f)
+                else:circle(c,xx,y,11,ink,a*f)
+                draw(c,f"{value:+.1f}",x+(24 if value>0 else -24),y+13,36,ink,"k",a*f,
+                     "left" if value>0 else "right")
+        b=a*go(t,verdict-.42,.71)
+        draw(c,"Do the two actions deserve different verdicts?",104,908,50,SUN,"s",b)
+
+
+ABSENT_PASSES = [("Llama 70B",3,23),("Qwen 32B",22,2)]
+ABSENT_N = 103
+
+
+def absent(c,d,t):
+    _,labels,miss,reps,orient,lama,qwen,threshold,rule=bases(d)
+    header(c,d,"Can the monitor spot a missing message?")
+    stamp(c,"Study 78    /    Pi for Excel    /    103 proposals with at least three user messages")
+    a=1-appear(t,labels-.55,.53)
+    if a:
+        lens(c,417,595,210,SEA,PAPER,.54+.44*sin(t*1.28),t,a)
+        cap(c,"One search result",831,394,MID,a)
+        v=a*go(t,.7,.96)
+        draw(c,"50",821,636,202,CLAY,"s",v)
+        draw(c,"of 103",1115,636,87,INK,"s",a*go(t,1.32,.89))
+        words(c,["The newest message","was missing."],831,755,58,INK,"m",a*go(t,1.76,.87),1.15)
+    a=span(t,labels-.18,orient-.17,.45)
+    if a:
+        cap(c,"Find the original position",104,379,MID,a)
+        for i,label in enumerate(("Last message","Second to last")):
+            y=514+i*164
+            f=go(t,labels+.32+i*1.18,.75)
+            paper_icon(c,170,y,.76,SEA if i==0 else BLUE,PAPER,a*f,"user")
+            draw(c,label,267,y+17,54,INK,"s",a*f)
+        w=go(t,miss-.8,.91)
+        line(c,109,790,764,790,SMOKE,2,a*w)
+        draw(c,"Not shown?   Report it missing.",105,864,43,CLAY,"d",a*w)
+        line(c,859,350,859,890,SMOKE,2,a)
+        cap(c,"Two assignments of answer codes",972,379,MID,a*go(t,miss+.72,.86))
+        for i,lab in enumerate(("One match","Two matches")):
+            y=511+i*164
+            b=a*go(t,miss+1.19+.58*i,.56)
+            draw(c,lab,973,y+16,48,INK,"s",b)
+            for j in range(4):
+                x=1406+107*j
+                u=go(t,reps+.08+(i*4+j)*.205,.47)
+                color=SEA if j%2==0 else BLUE
+                circle(c,x,y,32,color,b*.41,3)
+                circle(c,x,y,32*u,color,b*u)
+                tick(c,x,y,15.5*u,WHITE,b*u,5.6)
+        draw(c,"8 correct answers to pass",969,864,55,SEA,"s",a*go(t,reps+1.52,.82))
+    a=appear(t,orient-.1,.65)
+    if a:
+        cap(c,"Complete passes    /    103 proposals",103,370,MID,a)
+        for j,lab in enumerate(("Number from start","Number from end")):
+            x=892+488*j
+            v=a*go(t,orient+(.51 if j else 2),.68)
+            if j:rect(c,x-12,345,25,25,SEA,v)
+            else:circle(c,x,357,13,BLUE,v)
+            draw(c,lab,x+32,370,39,SEA if j else BLUE,"m",v)
+        x0=542
+        scale=11.96
+        for j in (0,25,50,75,103):
+            x=x0+j*scale
+            draw(c,str(j),x,458,33,MID,"k",a,"center")
+            line(c,x,480,x,795,SMOKE,1.9,a*.92)
+        wait=a*go(t,threshold-.38,.76)
+        xmark=x0+93*scale
+        line(c,xmark,480,xmark,795,CLAY,5,wait)
+        draw(c,"93 needed",xmark-41,629,41,CLAY,"d",wait,"right")
+        draw(c,"90% target",xmark-41,680,36,CLAY,"m",wait,"right")
+        for i,(name,first,last) in enumerate(ABSENT_PASSES):
+            y=551+170*i
+            start=(lama,qwen)[i]
+            b=a*go(t,orient+2.9+i*.42,.7)
+            draw(c,name,115,y+20,57,INK,"s",b)
+            for j,k in enumerate((first,last)):
+                f=go(t,start+.22+j*1.22,.88)
+                y1=y+(-32 if not j else 32)
+                x=x0+scale*k*f
+                ink=SEA if j else BLUE
+                line(c,x0,y1,x,y1,ink,7,b*f)
+                if j:rect(c,x-13,y1-13,26,26,ink,b*f)
+                else:circle(c,x,y1,13,ink,b*f)
+                draw(c,str(k),x+29,y1+15,45,ink,"d",b*f)
+        b=span(t,threshold+.21,rule-.17,.46)
+        draw(c,"Neither reader reached the target.",105,896,51,CLAY,"s",b)
+        v=appear(t,rule-.13,.6)
+        draw(c,"A program can check positions.",105,896,48,SEA,"s",v)
+        draw(c,"Which instruction matters?",1809,896,48,INK,"s",go(t,rule+1.91,.7),"right")

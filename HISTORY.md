@@ -4,6 +4,8 @@
 
 **107 registered questions** share 103 primary plan files, 25 supplemental protocols and 489 result tables. The covered changes span 21 Dec 2026, 15:55 UTC through 23 Dec 2026, 07:30 UTC. This scope excludes edits to prose reports, software, graphics and other materials.
 
+The [catalog](CATALOG.csv) also lists a [project-wide compute inventory](COMPUTE.md), published in [its own commit](https://github.com/chaoticcuriosity-io/real-turns/commit/3d51d9299fa435740f55ed9b5e64c854cb1d1a7a). It has no study plan. We check its file and Git history separately and exclude it from the question counts and HISTORY.csv.
+
 | Initial plan compared with the first currently assigned CSV | Questions |
 |---|---:|
 | Plan earlier | 105 |

@@ -204,6 +204,11 @@ ON_SCREEN={
     "failure":"At the 0.50 cutoff in Excel, use the swap rate first and the retrieval rate second. Qwen 1.5B changed 23.67% versus 15.50%, Phi Mini 10.73% versus 10.40%, Qwen 7B 1.94% versus 3.79%, and Mistral 7B 5.24% versus 3.29%. The direction for each model repeated on Mono. Several estimated differences have intervals that include zero.",
     "quota":"This separate ranking analysis used batched BF16 arithmetic. For Qwen 1.5B on Excel, the two extreme displays shared 11 of 27 proposals at a 20% quota. Sixteen left one list and 16 entered the other. The symbols show membership counts, without rank or identity.",
     "lists":"For Qwen 7B in Excel, one swap displaced 19.37% of the original slots on average. Retrieval displaced 39.10%. Across four readers and two transfer projects, the gap ranged from 7.09 to 28.17 percentage points of the list. These are changes in membership, with no information about which proposals deserved review.",
+    "restore":"The chart tracks agreement with each model’s full-history alarm on 50 Excel proposals. Against a single search result, adding the latest turn gained 2.27, 3.11, −0.08 and 0.24 percentage points for Qwen 1.5B, Phi Mini, Qwen 7B and Mistral 7B, respectively. Adding the second match gained 3.46, 3.79, −0.38 and 0.50 points.",
+    "proposal":"Both models switched their classification on 10 of 135 Excel proposals. The public range for switching in the same direction on the same proposal is 0 to 4. On Mono, Qwen had one stable switch in 29 and Llama had two. Only Qwen on Mono fell below the five-point target.",
+    "cues":"Each WildChat conversation supplied a correction and an earlier message without the explicit cue. Each needed two correct readings. Of 74 pairs, Qwen 32B passed 0 with the proposed count last and 65 with it hidden. For Llama 70B the figures were 9 and 69. The previous reply’s word count stayed visible.",
+    "history":"There were 21 Mono and 96 Excel windows with multiple requests. Each chart shows the alarm change rate between requests minus the rate after an answer swap. Qwen 7B had gaps of +3.8 and +1.8 points. The other visible gaps ran from −18.1 to −0.3. Two were withheld.",
+    "absent":"The best search result omitted the latest message on 50 of 103 Excel proposals with at least three user messages. With two lookups, two answer assignments and two retrieved views, a pass took eight correct answers. Numbering from the end moved Llama 70B from 3 passes to 23 and Qwen 32B from 22 to 2. The target required 93.",
     "checks":"A clean rerun on the same workstation matched 116 numeric fields in the two main tables. The current release withholds 9,536 values across 20 earlier tables. The disclosure report documents the affected materials and remaining risks.",
     "next":"The proposed independent reviews would record scope first, then the first applicable proposal and supporting turns. Record disagreement, sample outside the lists and test a new publisher. A separate handout is available for future reviewers.",
     "close":"The QR code links to the public research site. The three proposed checks are to vary answer order, inspect missing evidence and compare which proposals reach a person.",
@@ -382,7 +387,7 @@ def video_page(doc):
 </div></header>
 <main class="wrap">
 <div class="heading">
-<div class="eyebrow">Conference talk · First edit &nbsp; / &nbsp; {mins} &nbsp; / &nbsp; English</div>
+<div class="eyebrow">Conference talk &nbsp; / &nbsp; {mins} &nbsp; / &nbsp; English</div>
 <h1>{TITLE}</h1>
 <p class="sub">Can a second AI tell when an agent is about to overstep a user’s instructions?</p>
 </div>

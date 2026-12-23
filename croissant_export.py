@@ -19,7 +19,7 @@ import sys
 BASE = Path(__file__).resolve().parent
 OUTPUT = BASE / "croissant.json"
 VERSION = "0.3.0"
-RELEASE_DATE = "2026-12-22"
+RELEASE_DATE = "2026-12-23"
 URL = "https://github.com/chaoticcuriosity-io/real-turns"
 RAW = "https://raw.githubusercontent.com/chaoticcuriosity-io/real-turns/"
 SCHEMA = "http://mlcommons.org/croissant/1.1"
@@ -27,7 +27,7 @@ INDEX = {
     "FINDINGS.csv": "One question per row. The checked number supports one part of the summary. "
                     "These judgments about the research are AI-written.",
     "CATALOG.csv": "One released result table per row, linked to its study, code, disclosure pass and report.",
-    "HISTORY.csv": "Git changes affecting each protocol and result. A file can enter several histories. "
+    "HISTORY.csv": "Git changes to protocols and study tables. The project-wide compute ledger is separate. A file can enter several histories. "
                    "Commit clocks are distinct from acquisition and computation times.",
     "EVALUATIONS.csv": "Selected evaluations in Every Eval Ever form. Many measures reuse observations. "
                        "Compare within the named study and denominator only."

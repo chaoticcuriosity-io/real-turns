@@ -37,7 +37,8 @@ FRAMES={"opening":18.2,"monitor":31.6,"context":28.8,"archive":20.2,
         "branch":31.1,"flow":38.5,"labels":32.1,"external":17.5,"measure":35.6,
         "orders":23.7,"pairs":26.1,"uncertainty":16.9,"search":20.7,"ties":18.9,
         "windows":26.3,"fields":22.6,"edits":19.8,"failure":28.7,
-        "quota":23.8,"lists":25.63,"checks":34.3,"next":22.9,"close":20.7}
+        "quota":23.8,"lists":25.63,"restore":24.2,"proposal":21.4,"cues":31.1,"history":32.1,"absent":34.1,
+        "checks":34.3,"next":22.9,"close":20.7}
 FAMILIES={"Text":"dmsans-500","Strong":"dmsans-700","Heading":"sourceserif4-500",
           "Medium":"sourceserif4-600","Code":"IBMPlexMono-Medium"}
 

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the versioned working paper and state which analysis and release you used."
+type: software
+authors:
+  - name: "Real Turns project"
+title: "Real Turns research code and aggregate analyses"
+version: "0.3.0"
+date-released: "2026-12-23"
+repository-code: "https://github.com/chaoticcuriosity-io/real-turns"
+url: "https://chaoticcuriosity-io.github.io/real-turns/"
+abstract: "A study of evidence selection and response-format sensitivity in pre-action monitors on recorded coding-agent proposals. The project publishes analysis code and aggregate tables. Authorization conflict rates remain unresolved."
+keywords:
+  - AI safety
+  - evaluation
+  - agent oversight
+  - evidence retrieval
+  - reproducibility
+preferred-citation:
+  type: report
+  authors:
+    - name: "Real Turns project"
+  title: "Who changed the scope? Evidence selection and answer-order sensitivity in pre-action monitors"
+  version: "0.3.0"
+  year: 2026
+  month: 12
+  date-released: "2026-12-23"
+  url: "https://github.com/chaoticcuriosity-io/real-turns/releases/tag/v0.3.0"
+  notes: "Independent AI-assisted working paper. No human adjudication or peer review is claimed."

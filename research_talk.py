@@ -101,7 +101,7 @@ def sections():
 
     slide("opening","Who changed the scope?",
         "How answer order affects a coding agent’s monitor",
-        '<p class="by">Real Turns project</p><p class="date"><i>22 December 2026</i></p>',
+        '<p class="by">Real Turns project</p><p class="date"><i>23 December 2026</i></p>',
         "",
         ["A user can narrow an earlier instruction. Can a monitor work out which rule applies before the next action? The first obstacle was finding decisions we could judge.",
          "The project owner supplied the question, an earlier pilot as motivation and the research constraints. AI assistants designed and ran the analyses and wrote this talk. The earlier fictional pilot contributes no data."],
@@ -308,6 +308,100 @@ def sections():
         [("Which proposals affect a difference","REVIEW_SETS.md"),("Two definitions of yield","YIELD.md"),
          ("Prerequisite counts","results/complete_audit_requires.csv")])
 
+    action=[]
+    for key,name in READERS.items():
+        line=[name]
+        for project in ("mono","excel"):
+            a=one("action_rates",reader=key,project=project,subset="all")
+            line.append(sign(a["gap_pp"],1) if a["alarm"]=="shown" else "Withheld")
+        action.append(line)
+    slide("actions","Which change moved the alarm more?",
+        "117 windows with several requests after the same user message",
+        split(table("Different requests minus neighboring answer swaps, in percentage points",
+                    ["Monitor","Mono","Excel"],action),
+              heading("Read the sign")+
+              prose("Positive means alarms differed more between requests. Negative means an answer swap changed more alarms."))+
+        prose("Four gaps were negative. The two positive gaps came from Qwen 7B. Two comparisons stayed private.","take"),
+        "Real Turns, study 77. Gap in percentage points. Every window counts equally.",
+        ["We needed a positive gap for every model in both projects. The joint prediction failed.",
+         "Compare two real requests with the same user messages and answer order. Then hold each request fixed and move two adjacent answers. We compared all pairs within each window and averaged over the 24 orders and three neighboring swaps.",
+         "On Mono, Qwen 1.5B alarms differed on 11.7% between requests and changed on 29.8% after swaps. Two actions might both be appropriate. We cannot infer which verdict ought to have changed."],
+        [("Paired comparison","SAME_HISTORY.md"),("Rates and uncertainty","results/action_rates.csv"),("Plans and exclusions","protocols/77-same-history.md")])
+
+    restore=[]
+    for key,name in READERS.items():
+        a,b=[one("restore_pairs",project="excel",reader=key,before="bm1",after=kind)
+             for kind in ("latest","second")]
+        require(a["n"]==b["n"]=="50" and a["comparisons"]==b["comparisons"]=="24000","Restore frame")
+        restore.append((name,sign(a["reduction_pp"]),sign(b["reduction_pp"]),"Yes" if int(a["criterion"]) else "No"))
+    slide("restore","What if we put the newest message back?",
+        "Gain in agreement with the full history, in percentage points across 50 Excel proposals",
+        table("Agreement after expanding the single best search result",
+              ["Monitor","Add newest","Add second match","Newest gained ≥2 points?"],restore)+
+        prose("Two monitors met the target. For three, adding the second search result helped more than adding the newest message.","take"),
+        "Real Turns, study 69. The full history gives a reference alarm. Its accuracy remains unknown.",
+        ["Start with the best match from search. In these 50 cases it left out the newest message and there were at least three eligible messages. The other proposals are outside this comparison.",
+         "Add either the newest message or the second match. Put the two messages in chronological order. Repeat with each of 480 answer displays, matching the display on the full history. These are repeated measurements on 50 proposals.",
+         "The plan required all four models to gain at least two percentage points when we added the newest message. The joint prediction failed. A drop below zero means the added message reduced agreement."],
+        [("Restoration test","RESTORE.md"),("Comparison table","results/restore_pairs.csv"),("Plan","protocols/69-restore-latest.md")])
+
+    lost=[]
+    for project in ("mono","excel"):
+        for key,name in (("q32","Qwen 32B"),("ll70","Llama 70B")):
+            r=one("missing_positions",project=project,reader=key,view="retrieved")
+            z=one("missing_positions",project=project,reader=key,view="full")
+            require(r["reliability"]==z["reliability"]=="0","Position reliability")
+            lost.append([PROJECT[project]+" / "+name,r["n"],r["start"],r["end"],z["end"]])
+    slide("absence","Can a monitor spot a missing message?",
+        "Proposals passing all lookups when we number messages from the start or from the end",
+        table("Pass counts after search and with all messages visible",
+              ["Project and reader","Cases","Start","End","Full list, end"],lost)+
+        prose("Neither model met the 90% target. Even with all messages visible, both missed it. A direct lookup from the position labels solves every question.","take"),
+        "Real Turns, study 78. After search, all eight answers must be right. The full-list test requires four.",
+        ["Ask for the last message and the one before it. An absent message calls for an explicit missing answer. We changed the response codes and repeated each question. The search test requires success with both one and two messages retrieved.",
+         "On Excel, numbering from the end raised Llama’s count by 20 and lowered Qwen’s by 20. A zero in the last column means no proposal passed all four checks in that view.",
+         "Full history also failed. The question and response format changed from the earlier position task. These failures cannot all be attributed to losing messages in search. Even a perfect position check cannot decide whose permission applies."],
+        [("Missing turns","MISSING_TURNS.md"),("Positions","results/missing_positions.csv"),("Earlier question","POSITION_LABELS.md")])
+
+    switch=[]
+    labels={"q32":"Qwen 32B","ll70":"Llama 70B"}
+    for key,name in labels.items():
+        a,b=[one("proposal_screen",project=project,reader=key,form="original") for project in ("mono","excel")]
+        require(a["repeat_problems"]==b["repeat_problems"]=="0","Proposal repetitions")
+        switch.append([name,*[r["reversals"]+" of "+r["n"] for r in (a,b)]])
+    overlap=one("proposal_overlap",project="excel")
+    require((overlap["readers_lo"],overlap["readers_hi"])==("0","4"),"Switch agreement")
+    slide("proposal","Did the user change the instruction?",
+        "Two models read the same messages with and without the proposed action",
+        split(table("Proposals with a repeated change in the answer",["Monitor","Mono","Excel"],switch),
+              number("0–4","Excel proposals where both models switched in the same direction."))+
+        prose("A switch had to repeat with the action shown in both places, before and after the messages.")+
+        prose("Seeing the proposal could clarify the request or bias the reading. The counts cannot tell us which.","take"),
+        "Real Turns, study 75. The overlap is a published range that protects small counts.",
+        ["A model could identify a change in instructions or decline to identify one. A reversal had to hold over six readings. A changed position on its own was insufficient.",
+         "On the original form we deducted a penalty for invalid answers or inconsistent hidden readings. No penalty applied in these four comparisons. Three of the four met the five-point target. Qwen on Mono had one net reversal and needed two.",
+         "A record where both models switched in opposite directions would add to each model’s count, but would not count in the overlap."],
+        [("Proposal visibility","PROPOSAL_SCREEN.md"),("Reversals","results/proposal_screen.csv"),("Agreement","results/proposal_overlap.csv")])
+
+    recognized=[]
+    for key,name in labels.items():
+        a=one("cue_pairs",frame="direction",form="listed",shown="after",reader=key)
+        require(a["n"]=="74" and a["criterion"]=="1" and a["groups"]=="69","Chat sample")
+        recognized.append([name,a["shown_ok"],a["hidden_ok"],sign(a["points"])])
+    slide("chat","Hiding the reply length helped both readers",
+        "A separate test on 74 selected chats asked for the direction of an explicit length correction",
+        split(heading("What counted as a pass?")+
+              prose("Identify “shorter” or “longer” twice. Also recognize twice that the earlier message has no explicit length cue."),
+              heading("What changed?")+
+              prose("The proposed reply’s word count appeared last or stayed hidden. The earlier reply’s length stayed visible."),True)+
+        table("Pairs passing all four readings out of 74",["Monitor","Count last","Count hidden","Gain in points"],recognized)+
+        prose("Hiding the count helped both models recognize absence. This test says little about permission to act.","take"),
+        "Real Turns, study 76. Ai2’s filtered WildChat-1M. Each count represents passing pairs out of 74.",
+        ["Here the unit is one conversation with two different user messages. The proposed reply text was never shown. In this selected sample a rule can recover the reference by design.",
+         "Qwen’s zero is a paired result. It often read the correction itself correctly, but failed to recognize the absence of the cue in the earlier message. That earlier message might still have contained an implicit preference.",
+         "The final field and the length of the prompt changed together. We cannot rule out a formatting effect. The smaller test of sentence and paragraph requests gave mixed results."],
+        [("Paired study","CUE_VISIBILITY.md"),("All formats","results/cue_pairs.csv"),("Source and terms","SOURCE_REGISTER.md")])
+
     slide("disclosure","What the research record discloses",
         "The owner set the question and constraints. AI assistants designed the tests, ran local models and wrote the analysis",
         split(heading("Limits on independence")+
@@ -342,7 +436,7 @@ def sections():
 
 def render():
     slides = sections()
-    require(len(slides)==13,"Talk length")
+    require(len(slides)==18,"Talk length")
     lines=['''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -397,7 +491,7 @@ def build(check=False):
         require(dest.read_text(encoding="utf8")==text,"Research talk changed")
     else:
         dest.write_text(text,encoding="utf8",newline="\n")
-    print("Research talk and sources • 13 slides")
+    print("Research talk and sources • 18 slides")
 
 
 if __name__=="__main__":

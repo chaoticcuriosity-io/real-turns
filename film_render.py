@@ -105,6 +105,10 @@ def join(doc,audio=TRACK,output=None):
         if abs(float(a.duration*a.time_base)-doc["frames"]/FPS)>.025:
             raise ValueError("Audio duration differs from the cue sheet")
         params=["-c:a","copy"] if a.name=="aac" else ["-c:a","aac","-b:a","144k","-ar","44100"]
+        if a.name=="aac" and audio.resolve()==TRACK.resolve():
+            # Preserve the original encoder's nominal rate in the MP4 descriptors.
+            # The demuxer otherwise supplies the measured average on a stream copy.
+            params.extend(["-b:a","144k"])
     staging=WORK/"joined.part.mp4"
     cmd=ffmpeg("-y","-f","concat","-safe",1,"-i",parts/"join.txt","-i",audio,
                "-f","srt","-i",WORK/"conference.srt","-f","ffmetadata","-i",chapters_file,

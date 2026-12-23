@@ -67,7 +67,7 @@ def inspect(browser, width, height, js=True):
         page.locator("#all").click()
         assert page.locator("article:visible").count()==1
         page.emulate_media(media="print")
-        assert page.locator("article:visible").count()==13 and page.locator("aside:visible").count()==0
+        assert page.locator("article:visible").count()==len(sections()) and page.locator("aside:visible").count()==0
         pdf=page.pdf(prefer_css_page_size=True,print_background=True,tagged=True,outline=True)
         assert pdf.startswith(b"%PDF-") and b"file:" not in pdf.lower()
         # Date metadata changes every render. A fixed build is compared by

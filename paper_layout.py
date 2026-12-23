@@ -18,8 +18,8 @@ R = ROOT/"results"
 SITE = "https://chaoticcuriosity-io.github.io/real-turns/"
 GH = "https://github.com/chaoticcuriosity-io/real-turns"
 VERSION = "0.3.0"
-REVISION = "d90d2a2"
-DATE = "22 December 2026"
+REVISION = "v"+VERSION
+DATE = "23 December 2026"
 TITLE = "Who changed the scope?"
 SUBTITLE = "Evidence selection and answer-order sensitivity in pre-action monitors"
 W,H = A4
@@ -147,6 +147,11 @@ class Paper:
         edition=REVISION if REVISION.startswith("v") else "Draft using "+REVISION
         self.text(L,30,"Real Turns project   /   Working paper   /   "+edition,8,"Sans",MUTE,url=GH+"/tree/"+REVISION)
         if "guide" in self.sections:
+            codes=getattr(self,"study_pages",{}).get(self.page,[])
+            if codes:
+                self.text(L+245,30,"Study register",8,"Sans",MUTE)
+                for pos,code in enumerate(codes):
+                    self.text(L+306+pos*29,30,code,8.4,"Bold",TEAL,url=SITE+"studies.html#study-"+code)
             self.text(W-L-35,30,"Contents",8,"Bold",TEAL,"right")
             self.c.linkRect("Contents","page"+str(self.sections["guide"]),(W-L-92,25,W-L-30,40),thickness=0)
         self.text(W-L,30,str(self.page).zfill(2),9,"Bold",TEAL,"right")

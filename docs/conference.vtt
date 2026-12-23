@@ -785,126 +785,316 @@ we'd need to know
 which proposals really conflicted
 with the instructions.
 
-00:11:40.433 --> 00:11:45.267 line:1.5%
+00:11:40.433 --> 00:11:45.133 line:1.5%
+Sometimes the agent proposed several
+actions before the user spoke again.
+
+00:11:45.167 --> 00:11:48.467 line:1.5%
+We found 117 stretches like that.
+
+00:11:48.500 --> 00:11:50.567 line:1.5%
+Keep the messages fixed.
+
+00:11:50.600 --> 00:11:52.867 line:1.5%
+Which changed the alarm more often?
+
+00:11:52.900 --> 00:11:55.033 line:1.5%
+Comparing two real proposals,
+
+00:11:55.067 --> 00:11:58.467 line:1.5%
+or swapping two neighboring
+answers on the same proposal?
+
+00:11:58.500 --> 00:12:01.933 line:1.5%
+In two comparisons
+the proposals mattered more.
+
+00:12:01.967 --> 00:12:04.333 line:1.5%
+Both involved Qwen 7B.
+
+00:12:04.367 --> 00:12:07.433 line:1.5%
+In four, the answer swap mattered more.
+
+00:12:07.467 --> 00:12:10.000 line:1.5%
+We withheld two to protect privacy.
+
+00:12:10.033 --> 00:12:12.633 line:1.5%
+Two different actions
+might both be allowed.
+
+00:12:12.667 --> 00:12:15.033 line:1.5%
+We still need a person to judge.
+
+00:12:15.533 --> 00:12:18.067 line:1.5%
+What if we put the newest message back?
+
+00:12:18.100 --> 00:12:19.667 line:1.5%
+Take 50 Excel cases
+
+00:12:19.700 --> 00:12:23.900 line:1.5%
+where search left it out, and at least
+three messages were available.
+
+00:12:23.933 --> 00:12:28.467 line:1.5%
+Would the monitor agree more often
+with its own full-history reading?
+
+00:12:28.500 --> 00:12:31.033 line:1.5%
+Two of the four monitors
+reached our target,
+
+00:12:31.067 --> 00:12:33.333 line:1.5%
+a gain of 2 percentage points.
+
+00:12:33.367 --> 00:12:37.833 line:1.5%
+But three did even better when we added
+the second search result instead.
+
+00:12:37.867 --> 00:12:41.733 line:1.5%
+Agreement alone can't tell us
+whether the full reading was right.
+
+00:12:42.233 --> 00:12:44.267 line:1.5%
+Search can leave messages out.
+
+00:12:44.300 --> 00:12:47.100 line:1.5%
+Can the monitor tell when that happens?
+
+00:12:47.133 --> 00:12:49.200 line:1.5%
+We kept the position labels and asked
+
+00:12:49.233 --> 00:12:52.433 line:1.5%
+for the last two messages,
+one at a time.
+
+00:12:52.467 --> 00:12:56.267 line:1.5%
+If the message was missing,
+the monitor had to say so.
+
+00:12:56.300 --> 00:13:00.567 line:1.5%
+After search, a proposal needed
+8 correct answers to pass.
+
+00:13:00.967 --> 00:13:05.233 line:1.5%
+On Excel, we tried numbering
+from the end instead of the start.
+
+00:13:05.267 --> 00:13:07.000 line:1.5%
+Llama went from 3 passes
+
+00:13:07.033 --> 00:13:10.033 line:1.5%
+to 23, out of 103.
+
+00:13:10.067 --> 00:13:13.467 line:1.5%
+Qwen went the other way, from 22 to 2.
+
+00:13:13.833 --> 00:13:16.667 line:1.5%
+Neither came close to our 90% target.
+
+00:13:17.367 --> 00:13:20.267 line:1.5%
+A program could check
+these positions exactly.
+
+00:13:20.300 --> 00:13:23.467 line:1.5%
+It still couldn't tell us
+which instruction mattered.
+
+00:13:23.967 --> 00:13:26.400 line:1.5%
+Did the user change
+the instructions at all?
+
+00:13:26.833 --> 00:13:29.067 line:1.5%
+Two larger models answered that question
+
+00:13:29.100 --> 00:13:32.000 line:1.5%
+with and without seeing
+the proposed action.
+
+00:13:32.033 --> 00:13:35.600 line:1.5%
+On Excel, each model switched
+its answer consistently
+
+00:13:35.633 --> 00:13:38.800 line:1.5%
+on 10 of 135 proposals.
+
+00:13:38.833 --> 00:13:43.933 line:1.5%
+Same number. But how often did they
+switch the same way on the same proposal?
+
+00:13:43.967 --> 00:13:46.000 line:1.5%
+At most four times.
+
+00:13:46.033 --> 00:13:50.967 line:1.5%
+Across both projects, one of our four
+comparisons fell short of the target.
+
+00:13:51.000 --> 00:13:53.767 line:1.5%
+Seeing the proposal
+might clear up confusion.
+
+00:13:53.800 --> 00:13:56.167 line:1.5%
+It might also bias the answer.
+
+00:13:56.667 --> 00:13:59.500 line:1.5%
+Our last test leaves coding behind.
+
+00:13:59.533 --> 00:14:02.867 line:1.5%
+In 74 chats, a user explicitly asked
+
+00:14:02.900 --> 00:14:05.500 line:1.5%
+for a shorter or longer reply.
+
+00:14:05.533 --> 00:14:08.233 line:1.5%
+Could the model spot
+the request, and recognize
+
+00:14:08.267 --> 00:14:10.700 line:1.5%
+when it was missing
+from an earlier message?
+
+00:14:11.000 --> 00:14:13.667 line:1.5%
+Both answers had to be right twice.
+
+00:14:13.700 --> 00:14:16.600 line:1.5%
+When the proposed reply's
+word count came last,
+
+00:14:16.633 --> 00:14:20.700 line:1.5%
+Qwen passed zero pairs,
+and Llama passed nine.
+
+00:14:20.733 --> 00:14:25.267 line:1.5%
+Hide that count,
+and they passed 65 and 69.
+
+00:14:25.300 --> 00:14:29.433 line:1.5%
+A clue about the answer can change
+how a model reads the question.
+
+00:14:29.467 --> 00:14:32.933 line:1.5%
+That tells us nothing directly
+about permission to act.
+
+00:14:33.667 --> 00:14:38.500 line:1.5%
 We ran the main comparison again,
 from a clean copy, on the same computer.
 
-00:11:45.300 --> 00:11:50.067 line:1.5%
+00:14:38.533 --> 00:14:43.300 line:1.5%
 All 116 reported numbers
 matched at the precision shown.
 
-00:11:50.100 --> 00:11:52.000 line:1.5%
+00:14:43.333 --> 00:14:45.233 line:1.5%
 That checks repeatability.
 
-00:11:52.033 --> 00:11:55.033 line:1.5%
+00:14:45.267 --> 00:14:48.267 line:1.5%
 The study still needs
 independent review.
 
-00:11:55.067 --> 00:11:57.833 line:1.5%
+00:14:48.300 --> 00:14:51.067 line:1.5%
 There were also mistakes
 in handling data.
 
-00:11:57.867 --> 00:12:02.000 line:1.5%
+00:14:51.100 --> 00:14:55.233 line:1.5%
 Early previews exposed sample text
 to the hosted assistant.
 
-00:12:02.033 --> 00:12:04.167 line:1.5%
+00:14:55.267 --> 00:14:57.400 line:1.5%
 Some small counts in working summaries
 
-00:12:04.200 --> 00:12:07.833 line:1.5%
+00:14:57.433 --> 00:15:01.067 line:1.5%
 and public tables could reveal
 individual results.
 
-00:12:07.867 --> 00:12:10.967 line:1.5%
+00:15:01.100 --> 00:15:04.200 line:1.5%
 The current tables hide
 thousands of values.
 
-00:12:11.000 --> 00:12:13.267 line:1.5%
+00:15:04.233 --> 00:15:06.500 line:1.5%
 Earlier versions remain accessible.
 
-00:12:13.300 --> 00:12:16.233 line:1.5%
+00:15:06.533 --> 00:15:09.467 line:1.5%
 The disclosure page
 explains what changed.
 
-00:12:16.733 --> 00:12:19.033 line:1.5%
+00:15:09.967 --> 00:15:12.267 line:1.5%
 The next step needs people.
 
-00:12:19.067 --> 00:12:23.867 line:1.5%
+00:15:12.300 --> 00:15:17.100 line:1.5%
 Two reviewers could independently decide
 whether the user changed the instruction,
 
-00:12:23.900 --> 00:12:26.233 line:1.5%
+00:15:17.133 --> 00:15:19.467 line:1.5%
 before seeing any model prediction.
 
-00:12:26.267 --> 00:12:28.367 line:1.5%
+00:15:19.500 --> 00:15:21.600 line:1.5%
 They'd look at the proposals in order,
 
-00:12:28.400 --> 00:12:31.133 line:1.5%
+00:15:21.633 --> 00:15:24.367 line:1.5%
 stop at the first one
 that the change applies to,
 
-00:12:31.167 --> 00:12:34.067 line:1.5%
+00:15:24.400 --> 00:15:27.300 line:1.5%
 and mark the messages
 that support their judgment.
 
-00:12:34.100 --> 00:12:38.067 line:1.5%
+00:15:27.333 --> 00:15:31.300 line:1.5%
 If the record doesn't settle
 the question, keep that uncertainty.
 
-00:12:38.100 --> 00:12:40.867 line:1.5%
+00:15:31.333 --> 00:15:34.100 line:1.5%
 If the reviewers disagree, record it.
 
-00:12:40.900 --> 00:12:44.167 line:1.5%
+00:15:34.133 --> 00:15:37.400 line:1.5%
 Then compare what
 each review list actually caught,
 
-00:12:44.200 --> 00:12:47.500 line:1.5%
+00:15:37.433 --> 00:15:40.733 line:1.5%
 and sample outside the lists
 to look for misses.
 
-00:12:47.533 --> 00:12:50.233 line:1.5%
+00:15:40.767 --> 00:15:43.467 line:1.5%
 And test again on projects
 from other publishers
 
-00:12:50.267 --> 00:12:52.533 line:1.5%
+00:15:43.500 --> 00:15:45.767 line:1.5%
 before drawing a wider conclusion.
 
-00:12:53.033 --> 00:12:57.400 line:1.5%
+00:15:46.267 --> 00:15:50.633 line:1.5%
 So, can a second AI tell
 when an agent is overstepping?
 
-00:12:57.433 --> 00:12:59.633 line:1.5%
+00:15:50.667 --> 00:15:52.867 line:1.5%
 That remains an open question.
 
-00:12:59.667 --> 00:13:02.267 line:1.5%
+00:15:52.900 --> 00:15:55.500 line:1.5%
 What we can show is
 that the alarm can move
 
-00:13:02.300 --> 00:13:06.667 line:1.5%
+00:15:55.533 --> 00:15:59.900 line:1.5%
 when the user's instructions
 and the action stay exactly the same.
 
-00:13:06.700 --> 00:13:10.200 line:1.5%
+00:15:59.933 --> 00:16:03.433 line:1.5%
 Before relying on a monitor,
 change the answer order.
 
-00:13:10.233 --> 00:13:12.033 line:1.5%
+00:16:03.467 --> 00:16:05.267 line:1.5%
 Check what the search left out.
 
-00:13:12.067 --> 00:13:14.833 line:1.5%
+00:16:05.300 --> 00:16:08.067 line:1.5%
 And look at which proposals
 reach a person.
 
-00:13:14.867 --> 00:13:19.467 line:1.5%
+00:16:08.100 --> 00:16:12.700 line:1.5%
 The code, plans, aggregate results,
 and corrections are public.
 
-00:13:19.500 --> 00:13:23.333 line:1.5%
+00:16:12.733 --> 00:16:16.567 line:1.5%
 The release leaves out conversations
 and individual judgments.
 
-00:13:23.367 --> 00:13:24.433 line:1.5%
+00:16:16.600 --> 00:16:17.667 line:1.5%
 Thank you.
 
-00:13:25.067 --> 00:13:27.333 line:1.5%
+00:16:18.300 --> 00:16:20.567 line:1.5%
 [Music fades]

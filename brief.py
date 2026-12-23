@@ -42,7 +42,7 @@ def opening(p):
     p.y=y-124
     p.caption("Teal circles mark the order that gave fewer pilot alarms. Rust squares mark the higher order. Review need, execution, authorization and harm were never established by these alarms.")
     p.box("<b>Practical implication.</b> Before attributing a change in alarms to missing evidence, test the reader on identical evidence under several displays. Compare the actual proposals selected for review at the same capacity. A more stable list may still miss the important cases.")
-    p.sources([("Research register",SITE+"studies.html"),("Results",SITE),
+    p.sources([("Full paper",SITE+"real-turns.pdf"),("Results",SITE),
                ("Code and data",GH),("Contribution and privacy record","TRANSPARENCY.md")])
     p.end()
 

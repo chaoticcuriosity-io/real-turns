@@ -19,6 +19,10 @@ import registry
 
 ROOT=Path(__file__).resolve().parent
 LEDGER=ROOT/"HISTORY.csv"
+# This project-wide inventory has no protocol and must never enter a plan comparison.
+COMPUTE="results/compute_ledger.csv"
+COMPUTE_COMMIT="3d51d9299fa435740f55ed9b5e64c854cb1d1a7a"
+COMPUTE_BLOB="d526aa42654d4d53b8aacf308f0c0abe8c4d11d2"
 REPO=registry.REPO
 GIT=REPO+"/blob/"
 MAIN=registry.MAIN
@@ -50,18 +54,31 @@ def inventory():
             files[path][key]="plan"
             for label,supplement in registry.ADDITIONS.get(key,()):
                 files["protocols/"+supplement+".md"][key]="amendment"
+    program=[]
     with (ROOT/"CATALOG.csv").open(encoding="utf-8-sig",newline="") as f:
         for row in csv.DictReader(f):
             path=row["table"]
+            if path==COMPUTE:
+                require(row["study"]=="All" and not row["plan"] and not row["first_commit"],
+                        "Compute inventory assigned a plan")
+                program.append(path)
+                continue
             require(path not in files and re.fullmatch("results/[a-zA-Z0-9_]+[.]csv",path)
                     and row["study"] in pins,"Unexpected catalog entry")
             files[path][row["study"]]="table"
+    require(program==[COMPUTE],"Missing or repeated compute inventory")
+    data=(ROOT/COMPUTE).read_bytes().replace(b"\r\n",b"\n")
+    require(hashlib.sha1(b"blob %d\0"%len(data)+data).hexdigest()==COMPUTE_BLOB,
+            "Compute ledger differs from recorded Git object")
     return dict(files),questions,pins
 
 
 def snapshot(files):
     require(git("rev-parse","--is-shallow-repository").strip()=="false","Use a full public clone")
     require(git("rev-list","--count","--merges","HEAD").strip()=="0","Review merge interpretation")
+    require(git("log","--format=%H","--no-renames","--",COMPUTE).splitlines()==[COMPUTE_COMMIT]
+            and git("rev-parse",COMPUTE_COMMIT+":"+COMPUTE).strip()==COMPUTE_BLOB,
+            "Check the separate project-wide compute history")
     # No rename inference. Each literal path has its own history. Do not read contents of older CSVs.
     log=git("log","--reverse","--raw","--no-abbrev","--no-renames","--format=@@ %H %ct")
     seq=0
@@ -197,6 +214,9 @@ def md(studies,files):
            f"[Explore the chronology]({WEB}history.html) · [Download events](HISTORY.csv) · [Study register](STUDIES.md) · [Full disclosures](TRANSPARENCY.md)","",
            f"**{len(studies)} registered questions** share {counts['plan']} primary plan files, {counts['amendment']} supplemental protocols and {counts['table']} result tables. "
            f"The covered changes span {natural(first)} through {natural(last)}. This scope excludes edits to prose reports, software, graphics and other materials.","",
+           f"The [catalog](CATALOG.csv) also lists a [project-wide compute inventory](COMPUTE.md), "
+           f"published in [its own commit]({REPO}/commit/{COMPUTE_COMMIT}). "
+           "It has no study plan. We check its file and Git history separately and exclude it from the question counts and HISTORY.csv.","",
            "| Initial plan compared with the first currently assigned CSV | Questions |","|---|---:|"]
     lines.extend(f"| {label} | {status[k]} |" for k,label in DESCR.items())
     lines.extend(["","A commit describes a version of a file. It cannot establish when analysis began, who had observed the data, when a commit was pushed, or whether a plan was independent of earlier evidence. Committer timestamps are supplied by the local clock. The order here comes from ancestry. The [pilot lock](lock.json) was local. No independent registration is claimed.","",
@@ -316,7 +336,7 @@ def html(studies,questions):
 <div class="sub"><p id="matches" aria-live="polite" role="status">{len(studies)} questions</p>
 <p>First plans appear in commit order. All dates use month/day and UTC in 2026.</p></div>
 <div id="events">{rows}</div>
-<footer><p>Counts use the current study assignments. Additional tables can appear after the first release. The snapshot covers plan files, supplements and result CSVs. <a href="{MAIN}HISTORY.md">Audit the snapshot ↗</a></p>
+<footer><p>Counts use the current study assignments. Additional tables can appear after the first release. The snapshot covers plans, supplements and study tables. The <a href="{MAIN}COMPUTE.md">project-wide compute inventory</a> has a <a href="{REPO}/commit/{COMPUTE_COMMIT}">separate history</a>. <a href="{MAIN}HISTORY.md">Audit the snapshot ↗</a></p>
 <a href="#main">Back to top ↑</a></footer>
 </main></body></html>
 """

@@ -1,6 +1,6 @@
 # Machine-readable public research tables
 
-Generate `croissant.json` in a clean checkout of the current public branch with the command below. This build targets release 0.3.0. The release copy will pin the final public data revision.
+[Release 0.3.0](croissant.json) pins the public data commit used to generate the metadata. Use `--check` to verify the published copy or the generation command below to make a new snapshot from a clean checkout.
 
 The [Every Eval Ever records](EVALUATIONS.md) answer three selected evaluation questions. This additional [MLCommons Croissant 1.1](https://docs.mlcommons.org/croissant/docs/croissant-spec-1.1.html) description covers **all** current public CSVs. It records file provenance, physical field types, links to reporting definitions, checksums and [responsible AI metadata](https://docs.mlcommons.org/croissant/docs/croissant-rai-spec.html). Each record set describes one table. The unit may be a panel, a threshold, a contrast, a group total or another quantity. Rows do not represent individual user transcripts.
 
@@ -10,7 +10,7 @@ The [Every Eval Ever records](EVALUATIONS.md) answer three selected evaluation q
 |---|---|---|
 | [findings](FINDINGS.csv) | One research question, with its design history, status, headline and limitation | A verified number supports one part of the summary. Interpretation still needs review. |
 | [catalog](CATALOG.csv) | One public aggregate CSV | The original question, code, plan and disclosure pass can differ across files. |
-| [history](HISTORY.csv) | One public file change linked to a question | A shared file can appear in more than one study history. Git commit time does not independently establish inference time. |
+| [history](HISTORY.csv) | One public file change linked to a question | The [project-wide compute inventory](COMPUTE.md) has a [separate history](HISTORY.md). A shared file can appear in more than one study history. Git commit time does not independently establish inference time. |
 | [evaluations](EVALUATIONS.csv) | One evaluation measure in the compact card | Many measures use the same proposals or replies. |
 | [transfer_primary](results/transfer_primary.csv) | One specified project and reader, under two deliberately selected verdict orders | Proposal counts are paired within a row and reused across readers. |
 | [sequence_retention](results/sequence_retention.csv) | One project and one proposal window definition | A protected outer limit need not be attainable. |

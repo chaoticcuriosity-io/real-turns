@@ -165,7 +165,13 @@ def audit():
                 film_typeface=(name=="film_fonts" and s in (
                     "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9",
                     "https://raw.githubusercontent.com/google/fonts/"))
+                # Local public Git objects for the project-wide computation table.
+                # research_history.py verifies both against the public history.
+                compute_history=(name=="research_history" and s in (
+                    "3d51d9299fa435740f55ed9b5e64c854cb1d1a7a",
+                    "d526aa42654d4d53b8aacf308f0c0abe8c4d11d2"))
                 require(name in owners or name=="review_readers" or local_table or notice_endpoint or film_typeface or
+                        compute_history or
                         (name=="restore_latest" and s in repeat_pins) or
                         (name=="monitor_states" and s in state_pins.values()) or
                         (name=="evaluation_export" and s in published),

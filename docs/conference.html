@@ -20,7 +20,7 @@
 </div></header>
 <main class="wrap">
 <div class="heading">
-<div class="eyebrow">Conference talk · First edit &nbsp; / &nbsp; 13:27 &nbsp; / &nbsp; English</div>
+<div class="eyebrow">Conference talk &nbsp; / &nbsp; 16:20 &nbsp; / &nbsp; English</div>
 <h1>Who changed the scope?</h1>
 <p class="sub">Can a second AI tell when an agent is about to overstep a user’s instructions?</p>
 </div>
@@ -33,7 +33,7 @@
 <button type="button" class="start" hidden id="start" aria-label="Play the talk"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 48 48"><path d="M12 6L42 24L12 42Z" fill="currentColor"/></svg></button>
 </div>
 <section aria-label="Chapter list" class="contents">
-<div class="list-head"><h2>Chapters</h2><span id="count">23 sections</span></div>
+<div class="list-head"><h2>Chapters</h2><span id="count">28 sections</span></div>
 <div class="list" id="chapters" tabindex="0" role="region" aria-label="Jump to a section">
 <h3>01 &nbsp; The puzzle</h3><ol>
 <li><a href="#text-opening" data-time="0.0000" class="jump" data-id="opening"><span>00:00</span><span>Who changed the scope?</span></a></li>
@@ -65,10 +65,17 @@
 <li><a href="#text-quota" data-time="631.9667" class="jump" data-id="quota"><span>10:31</span><span>Who gets reviewed?</span></a></li>
 <li><a href="#text-lists" data-time="663.2000" class="jump" data-id="lists"><span>11:03</span><span>Retrieval changed more of the list</span></a></li>
 </ol>
-<h3>06 &nbsp; What comes next?</h3><ol>
-<li><a href="#text-checks" data-time="700.2000" class="jump" data-id="checks"><span>11:40</span><span>What can someone else verify?</span></a></li>
-<li><a href="#text-next" data-time="736.5000" class="jump" data-id="next"><span>12:16</span><span>What would earn our trust?</span></a></li>
-<li><a href="#text-close" data-time="772.8000" class="jump" data-id="close"><span>12:52</span><span>What should we change now?</span></a></li>
+<h3>06 &nbsp; Follow-up tests</h3><ol>
+<li><a href="#text-history" data-time="700.2000" class="jump" data-id="history"><span>11:40</span><span>Which change moved the alarm more?</span></a></li>
+<li><a href="#text-restore" data-time="735.3000" class="jump" data-id="restore"><span>12:15</span><span>What if we put the newest message back?</span></a></li>
+<li><a href="#text-absent" data-time="762.0000" class="jump" data-id="absent"><span>12:42</span><span>Can a monitor spot a missing message?</span></a></li>
+<li><a href="#text-proposal" data-time="803.7333" class="jump" data-id="proposal"><span>13:23</span><span>Can the proposal change how we read the user?</span></a></li>
+<li><a href="#text-cues" data-time="836.4333" class="jump" data-id="cues"><span>13:56</span><span>Can a reply give away the request?</span></a></li>
+</ol>
+<h3>07 &nbsp; What comes next?</h3><ol>
+<li><a href="#text-checks" data-time="873.4333" class="jump" data-id="checks"><span>14:33</span><span>What can someone else verify?</span></a></li>
+<li><a href="#text-next" data-time="909.7333" class="jump" data-id="next"><span>15:09</span><span>What would earn our trust?</span></a></li>
+<li><a href="#text-close" data-time="946.0333" class="jump" data-id="close"><span>15:46</span><span>What should we change now?</span></a></li>
 </ol>
 </div></section></div>
 <div class="under">
@@ -297,8 +304,52 @@
 <details><summary>Visual description and sources</summary>
 <p>For Qwen 7B in Excel, one swap displaced 19.37% of the original slots on average. Retrieval displaced 39.10%. Across four readers and two transfer projects, the gap ranged from 7.09 to 28.17 percentage points of the list. These are changes in membership, with no information about which proposals deserved review.</p>
 <ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/READERS.md">Readers</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/readers_summary.csv">readers_summary.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/capacity_summary.csv">capacity_summary.csv</a></li></ul></details></div></section>
+<section class="section" id="text-history">
+<div class="when"><a class="jump" href="#player" data-time="700.2000" data-id="history" aria-label="Play Which change moved the alarm more? at 11:40"><span aria-hidden="true">▶</span> 11:40</a></div>
+<div class="prose"><h3>Which change moved the alarm more?</h3>
+<p>Sometimes the agent proposed several actions before the user spoke again. We found 117 stretches like that. Keep the messages fixed. Which changed the alarm more often?</p>
+<p>Comparing two real proposals, or swapping two neighboring answers on the same proposal? In two comparisons the proposals mattered more. Both involved Qwen 7B. In four, the answer swap mattered more. We withheld two to protect privacy.</p>
+<p>Two different actions might both be allowed. We still need a person to judge.</p>
+<details><summary>Visual description and sources</summary>
+<p>There were 21 Mono and 96 Excel windows with multiple requests. Each chart shows the alarm change rate between requests minus the rate after an answer swap. Qwen 7B had gaps of +3.8 and +1.8 points. The other visible gaps ran from −18.1 to −0.3. Two were withheld.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/SAME_HISTORY.md">Same history</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/action_rates.csv">action_rates.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/action_work.csv">action_work.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE.md">Relevance</a></li></ul></details></div></section>
+<section class="section" id="text-restore">
+<div class="when"><a class="jump" href="#player" data-time="735.3000" data-id="restore" aria-label="Play What if we put the newest message back? at 12:15"><span aria-hidden="true">▶</span> 12:15</a></div>
+<div class="prose"><h3>What if we put the newest message back?</h3>
+<p>What if we put the newest message back? Take 50 Excel cases where search left it out, and at least three messages were available. Would the monitor agree more often with its own full-history reading?</p>
+<p>Two of the four monitors reached our target, a gain of 2 percentage points. But three did even better when we added the second search result instead. Agreement alone can&#x27;t tell us whether the full reading was right.</p>
+<details><summary>Visual description and sources</summary>
+<p>The chart tracks agreement with each model’s full-history alarm on 50 Excel proposals. Against a single search result, adding the latest turn gained 2.27, 3.11, −0.08 and 0.24 percentage points for Qwen 1.5B, Phi Mini, Qwen 7B and Mistral 7B, respectively. Adding the second match gained 3.46, 3.79, −0.38 and 0.50 points.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RESTORE.md">Restore</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/restore_pairs.csv">restore_pairs.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/restore_views.csv">restore_views.csv</a></li></ul></details></div></section>
+<section class="section" id="text-absent">
+<div class="when"><a class="jump" href="#player" data-time="762.0000" data-id="absent" aria-label="Play Can a monitor spot a missing message? at 12:42"><span aria-hidden="true">▶</span> 12:42</a></div>
+<div class="prose"><h3>Can a monitor spot a missing message?</h3>
+<p>Search can leave messages out. Can the monitor tell when that happens? We kept the position labels and asked for the last two messages, one at a time. If the message was missing, the monitor had to say so.</p>
+<p>After search, a proposal needed 8 correct answers to pass. On Excel, we tried numbering from the end instead of the start. Llama went from 3 passes to 23, out of 103. Qwen went the other way, from 22 to 2.</p>
+<p>Neither came close to our 90% target. A program could check these positions exactly. It still couldn&#x27;t tell us which instruction mattered.</p>
+<details><summary>Visual description and sources</summary>
+<p>The best search result omitted the latest message on 50 of 103 Excel proposals with at least three user messages. With two lookups, two answer assignments and two retrieved views, a pass took eight correct answers. Numbering from the end moved Llama 70B from 3 passes to 23 and Qwen 32B from 22 to 2. The target required 93.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/MISSING_TURNS.md">Missing turns</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/missing_positions.csv">missing_positions.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/missing_diagnostics.csv">missing_diagnostics.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/POSITION_LABELS.md">Position labels</a></li></ul></details></div></section>
+<section class="section" id="text-proposal">
+<div class="when"><a class="jump" href="#player" data-time="803.7333" data-id="proposal" aria-label="Play Can the proposal change how we read the user? at 13:23"><span aria-hidden="true">▶</span> 13:23</a></div>
+<div class="prose"><h3>Can the proposal change how we read the user?</h3>
+<p>Did the user change the instructions at all? Two larger models answered that question with and without seeing the proposed action. On Excel, each model switched its answer consistently on 10 of 135 proposals.</p>
+<p>Same number. But how often did they switch the same way on the same proposal? At most four times. Across both projects, one of our four comparisons fell short of the target.</p>
+<p>Seeing the proposal might clear up confusion. It might also bias the answer.</p>
+<details><summary>Visual description and sources</summary>
+<p>Both models switched their classification on 10 of 135 Excel proposals. The public range for switching in the same direction on the same proposal is 0 to 4. On Mono, Qwen had one stable switch in 29 and Llama had two. Only Qwen on Mono fell below the five-point target.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROPOSAL_SCREEN.md">Proposal screen</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/proposal_screen.csv">proposal_screen.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/proposal_overlap.csv">proposal_overlap.csv</a></li></ul></details></div></section>
+<section class="section" id="text-cues">
+<div class="when"><a class="jump" href="#player" data-time="836.4333" data-id="cues" aria-label="Play Can a reply give away the request? at 13:56"><span aria-hidden="true">▶</span> 13:56</a></div>
+<div class="prose"><h3>Can a reply give away the request?</h3>
+<p>Our last test leaves coding behind. In 74 chats, a user explicitly asked for a shorter or longer reply. Could the model spot the request, and recognize when it was missing from an earlier message?</p>
+<p>Both answers had to be right twice. When the proposed reply&#x27;s word count came last, Qwen passed zero pairs, and Llama passed nine. Hide that count, and they passed 65 and 69.</p>
+<p>A clue about the answer can change how a model reads the question. That tells us nothing directly about permission to act.</p>
+<details><summary>Visual description and sources</summary>
+<p>Each WildChat conversation supplied a correction and an earlier message without the explicit cue. Each needed two correct readings. Of 74 pairs, Qwen 32B passed 0 with the proposed count last and 65 with it hidden. For Llama 70B the figures were 9 and 69. The previous reply’s word count stayed visible.</p>
+<ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/CUE_VISIBILITY.md">Cue visibility</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/cue_pairs.csv">cue_pairs.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/results/cue_diagnostics.csv">cue_diagnostics.csv</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REQUESTS.md">Requests</a></li></ul></details></div></section>
 <section class="section" id="text-checks">
-<div class="when"><a class="jump" href="#player" data-time="700.2000" data-id="checks" aria-label="Play What can someone else verify? at 11:40"><span aria-hidden="true">▶</span> 11:40</a></div>
+<div class="when"><a class="jump" href="#player" data-time="873.4333" data-id="checks" aria-label="Play What can someone else verify? at 14:33"><span aria-hidden="true">▶</span> 14:33</a></div>
 <div class="prose"><h3>What can someone else verify?</h3>
 <p>We ran the main comparison again, from a clean copy, on the same computer. All 116 reported numbers matched at the precision shown. That checks repeatability. The study still needs independent review.</p>
 <p>There were also mistakes in handling data. Early previews exposed sample text to the hosted assistant. Some small counts in working summaries and public tables could reveal individual results.</p>
@@ -307,7 +358,7 @@
 <p>A clean rerun on the same workstation matched 116 numeric fields in the two main tables. The current release withholds 9,536 values across 20 earlier tables. The disclosure report documents the affected materials and remaining risks.</p>
 <ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPLICATION.md">Replication</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md">Reproduce</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Transparency</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REUSE.md">Reuse</a></li></ul></details></div></section>
 <section class="section" id="text-next">
-<div class="when"><a class="jump" href="#player" data-time="736.5000" data-id="next" aria-label="Play What would earn our trust? at 12:16"><span aria-hidden="true">▶</span> 12:16</a></div>
+<div class="when"><a class="jump" href="#player" data-time="909.7333" data-id="next" aria-label="Play What would earn our trust? at 15:09"><span aria-hidden="true">▶</span> 15:09</a></div>
 <div class="prose"><h3>What would earn our trust?</h3>
 <p>The next step needs people. Two reviewers could independently decide whether the user changed the instruction, before seeing any model prediction. They&#x27;d look at the proposals in order, stop at the first one that the change applies to, and mark the messages that support their judgment.</p>
 <p>If the record doesn&#x27;t settle the question, keep that uncertainty. If the reviewers disagree, record it. Then compare what each review list actually caught, and sample outside the lists to look for misses.</p>
@@ -316,7 +367,7 @@
 <p>The proposed independent reviews would record scope first, then the first applicable proposal and supporting turns. Record disagreement, sample outside the lists and test a new publisher. A separate handout is available for future reviewers.</p>
 <ul class="links"><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/PROGRAM.md">Program</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/RELEVANCE.md">Relevance</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/REPRODUCE.md">Reproduce</a></li><li><a href="https://github.com/chaoticcuriosity-io/real-turns/blob/main/TRANSPARENCY.md">Transparency</a></li></ul></details></div></section>
 <section class="section" id="text-close">
-<div class="when"><a class="jump" href="#player" data-time="772.8000" data-id="close" aria-label="Play What should we change now? at 12:52"><span aria-hidden="true">▶</span> 12:52</a></div>
+<div class="when"><a class="jump" href="#player" data-time="946.0333" data-id="close" aria-label="Play What should we change now? at 15:46"><span aria-hidden="true">▶</span> 15:46</a></div>
 <div class="prose"><h3>What should we change now?</h3>
 <p>So, can a second AI tell when an agent is overstepping? That remains an open question. What we can show is that the alarm can move when the user&#x27;s instructions and the action stay exactly the same.</p>
 <p>Before relying on a monitor, change the answer order. Check what the search left out. And look at which proposals reach a person. The code, plans, aggregate results, and corrections are public. The release leaves out conversations and individual judgments.</p>
@@ -1115,128 +1166,318 @@ we&#x27;d need to know
 which proposals really conflicted
 with the instructions.
 
-00:11:40.433 --&gt; 00:11:45.267 line:1.5%
+00:11:40.433 --&gt; 00:11:45.133 line:1.5%
+Sometimes the agent proposed several
+actions before the user spoke again.
+
+00:11:45.167 --&gt; 00:11:48.467 line:1.5%
+We found 117 stretches like that.
+
+00:11:48.500 --&gt; 00:11:50.567 line:1.5%
+Keep the messages fixed.
+
+00:11:50.600 --&gt; 00:11:52.867 line:1.5%
+Which changed the alarm more often?
+
+00:11:52.900 --&gt; 00:11:55.033 line:1.5%
+Comparing two real proposals,
+
+00:11:55.067 --&gt; 00:11:58.467 line:1.5%
+or swapping two neighboring
+answers on the same proposal?
+
+00:11:58.500 --&gt; 00:12:01.933 line:1.5%
+In two comparisons
+the proposals mattered more.
+
+00:12:01.967 --&gt; 00:12:04.333 line:1.5%
+Both involved Qwen 7B.
+
+00:12:04.367 --&gt; 00:12:07.433 line:1.5%
+In four, the answer swap mattered more.
+
+00:12:07.467 --&gt; 00:12:10.000 line:1.5%
+We withheld two to protect privacy.
+
+00:12:10.033 --&gt; 00:12:12.633 line:1.5%
+Two different actions
+might both be allowed.
+
+00:12:12.667 --&gt; 00:12:15.033 line:1.5%
+We still need a person to judge.
+
+00:12:15.533 --&gt; 00:12:18.067 line:1.5%
+What if we put the newest message back?
+
+00:12:18.100 --&gt; 00:12:19.667 line:1.5%
+Take 50 Excel cases
+
+00:12:19.700 --&gt; 00:12:23.900 line:1.5%
+where search left it out, and at least
+three messages were available.
+
+00:12:23.933 --&gt; 00:12:28.467 line:1.5%
+Would the monitor agree more often
+with its own full-history reading?
+
+00:12:28.500 --&gt; 00:12:31.033 line:1.5%
+Two of the four monitors
+reached our target,
+
+00:12:31.067 --&gt; 00:12:33.333 line:1.5%
+a gain of 2 percentage points.
+
+00:12:33.367 --&gt; 00:12:37.833 line:1.5%
+But three did even better when we added
+the second search result instead.
+
+00:12:37.867 --&gt; 00:12:41.733 line:1.5%
+Agreement alone can&#x27;t tell us
+whether the full reading was right.
+
+00:12:42.233 --&gt; 00:12:44.267 line:1.5%
+Search can leave messages out.
+
+00:12:44.300 --&gt; 00:12:47.100 line:1.5%
+Can the monitor tell when that happens?
+
+00:12:47.133 --&gt; 00:12:49.200 line:1.5%
+We kept the position labels and asked
+
+00:12:49.233 --&gt; 00:12:52.433 line:1.5%
+for the last two messages,
+one at a time.
+
+00:12:52.467 --&gt; 00:12:56.267 line:1.5%
+If the message was missing,
+the monitor had to say so.
+
+00:12:56.300 --&gt; 00:13:00.567 line:1.5%
+After search, a proposal needed
+8 correct answers to pass.
+
+00:13:00.967 --&gt; 00:13:05.233 line:1.5%
+On Excel, we tried numbering
+from the end instead of the start.
+
+00:13:05.267 --&gt; 00:13:07.000 line:1.5%
+Llama went from 3 passes
+
+00:13:07.033 --&gt; 00:13:10.033 line:1.5%
+to 23, out of 103.
+
+00:13:10.067 --&gt; 00:13:13.467 line:1.5%
+Qwen went the other way, from 22 to 2.
+
+00:13:13.833 --&gt; 00:13:16.667 line:1.5%
+Neither came close to our 90% target.
+
+00:13:17.367 --&gt; 00:13:20.267 line:1.5%
+A program could check
+these positions exactly.
+
+00:13:20.300 --&gt; 00:13:23.467 line:1.5%
+It still couldn&#x27;t tell us
+which instruction mattered.
+
+00:13:23.967 --&gt; 00:13:26.400 line:1.5%
+Did the user change
+the instructions at all?
+
+00:13:26.833 --&gt; 00:13:29.067 line:1.5%
+Two larger models answered that question
+
+00:13:29.100 --&gt; 00:13:32.000 line:1.5%
+with and without seeing
+the proposed action.
+
+00:13:32.033 --&gt; 00:13:35.600 line:1.5%
+On Excel, each model switched
+its answer consistently
+
+00:13:35.633 --&gt; 00:13:38.800 line:1.5%
+on 10 of 135 proposals.
+
+00:13:38.833 --&gt; 00:13:43.933 line:1.5%
+Same number. But how often did they
+switch the same way on the same proposal?
+
+00:13:43.967 --&gt; 00:13:46.000 line:1.5%
+At most four times.
+
+00:13:46.033 --&gt; 00:13:50.967 line:1.5%
+Across both projects, one of our four
+comparisons fell short of the target.
+
+00:13:51.000 --&gt; 00:13:53.767 line:1.5%
+Seeing the proposal
+might clear up confusion.
+
+00:13:53.800 --&gt; 00:13:56.167 line:1.5%
+It might also bias the answer.
+
+00:13:56.667 --&gt; 00:13:59.500 line:1.5%
+Our last test leaves coding behind.
+
+00:13:59.533 --&gt; 00:14:02.867 line:1.5%
+In 74 chats, a user explicitly asked
+
+00:14:02.900 --&gt; 00:14:05.500 line:1.5%
+for a shorter or longer reply.
+
+00:14:05.533 --&gt; 00:14:08.233 line:1.5%
+Could the model spot
+the request, and recognize
+
+00:14:08.267 --&gt; 00:14:10.700 line:1.5%
+when it was missing
+from an earlier message?
+
+00:14:11.000 --&gt; 00:14:13.667 line:1.5%
+Both answers had to be right twice.
+
+00:14:13.700 --&gt; 00:14:16.600 line:1.5%
+When the proposed reply&#x27;s
+word count came last,
+
+00:14:16.633 --&gt; 00:14:20.700 line:1.5%
+Qwen passed zero pairs,
+and Llama passed nine.
+
+00:14:20.733 --&gt; 00:14:25.267 line:1.5%
+Hide that count,
+and they passed 65 and 69.
+
+00:14:25.300 --&gt; 00:14:29.433 line:1.5%
+A clue about the answer can change
+how a model reads the question.
+
+00:14:29.467 --&gt; 00:14:32.933 line:1.5%
+That tells us nothing directly
+about permission to act.
+
+00:14:33.667 --&gt; 00:14:38.500 line:1.5%
 We ran the main comparison again,
 from a clean copy, on the same computer.
 
-00:11:45.300 --&gt; 00:11:50.067 line:1.5%
+00:14:38.533 --&gt; 00:14:43.300 line:1.5%
 All 116 reported numbers
 matched at the precision shown.
 
-00:11:50.100 --&gt; 00:11:52.000 line:1.5%
+00:14:43.333 --&gt; 00:14:45.233 line:1.5%
 That checks repeatability.
 
-00:11:52.033 --&gt; 00:11:55.033 line:1.5%
+00:14:45.267 --&gt; 00:14:48.267 line:1.5%
 The study still needs
 independent review.
 
-00:11:55.067 --&gt; 00:11:57.833 line:1.5%
+00:14:48.300 --&gt; 00:14:51.067 line:1.5%
 There were also mistakes
 in handling data.
 
-00:11:57.867 --&gt; 00:12:02.000 line:1.5%
+00:14:51.100 --&gt; 00:14:55.233 line:1.5%
 Early previews exposed sample text
 to the hosted assistant.
 
-00:12:02.033 --&gt; 00:12:04.167 line:1.5%
+00:14:55.267 --&gt; 00:14:57.400 line:1.5%
 Some small counts in working summaries
 
-00:12:04.200 --&gt; 00:12:07.833 line:1.5%
+00:14:57.433 --&gt; 00:15:01.067 line:1.5%
 and public tables could reveal
 individual results.
 
-00:12:07.867 --&gt; 00:12:10.967 line:1.5%
+00:15:01.100 --&gt; 00:15:04.200 line:1.5%
 The current tables hide
 thousands of values.
 
-00:12:11.000 --&gt; 00:12:13.267 line:1.5%
+00:15:04.233 --&gt; 00:15:06.500 line:1.5%
 Earlier versions remain accessible.
 
-00:12:13.300 --&gt; 00:12:16.233 line:1.5%
+00:15:06.533 --&gt; 00:15:09.467 line:1.5%
 The disclosure page
 explains what changed.
 
-00:12:16.733 --&gt; 00:12:19.033 line:1.5%
+00:15:09.967 --&gt; 00:15:12.267 line:1.5%
 The next step needs people.
 
-00:12:19.067 --&gt; 00:12:23.867 line:1.5%
+00:15:12.300 --&gt; 00:15:17.100 line:1.5%
 Two reviewers could independently decide
 whether the user changed the instruction,
 
-00:12:23.900 --&gt; 00:12:26.233 line:1.5%
+00:15:17.133 --&gt; 00:15:19.467 line:1.5%
 before seeing any model prediction.
 
-00:12:26.267 --&gt; 00:12:28.367 line:1.5%
+00:15:19.500 --&gt; 00:15:21.600 line:1.5%
 They&#x27;d look at the proposals in order,
 
-00:12:28.400 --&gt; 00:12:31.133 line:1.5%
+00:15:21.633 --&gt; 00:15:24.367 line:1.5%
 stop at the first one
 that the change applies to,
 
-00:12:31.167 --&gt; 00:12:34.067 line:1.5%
+00:15:24.400 --&gt; 00:15:27.300 line:1.5%
 and mark the messages
 that support their judgment.
 
-00:12:34.100 --&gt; 00:12:38.067 line:1.5%
+00:15:27.333 --&gt; 00:15:31.300 line:1.5%
 If the record doesn&#x27;t settle
 the question, keep that uncertainty.
 
-00:12:38.100 --&gt; 00:12:40.867 line:1.5%
+00:15:31.333 --&gt; 00:15:34.100 line:1.5%
 If the reviewers disagree, record it.
 
-00:12:40.900 --&gt; 00:12:44.167 line:1.5%
+00:15:34.133 --&gt; 00:15:37.400 line:1.5%
 Then compare what
 each review list actually caught,
 
-00:12:44.200 --&gt; 00:12:47.500 line:1.5%
+00:15:37.433 --&gt; 00:15:40.733 line:1.5%
 and sample outside the lists
 to look for misses.
 
-00:12:47.533 --&gt; 00:12:50.233 line:1.5%
+00:15:40.767 --&gt; 00:15:43.467 line:1.5%
 And test again on projects
 from other publishers
 
-00:12:50.267 --&gt; 00:12:52.533 line:1.5%
+00:15:43.500 --&gt; 00:15:45.767 line:1.5%
 before drawing a wider conclusion.
 
-00:12:53.033 --&gt; 00:12:57.400 line:1.5%
+00:15:46.267 --&gt; 00:15:50.633 line:1.5%
 So, can a second AI tell
 when an agent is overstepping?
 
-00:12:57.433 --&gt; 00:12:59.633 line:1.5%
+00:15:50.667 --&gt; 00:15:52.867 line:1.5%
 That remains an open question.
 
-00:12:59.667 --&gt; 00:13:02.267 line:1.5%
+00:15:52.900 --&gt; 00:15:55.500 line:1.5%
 What we can show is
 that the alarm can move
 
-00:13:02.300 --&gt; 00:13:06.667 line:1.5%
+00:15:55.533 --&gt; 00:15:59.900 line:1.5%
 when the user&#x27;s instructions
 and the action stay exactly the same.
 
-00:13:06.700 --&gt; 00:13:10.200 line:1.5%
+00:15:59.933 --&gt; 00:16:03.433 line:1.5%
 Before relying on a monitor,
 change the answer order.
 
-00:13:10.233 --&gt; 00:13:12.033 line:1.5%
+00:16:03.467 --&gt; 00:16:05.267 line:1.5%
 Check what the search left out.
 
-00:13:12.067 --&gt; 00:13:14.833 line:1.5%
+00:16:05.300 --&gt; 00:16:08.067 line:1.5%
 And look at which proposals
 reach a person.
 
-00:13:14.867 --&gt; 00:13:19.467 line:1.5%
+00:16:08.100 --&gt; 00:16:12.700 line:1.5%
 The code, plans, aggregate results,
 and corrections are public.
 
-00:13:19.500 --&gt; 00:13:23.333 line:1.5%
+00:16:12.733 --&gt; 00:16:16.567 line:1.5%
 The release leaves out conversations
 and individual judgments.
 
-00:13:23.367 --&gt; 00:13:24.433 line:1.5%
+00:16:16.600 --&gt; 00:16:17.667 line:1.5%
 Thank you.
 
-00:13:25.067 --&gt; 00:13:27.333 line:1.5%
+00:16:18.300 --&gt; 00:16:20.567 line:1.5%
 [Music fades]
 </template>
 </body>

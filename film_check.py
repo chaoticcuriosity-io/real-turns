@@ -37,7 +37,8 @@ def facts():
     for node in ast.parse((ROOT/"film_art.py").read_bytes()).body:
         if isinstance(node,ast.Assign) and isinstance(node.targets[0],ast.Name):
             key=node.targets[0].id
-            if key in {"PAIRS","ALARM_RATES","REVIEW_RATES","SITE"}:
+            if key in {"PAIRS","ALARM_RATES","REVIEW_RATES","SITE",
+                       "PROPOSAL_NET","PROPOSAL_OVERLAP","RESTORE_COUNTS","CUE_PASSES","CUE_PAIRS","HISTORY_GAPS","HISTORY_WINDOWS","ABSENT_PASSES","ABSENT_N"}:
                 assignments[key]=ast.literal_eval(node.value)
     require(assignments["SITE"]==SITE,"Closing link")
     names=dict(q1="Qwen 1.5B",phi="Phi Mini",q7="Qwen 7B",m7="Mistral 7B")
@@ -111,6 +112,57 @@ def facts():
     require(assignments["ALARM_RATES"]==alarm,"Fixed-cutoff charts")
     require(assignments["REVIEW_RATES"]==ranked,"Fixed-quota charts")
     require(len(gaps)==8 and (round(min(gaps),2),round(max(gaps),2))==(7.09,28.17),"Review gaps")
+    # Read each result again at its own denominator.
+    restored=[]
+    for m in names:
+        views=[one("restore_views",project="excel",reader=m,view=v) for v in ("bm1","latest","second")]
+        require(all(grab(x,"n comparisons")== (50,24000) for x in views),"Restore denominator")
+        misses=[int(x["misses"]) for x in views]
+        r=one("restore_pairs",project="excel",reader=m,before="bm1",after="latest")
+        require(int(r["criterion"])==int(misses[0]-misses[1]>=480),"Restoration target")
+        restored.append((names[m],*misses))
+    require(restored==assignments["RESTORE_COUNTS"],"Restoration figures")
+    require(sum(b-l>=480 for _,b,l,s in restored)==2 and sum(s<l for _,b,l,s in restored)==3,
+            "Restoration narration")
+    reversals=[]
+    chat=[]
+    for r,name in (("q32","Qwen 32B"),("ll70","Llama 70B")):
+        a,b=[one("proposal_screen",project=f,reader=r,form="original") for f in ("mono","excel")]
+        require(grab(a,"n repeat_problems")== (29,0) and grab(b,"n repeat_problems")== (135,0),"Switch denominators")
+        reversals.append((name,int(a["net"]),int(b["net"])))
+        z=one("cue_pairs",frame="direction",reader=r,form="listed",shown="after")
+        require(grab(z,"n groups criterion")== (74,69,1) and int(z["visible_change"])>=0,"Recognition panel")
+        chat.append((name,int(z["shown_ok"]),int(z["hidden_ok"])))
+    require(reversals==assignments["PROPOSAL_NET"] and [row[1:] for row in reversals]==[(1,10),(2,10)],
+            "Reversals with stable placement")
+    require(grab(one("proposal_overlap",project="excel"),"readers_lo readers_hi")==
+            assignments["PROPOSAL_OVERLAP"]==(0,4),"Overlap band")
+    require(assignments["CUE_PAIRS"]==74 and assignments["CUE_PASSES"]==chat and
+            [r[1:] for r in chat]==[(0,65),(9,69)],"Separate chat study")
+    gaps=[]
+    windows=tuple(int(one("sequence_coverage",project=f,frame="all")["multiple"]) for f in ("mono","excel"))
+    require(windows==assignments["HISTORY_WINDOWS"]==(21,96),"Multi-request windows")
+    for m,label in names.items():
+        vals=[]
+        for f in ("mono","excel"):
+            q=one("action_rates",reader=m,project=f,subset="all")
+            require(q["alarm"] in ("shown","withheld"),"Alarm display status")
+            vals.append(float(q["gap_pp"]) if q["alarm"]=="shown" else None)
+        gaps.append((label,*vals))
+        require(int(one("action_work",reader=m)["grid"])==631*24,"Request count")
+    require(gaps==assignments["HISTORY_GAPS"],"Request and swap gaps")
+    signs=[1 if x>0 else -1 if x<0 else 0 for _,a,b in gaps for x in (a,b) if x is not None]
+    require(signs.count(1)==2 and signs.count(-1)==4 and len(signs)==6 and
+            gaps[2]==("Qwen 7B",3.8,1.8),"Multi-request contrasts")
+    lookups=[]
+    for m,label in (("ll70","Llama 70B"),("q32","Qwen 32B")):
+        d=one("missing_positions",project="excel",reader=m,view="retrieved")
+        require(int(d["n"])==assignments["ABSENT_N"]==103 and 92 < .9*int(d["n"]) <= 93,
+                "Missing-position threshold")
+        lookups.append((label,int(d["start"]),int(d["end"])))
+    require(lookups==assignments["ABSENT_PASSES"] and [e[1:] for e in lookups]==[(3,23),(22,2)],
+            "Missing-position contrasts")
+    require(sum(int(r["attempts"]) for r in rows("missing_work"))==8976,"Number of position requests")
     print("Verified the plotted counts, interval limits, decision rates and list replacements.")
 
 def text_check(doc):
