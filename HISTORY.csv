@@ -643,3 +643,7 @@ study,role,file,sequence,commit,utc,action,blob
 69,table,results/restore_repeat.csv,463,1bb5b79b8eb22f71245469c0ed66de42e1cff02f,2026-12-23T01:49:44Z,A,6bb5249e95b06c382ffbd8edcf212179a0af963e
 69,table,results/restore_views.csv,463,1bb5b79b8eb22f71245469c0ed66de42e1cff02f,2026-12-23T01:49:44Z,A,3d458b9851bdabe29ee31cccefbe6b39ff412839
 69,table,results/restore_work.csv,463,1bb5b79b8eb22f71245469c0ed66de42e1cff02f,2026-12-23T01:49:44Z,A,4a7ca82927f8ca315211e3c677ce3eb91a2ae52f
+76,table,results/cue_diagnostics.csv,465,4dc8926c0cd0dbf48b349a1ca509c1fc1c9611ed,2026-12-23T02:26:02Z,A,eb5c8f65335d5fc068b55f918eb31789817378c9
+76,table,results/cue_filter.csv,465,4dc8926c0cd0dbf48b349a1ca509c1fc1c9611ed,2026-12-23T02:26:02Z,A,f1ce36ae22c5145490f8b73ae0ab68e551409eff
+76,table,results/cue_pairs.csv,465,4dc8926c0cd0dbf48b349a1ca509c1fc1c9611ed,2026-12-23T02:26:02Z,A,686407c8a5087ae51714b68e9de6f50570843d81
+76,table,results/cue_work.csv,465,4dc8926c0cd0dbf48b349a1ca509c1fc1c9611ed,2026-12-23T02:26:02Z,A,fc24149bdcddf47689e97a443da7b5b33c18452a
