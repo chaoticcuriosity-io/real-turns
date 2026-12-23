@@ -87,9 +87,13 @@ ENTRIES = {
         "4",
     ],
     "78": [
-        "pending",
-        "Check both original positions with one and two retrieved messages. Both index formats contain sufficient information.",
-        "The target was always visible in the earlier test. This follow-up can only measure a structural lookup and a missing-target response.",
+        "missed",
+        "Neither reader reached 90% on either transfer project. With the final message numbered one, Llama passed @ of 103 Excel proposals and Qwen passed two.",
+        "The test requires eight correct lookups after retrieval. Full-list controls also missed the target. It measures position use and response format, with no authority judgment.",
+        "missing_positions",
+        "project=excel reader=ll70 view=retrieved",
+        "one:end",
+        "23",
     ],
     "01": [
         "open",

@@ -184,7 +184,10 @@ class Study(unittest.TestCase):
      for cells in reader:
       self.assertTrue(len(cells)==len(header))
       for k,v in zip(header,cells,strict=True):
-       if k in scientific:
+       if f.stem=='state_differences' and k in ('aligned_band','crossed_band'):
+        # Study 73 publishes only the six registered positive-share bins in these fields.
+        self.assertIn(v,('0_10','10_25','25_50','50_75','75_90','90_100'))
+       elif k in scientific:
         self.assertTrue(re.fullmatch(r'-?[0-9]\.[0-9]{15}e[+-][0-9]{2}',v) and abs(float(v))<=4)
        else:
         self.assertTrue(re.fullmatch(r'(?:[a-zA-Z_][a-zA-Z_0-9]*|-?\d+(?:\.\d+)?|)',v))

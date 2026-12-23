@@ -5945,6 +5945,38 @@ def action_sensitivity():
           "positive",positive,"strong",strong,"of eight planned.")
 
 
+def absent_positions():
+    """78. Compare direct evidence, parsing and thresholds as separate checks."""
+    import missing_release
+    from pathlib import Path
+    base = Path(missing_release.__file__).resolve().parent/"results"
+    missing_release.audit(missing_release.read(base))
+    paired = []
+    for project in ("pi","mono","excel"):
+        for reader in ("q32","ll70"):
+            keys = dict(project=project,reader=reader)
+            prior = one("index_work",**keys,frame="long")
+            task = one("missing_work",**keys)
+            require(prior["groups"]==task["groups"] and 20*int(task["n"])==int(prior["n"]),
+                    "Missing message denominator")
+            n = int(task["n"])
+            controls = one("missing_positions",**keys,view="full")
+            both = one("missing_positions",**keys,view="retrieved")
+            attempts = int(task["attempts"])
+            require(attempts==24*n and int(task["max_input"])<=int(task["input_tokens"]),
+                    "Absence task work")
+            if project!="pi":
+                joint = (10*int(both["end"])>=9*n, 10*int(controls["end"])>=9*n,
+                         10*(int(both["end"])-int(both["start"]))>=n)
+                require(joint==tuple(bool(int(v)) for v in
+                        (both["reliability"],controls["reliability"],both["improvement"])),
+                        "Thresholds before rounding")
+                paired.append(joint)
+    require(len(paired)==4,"Four transfer comparisons")
+    print("78 • Paired retrieved, full-control and improvement screens met out of four",
+          *(sum(xs) for xs in zip(*paired,strict=True)))
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -6120,6 +6152,7 @@ def main():
     restored_message()
     visible_cues()
     action_sensitivity()
+    absent_positions()
     from display_data import build
     build(check=True)
     checksums()
