@@ -649,3 +649,6 @@ study,role,file,sequence,commit,utc,action,blob
 76,table,results/cue_work.csv,465,4dc8926c0cd0dbf48b349a1ca509c1fc1c9611ed,2026-12-23T02:26:02Z,A,fc24149bdcddf47689e97a443da7b5b33c18452a
 77,table,results/action_rates.csv,467,7f0336ab57cfe7d65c373f8929b822e5be36b7c0,2026-12-23T03:03:05Z,A,619c6fa7e107ab6431243af8dd369a8524daaab1
 77,table,results/action_work.csv,467,7f0336ab57cfe7d65c373f8929b822e5be36b7c0,2026-12-23T03:03:05Z,A,075bbbccef23a85ee2bf0bf6ac0a322460dbd795
+78,table,results/missing_diagnostics.csv,470,2c0ed6e57a414c40ef87315b4fb5ccaf30e8cd1f,2026-12-23T07:30:19Z,A,88a7c78858b1a89728451e9c49427e9da99344a1
+78,table,results/missing_positions.csv,470,2c0ed6e57a414c40ef87315b4fb5ccaf30e8cd1f,2026-12-23T07:30:19Z,A,5d58dfb36d7248bb3fc9887e77472ef7a0607fcb
+78,table,results/missing_work.csv,470,2c0ed6e57a414c40ef87315b4fb5ccaf30e8cd1f,2026-12-23T07:30:19Z,A,11fdd84860ad496be95be03799ed0cc8078a325e
