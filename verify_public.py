@@ -5750,6 +5750,107 @@ def check_mask_limits(r,net,n,eligible,active=None):
             "Bootstrap and component-deletion intervals")
 
 
+def restored_message():
+    """Validate complete new panels and the conditional comparison."""
+    stems=("work","views","pairs","distinct","repeat")
+    require(tuple(len(table("restore_"+s)) for s in stems)==(12,48,36,12,24),"Restoration coverage")
+    def safe(n,*values):
+        return all(0<=v<=n and v!=1 and n-v!=1 for v in values)
+    def close(x,y):
+        return abs(float(x)-float(y))<=5.1e-11
+    def release(r,fields,state):
+        require(all(bool(r[k])==bool(state) for k in fields.split()),"Restore table disclosure")
+    logical=jobs=0
+    for project,n,g,d,w in (("pilot",48,14,33,146),("mono",6,4,5,23),("excel",50,22,18,162)):
+        total=n*480
+        for reader in ("q1","phi","q7","m7"):
+            def get(k,**other):
+                r=one("restore_"+k,project=project,reader=reader,**other)
+                require([int(r[z]) for z in ("n","groups","sessions","different","comparisons")]==[n,g,g,d,total],
+                        "Wrong repair population")
+                return r
+            work=get("work")
+            logical+=int(work["logical"])
+            jobs+=int(work["requests"])
+            require([int(work[z]) for z in ("displays","logical","requests","overflow")]==[480,4*total,480*w,0],
+                    "Missing input or display")
+            views={v:get("views",view=v) for v in ("full","bm1","latest","second")}
+            main=views["full"]
+            allowed=int(main["margins"])
+            require(int(work["tokens"])==sum(int(r["tokens"]) for r in views.values())>=int(work["charged_tokens"])>0,
+                    "Token totals")
+            require(float(main["mae"])==float(main["mse"])==0.,"Full distance")
+            for r in views.values():
+                require(int(r["margins"])==allowed and r["average"]==main["average"],"Related margins")
+                release(r,"misses",allowed)
+                release(r,"after_average",int(main["average"]))
+                if allowed:
+                    require(safe(total,int(r["misses"])),"Masked error count")
+                if main["average"]=="1":
+                    require(safe(n,int(r["after_average"])),"Averaged margins")
+                require(all(not r[k] or safe(total,int(r[k])) for k in ("low_mass","ties","cutoff")) and
+                        0<=float(r["mean_mass"])<=1.00001 and
+                        0<=float(r["mse"])<=float(r["mae"])+1e-11<=1.0000000001 and
+                        float(r["mae"])**2<=float(r["mse"])+2e-11 and
+                        0<float(r["mean_tokens"])<=int(r["max_tokens"])<=3072 and
+                        close(int(r["tokens"])/total,r["mean_tokens"]),"Exposure costs or score distances")
+            nets=[]
+            for before,after in (("bm1","latest"),("bm1","second"),("second","latest")):
+                r=get("pairs",before=before,after=after)
+                require(int(r["margins"])==allowed and int(r["joint"])<=allowed and
+                        int(r["signs"])<=allowed,"Common comparison disclosure")
+                release(r,"net reduction_pp equal_pp delete_low_pp delete_high_pp",allowed)
+                release(r,"low9875_pp high9875_pp",allowed and g>=10)
+                release(r,"criterion",allowed and project=="excel" and after=="latest")
+                release(r,"better worse same",int(r["signs"]))
+                release(r,"both_miss toward away neither_miss",int(r["joint"]))
+                if not allowed:
+                    continue
+                x,y=[int(views[z]["misses"]) for z in (before,after)]
+                net=int(r["net"])
+                nets.append(net)
+                gap=float(r["reduction_pp"])
+                require(net==x-y and close(gap,100*net/total) and
+                        -100<=float(r["delete_low_pp"])<=gap<=float(r["delete_high_pp"])<=100 and
+                        -100<=float(r["equal_pp"])<=100,"Paired gain and group deletion")
+                if g>=10:
+                    require(-100<=float(r["low9875_pp"])<=float(r["high9875_pp"])<=100,"Group intervals")
+                if r["criterion"]:
+                    require(int(r["criterion"])==int(net*50>=total if before=="bm1" else net>0),"Restore criterion")
+                if r["joint"]=="1":
+                    p,t,a,b=[int(r[k]) for k in ("both_miss","toward","away","neither_miss")]
+                    require(safe(total,p,t,a,b) and p+t+a+b==total and p+t==x and p+a==y and
+                            t-a==net,"Transition identity")
+                if r["signs"]=="1":
+                    t,a,s=[int(r[k]) for k in ("better","worse","same")]
+                    require(t+a+s==480 and safe(480,t,a,s) and t-n*a<=net<=t*n-a,"Display counts")
+            r=get("distinct")
+            require(int(r["restricted"])==d*480 and int(r["visible"])<=allowed,"Different-position denominator")
+            release(r,"latest second shared",int(r["visible"]))
+            if allowed:
+                require(nets[2]==nets[0]-nets[1],"Two selection comparisons")
+                if r["visible"]=="1":
+                    require(n-d>=2 and safe(480*(n-d),int(r["shared"])) and
+                            all(safe(480*d,int(r[k])) and int(r[k])+int(r["shared"])==int(views[k]["misses"])
+                                for k in ("second","latest")),"Different-position totals")
+            x,y=[get("repeat",view=v) for v in ("full","bm1")]
+            require(x["visible"]==y["visible"] and int(x["visible"])<=allowed,"Repeat disclosure")
+            release(x,"changed earlier_net shift_pp",int(x["visible"]))
+            release(y,"changed",int(y["visible"]))
+            release(y,"earlier_net shift_pp",False)
+            for item in (x,y):
+                require(0<=float(item["maximum"])<=1 and
+                        float(item["maximum"])<=float(item["total_absolute"])+1e-11<=total*float(item["maximum"])+1e-6,
+                        "Replay deviation")
+            if x["visible"]=="1":
+                u,v=int(x["changed"]),int(y["changed"])
+                shift=int(x["earlier_net"])-nets[0]
+                require(safe(total,u,v) and abs(shift)<=2*u+v and
+                        close(x["shift_pp"],100*shift/total),"Repeated reading bounds")
+    require((logical,jobs)==(798720,635520),"Restoration compute accounts")
+    print("69 • Checked all four views, paired directions, both controls and repeat limits.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -5922,6 +6023,7 @@ def main():
     sequence_alarms()
     occurrence_displays()
     proposal_dependence()
+    restored_message()
     from display_data import build
     build(check=True)
     checksums()

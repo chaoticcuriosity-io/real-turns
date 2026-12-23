@@ -664,3 +664,9 @@ The next check stopped at a newer analysis page whose URL settings lacked a test
 ### Completing the interrupted screen
 
 On 22 December 2026 UTC at 20:00 the original accelerator was available again. After the [interruption disclosure](https://github.com/chaoticcuriosity-io/real-turns/commit/9a405d1), the study 75 worker verified all 2,952 input identities per reader and resumed after the 179 saved Llama entries. The next progress count was 180. Both panels completed before analysis. All three invalid replies stayed in the analysis under the original rule. The [four-panel prediction](PROPOSAL_SCREEN.md) failed.
+
+### Rechecking restoration of the newest message
+
+On 23 December 2026 UTC the first isolated check invoked [restore_analysis.py](restore_analysis.py) without its prerequisites. It stopped. Its [completeness test](policy_bounds.py) requires the ten earlier reader tables from study 44. For a focused check, we supplied those ten published tables before recomputing the five new tables from the protected readings. The normal [offline sequence](program.py) builds the earlier results first. We did not change the analysis or the input checks. All five tables matched in this focused replay.
+
+A separate post-run encoding check also rebuilt all 635,520 input sequences without loading model weights and matched the request and token totals in all 12 project and reader combinations. The 178,316,160 input tokens include repeated use of the same evidence.

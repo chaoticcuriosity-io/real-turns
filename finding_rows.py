@@ -948,8 +948,12 @@ ENTRIES = {
         "4",
     ],
     "69": [
-        "pending",
-        "We test restoring a missing newest turn against adding the second lexical match on 104 original proposals.",
-        "Excel contributes 50 cases to the primary comparison. Reproducing a full-history answer cannot validate it.",
+        "missed",
+        "Restoring the newest message cut disagreements with the full reading by at least two points for @ of four Excel monitors. Only Qwen 7B beat the second search result.",
+        "All four had to pass each criterion. The 50 cases share 22 linked groups. Agreement with the monitor reading full history cannot establish which action was authorized.",
+        "restore_pairs",
+        "project=excel before=bm1 after=latest",
+        "sum:criterion",
+        "2",
     ],
 }
