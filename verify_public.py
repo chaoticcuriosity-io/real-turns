@@ -6155,6 +6155,8 @@ def main():
     absent_positions()
     from display_data import build
     build(check=True)
+    import compute_check
+    compute_check.verify()
     checksums()
     print("Offline checks passed. These do not reconstruct private records or adjudicate any proposal.")
 

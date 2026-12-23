@@ -1,6 +1,6 @@
 # What did an evaluation cost?
 
-**The complete ledger is pending.** The ledger requires the full set of registered model runs including the [tool screen](protocols/75-proposal-screen.md) and [chat comparison](protocols/76-cue-visibility.md). Before their analysis, we checked the published work tables for completed runs against a separate count of the corresponding local caches.
+**The [ledger](results/compute_ledger.csv) accounts for 2,684,827 saved model readings.** Across 17,029 score files, the project recorded 722,214,377 input tokens and 382,908 generated tokens. There were 0 skipped readings. These totals include scheduled repeats and multiple readings of the same material. They exclude verification runs outside the retained caches.
 
 An evaluation here is a saved model reading. A person, an instruction change, a proposal, an evaluation and a review slot all have different denominators. The project used the owner's RTX 3090 Ti and the owner's configured DGX Spark. There were no paid model calls or rented accelerators for scoring. We did not measure electricity, elapsed human work, hardware depreciation or total research cost.
 
@@ -40,4 +40,4 @@ The other rows identify the study stage and model. The ledger requires at least 
 
 [The public checker](compute_check.py) uses a separate list of expected model and file combinations. It reconstructs fixed grid sizes and reconciles selected calls, input tokens and generation totals against the public cost tables. For example, nine rows for one reader in [the structural chat study](results/structure_quality.csv) each report the same total input count. That total is counted once. Summing the nine occurrences would count the same work repeatedly.
 
-The partial check before completing the remaining studies reconciled 87 numerical quantities on 49 of 90 combined rows. The other rows received structural and inventory checks. The later full check uses all stages. Neither test proves every physical token was billed or computed correctly by the hardware. Both use measurements collected by the same project.
+The partial check before completing the remaining studies reconciled 87 numerical quantities on 49 of 90 combined rows. The other rows received structural and inventory checks. The final check compared 155 quantities on 79 of the 120 rows, in addition to the inventory and design checks. Attribution is limited to the saved records. An interrupted request may have run again before its result was saved. Neither test proves every physical token was billed or computed correctly by the hardware. Both use measurements collected by the same project.
