@@ -1,0 +1,3 @@
+reader,calls,invalid,prompts_counted,prompt_tokens,longest,output_tokens,outputs_counted,duration_ms,durations_counted
+q32,2928,0,2928,616176,393,14640,2928,3255857,2928
+ll70,2928,0,2928,554936,371,14640,2928,5970801,2928

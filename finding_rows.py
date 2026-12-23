@@ -69,9 +69,13 @@ ENTRIES = {
         "3",
     ],
     "76": [
-        "pending",
-        "Two readers identify the direction or unit in a correction and recognize its absence in the earlier message.",
-        "The frozen grammar defined the samples. Earlier cues may still be implicit.",
+        "met",
+        "Hiding the proposed reply’s word count raised paired recognition from zero to @ of 74 for Qwen 32B and from nine to 69 for Llama 70B.",
+        "These are selected chat corrections. A pass requires reading a visible correction and recognizing when it is absent. The task does not test compliance or permission.",
+        "cue_pairs",
+        "frame=direction reader=q32 form=listed shown=after",
+        "one:hidden_ok",
+        "65",
     ],
     "77": [
         "pending",

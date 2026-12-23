@@ -670,3 +670,9 @@ On 22 December 2026 UTC at 20:00 the original accelerator was available again. A
 On 23 December 2026 UTC the first isolated check invoked [restore_analysis.py](restore_analysis.py) without its prerequisites. It stopped. Its [completeness test](policy_bounds.py) requires the ten earlier reader tables from study 44. For a focused check, we supplied those ten published tables before recomputing the five new tables from the protected readings. The normal [offline sequence](program.py) builds the earlier results first. We did not change the analysis or the input checks. All five tables matched in this focused replay.
 
 A separate post-run encoding check also rebuilt all 635,520 input sequences without loading model weights and matched the request and token totals in all 12 project and reader combinations. The 178,316,160 input tokens include repeated use of the same evidence.
+
+### Recovering the chat and tool panels
+
+A local session restart interrupted [76](protocols/76-cue-visibility.md) and [77](protocols/77-same-history.md) at about 02:16 UTC on 23 December 2026. We verified the processes had stopped, saved the interrupted logs locally and checked completion counts without inspecting the partial responses. Study 76 had 2,928 Qwen and 2,880 Llama entries. Study 77 had finished Qwen 1.5B and Phi and saved 68 main Qwen 7B blocks. No Mistral block had been written.
+
+Both resumed with the same models and inputs. The [chat worker](cue_visibility.py) checked the saved request identities and resumed Llama at 2,881. The [tool worker](action_order.py) verified already completed blocks and computed only missing blocks. A request or block interrupted before it was saved could have run twice. The analyses count saved entries only. All 5,856 [chat readings](CUE_VISIBILITY.md) were valid.

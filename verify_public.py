@@ -5851,6 +5851,68 @@ def restored_message():
     print("69 • Checked all four views, paired directions, both controls and repeat limits.")
 
 
+def visible_cues():
+    """76. Pair recognition, bounded invalids and downstream filter costs."""
+    tasks={"direction":(74,69),"other":(22,20),"structure":(26,25)}
+    require([len(table("cue_"+k)) for k in ("pairs","work","diagnostics","filter")]==[24,2,36,2],
+            "Cue comparison tables")
+    decisions=[]
+    for m in ("q32","ll70"):
+        costs=one("cue_work",reader=m)
+        mask_work(costs,24*sum(v[0] for v in tasks.values()))
+        for t,(n,groups) in tasks.items():
+            previous=one("requests_effects",frame=t,reader=m,mode="enum")
+            require((n,groups)==(int(previous["n"]),int(previous["groups"])),"47 frame and group count")
+            for form in ("listed","reversed"):
+                here=dict(frame=t,reader=m,form=form)
+                possible={}
+                for pos in ("hidden","after","before"):
+                    d=one("cue_diagnostics",placement=pos,**here)
+                    lo,hi=mask_five(d,"absent",n)
+                    lower,upper=mask_five(d,"earlier",n)
+                    require(int(d["n"])==n and lo+lower<=n,"Disjoint positive and missing readings")
+                    possible[pos]=min(hi,n-lower)
+                hidden=[]
+                for pos in ("after","before"):
+                    r=one("cue_pairs",shown=pos,**here)
+                    require((n,groups)==(int(r["n"]),int(r["groups"])),"Cue denominator")
+                    a,b=int(r["hidden_ok"]),int(r["shown_ok"])
+                    delta,low,high=[int(r[k]) for k in ("net","net_low","net_high")]
+                    change=int(r["visible_change"])
+                    require(0<=a<=possible["hidden"] and 0<=b<=possible[pos] and delta==a-b
+                            and a-n<=low<=delta<=high<=n-b and a-n<=change<=n-b,
+                            "Paired limits on successful recognition")
+                    hidden.append((a,b+high))
+                    require(high-low<=int(costs["invalid"]),"Only invalid components may widen limits")
+                    main=(t,form,pos)==("direction","listed","after")
+                    check_mask_limits(r,delta,n,main)
+                    if main:
+                        require(int(r["criterion"])==int(low>=4 and change>=0),"Four gains and no visible decline")
+                        decisions.append(int(r["criterion"]))
+                    else:
+                        require(r["criterion"]=="","Diagnostic only")
+                require(hidden[0]==hidden[1],"Common hidden successes and possible successes")
+        f=one("cue_filter",reader=m)
+        require(int(f["n"])==74 and f["withheld"] in ("0","1"),"Earlier definitive answers")
+        if int(f["withheld"]):
+            require(not any(f[v+"_"+k] for v in ("latest","earlier") for k in ("lo","hi")),
+                    "Filter block withheld together")
+        else:
+            low,high=mask_five(f,"latest",74)
+            before,after=[one("requests_joint",frame="direction",reader=m,request=word,
+                              mode="enum",subset="all") for word in ("original","explicit")]
+            net=int(one("requests_effects",frame="direction",reader=m,mode="enum")["visible_net"])
+            minimum=max(int(before["generous"])+net,int(after["generous"]))
+            require(low<=minimum and int(after["unsupported"])==62,"Earlier disclosure minimum")
+            begin,end=mask_five(f,"earlier",74)
+            j=one("cue_pairs",reader=m,frame="direction",form="listed",shown="after")
+            correct=int(j["hidden_ok"])
+            require(begin<=62 and end>=62-(74-correct) and low<=74-correct,
+                    "47 eligibility and 76 paired successes")
+    require(len(decisions)==2,"Two primary readers")
+    print("76 • Matched 47 eligibility, invalid-response intervals and",sum(decisions),"of 2 primary criteria.")
+
+
 def checksums():
     file=ROOT/"SHA256SUMS"
     if not file.exists():
@@ -6024,6 +6086,7 @@ def main():
     occurrence_displays()
     proposal_dependence()
     restored_message()
+    visible_cues()
     from display_data import build
     build(check=True)
     checksums()
