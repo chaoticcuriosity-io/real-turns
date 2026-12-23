@@ -2,13 +2,13 @@
 
 [Explore the chronology](https://chaoticcuriosity-io.github.io/real-turns/history.html) · [Download events](HISTORY.csv) · [Study register](STUDIES.md) · [Full disclosures](TRANSPARENCY.md)
 
-**107 registered questions** share 103 primary plan files, 25 supplemental protocols and 484 result tables. The covered changes span 21 Dec 2026, 15:55 UTC through 23 Dec 2026, 02:26 UTC. This scope excludes edits to prose reports, software, graphics and other materials.
+**107 registered questions** share 103 primary plan files, 25 supplemental protocols and 486 result tables. The covered changes span 21 Dec 2026, 15:55 UTC through 23 Dec 2026, 03:03 UTC. This scope excludes edits to prose reports, software, graphics and other materials.
 
 | Initial plan compared with the first currently assigned CSV | Questions |
 |---|---:|
-| Plan earlier | 103 |
+| Plan earlier | 104 |
 | Same commit | 2 |
-| No assigned table | 2 |
+| No assigned table | 1 |
 
 A commit describes a version of a file. It cannot establish when analysis began, who had observed the data, when a commit was pushed, or whether a plan was independent of earlier evidence. Committer timestamps are supplied by the local clock. The order here comes from ancestry. The [pilot lock](lock.json) was local. No independent registration is claimed.
 
